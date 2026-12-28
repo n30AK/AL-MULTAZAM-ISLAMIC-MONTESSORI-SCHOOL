@@ -1832,7 +1832,7 @@ class Handler(BaseHTTPRequestHandler):
         if sub.startswith('public/'):
             return self.public_get(sub[7:], params)
         if sub == 'health':
-            return self._json(200, {'ok': True, 'time': now(), 'version': '1.0'})
+            return self._json(200, {'ok': True, 'version': '1.3.0', 'time': now()})
         u = self._ctx()
         if not u:
             return

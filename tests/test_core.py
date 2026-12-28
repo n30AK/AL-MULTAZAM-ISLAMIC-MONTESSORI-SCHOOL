@@ -1,0 +1,113 @@
+import sys, json, urllib.request, urllib.error
+
+import os
+B = os.environ.get('SIMS_URL', 'http://127.0.0.1:8090').rstrip('/') + '/api/'
+def call(path, method='GET', body=None, token=None):
+    req=urllib.request.Request(B+path, method=method)
+    req.add_header('Content-Type','application/json')
+    if token: req.add_header('Authorization','Bearer '+token)
+    data=json.dumps(body).encode() if body is not None else None
+    try:
+        with urllib.request.urlopen(req, data) as r:
+            return r.status, json.loads(r.read() or b'{}')
+    except urllib.error.HTTPError as e:
+        return e.code, json.loads(e.read() or b'{}')
+
+ok=fail=0
+def check(name, cond, extra=''):
+    global ok, fail
+    if cond: ok+=1; print(f'  ✓ {name} {extra}')
+    else: fail+=1; print(f'  ✗ {name} {extra}')
+
+print('== autentikasi ==')
+s,r=call('auth/login','POST',{'username':'admin','password':'salah'})
+check('password salah ditolak', s==401)
+s,r=call('auth/login','POST',{'username':'admin','password':'Almultazam2027!'})
+check('login admin', s==200 and 'token' in r)
+A=r['token']
+s,r=call('r/students?size=1',token='bad-token')
+check('token palsu ditolak', s==401)
+
+print('== RBAC ==')
+roles={}
+for u in ['kepsek','bendahara','akademik','ustadzah','hrd','inventaris','orangtua']:
+    s,r=call('auth/login','POST',{'username':u,'password':'Almultazam2027!'})
+    roles[u]=r['token']
+s,r=call('r/expenses',token=roles['ustadzah'])
+check('ustadzah tidak boleh lihat pengeluaran', s==403)
+s,r=call('r/expenses',token=roles['bendahara'])
+check('bendahara boleh lihat pengeluaran', s==200)
+s,r=call('r/students',token=roles['inventaris'])
+check('petugas inventaris tidak boleh lihat murid', s==403)
+s,r=call('me',token=roles['inventaris'])
+mods=[m['key'] for m in r['modules']]
+check('menu petugas inventaris terbatas', mods==['dashboard','inventaris','kantin'], str(mods))
+s,r=call('r/users',token=roles['kepsek'])
+check('kepsek tidak boleh lihat akun pengguna', s==403)
+s,r=call('r/students','POST',{'full_name':'X'},token=roles['ustadzah'])
+check('ustadzah tidak boleh tambah murid', s==403)
+
+print('== CRUD ==')
+s,r=call('r/students','POST',{'full_name':'Ahmad Uji Coba','gender':'L','program_id':1,'status':'aktif'},token=A)
+check('tambah murid', s==201 and r.get('id'), f"id={r.get('id')}")
+sid=r['id']
+s,r=call(f'r/students/{sid}','PUT',{'full_name':'Ahmad Uji Coba Edit'},token=A)
+check('ubah murid', s==200 and r['full_name'].endswith('Edit'))
+s,r=call('r/students?q=Uji%20Coba',token=A)
+check('pencarian murid', r['total']==1)
+s,r=call(f'r/students/{sid}','DELETE',token=A)
+check('hapus murid', s==200)
+s,r=call('r/students?q=Uji%20Coba',token=A)
+check('murid terhapus dari daftar', r['total']==0)
+
+print('== transaksi keuangan ==')
+s,inv=call('r/invoices?size=1&filter.status=belum',token=A)
+check('ada tagihan belum lunas', inv['total']>0, f"{inv['total']} tagihan")
+target=inv['rows'][0]
+s,p=call('r/payments','POST',{'student_id':target['student_id'],'invoice_id':target['id'],
+      'date':'2027-10-01','amount':target['outstanding'],'method':'transfer'},token=roles['bendahara'])
+check('catat pembayaran', s==201 and p.get('receipt_no'), p.get('receipt_no',''))
+s,inv2=call(f"r/invoices/{target['id']}",token=A)
+check('status tagihan jadi lunas', inv2['status']=='lunas', inv2['status'])
+s,jr=call('finance/journals',token=A)
+newest=jr[0]
+s,jd=call(f"finance/journal?id={newest['id']}",token=A)
+d=sum(l['debit'] for l in jd['lines']); c=sum(l['credit'] for l in jd['lines'])
+check('jurnal otomatis seimbang', d==c and d>0, f'D={d} K={c}')
+
+print('== payroll ==')
+s,r=call('hr/payroll/run','POST',{'period':'2027-10'},token=roles['hrd'])
+check('jalankan payroll periode baru', s==200 and r['employees']==14, str(r))
+s,r=call('hr/payroll/run','POST',{'period':'2027-10'},token=roles['hrd'])
+check('payroll ganda ditolak', s==400)
+s,r=call('hr/payroll?period=2027-10',token=roles['hrd'])
+check('rekap payroll 14 pegawai', len(r['rows'])==14)
+
+print('== CRM ==')
+s,leads=call('r/leads?size=50',token=A)
+lead=[l for l in leads['rows'] if l['stage'] not in ('murid','batal','dingin')][0]
+s,r=call(f"r/leads/{lead['id']}/convert",'POST',{},token=roles['kepsek'])
+check('konversi lead jadi murid', s==200 and r.get('nis'), r.get('nis',''))
+s,r=call(f"r/leads/{lead['id']}/convert",'POST',{},token=roles['kepsek'])
+check('konversi ganda ditolak', s==400)
+
+print('== inventaris ==')
+s,items=call('r/items?size=1',token=A)
+it=items['rows'][0]
+before=it['current_stock']
+s,r=call('r/stock_moves','POST',{'item_id':it['id'],'date':'2027-10-01','type':'keluar',
+       'qty':-3,'ref':'UJI'},token=roles['inventaris'])
+check('catat mutasi keluar', s==201)
+s,it2=call(f"r/items/{it['id']}",token=A)
+check('stok berkurang otomatis', it2['current_stock']==before-3, f'{before} -> {it2["current_stock"]}')
+
+print('== laporan ==')
+s,pl=call('finance/pl?from=2027-07-01&to=2027-12-31',token=A)
+check('laba rugi seimbang', abs((pl['total_revenue']-pl['total_expense'])-pl['surplus'])<1)
+s,tb=call('finance/trial-balance',token=A)
+check('neraca saldo D=K', tb['total_debit']==tb['total_credit'], f"D={tb['total_debit']:,} K={tb['total_credit']:,}")
+s,r=call('dashboard',token=A)
+check('dashboard lengkap', all(k in r for k in ('students_total','surplus_ytd','funnel','aging')))
+
+print('\nHASIL', ok, 'lulus,', fail, 'gagal')
+sys.exit(1 if fail else 0)

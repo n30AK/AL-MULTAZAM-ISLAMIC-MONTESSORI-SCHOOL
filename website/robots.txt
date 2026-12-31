@@ -1,0 +1,12 @@
+# robots.txt — TK Al-Multazam Islamic Montessori School
+# https://almultazammontessori.sch.id
+
+User-agent: *
+Allow: /
+Disallow: /formulir.html
+Disallow: /brosur.html
+
+# Jangan indeks berkas cetak/internal
+Disallow: /*.pdf$
+
+Sitemap: https://almultazammontessori.sch.id/sitemap.xml

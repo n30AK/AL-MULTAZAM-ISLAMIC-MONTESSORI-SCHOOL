@@ -1,0 +1,70 @@
+# Unggah repo lewat peramban — 3 kali seret, selesai
+
+Repo GitHub Anda **kosong**, dan peramban GitHub hanya menerima **maksimal 100 berkas
+per unggahan**. Karena itu seluruh isi repo (144 berkas) sudah saya pecah menjadi tiga
+paket, masing-masing di bawah batas tersebut dan **struktur foldernya utuh**.
+
+| Paket | Isi | Berkas | Ukuran |
+|---|---|---|---|
+| `unggah_github_1_situs_dan_dokumen.zip` | `README.md`, `.gitignore`, `CARA_PUSH.md`, `website/`, `logo/` | 32 | 3,3 MB |
+| `unggah_github_2_dokumen_dan_skrip.zip` | `dokumen/`, `scripts/` | 50 | 1,8 MB |
+| `unggah_github_3_aplikasi_sims.zip` | `sims/` (aplikasi + db/postgres + deploy + uji) | 62 | 0,3 MB |
+
+Total: **144 berkas** (riwayat commit tidak ikut pada cara peramban).
+
+---
+
+## Langkah (sekali per paket, ± 2 menit)
+
+1. Unduh ketiga berkas zip di atas ke komputer Anda.
+2. **Ekstrak** paket 1. Akan muncul: `README.md`, `.gitignore`, `CARA_PUSH.md`, folder
+   `website/`, folder `logo/`.
+3. Buka <https://github.com/n30AK/AL-MULTAZAM-ISLAMIC-MONTESSORI-SCHOOL>.
+4. Klik **Add file → Upload files**.
+5. Buka folder hasil ekstrak, **pilih semua isinya** (Ctrl+A) lalu **seret** ke kotak unggah.
+   > Jangan menyeret bungkus foldernya (`unggah_github_1…/`), seret **isinya**.
+   > Kalau folder `website` ikut terseret sebagai folder, struktur akan benar.
+6. Tulis pesan commit: `feat: situs sekolah, logo, dan indeks dokumen`
+   → **Commit changes**.
+7. Ulangi untuk paket 2 (`feat: dokumen yayasan, kurikulum, dan skrip pembangun`)
+   dan paket 3 (`feat(sims): aplikasi SIMS v1.3.1 + jalur PostgreSQL/Supabase`).
+
+Setelah ketiga paket masuk, repo berisi:
+
+```
+README.md              indeks seluruh berkas
+CARA_PUSH.md           panduan ini (juga tersimpan di repo)
+website/               13 halaman situs
+logo/                  logo & favicon
+dokumen/               KOSP, ATP, RPPH, SOP, rencana bisnis, blueprint SIMS, demo
+scripts/               pembangkit dokumen
+sims/                  aplikasi + db/postgres + deploy + uji + dokumentasi
+```
+
+---
+
+## Catatan penting
+
+- **`.gitignore`** ada di paket 1; pastikan ikut terunggah. Isinya menahan `sims.db`,
+  `.env`, `uploads/`, `backups/`, `__pycache__` dari repo.
+- **Folder tersembunyi** `.github/workflows/ci.yml` (CI untuk SIMS) berada di dalam paket 3
+  sebagai `sims/.github/…`. Windows Explorer dan Finder kadang **melewatkan folder
+  berawalan titik** saat menyeret. Bila CI tidak ikut, tidak masalah — berkasnya sudah
+  ada di repo lokal dan saya bisa tambahkan belakangan lewat token, atau Anda buat manual:
+  **Add file → Create new file**, nama `sims/.github/workflows/ci.yml`, tempel isinya.
+- **Riwayat commit tidak terbawa** pada cara peramban. Bila nanti Anda ingin riwayatnya
+  (termasuk tag `v1.3.0` dan `v1.3.1`), cukup kirim token fine-grained atau jalankan
+  `git push` dari folder `repo_almultazam` — langkahnya ada di `CARA_PUSH.md`.
+- **Jangan** mengunggah `sims/sims.db` manual: data contoh sudah dimuat ke Supabase, dan
+  berkas itu bisa dibangun ulang dengan `python3 seed.py`.
+- Kunci Supabase (`service_role`) **tidak ada** di repo. Taruh hanya di `.env` server.
+
+---
+
+## Status pekerjaan lain
+
+| Target | Status |
+|---|---|
+| Supabase `dnigifcrdnnzawtqvlwp` | **Selesai** — 54 tabel + 7 view + 73 kunci asing + 14 indeks, 11.734 baris data contoh, RLS aktif tanpa policy, tabel `sims_meta` menandai versi. 7 migrasi tercatat. |
+| Repo lokal `repo_almultazam` | **Siap** — 144 berkas, riwayat SIMS dipertahankan (subtree), tag `v1.3.0`/`v1.3.1`, tanpa berkas rahasia. |
+| GitHub | **Menunggu unggahan Anda** (tidak ada kredensial di lingkungan kerja saya). |

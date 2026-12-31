@@ -1,0 +1,30 @@
+# Unit systemd untuk SIMS Al-Multazam
+#   sudo cp deploy/sims.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now sims
+[Unit]
+Description=SIMS Al-Multazam Montessori
+Documentation=file:/opt/sims/docs/DEPLOY.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=sims
+Group=sims
+WorkingDirectory=/opt/sims
+EnvironmentFile=-/opt/sims/.env
+Environment=SIMS_PORT=8090
+ExecStart=/usr/bin/python3 server.py 8090
+Restart=always
+RestartSec=4
+StandardOutput=journal
+StandardError=journal
+# pembatasan keamanan dasar
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/opt/sims /var/lib/sims
+
+[Install]
+WantedBy=multi-user.target

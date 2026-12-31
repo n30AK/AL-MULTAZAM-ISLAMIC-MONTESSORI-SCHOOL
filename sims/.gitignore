@@ -1,0 +1,24 @@
+# --- data dan rahasia
+sims.db
+sims.db-journal
+sims.db-wal
+sims.db-shm
+uploads/
+backups/
+.env
+*.log
+
+# --- python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# --- editor dan OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# --- keluaran ekspor
+SIMS_AlMultazam_Demo.html

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Pembayaran SPP — Al-Multazam Montessori</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f4d3a'/><path d='M50 22 L74 36 L74 64 L50 78 L26 64 L26 36 Z' fill='none' stroke='%23c9a227' stroke-width='6'/><circle cx='50' cy='50' r='8' fill='%23c9a227'/></svg>">
+<style>
+  :root{--green:#0f4d3a;--green2:#1a6b52;--gold:#c9a227;--gold-soft:#f7efd6;--cream:#fdfbf6;
+        --ink:#22312b;--muted:#5f7168;--line:#e2ded4}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--cream);color:var(--ink);
+       min-height:100vh;padding:26px 16px 60px}
+  .wrap{max-width:640px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:13px;margin-bottom:22px}
+  .brand h1{font-size:16px;line-height:1.3}
+  .brand p{font-size:11.5px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;
+        box-shadow:0 2px 12px rgba(15,77,58,.05);margin-bottom:16px}
+  .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:700}
+  .amount{font-size:32px;font-weight:750;color:var(--green);margin:6px 0 2px;letter-spacing:-.5px}
+  .amount.red{color:#b5482f}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:14px}
+  td{padding:9px 0;border-bottom:1px solid #f0eee6;vertical-align:top}
+  td:first-child{color:var(--muted);width:42%}
+  td:last-child{text-align:right;font-weight:600}
+  tr:last-child td{border-bottom:none}
+  h2{font-size:14px;margin-bottom:4px}
+  .bank{background:var(--gold-soft);border-radius:12px;padding:16px;margin-top:14px;line-height:1.7;font-size:13.5px}
+  .bank b{font-size:15px;letter-spacing:.06em}
+  label{display:block;font-size:11.5px;font-weight:650;color:#6b7c74;margin-bottom:12px}
+  input,select,textarea{width:100%;margin-top:5px;padding:10px 12px;border:1.5px solid var(--line);
+        border-radius:9px;background:#fbfaf6;font-size:13.5px;font-family:inherit;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green2);background:#fff}
+  .btn{width:100%;padding:13px;border:none;border-radius:10px;background:var(--green);color:#fff;
+       font-size:14px;font-weight:650;font-family:inherit;cursor:pointer;margin-top:6px}
+  .btn:disabled{opacity:.6;cursor:default}
+  .btn.gold{background:var(--gold);color:#2b2205}
+  .err{color:#b5482f;font-size:12.5px;margin-top:10px;min-height:16px}
+  .ok{background:#e7f4ec;border-left:3px solid var(--green2);padding:14px;border-radius:9px;
+      font-size:13.5px;line-height:1.6;color:#14532d}
+  .foot{text-align:center;font-size:11.5px;color:var(--muted);line-height:1.8;margin-top:22px}
+  .spin{width:26px;height:26px;border:3px solid #e6e3d9;border-top-color:var(--green);
+        border-radius:50%;animation:sp .8s linear infinite;margin:30px auto}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:650}
+  .b-gold{background:var(--gold-soft);color:#7a5f10}
+  .b-green{background:#e7f4ec;color:#0f4d3a}
+  .b-red{background:#fbeaea;color:#b5482f}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  @media(max-width:520px){.row{grid-template-columns:1fr}.amount{font-size:27px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <svg viewBox="0 0 100 100" width="44" height="44"><rect width="100" height="100" rx="22" fill="#0f4d3a"/><path d="M50 22 L74 36 L74 64 L50 78 L26 64 L26 36 Z" fill="none" stroke="#c9a227" stroke-width="6"/><circle cx="50" cy="50" r="8" fill="#c9a227"/></svg>
+    <div>
+      <h1 id="schoolName">Al-Multazam Montessori</h1>
+      <p>Halaman Pembayaran SPP</p>
+    </div>
+  </div>
+  <div id="root"><div class="spin"></div></div>
+  <div class="foot" id="foot"></div>
+</div>
+
+<script>
+const qs = new URLSearchParams(location.search);
+const INV = qs.get('inv') || '';
+const KEY = qs.get('k') || '';
+const rp = n => 'Rp ' + new Intl.NumberFormat('id-ID').format(Math.round(n || 0));
+const tgl = s => {
+  if (!s) return '—';
+  const b = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  const d = new Date(s + 'T00:00:00');
+  return isNaN(d) ? s : `${d.getDate()} ${b[d.getMonth()]} ${d.getFullYear()}`;
+};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const root = document.getElementById('root');
+
+async function load() {
+  if (!INV || !KEY) return fail('Tautan tidak lengkap. Minta tautan baru kepada bendahara sekolah.');
+  let d;
+  try {
+    const r = await fetch(`/api/public/invoice?inv=${encodeURIComponent(INV)}&k=${encodeURIComponent(KEY)}`);
+    if (!r.ok) throw new Error((await r.json()).error || 'Tagihan tidak ditemukan.');
+    d = await r.json();
+  } catch (e) { return fail(e.message); }
+
+  document.getElementById('schoolName').textContent = d.school.school_name || 'Al-Multazam Montessori';
+  document.getElementById('foot').innerHTML =
+    `${esc(d.school.school_name)}<br>${esc(d.school.address || '')}<br>${esc(d.school.phone || '')} · ${esc(d.school.email || '')}`;
+
+  const lunas = d.outstanding <= 0;
+  const reqs = (d.requests || []).map(r => `<tr><td>${tgl(r.created_at.slice(0, 10))}</td>
+      <td>${rp(r.amount)} <span class="badge ${r.status === 'diverifikasi' ? 'b-green' : r.status === 'ditolak' ? 'b-red' : 'b-gold'}">${esc(r.status)}</span></td></tr>`).join('');
+
+  root.innerHTML = `
+    <div class="card">
+      <div class="lbl">Tagihan ${esc(d.invoice_no)}</div>
+      <div class="amount ${lunas ? '' : 'red'}">${rp(d.outstanding)}</div>
+      <div style="font-size:12.5px;color:#5f7168">${lunas ? 'Tagihan sudah lunas. Terima kasih.' : 'Sisa yang perlu dibayarkan'}</div>
+      <table>
+        <tr><td>Nama Murid</td><td>${esc(d.student_masked)}</td></tr>
+        <tr><td>NIS / Kelas</td><td>${esc(d.nis || '—')} · ${esc(d.class_name || '—')}</td></tr>
+        <tr><td>Periode</td><td>${esc(d.period)}</td></tr>
+        <tr><td>Jatuh Tempo</td><td>${tgl(d.due_date)}</td></tr>
+        <tr><td>Total Tagihan</td><td>${rp(d.total)}</td></tr>
+        <tr><td>Sudah Dibayar</td><td>${rp(d.paid_amount)}</td></tr>
+      </table>
+      <div class="bank">
+        <div class="lbl" style="margin-bottom:6px">Transfer ke</div>
+        ${esc(d.school.bank_name || 'Bank')}<br>
+        <b>${esc(d.school.bank_account || '—')}</b><br>
+        a.n. ${esc(d.school.bank_holder || '—')}
+        <div style="font-size:12px;color:#6b5a20;margin-top:8px">${esc(d.school.payment_note || '')}</div>
+      </div>
+    </div>
+
+    ${lunas ? '' : `
+    <div class="card">
+      <h2>Konfirmasi Pembayaran</h2>
+      <p style="font-size:12.5px;color:#5f7168;margin:4px 0 16px;line-height:1.6">
+        Sudah transfer? Isi formulir ini agar bendahara dapat memverifikasi. Bukti transfer
+        boleh difoto dari aplikasi bank.</p>
+      <form id="pf">
+        <div class="row">
+          <label>Nominal (Rp)<input name="amount" type="number" min="1" value="${d.outstanding}" required></label>
+          <label>Metode
+            <select name="method">
+              <option value="transfer">Transfer bank</option>
+              <option value="va">Virtual account</option>
+              <option value="qris">QRIS</option>
+            </select>
+          </label>
+          <label>Nama Pengirim<input name="sender_name" placeholder="Nama di rekening" required></label>
+          <label>Nomor WhatsApp<input name="phone" placeholder="08…" required></label>
+        </div>
+        <label>Catatan (opsional)<input name="note" placeholder="Contoh: SPP September anak kedua"></label>
+        <label>Bukti Transfer (foto/PDF, maks 3 MB)<input name="proof" type="file" accept="image/*,.pdf"></label>
+        <button class="btn" type="submit" id="pbtn">Kirim Konfirmasi</button>
+        <div class="err" id="perr"></div>
+      </form>
+    </div>`}
+
+    ${reqs ? `<div class="card"><h2>Riwayat Konfirmasi</h2>
+      <table><tr><td style="width:auto;color:#5f7168">Tanggal</td>
+      <td style="text-align:left;font-weight:600">Nominal</td></tr>${reqs}</table></div>` : ''}
+
+    <div class="card" style="background:#f7efd6;border:none">
+      <div style="font-size:12.5px;line-height:1.7;color:#6b5a20">
+        Halaman ini hanya menampilkan satu tagihan dan tidak memerlukan kata sandi.
+        Jangan bagikan tautan ini kepada orang lain. Bila ada pertanyaan, hubungi
+        ${esc(d.school.phone || 'sekolah')}.
+      </div>
+    </div>`;
+
+  const pf = document.getElementById('pf');
+  if (pf) pf.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('pbtn');
+    const err = document.getElementById('perr');
+    err.textContent = '';
+    btn.disabled = true; btn.textContent = 'Mengirim…';
+    try {
+      const fd = new FormData(pf);
+      let proof = '';
+      const f = fd.get('proof');
+      if (f && f.size) {
+        if (f.size > 3 * 1024 * 1024) throw new Error('Berkas bukti melebihi 3 MB.');
+        proof = await new Promise((res, rej) => {
+          const fr = new FileReader();
+          fr.onload = () => res(String(fr.result).split(',')[1]);
+          fr.onerror = () => rej(new Error('Gagal membaca berkas'));
+          fr.readAsDataURL(f);
+        });
+      }
+      const r = await fetch('/api/public/pay-request', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          inv: INV, k: KEY, amount: fd.get('amount'), method: fd.get('method'),
+          sender_name: fd.get('sender_name'), phone: fd.get('phone'),
+          note: fd.get('note'), proof
+        })
+      });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error || 'Gagal mengirim konfirmasi.');
+      root.innerHTML = `<div class="card">
+        <div class="ok"><b>Konfirmasi terkirim.</b><br>${esc(j.message || '')}</div>
+        <p style="font-size:12.5px;color:#5f7168;margin-top:14px;line-height:1.6">
+          Simpan halaman ini bila perlu. Anda dapat menutupnya sekarang.</p></div>`;
+      setTimeout(load, 2500);
+    } catch (ex) {
+      err.textContent = ex.message;
+      btn.disabled = false; btn.textContent = 'Kirim Konfirmasi';
+    }
+  });
+}
+
+function fail(msg) {
+  root.innerHTML = `<div class="card"><div class="err" style="margin:0">${esc(msg)}</div>
+    <p style="font-size:12.5px;color:#5f7168;margin-top:12px;line-height:1.6">
+      Tautan pembayaran memuat kode unik. Bila kode salah atau tagihan sudah dihapus,
+      minta tautan baru kepada bendahara sekolah.</p></div>`;
+}
+
+load();
+</script>
+</body>
+</html>

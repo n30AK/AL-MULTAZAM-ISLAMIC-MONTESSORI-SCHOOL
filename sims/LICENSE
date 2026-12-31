@@ -1,0 +1,25 @@
+Hak Cipta (c) 2027 Yayasan Pendidikan Islam Al-Multazam Mojokerto
+
+PERANGKAT LUNAK KEPEMILIKAN (PROPRIETARY)
+
+Sistem Informasi Manajemen Sekolah (SIMS) Al-Multazam ini dibuat untuk
+TK Al-Multazam Islamic Montessori School, Mojokerto, dan merupakan milik
+Yayasan Pendidikan Islam Al-Multazam Mojokerto.
+
+Ketentuan:
+1. Kode sumber boleh dipakai, disalin, dan diubah untuk kepentingan
+   operasional sekolah dan yayasan pemilik.
+2. Dilarang menjual, menyewakan, atau mendistribusikan ulang perangkat
+   lunak ini, baik sebagian maupun seluruhnya, tanpa izin tertulis dari
+   yayasan.
+3. Dilarang menghapus atau mengubah pemberitahuan hak cipta ini.
+
+PENGECUALIAN PIHAK KETIGA
+Folder vendor/segno/ adalah pustaka pihak ketiga (segno, pembuat kode QR)
+yang dilisensikan BSD oleh Lars Heuer. Lisensi aslinya disertakan pada
+vendor/segno/LICENSE. Pustaka tersebut tunduk pada lisensinya sendiri,
+bukan pada ketentuan di atas.
+
+PERANGKAT LUNAK INI DISEDIAKAN "SEBAGAIMANA ADANYA", TANPA JAMINAN APA PUN,
+TERMASUK JAMINAN KELAYAKAN UNTUK TUJUAN TERTENTU. YAYASAN TIDAK BERTANGGUNG
+JAWAB ATAS KEHILANGAN DATA ATAU KERUGIAN YANG TIMBUL DARI PEMAKAIANNYA.

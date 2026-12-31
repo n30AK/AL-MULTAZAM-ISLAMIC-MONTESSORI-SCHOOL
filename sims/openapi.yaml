@@ -1,0 +1,295 @@
+openapi: 3.0.3
+info:
+  title: SIMS Al-Multazam Montessori
+  version: 1.3.0
+  description: >
+    API Sistem Informasi Manajemen Sekolah. Seluruh endpoint mengembalikan JSON.
+    Autentikasi memakai Bearer token hasil `/api/auth/login`; endpoint bertanda
+    `publik` tidak memerlukan token. Unduhan (ekspor, backup, templat) menerima
+    token lewat query `?t=` agar dapat diklik langsung dari peramban.
+servers:
+  - url: http://localhost:8090/api
+    description: pengembangan lokal
+  - url: https://sims.almultazam.sch.id/api
+    description: produksi
+security:
+  - bearerAuth: []
+tags:
+  - name: auth
+  - name: data
+  - name: keuangan
+  - name: akademik
+  - name: operasional
+  - name: publik
+paths:
+  /health:
+    get:
+      tags: [operasional]
+      security: []
+      summary: Status server
+      responses:
+        '200': {description: OK}
+  /auth/login:
+    post:
+      tags: [auth]
+      security: []
+      summary: Masuk dan memperoleh token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password]
+              properties:
+                username: {type: string, example: admin}
+                password: {type: string, example: Almultazam2027!}
+                code: {type: string, description: kode TOTP bila 2FA aktif}
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token: {type: string}
+                  must_change_pw: {type: boolean}
+        '401': {description: Kredensial salah}
+        '428': {description: Kode 2FA diperlukan}
+        '429': {description: Terlalu banyak percobaan}
+  /me:
+    get:
+      tags: [auth]
+      summary: Profil, modul, dan definisi formulir sesuai peran
+      responses:
+        '200': {description: OK}
+  /dashboard:
+    get:
+      tags: [operasional]
+      summary: Seluruh indikator dashboard
+      responses:
+        '200': {description: OK}
+  /r/{resource}:
+    get:
+      tags: [data]
+      summary: Daftar data dengan pencarian, urutan, dan halaman
+      parameters:
+        - {in: path, name: resource, required: true, schema: {type: string},
+           description: 'kunci resource, mis. students, invoices, books'}
+        - {in: query, name: q, schema: {type: string}}
+        - {in: query, name: page, schema: {type: integer, default: 1}}
+        - {in: query, name: size, schema: {type: integer, default: 25, maximum: 200}}
+        - {in: query, name: sort, schema: {type: string}}
+        - {in: query, name: dir, schema: {type: string, enum: [asc, desc]}}
+        - {in: query, name: 'filter.kolom', schema: {type: string}}
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  rows: {type: array, items: {type: object}}
+                  total: {type: integer}
+                  page: {type: integer}
+                  pages: {type: integer}
+    post:
+      tags: [data]
+      summary: Tambah data
+      requestBody:
+        content: {application/json: {schema: {type: object}}}
+      responses:
+        '201': {description: Dibuat}
+        '403': {description: Tidak berhak}
+  /r/{resource}/{id}:
+    get:
+      tags: [data]
+      summary: Satu baris data
+      parameters:
+        - {in: path, name: resource, required: true, schema: {type: string}}
+        - {in: path, name: id, required: true, schema: {type: integer}}
+      responses:
+        '200': {description: OK}
+    put:
+      tags: [data]
+      summary: Ubah data
+      parameters:
+        - {in: path, name: resource, required: true, schema: {type: string}}
+        - {in: path, name: id, required: true, schema: {type: integer}}
+      responses:
+        '200': {description: OK}
+    delete:
+      tags: [data]
+      summary: Hapus data
+      parameters:
+        - {in: path, name: resource, required: true, schema: {type: string}}
+        - {in: path, name: id, required: true, schema: {type: integer}}
+      responses:
+        '200': {description: OK}
+  /export:
+    get:
+      tags: [data]
+      summary: Ekspor CSV sesuai filter
+      parameters:
+        - {in: query, name: resource, required: true, schema: {type: string}}
+        - {in: query, name: q, schema: {type: string}}
+        - {in: query, name: t, description: token untuk unduhan, schema: {type: string}}
+      responses:
+        '200': {description: Berkas CSV}
+  /import/preview:
+    post:
+      tags: [data]
+      summary: Pratinjau impor Excel/CSV
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                resource: {type: string}
+                filename: {type: string}
+                content: {type: string, description: isi berkas base64}
+      responses:
+        '200': {description: Kolom terdeteksi dan contoh baris}
+  /import/run:
+    post:
+      tags: [data]
+      summary: Jalankan impor
+      responses:
+        '200': {description: Jumlah masuk dan baris gagal}
+  /finance/pl:
+    get:
+      tags: [keuangan]
+      summary: Laba rugi periode
+      parameters:
+        - {in: query, name: from, schema: {type: string, format: date}}
+        - {in: query, name: to, schema: {type: string, format: date}}
+      responses:
+        '200': {description: OK}
+  /finance/trial-balance:
+    get:
+      tags: [keuangan]
+      summary: Neraca saldo
+      responses:
+        '200': {description: OK}
+  /finance/aging:
+    get:
+      tags: [keuangan]
+      summary: Umur piutang
+      responses:
+        '200': {description: OK}
+  /paylink:
+    get:
+      tags: [keuangan]
+      summary: Tautan bayar publik untuk satu tagihan
+      parameters:
+        - {in: query, name: invoice_id, required: true, schema: {type: integer}}
+      responses:
+        '200': {description: URL halaman bayar}
+  /r/invoices/{id}/charge:
+    post:
+      tags: [keuangan]
+      summary: Buat tagihan VA/QRIS lewat payment gateway
+      parameters:
+        - {in: path, name: id, required: true, schema: {type: integer}}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                method: {type: string, enum: [va, qris]}
+      responses:
+        '200': {description: Instruksi pembayaran dan QR}
+  /reports/rapor:
+    get:
+      tags: [akademik]
+      summary: Data rapor satu murid
+      parameters:
+        - {in: query, name: student_id, required: true, schema: {type: integer}}
+        - {in: query, name: term_id, schema: {type: integer, default: 1}}
+      responses:
+        '200': {description: OK}
+  /reports/rapor/generate:
+    post:
+      tags: [akademik]
+      summary: Susun narasi rapor satu kelas
+      responses:
+        '200': {description: Jumlah rapor draf yang dibuat}
+  /reports/assess-bulk/run:
+    post:
+      tags: [akademik]
+      summary: Impor nilai asesmen bentuk pivot (NIS + kolom TP)
+      responses:
+        '200': {description: OK}
+  /wa/queue:
+    get:
+      tags: [operasional]
+      summary: Antrean WhatsApp
+      responses:
+        '200': {description: OK}
+  /wa/dispatch:
+    post:
+      tags: [operasional]
+      summary: Kirim antrean memakai driver aktif
+      responses:
+        '200': {description: Ringkasan pengiriman}
+  /jobs:
+    get:
+      tags: [operasional]
+      summary: Daftar tugas terjadwal dan riwayatnya
+      responses:
+        '200': {description: OK}
+  /jobs/run:
+    post:
+      tags: [operasional]
+      summary: Jalankan tugas (satu atau semua)
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: {type: string, enum: [publish, sessions, wa_dispatch, reminder, backup]}
+      responses:
+        '200': {description: OK}
+  /integrations:
+    get:
+      tags: [operasional]
+      summary: Status driver WhatsApp dan payment gateway
+      responses:
+        '200': {description: OK}
+  /public/invoice:
+    get:
+      tags: [publik]
+      security: []
+      summary: Tagihan untuk halaman bayar
+      parameters:
+        - {in: query, name: inv, required: true, schema: {type: string}}
+        - {in: query, name: k, required: true, schema: {type: string}}
+      responses:
+        '200': {description: OK}
+        '404': {description: Tagihan tidak ditemukan atau kode salah}
+  /public/pay-request:
+    post:
+      tags: [publik]
+      security: []
+      summary: Konfirmasi pembayaran dari wali
+      responses:
+        '200': {description: Diterima, menunggu verifikasi}
+  /public/pg/callback:
+    post:
+      tags: [publik]
+      security: []
+      summary: Webhook payment gateway
+      responses:
+        '200': {description: Diterima}
+        '401': {description: Tanda tangan tidak valid}
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer

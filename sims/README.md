@@ -1,0 +1,225 @@
+# SIMS Al-Multazam Montessori
+
+Sistem Informasi Manajemen Sekolah untuk **TK Al-Multazam Islamic Montessori School**,
+Jl. Raya Kepuhanyar No. 24, Mojoanyar, Mojokerto.
+
+Berjalan tanpa dependensi wajib: **Python 3 + SQLite**. Satu-satunya pustaka pihak ketiga
+(`vendor/segno`, pembuat kode QR, lisensi BSD) disertakan di dalam repo sehingga tidak ada
+`pip install`, tidak ada `node_modules`, dan tidak ada CDN.
+
+**Versi 1.3.0** — lihat [`CHANGELOG.md`](CHANGELOG.md).
+
+---
+
+## Jalankan dalam 30 detik
+
+```bash
+cd sims
+python3 seed.py          # bangun basis data + data contoh (opsional)
+python3 server.py 8090   # nyalakan aplikasi
+```
+
+Buka <http://localhost:8090>.
+
+| Username | Peran | Cakupan |
+|---|---|---|
+| `admin` | Administrator Sistem | semua modul |
+| `kepsek` | Kepala Sekolah | semua kecuali akun pengguna |
+| `bendahara` | Bendahara | keuangan, inventaris, master |
+| `akademik` | Admin Akademik | master, akademik, CRM, CMS |
+| `ustadzah` | Ustadzah | akademik, data murid |
+| `hrd` | HRD & Umum | kepegawaian, payroll, CRM, CMS |
+| `inventaris` | Petugas Inventaris | inventaris, aset, kantin |
+| `orangtua` | Orang Tua | portal wali murid |
+
+Kata sandi semua akun: `Almultazam2027!`
+Akun `ustadzah` sengaja bertanda *wajib ganti sandi* agar alurnya bisa dicoba.
+
+---
+
+## Modul
+
+- **Master Data** — murid, wali, pegawai, kelas, program, akun pengguna
+- **Akademik** — kehadiran, asesmen 19 TP, tahfidz & tahsin, RPPH, rapor naratif, rapor kelas
+- **Keuangan & Akuntansi** — COA, tagihan, penerimaan, pengeluaran, anggaran, vendor, jurnal,
+  laba rugi, neraca, umur piutang
+- **HRD & Payroll** — kehadiran pegawai, cuti, payroll (BPJS + PPh 21), KPI
+- **Inventaris & Aset** — stok, mutasi, opname, aset tetap
+- **Kantin & Perpustakaan** — penjualan, saldo murid, sirkulasi buku, denda
+- **CRM & PPDB** — lead, funnel, aktivitas, kampanye, konversi
+- **CMS & Komunikasi** — artikel, halaman, pengumuman berjadwal, agenda, antrean WhatsApp
+
+## Yang baru di v1.3
+
+- **Rapor massal** — impor nilai bentuk *pivot* (NIS + kolom TP), matriks capaian per kelas,
+  narasi otomatis (14 rapor/perintah), rapor naratif siap cetak per murid.
+- **Antrean WhatsApp** — halaman antrean dengan status, galat, dan tombol kirim ulang.
+- **Adapter WhatsApp** — `manual` (wa.me), `fonnte`, `wablas`, `meta` (Cloud API).
+- **Payment gateway** — `manual`, `midtrans`, `xendit`; pembuatan VA/QRIS dan webhook
+  `POST /api/public/pg/callback` dengan verifikasi tanda tangan (sha512 / header token).
+- **Penjadwal tugas** — pengumuman terjadwal, pengiriman antrean WA, pengingat tagihan,
+  pencadangan harian berotasi, pembersihan sesi. Riwayat di tabel `job_runs`.
+- **Kode QR 2FA** dibuat lokal lewat `vendor/segno`.
+- **Paket repo & deploy** — Dockerfile, docker-compose, Nginx, systemd, skrip deploy &
+  pencadangan, Makefile, CI GitHub Actions, `openapi.yaml`, dokumentasi teknis di `docs/`.
+- **Pengujian terisolasi** — `python3 tests/run_all.py` menjalankan **94 asersi** pada basis
+  data sementara; basis data asli tidak tersentuh.
+
+## Yang baru di v1.2
+
+Impor Excel/CSV + templat `.xlsx` · WhatsApp wa.me + outbox · halaman bayar publik
+`/bayar?inv=…&k=…` dengan unggah bukti transfer · verifikasi dua langkah (TOTP) ·
+wajib ganti sandi · perpustakaan · kantin dengan saldo murid terjurnal.
+
+## Yang baru di v1.1
+
+Portal wali murid · profil murid 360° · cetak kuitansi & tagihan · ekspor CSV ·
+pengaturan identitas sekolah · audit log · unduh basis data · pembatas percobaan login ·
+navigasi ponsel.
+
+---
+
+## Struktur repo
+
+```
+sims/
+├── server.py            API + penyaji halaman (stdlib, satu berkas)
+├── resources.py         manifest 37 resource: kolom, formulir, hak akses
+├── jobs.py              penjadwal 5 tugas + CLI  (python3 jobs.py <nama>)
+├── integrations.py      driver WhatsApp & payment gateway
+├── schema.sql           53 tabel + 7 view + job_runs
+├── seed.py              data contoh deterministik
+├── export_static.py     ekspor demo satu berkas HTML
+├── openapi.yaml         kontrak API (OpenAPI 3.0)
+├── static/              index.html · styles.css · app.js · bayar.html
+├── vendor/segno/        pustaka kode QR (BSD, disertakan)
+├── tests/               run_all.py + 4 rangkaian uji (94 asersi)
+├── deploy/              nginx.conf · sims.service · deploy.sh · backup.sh
+├── docs/                ARCHITECTURE · DEPLOY · SECURITY · OPERATIONS
+├── Dockerfile · docker-compose.yml · Makefile · .env.example
+└── sims.db              basis data (tidak di-commit)
+```
+
+## Perintah harian
+
+```bash
+make run       # jalankan server
+make seed      # bangun ulang basis data + data contoh
+make test      # 94 asersi pada basis data sementara
+make backup    # cadangkan basis data ke backups/
+make lint      # periksa sintaks
+make docker    # bangun image
+```
+
+## API
+
+Kontrak lengkap ada di [`openapi.yaml`](openapi.yaml). Ringkasnya:
+
+```
+POST   /api/auth/login              {"username","password","code"} → token
+GET    /api/me                      profil + menu + manifest formulir
+GET    /api/dashboard               16 indikator + 4 grafik + daftar pantau
+GET    /api/r/{resource}            ?q=&page=&size=&sort=&dir=&filter.kolom=
+GET|POST|PUT|DELETE /api/r/{resource}[/{id}]
+POST   /api/r/leads/{id}/convert    lead → murid (NIS otomatis)
+POST   /api/hr/payroll/run          {"period":"2027-10"}
+GET    /api/finance/pl | trial-balance | aging
+GET    /api/reports/attendance      ?from=&to=
+GET    /api/reports/rapor           ?student_id=&term_id=
+GET    /api/reports/rapor-kelas     ?class_id=&term_id=
+POST   /api/reports/rapor/generate  susun narasi satu kelas
+POST   /api/reports/assess-bulk/preview | run     impor nilai pivot
+GET    /api/portal                  ringkasan wali murid
+GET    /api/paylink?invoice_id=     tautan bayar publik
+POST   /api/r/invoices/{id}/charge  buat VA/QRIS lewat gateway
+GET    /api/wa/queue | POST /api/wa/dispatch | POST /api/wa/prepare
+GET    /api/integrations            status driver (kunci disamarkan)
+GET    /api/jobs | POST /api/jobs/run
+GET    /api/import/template?resource=  templat .xlsx
+POST   /api/import/preview | run
+POST   /api/auth/2fa/setup | enable | disable
+GET    /api/settings | PUT /api/settings
+GET    /api/system | /api/audit
+GET    /api/export?resource=&q=&t=  ekspor CSV
+GET    /api/backup?t=               unduh basis data
+POST   /api/public/pay-request      konfirmasi bayar (tanpa login)
+POST   /api/public/pg/callback      webhook payment gateway
+```
+
+Semua endpoint kecuali `health`, `/public/*`, dan `login` memerlukan header
+`Authorization: Bearer <token>`. Unduhan menerima token lewat `?t=` agar bisa diklik.
+
+## Konfigurasi
+
+Bawaan aplikasi adalah **mode manual**: WhatsApp lewat tautan wa.me, pembayaran lewat
+rekening sekolah. Artinya seluruh sistem berfungsi tanpa akun pihak ketiga.
+
+Untuk mengaktifkan integrasi, salin `.env.example` → `.env` dan isi:
+
+| Variabel | Nilai |
+|---|---|
+| `SIMS_WA_DRIVER` | `manual` `fonnte` `wablas` `meta` |
+| `SIMS_WA_TOKEN` | token perangkat / akses |
+| `SIMS_WA_SENDER` | nomor pengirim atau *phone number id* |
+| `SIMS_WA_ENDPOINT` | domain khusus Wablas |
+| `SIMS_PG_DRIVER` | `manual` `midtrans` `xendit` |
+| `SIMS_PG_MODE` | `sandbox` `production` |
+| `SIMS_PG_SERVER_KEY` / `SIMS_PG_CLIENT_KEY` | kunci gateway |
+| `SIMS_DB` | lokasi basis data alternatif |
+
+Pengaturan yang sama bisa diisi dari antarmuka **Pengaturan → Integrasi**; variabel
+lingkungan menang atas nilai di basis data.
+
+## Menempatkan di server
+
+Tiga jalur (rinciannya di [`docs/DEPLOY.md`](docs/DEPLOY.md)):
+
+1. **Komputer sekolah** — `python3 server.py 8090`.
+2. **VPS + Nginx + HTTPS** — `sudo ./deploy/deploy.sh`, lalu `certbot --nginx`.
+3. **Docker** — `docker compose up -d --build`.
+
+Pencadangan otomatis: `deploy/backup.sh` (crontab) atau penjadwal internal (harian,
+rotasi 14 berkas di `backups/`). Keamanan: [`docs/SECURITY.md`](docs/SECURITY.md).
+Operasional harian: [`docs/OPERATIONS.md`](docs/OPERATIONS.md).
+
+## Aturan akuntansi yang ditegakkan
+
+- Setiap jurnal wajib seimbang (debit = kredit); server menolak bila tidak.
+- Pembayaran tagihan otomatis: update status tagihan + jurnal kas/piutang + kuitansi.
+- Pengeluaran berstatus `dibayar` otomatis dijurnal.
+- Penjualan kantin memotong saldo murid dan dijurnal (4070 pendapatan, 2350 titipan).
+- Stok barang selalu = jumlah seluruh mutasi (tidak bisa disunting langsung).
+
+## Pengujian
+
+```bash
+python3 tests/run_all.py          # semua rangkaian, basis data sementara
+python3 tests/run_all.py core ops # pilih rangkaian
+```
+
+| Rangkaian | Asersi | Cakupan |
+|---|---|---|
+| `test_core` | 28 | master data, akademik, keuangan, payroll, RBAC |
+| `test_portal` | 17 | portal wali, ekspor CSV, keamanan login |
+| `test_features` | 31 | impor, perpustakaan, kantin, bayar daring, 2FA |
+| `test_ops` | 18 | integrasi, penjadwal, rapor massal, webhook |
+
+## Sebelum dipakai sungguhan
+
+1. Ganti seluruh kata sandi demo; aktifkan 2FA untuk `admin`, `kepsek`, `bendahara`.
+2. Kosongkan data contoh bila perlu — `python3 seed.py` membangun ulang dari nol.
+3. Pasang di belakang HTTPS (lihat `deploy/nginx.conf`).
+4. Jadwalkan pencadangan otomatis dan **uji pemulihannya**.
+5. Isi rekening penerimaan di Pengaturan agar halaman bayar publik benar.
+
+## Batasan yang perlu diketahui
+
+- Sistem **tidak memindahkan uang**; pembayaran tetap lewat rekening/gateway sekolah.
+- Driver WhatsApp resmi (Meta Cloud API) memerlukan akun WhatsApp Business yang
+  didaftarkan sendiri oleh sekolah; begitu token tersedia, cukup isi pengaturan.
+- Midtrans/Xendit memerlukan akun merchant terverifikasi; tanpa kunci, mode `manual` tetap jalan.
+- Domain, DNS, sertifikat HTTPS, dan pembukaan port adalah tindakan di sisi server
+  pengguna — tidak dapat dilakukan dari dalam aplikasi.
+- SQLite cocok untuk satu sekolah (puluhan pengguna bersamaan). Bila suatu saat perlu
+  multi-sekolah atau ratusan pengguna serentak, migrasi ke PostgreSQL adalah langkah
+  berikutnya; lapisan data sudah terkumpul di `resources.py` sehingga perubahan terpusat.

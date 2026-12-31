@@ -1,5 +1,4 @@
 -- lanjutan
-set session_replication_role = replica;
 insert into "assessments" ("id", "student_id", "term_id", "tp_code", "scale", "evidence", "assessed_by", "assessed_on") values
 (1001, 53, 1, 'DLM.2', 'BSH', null, 2, '2027-09-29'),
 (1002, 53, 1, 'DLM.3', 'BSH', null, 2, '2027-09-29'),
@@ -250,7 +249,8 @@ insert into "assessments" ("id", "student_id", "term_id", "tp_code", "scale", "e
 (1247, 66, 1, 'DLM.1', 'BSB', null, 2, '2027-09-29'),
 (1248, 66, 1, 'DLM.2', 'BSB', null, 2, '2027-09-29'),
 (1249, 66, 1, 'DLM.3', 'MB', null, 2, '2027-09-29'),
-(1250, 66, 1, 'DLM.4', 'BSH', null, 2, '2027-09-29');
+(1250, 66, 1, 'DLM.4', 'BSH', null, 2, '2027-09-29')
+on conflict do nothing;
 insert into "assessments" ("id", "student_id", "term_id", "tp_code", "scale", "evidence", "assessed_by", "assessed_on") values
 (1251, 66, 1, 'DLM.5', 'BSH', null, 2, '2027-09-29'),
 (1252, 66, 1, 'DLM.6', 'BSH', null, 2, '2027-09-29'),
@@ -501,7 +501,8 @@ insert into "assessments" ("id", "student_id", "term_id", "tp_code", "scale", "e
 (1497, 79, 1, 'DLM.4', 'BSB', null, 2, '2027-09-29'),
 (1498, 79, 1, 'DLM.5', 'BSH', null, 2, '2027-09-29'),
 (1499, 79, 1, 'DLM.6', 'MB', null, 2, '2027-09-29'),
-(1500, 79, 1, 'DLM.7', 'BSB', null, 2, '2027-09-29');
+(1500, 79, 1, 'DLM.7', 'BSB', null, 2, '2027-09-29')
+on conflict do nothing;
 insert into "assessments" ("id", "student_id", "term_id", "tp_code", "scale", "evidence", "assessed_by", "assessed_on") values
 (1501, 79, 1, 'DLM.8', 'BSH', null, 2, '2027-09-29'),
 (1502, 80, 1, 'NABP.1', 'BSH', null, 2, '2027-09-29'),
@@ -752,7 +753,8 @@ insert into "assessments" ("id", "student_id", "term_id", "tp_code", "scale", "e
 (1747, 92, 1, 'DLM.7', 'BSH', null, 2, '2027-09-29'),
 (1748, 92, 1, 'DLM.8', 'BSH', null, 2, '2027-09-29'),
 (1749, 93, 1, 'NABP.1', 'BSH', null, 2, '2027-09-29'),
-(1750, 93, 1, 'NABP.2', 'BSH', null, 2, '2027-09-29');
+(1750, 93, 1, 'NABP.2', 'BSH', null, 2, '2027-09-29')
+on conflict do nothing;
 insert into "assessments" ("id", "student_id", "term_id", "tp_code", "scale", "evidence", "assessed_by", "assessed_on") values
 (1751, 93, 1, 'NABP.3', 'BSB', null, 2, '2027-09-29'),
 (1752, 93, 1, 'NABP.4', 'BSH', null, 2, '2027-09-29'),
@@ -827,7 +829,8 @@ insert into "assessments" ("id", "student_id", "term_id", "tp_code", "scale", "e
 (1821, 96, 1, 'DLM.5', 'BSB', null, 2, '2027-09-29'),
 (1822, 96, 1, 'DLM.6', 'BSH', null, 2, '2027-09-29'),
 (1823, 96, 1, 'DLM.7', 'BB', null, 2, '2027-09-29'),
-(1824, 96, 1, 'DLM.8', 'BSB', null, 2, '2027-09-29');
+(1824, 96, 1, 'DLM.8', 'BSB', null, 2, '2027-09-29')
+on conflict do nothing;
 insert into "attendance" ("id", "student_id", "date", "status", "check_in", "check_out", "note", "recorded_by", "created_at") values
 (1, 1, '2027-07-05', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
 (2, 1, '2027-07-06', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
@@ -1078,7 +1081,8 @@ insert into "attendance" ("id", "student_id", "date", "status", "check_in", "che
 (247, 4, '2027-09-17', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
 (248, 4, '2027-09-20', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
 (249, 4, '2027-09-21', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
-(250, 4, '2027-09-22', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43');
+(250, 4, '2027-09-22', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43')
+on conflict do nothing;
 insert into "attendance" ("id", "student_id", "date", "status", "check_in", "check_out", "note", "recorded_by", "created_at") values
 (251, 4, '2027-09-23', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
 (252, 4, '2027-09-24', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
@@ -1329,7 +1333,8 @@ insert into "attendance" ("id", "student_id", "date", "status", "check_in", "che
 (497, 8, '2027-09-09', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
 (498, 8, '2027-09-10', 'S', null, null, null, 2, '2026-12-28 02:03:43'),
 (499, 8, '2027-09-13', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
-(500, 8, '2027-09-14', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43');
+(500, 8, '2027-09-14', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43')
+on conflict do nothing;
 insert into "attendance" ("id", "student_id", "date", "status", "check_in", "check_out", "note", "recorded_by", "created_at") values
 (501, 8, '2027-09-15', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
 (502, 8, '2027-09-16', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
@@ -1580,5 +1585,5 @@ insert into "attendance" ("id", "student_id", "date", "status", "check_in", "che
 (747, 12, '2027-09-01', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
 (748, 12, '2027-09-02', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
 (749, 12, '2027-09-03', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
-(750, 12, '2027-09-06', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43');
-set session_replication_role = origin;
+(750, 12, '2027-09-06', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43')
+on conflict do nothing;

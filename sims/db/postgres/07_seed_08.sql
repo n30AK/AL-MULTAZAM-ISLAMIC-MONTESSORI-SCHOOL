@@ -1,5 +1,4 @@
 -- lanjutan
-set session_replication_role = replica;
 insert into "attendance" ("id", "student_id", "date", "status", "check_in", "check_out", "note", "recorded_by", "created_at") values
 (5751, 90, '2027-09-17', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
 (5752, 90, '2027-09-20', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
@@ -250,7 +249,8 @@ insert into "attendance" ("id", "student_id", "date", "status", "check_in", "che
 (5997, 94, '2027-09-03', 'A', null, null, null, 2, '2026-12-28 02:03:43'),
 (5998, 94, '2027-09-06', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
 (5999, 94, '2027-09-07', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
-(6000, 94, '2027-09-08', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43');
+(6000, 94, '2027-09-08', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43')
+on conflict do nothing;
 insert into "attendance" ("id", "student_id", "date", "status", "check_in", "check_out", "note", "recorded_by", "created_at") values
 (6001, 94, '2027-09-09', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
 (6002, 94, '2027-09-10', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
@@ -395,7 +395,8 @@ insert into "attendance" ("id", "student_id", "date", "status", "check_in", "che
 (6141, 96, '2027-09-27', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
 (6142, 96, '2027-09-28', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
 (6143, 96, '2027-09-29', 'I', null, null, null, 2, '2026-12-28 02:03:43'),
-(6144, 96, '2027-09-30', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43');
+(6144, 96, '2027-09-30', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43')
+on conflict do nothing;
 insert into "book_loans" ("id", "book_id", "student_id", "loan_date", "due_date", "return_date", "status", "fine", "note") values
 (1, 2, 94, '2027-09-06', '2027-09-20', '2027-09-14', 'kembali', 0, ''),
 (2, 21, 93, '2027-08-16', '2027-08-30', '2027-08-25', 'kembali', 0, ''),
@@ -454,7 +455,8 @@ insert into "book_loans" ("id", "book_id", "student_id", "loan_date", "due_date"
 (55, 22, 9, '2027-07-29', '2027-08-12', '2027-08-08', 'kembali', 0, ''),
 (56, 11, 3, '2027-08-31', '2027-09-14', null, 'dipinjam', 16000, ''),
 (57, 7, 9, '2027-08-02', '2027-08-16', '2027-08-04', 'kembali', 0, ''),
-(58, 1, 63, '2027-08-31', '2027-09-14', '2027-09-08', 'kembali', 0, '');
+(58, 1, 63, '2027-08-31', '2027-09-14', '2027-09-08', 'kembali', 0, '')
+on conflict do nothing;
 insert into "canteen_sales" ("id", "sale_no", "date", "student_id", "product_id", "qty", "unit_price", "total", "method", "seller_id", "note") values
 (1, 'KTN/2027/00001', '2027-07-01', 17, 5, 2, 7000, 14000, 'saldo', 3, ''),
 (2, 'KTN/2027/00002', '2027-07-01', 79, 2, 2, 6000, 12000, 'saldo', 3, ''),
@@ -702,7 +704,8 @@ insert into "canteen_sales" ("id", "sale_no", "date", "student_id", "product_id"
 (244, 'KTN/2027/00244', '2027-09-29', 69, 14, 1, 2000, 2000, 'saldo', 3, ''),
 (245, 'KTN/2027/00245', '2027-09-29', 12, 11, 2, 5000, 10000, 'saldo', 3, ''),
 (246, 'KTN/2027/00246', '2027-09-30', 6, 2, 2, 6000, 12000, 'saldo', 3, ''),
-(247, 'KTN/2027/00247', '2027-09-30', 51, 10, 2, 4000, 8000, 'saldo', 3, '');
+(247, 'KTN/2027/00247', '2027-09-30', 51, 10, 2, 4000, 8000, 'saldo', 3, '')
+on conflict do nothing;
 insert into "guardians" ("id", "student_id", "relation", "full_name", "nik", "occupation", "company", "phone", "whatsapp", "email", "address", "is_primary", "is_billing") values
 (1, 1, 'Ayah', 'Bapak Rafi Hidayat', null, 'Bidan', null, '08224204224', '08224204224', 'wali1@gmail.com', 'Mojokerto', 1, 1),
 (2, 1, 'Ibu', 'Ibu Hafshah Hakim', null, 'Wiraswasta', null, '08131687919', null, null, 'Mojokerto', 0, 0),
@@ -895,5 +898,5 @@ insert into "guardians" ("id", "student_id", "relation", "full_name", "nik", "oc
 (189, 95, 'Ayah', 'Bapak Husain Rahman', null, 'Guru', null, '08112668087', '08112668087', 'wali95@gmail.com', 'Mojokerto', 1, 1),
 (190, 95, 'Ibu', 'Ibu Sumayyah Hakim', null, 'Perawat', null, '08215614605', null, null, 'Mojokerto', 0, 0),
 (191, 96, 'Ayah', 'Bapak Abdullah Saputra', null, 'Petani', null, '08116041813', '08116041813', 'wali96@gmail.com', 'Mojokerto', 1, 1),
-(192, 96, 'Ibu', 'Ibu Latifah Syahputra', null, 'Wiraswasta', null, '08125455702', null, null, 'Mojokerto', 0, 0);
-set session_replication_role = origin;
+(192, 96, 'Ibu', 'Ibu Latifah Syahputra', null, 'Wiraswasta', null, '08125455702', null, null, 'Mojokerto', 0, 0)
+on conflict do nothing;

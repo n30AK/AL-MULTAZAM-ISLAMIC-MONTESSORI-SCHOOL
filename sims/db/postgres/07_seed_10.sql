@@ -1,5 +1,4 @@
 -- lanjutan
-set session_replication_role = replica;
 insert into "wallet_txns" ("id", "student_id", "date", "kind", "amount", "note", "ref_id") values
 (1, 17, '2027-07-01', 'belanja', 14000, 'Pembelian kantin', 1),
 (2, 79, '2027-07-01', 'belanja', 12000, 'Pembelian kantin', 2),
@@ -210,7 +209,8 @@ insert into "wallet_txns" ("id", "student_id", "date", "kind", "amount", "note",
 (207, 95, '2027-07-21', 'topup', 150000, 'Top up saldo kantin', null),
 (208, 95, '2027-07-23', 'topup', 50000, 'Top up saldo kantin', null),
 (209, 96, '2027-09-28', 'topup', 50000, 'Top up saldo kantin', null),
-(210, 96, '2027-07-30', 'topup', 50000, 'Top up saldo kantin', null);
+(210, 96, '2027-07-30', 'topup', 50000, 'Top up saldo kantin', null)
+on conflict do nothing;
 insert into "lead_activities" ("id", "lead_id", "date", "channel", "summary", "outcome", "next_action", "user_id") values
 (1, 1, '2027-07-19', 'whatsapp', 'Minta jadwal survei', 'tertarik', 'Follow up 3 hari', 3),
 (2, 1, '2027-07-22', 'whatsapp', 'Minta jadwal survei', 'menunda', 'Follow up 3 hari', 4),
@@ -336,7 +336,8 @@ insert into "lead_activities" ("id", "lead_id", "date", "channel", "summary", "o
 (122, 63, '2027-09-25', 'kunjungan', 'Menanyakan biaya', 'menunda', 'Follow up 3 hari', 3),
 (123, 63, '2027-09-28', 'telepon', 'Sudah survei, minta formulir', 'tertarik', 'Follow up 3 hari', 3),
 (124, 64, '2027-07-03', 'telepon', 'Menunggu keputusan ayah', 'lanjut', 'Follow up 3 hari', 3),
-(125, 64, '2027-07-06', 'telepon', 'Sudah survei, minta formulir', 'menunda', 'Follow up 3 hari', 4);
+(125, 64, '2027-07-06', 'telepon', 'Sudah survei, minta formulir', 'menunda', 'Follow up 3 hari', 4)
+on conflict do nothing;
 insert into "payments" ("id", "receipt_no", "invoice_id", "student_id", "date", "amount", "method", "bank", "reference", "received_by", "note", "created_at") values
 (1, 'KWT/202707/00001', 1, 1, '2027-07-04', 700000, 'transfer', 'BSI', null, 3, '', '2026-12-28 02:03:43'),
 (2, 'KWT/202707/00002', 2, 2, '2027-07-15', 700000, 'transfer', 'BSI', null, 3, '', '2026-12-28 02:03:43'),
@@ -587,7 +588,8 @@ insert into "payments" ("id", "receipt_no", "invoice_id", "student_id", "date", 
 (247, 'KWT/202707/90247', 297, 9, '2027-07-07', 1800000, 'transfer', 'BSI', null, 3, 'Registrasi murid baru', '2026-12-28 02:03:43'),
 (248, 'KWT/202707/90248', 298, 10, '2027-07-02', 1800000, 'transfer', 'BSI', null, 3, 'Registrasi murid baru', '2026-12-28 02:03:43'),
 (249, 'KWT/202707/90249', 299, 11, '2027-07-04', 1800000, 'transfer', 'BSI', null, 3, 'Registrasi murid baru', '2026-12-28 02:03:43'),
-(250, 'KWT/202707/90250', 300, 12, '2027-07-07', 1800000, 'transfer', 'BSI', null, 3, 'Registrasi murid baru', '2026-12-28 02:03:43');
+(250, 'KWT/202707/90250', 300, 12, '2027-07-07', 1800000, 'transfer', 'BSI', null, 3, 'Registrasi murid baru', '2026-12-28 02:03:43')
+on conflict do nothing;
 insert into "payments" ("id", "receipt_no", "invoice_id", "student_id", "date", "amount", "method", "bank", "reference", "received_by", "note", "created_at") values
 (251, 'KWT/202707/90251', 301, 13, '2027-07-09', 1800000, 'transfer', 'BSI', null, 3, 'Registrasi murid baru', '2026-12-28 02:03:43'),
 (252, 'KWT/202707/90252', 302, 14, '2027-07-02', 1800000, 'transfer', 'BSI', null, 3, 'Registrasi murid baru', '2026-12-28 02:03:43'),
@@ -672,7 +674,8 @@ insert into "payments" ("id", "receipt_no", "invoice_id", "student_id", "date", 
 (331, 'KWT/202707/90331', 381, 93, '2027-07-05', 550000, 'transfer', 'BSI', null, 3, 'Registrasi murid baru', '2026-12-28 02:03:43'),
 (332, 'KWT/202707/90332', 382, 94, '2027-07-05', 550000, 'transfer', 'BSI', null, 3, 'Registrasi murid baru', '2026-12-28 02:03:43'),
 (333, 'KWT/202707/90333', 383, 95, '2027-07-04', 550000, 'transfer', 'BSI', null, 3, 'Registrasi murid baru', '2026-12-28 02:03:43'),
-(334, 'KWT/202707/90334', 384, 96, '2027-07-05', 550000, 'transfer', 'BSI', null, 3, 'Registrasi murid baru', '2026-12-28 02:03:43');
+(334, 'KWT/202707/90334', 384, 96, '2027-07-05', 550000, 'transfer', 'BSI', null, 3, 'Registrasi murid baru', '2026-12-28 02:03:43')
+on conflict do nothing;
 insert into "payment_requests" ("id", "invoice_id", "student_id", "amount", "method", "sender_name", "phone", "note", "proof", "status", "token", "created_at", "verified_by", "verified_at", "payment_id", "pg_provider", "pg_ref", "qr_string", "paid_at") values
 (1, 48, 48, 500000, 'va', 'Wali 48', '087845733', 'Transfer SPP 2027-07', '', 'menunggu', '589b2fc6703099f7511fed67', '2027-09-20 09:10:00', null, null, null, null, null, null, null),
 (2, 78, 78, 300000, 'transfer', 'Wali 78', '081714133', 'Transfer SPP 2027-07', '', 'menunggu', '81acf8116cff7c7759d30862', '2027-09-21 09:11:00', null, null, null, null, null, null, null),
@@ -680,5 +683,5 @@ insert into "payment_requests" ("id", "invoice_id", "student_id", "amount", "met
 (4, 100, 4, 700000, 'transfer', 'Wali 4', '088095508', 'Transfer SPP 2027-08', '', 'menunggu', '37d9b87bf2d656d0167fa416', '2027-09-23 09:13:00', null, null, null, null, null, null, null),
 (5, 102, 6, 350000, 'qris', 'Wali 6', '081603537', 'Transfer SPP 2027-08', '', 'menunggu', 'ba9d6e4c34c601e8b7e748fa', '2027-09-24 09:14:00', null, null, null, null, null, null, null),
 (6, 108, 12, 700000, 'transfer', 'Wali 12', '082633741', 'Transfer SPP 2027-08', '', 'diverifikasi', '064d9f9f0eef652f0367815b', '2027-09-25 09:15:00', 3, '2027-09-26 10:00:00', null, null, null, null, null),
-(7, 110, 14, 700000, 'qris', 'Wali 14', '088374134', 'Transfer SPP 2027-08', '', 'diverifikasi', '7754ffe7d6ca80d801203d5e', '2027-09-26 09:16:00', 3, '2027-09-27 10:00:00', null, null, null, null, null);
-set session_replication_role = origin;
+(7, 110, 14, 700000, 'qris', 'Wali 14', '088374134', 'Transfer SPP 2027-08', '', 'diverifikasi', '7754ffe7d6ca80d801203d5e', '2027-09-26 09:16:00', 3, '2027-09-27 10:00:00', null, null, null, null, null)
+on conflict do nothing;

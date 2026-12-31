@@ -201,7 +201,8 @@ def topo_order(con, tables):
 def build_seed(con, tables, chunk_bytes=110_000):
     """Hasilkan potongan INSERT; kembalikan daftar (nama_berkas, isi)."""
     files, buf, size, idx = [], [], 0, 0
-    header = '-- data contoh SIMS Al-Multazam (dibangkitkan dari seed.py)\nset session_replication_role = replica;\n'
+    header = ('-- data contoh SIMS Al-Multazam (dibangkitkan dari seed.py)\n'
+              '-- idempoten: baris yang sudah ada dilewati (on conflict do nothing)\n')
     buf.append(header)
 
     def flush():
@@ -210,8 +211,8 @@ def build_seed(con, tables, chunk_bytes=110_000):
             return
         idx += 1
         body = ''.join(buf)
-        files.append(('003_seed_%02d.sql' % idx, body + 'set session_replication_role = origin;\n'))
-        buf = ['-- lanjutan\nset session_replication_role = replica;\n']
+        files.append(('003_seed_%02d.sql' % idx, body))
+        buf = ['-- lanjutan\n']
         size = 0
 
     for t in topo_order(con, tables):
@@ -224,7 +225,7 @@ def build_seed(con, tables, chunk_bytes=110_000):
         for i in range(0, len(rows), 250):
             part = rows[i:i + 250]
             vals = ',\n'.join('(' + ', '.join(lit(v) for v in r) + ')' for r in part)
-            stmt = 'insert into "%s" (%s) values\n%s;\n' % (t, quote(cols), vals)
+            stmt = 'insert into "%s" (%s) values\n%s\non conflict do nothing;\n' % (t, quote(cols), vals)
             if size + len(stmt) > chunk_bytes:
                 flush()
             buf.append(stmt)
@@ -263,6 +264,56 @@ end $$;
 """
 
 
+VERIFY_SQL = """-- Pemeriksaan setelah pemuatan data: semua angka harus sama dengan laporan SIMS
+select 'murid' as objek, count(*) as jumlah from students
+union all select 'wali murid', count(*) from guardians
+union all select 'tagihan', count(*) from invoices
+union all select 'kuitansi', count(*) from payments
+union all select 'kehadiran', count(*) from attendance
+union all select 'asesmen', count(*) from assessments
+union all select 'jurnal', count(*) from journals
+union all select 'baris jurnal', count(*) from journal_lines
+union all select 'pengguna', count(*) from users
+order by 1;
+
+-- 1) neraca saldo: debit harus sama dengan kredit
+select sum(total_debit) as debit, sum(total_credit) as kredit,
+       case when sum(total_debit) = sum(total_credit) then 'seimbang' else 'TIDAK SEIMBANG' end as status
+from v_trial_balance;
+
+-- 2) header jurnal harus sama dengan jumlah barisnya (harus 0)
+select count(*) as jurnal_tidak_konsisten from journals j
+where j.total_debit <> (select coalesce(sum(l.debit), 0) from journal_lines l where l.journal_id = j.id);
+
+-- 3) piutang dan saldo murid
+select (select count(*) from v_receivable) as tagihan_belum_lunas,
+       (select sum(outstanding) from v_receivable) as nilai_piutang,
+       (select sum(balance) from v_student_wallet) as saldo_murid;
+
+-- 4) baris yatim (harus 0 semua)
+select
+  (select count(*) from invoices i where not exists (select 1 from students s where s.id = i.student_id)) as invoice_tanpa_murid,
+  (select count(*) from payments p where not exists (select 1 from students s where s.id = p.student_id)) as kuitansi_tanpa_murid,
+  (select count(*) from journal_lines l where not exists (select 1 from accounts a where a.id = l.account_id)) as baris_jurnal_tanpa_akun,
+  (select count(*) from guardians g where not exists (select 1 from students s where s.id = g.student_id)) as wali_tanpa_murid;
+
+-- 5) urutan id sudah disetel (nextval tidak akan bentrok)
+select 'students' as tabel, max(id) as id_tertinggi,
+       (select last_value from pg_sequences where sequencename = 'students_id_seq') as urutan_berikutnya
+from students;
+"""
+
+
+def build_reset(tables):
+    t = [x for x in tables if x != 'sims_meta']
+    out = ["-- Kosongkan seluruh tabel data sebelum memuat ulang dari awal.",
+           "-- Jalankan berkas ini HANYA bila ingin mengganti data contoh yang sudah ada.",
+           "-- (Peringatan: seluruh baris pada tabel di bawah akan dihapus.)",
+           "truncate table %s restart identity cascade;" % ', '.join(t),
+           ""]
+    return '\n'.join(out)
+
+
 def main():
     con = sqlite3.connect(DB)
     tables = [r[0] for r in con.execute(
@@ -279,6 +330,8 @@ def main():
     write('04_views.sql', '-- 7 view\n' + '\n'.join(v[1] for v in VIEWS))
     write('05_sequences.sql', SEQ_SQL)
     write('06_rls.sql', RLS_SQL)
+    write('07_seed_00_reset.sql', build_reset(tables))
+    write('08_verify.sql', VERIFY_SQL)
     for name, body in build_seed(con, topo_order(con, tables), chunk_bytes=110_000):
         write(name.replace('003_seed', '07_seed'), body)
 

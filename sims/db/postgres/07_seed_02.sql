@@ -1,5 +1,13 @@
 -- lanjutan
-set session_replication_role = replica;
+insert into "sessions" ("token", "user_id", "created_at", "expires_at", "ip", "user_agent") values
+('AHV2qiX3CRg_G6xp1HpVE2rLp5Qj6yFECSqLNP_BQ44', 1, '2026-12-28T02:03:52', '2026-12-28T14:03:52', '127.0.0.1', 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36'),
+('jS3feB5-OBYkiQB9sjV1SKK4vQQxaEOKKhCH_-3DTlI', 1, '2026-12-28T02:08:03', '2026-12-28T14:08:03', '127.0.0.1', 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36'),
+('FY3CGP9GPChCwxR84MrLjvYKn2qwCj63HOcWGrgAb-g', 1, '2026-12-28T02:08:10', '2026-12-28T14:08:10', '127.0.0.1', 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36'),
+('xZbWK7Ralrz5sn8468H5_f4LUNOeWSQ5xgNEoXKFv_g', 1, '2026-12-28T02:08:16', '2026-12-28T14:08:16', '127.0.0.1', 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36'),
+('Z0IThHQ42c66hyOACZS_0Cm6ABwYAtTCdoYOV1p_K_s', 1, '2026-12-28T02:08:56', '2026-12-28T14:08:56', '127.0.0.1', 'curl/8.14.1'),
+('YSnUVboXnLJO-yEtX-df_In7KtWJXhoy82w6HRO5GaQ', 1, '2026-12-28T02:09:09', '2026-12-28T14:09:09', '127.0.0.1', 'Python-urllib/3.13'),
+('PNtjc7_jM0v4m7aNqNdsyPOqEsD8m4tydsRAnlo-_5Y', 1, '2026-12-28T02:09:12', '2026-12-28T14:09:12', '127.0.0.1', 'Python-urllib/3.13')
+on conflict do nothing;
 insert into "teacher_skills" ("id", "employee_id", "skill", "level", "certified", "cert_year") values
 (1, 1, 'Mathematics', 'mahir', 1, 2023),
 (2, 1, 'Manajemen Kelas', 'dasar', 1, 2025),
@@ -27,17 +35,20 @@ insert into "teacher_skills" ("id", "employee_id", "skill", "level", "certified"
 (24, 8, 'Tahsin Tilawati', 'mahir', 0, 2024),
 (25, 9, 'Language', 'terampil', 0, 2025),
 (26, 9, 'Sensorial', 'dasar', 0, 2025),
-(27, 9, 'Mathematics', 'mahir', 1, 2025);
+(27, 9, 'Mathematics', 'mahir', 1, 2025)
+on conflict do nothing;
 insert into "terms" ("id", "academic_year_id", "name", "start_date", "end_date", "is_active") values
 (1, 1, 'Semester 1', '2027-07-01', '2027-12-31', 1),
-(2, 1, 'Semester 2', '2028-01-03', '2028-06-30', 0);
+(2, 1, 'Semester 2', '2028-01-03', '2028-06-30', 0)
+on conflict do nothing;
 insert into "announcements" ("id", "title", "body", "audience", "class_id", "channel", "publish_at", "expire_at", "author_id", "status") values
 (1, 'Pembayaran SPP Bulan September 2027', 'Mohon pembayaran SPP bulan September paling lambat tanggal 10.', 'orang_tua', null, 'portal', '2027-09-01', null, 2, 'terbit'),
 (2, 'Jadwal Asesmen Tengah Semester', 'Asesmen tengah semester dilaksanakan 25-29 September 2027.', 'orang_tua', null, 'portal', '2027-09-01', null, 2, 'terbit'),
 (3, 'Rapat Evaluasi Pegawai', 'Rapat evaluasi bulanan diadakan Jumat pukul 13.00 di ruang guru.', 'pegawai', null, 'portal', '2027-09-01', null, 2, 'terbit'),
 (4, 'Peringatan Maulid Nabi', 'Kegiatan Maulid Nabi akan dilaksanakan di aula pesantren.', 'semua', null, 'portal', '2027-09-01', null, 2, 'terbit'),
 (5, 'Libur Tahun Baru Hijriah', 'Sekolah libur pada 1 Muharram 1449 H.', 'semua', null, 'portal', '2027-09-01', null, 2, 'terbit'),
-(6, 'Pembukaan Pendaftaran Gelombang 2', 'Pendaftaran gelombang 2 dibuka mulai 1 Oktober 2027.', 'semua', null, 'portal', '2027-09-01', null, 2, 'terbit');
+(6, 'Pembukaan Pendaftaran Gelombang 2', 'Pendaftaran gelombang 2 dibuka mulai 1 Oktober 2027.', 'semua', null, 'portal', '2027-09-01', null, 2, 'terbit')
+on conflict do nothing;
 insert into "employee_kpi" ("id", "employee_id", "term_id", "aspect", "weight", "score", "note", "assessed_by") values
 (1, 1, 1, 'Presentasi apparatus', 20, 3.36, null, 1),
 (2, 1, 1, 'Memberi ruang pada anak', 20, 3.87, null, 1),
@@ -122,7 +133,8 @@ insert into "employee_kpi" ("id", "employee_id", "term_id", "aspect", "weight", 
 (81, 14, 1, 'Instruksi & bahasa', 15, 3.21, null, 1),
 (82, 14, 1, 'Penerapan 8 Stars', 15, 3.09, null, 1),
 (83, 14, 1, 'Kedisiplinan & ketepatan waktu', 15, 3.66, null, 1),
-(84, 14, 1, 'Kerja sama tim', 15, 3.39, null, 1);
+(84, 14, 1, 'Kerja sama tim', 15, 3.39, null, 1)
+on conflict do nothing;
 insert into "events" ("id", "title", "type", "date_start", "date_end", "location", "description", "audience", "class_id", "cost_per_student", "status") values
 (1, 'Fieldtrip Museum Trowulan', 'fieldtrip', '2027-08-18', '2027-08-18', 'Trowulan', null, 'orang_tua', null, 40000, 'selesai'),
 (2, 'Renang Sesi 1', 'ekskul', '2027-08-25', '2027-08-25', 'Kolam Renang Mojokerto', null, 'orang_tua', null, 150000, 'selesai'),
@@ -137,7 +149,8 @@ insert into "events" ("id", "title", "type", "date_start", "date_end", "location
 (11, 'Asesmen Akhir Semester', 'asesmen', '2027-12-06', '2027-12-06', 'Sekolah', null, 'orang_tua', null, 0, 'rencana'),
 (12, 'Pertemuan Orang Tua Semester 1', 'rapat', '2027-12-18', '2027-12-18', 'Aula Pesantren', null, 'orang_tua', null, 0, 'rencana'),
 (13, 'Pentas Seni & Wisuda Tahfidz', 'libur', '2027-12-20', '2027-12-20', 'Aula Pesantren', null, 'orang_tua', null, 0, 'rencana'),
-(14, 'Libur Semester 1', 'libur', '2027-12-24', '2027-12-24', 'Sekolah', null, 'orang_tua', null, 0, 'rencana');
+(14, 'Libur Semester 1', 'libur', '2027-12-24', '2027-12-24', 'Sekolah', null, 'orang_tua', null, 0, 'rencana')
+on conflict do nothing;
 insert into "journal_lines" ("id", "journal_id", "account_id", "debit", "credit", "memo") values
 (1, 1, 2, 180000000, 0, null),
 (2, 1, 1, 15000000, 0, null),
@@ -242,7 +255,8 @@ insert into "journal_lines" ("id", "journal_id", "account_id", "debit", "credit"
 (101, 42, 1, 10470500, 0, null),
 (102, 42, 37, 0, 9300000, null),
 (103, 42, 37, 1107500, 0, null),
-(104, 42, 38, 0, 2278000, null);
+(104, 42, 38, 0, 2278000, null)
+on conflict do nothing;
 insert into "lesson_plans" ("id", "class_id", "term_id", "week_no", "theme", "sub_theme", "date_start", "date_end", "tp_codes", "opening", "core_activity", "closing", "media", "assessment_plan", "status", "created_by") values
 (1, 1, 1, 1, 'Diriku & Keluargaku', 'Pengenalan', '2027-07-05', '2027-07-09', 'NABP.1, JD.3, DLM.1', 'Circle time 15 menit: salam, doa, absensi, kalender', 'Montessori I 45 menit, Montessori II 45 menit', 'Refleksi 10 menit dan doa penutup', 'Aparatus Practical Life, kartu hijaiyah', 'Observasi harian dan anekdot', 'disetujui', 2),
 (2, 1, 1, 2, 'Masjid & Adab Ibadah', 'Pengenalan', '2027-07-12', '2027-07-16', 'NABP.1, JD.3, DLM.1', 'Circle time 15 menit: salam, doa, absensi, kalender', 'Montessori I 45 menit, Montessori II 45 menit', 'Refleksi 10 menit dan doa penutup', 'Aparatus Practical Life, kartu hijaiyah', 'Observasi harian dan anekdot', 'disetujui', 2),
@@ -251,7 +265,8 @@ insert into "lesson_plans" ("id", "class_id", "term_id", "week_no", "theme", "su
 (5, 1, 1, 5, 'Buah & Makanan Halal', 'Pengenalan', '2027-08-02', '2027-08-06', 'NABP.1, JD.3, DLM.1', 'Circle time 15 menit: salam, doa, absensi, kalender', 'Montessori I 45 menit, Montessori II 45 menit', 'Refleksi 10 menit dan doa penutup', 'Aparatus Practical Life, kartu hijaiyah', 'Observasi harian dan anekdot', 'disetujui', 2),
 (6, 1, 1, 6, 'Kendaraan & Adab Jalan', 'Pengenalan', '2027-08-09', '2027-08-13', 'NABP.1, JD.3, DLM.1', 'Circle time 15 menit: salam, doa, absensi, kalender', 'Montessori I 45 menit, Montessori II 45 menit', 'Refleksi 10 menit dan doa penutup', 'Aparatus Practical Life, kartu hijaiyah', 'Observasi harian dan anekdot', 'disetujui', 2),
 (7, 1, 1, 7, 'Cuaca & Alam Semesta', 'Pengenalan', '2027-08-16', '2027-08-20', 'NABP.1, JD.3, DLM.1', 'Circle time 15 menit: salam, doa, absensi, kalender', 'Montessori I 45 menit, Montessori II 45 menit', 'Refleksi 10 menit dan doa penutup', 'Aparatus Practical Life, kartu hijaiyah', 'Observasi harian dan anekdot', 'disetujui', 2),
-(8, 1, 1, 8, 'Lingkungan Sekolahku', 'Pengenalan', '2027-08-23', '2027-08-27', 'NABP.1, JD.3, DLM.1', 'Circle time 15 menit: salam, doa, absensi, kalender', 'Montessori I 45 menit, Montessori II 45 menit', 'Refleksi 10 menit dan doa penutup', 'Aparatus Practical Life, kartu hijaiyah', 'Observasi harian dan anekdot', 'disetujui', 2);
+(8, 1, 1, 8, 'Lingkungan Sekolahku', 'Pengenalan', '2027-08-23', '2027-08-27', 'NABP.1, JD.3, DLM.1', 'Circle time 15 menit: salam, doa, absensi, kalender', 'Montessori I 45 menit, Montessori II 45 menit', 'Refleksi 10 menit dan doa penutup', 'Aparatus Practical Life, kartu hijaiyah', 'Observasi harian dan anekdot', 'disetujui', 2)
+on conflict do nothing;
 insert into "stock_moves" ("id", "item_id", "date", "type", "qty", "unit_cost", "ref", "note", "user_id", "created_at") values
 (1, 1, '2027-07-01', 'masuk', 4, 1850000, 'SALDO-AWAL', 'Stok awal tahun ajaran', 1, '2026-12-28 02:03:43'),
 (2, 2, '2027-07-01', 'masuk', 12, 950000, 'SALDO-AWAL', 'Stok awal tahun ajaran', 1, '2026-12-28 02:03:43'),
@@ -339,7 +354,8 @@ insert into "stock_moves" ("id", "item_id", "date", "type", "qty", "unit_cost", 
 (84, 19, '2027-09-30', 'penyesuaian', -75, 0, 'OPNAME-2027-09', 'Hasil stock opname akhir September', 4, '2026-12-28 02:03:43'),
 (85, 12, '2027-09-30', 'penyesuaian', -47, 0, 'OPNAME-2027-09', 'Hasil stock opname akhir September', 4, '2026-12-28 02:03:43'),
 (86, 18, '2027-09-30', 'penyesuaian', -160, 0, 'OPNAME-2027-09', 'Hasil stock opname akhir September', 4, '2026-12-28 02:03:43'),
-(87, 21, '2027-09-30', 'penyesuaian', -27, 0, 'OPNAME-2027-09', 'Hasil stock opname akhir September', 4, '2026-12-28 02:03:43');
+(87, 21, '2027-09-30', 'penyesuaian', -27, 0, 'OPNAME-2027-09', 'Hasil stock opname akhir September', 4, '2026-12-28 02:03:43')
+on conflict do nothing;
 insert into "students" ("id", "nis", "nisn", "full_name", "nickname", "gender", "birth_place", "birth_date", "religion", "blood_type", "allergies", "address", "program_id", "class_id", "entry_year_id", "entry_date", "status", "sibling_count", "scholarship_pct", "photo", "notes", "created_at") values
 (1, 'AM24001', '0012297328', 'Hamzah Hidayat', 'Hamzah', 'L', 'Mojokerto', '2021-03-13', 'Islam', '-', 'Seafood', 'Desa Sumberwuluh, Kota Mojokerto', 1, 1, 1, '2027-07-01', 'aktif', 0, 15, null, '', '2026-12-28 02:03:42'),
 (2, 'AM24002', '0045877678', 'Maryam Zulkarnain', 'Maryam', 'P', 'Mojokerto', '2022-07-21', 'Islam', 'AB', '-', 'Desa Kwaron, Sooko', 1, 1, 1, '2027-07-01', 'aktif', 0, 25, null, '', '2026-12-28 02:03:42'),
@@ -436,7 +452,8 @@ insert into "students" ("id", "nis", "nisn", "full_name", "nickname", "gender", 
 (93, 'AM24093', '0021112793', 'Adnan Hakim', 'Adnan', 'L', 'Mojokerto', '2018-06-18', 'Islam', 'B', '-', 'Desa Kepuhanyar, Puri', 3, 7, 1, '2027-07-01', 'aktif', 0, 10, null, '', '2026-12-28 02:03:42'),
 (94, 'AM24094', '0054283645', 'Sumayyah Hidayat', 'Sumayyah', 'P', 'Mojokerto', '2022-04-01', 'Islam', 'O', 'Debu', 'Desa Mojogeneng, Sooko', 3, 7, 1, '2027-07-01', 'aktif', 1, 10, null, '', '2026-12-28 02:03:42'),
 (95, 'AM24095', '0073419853', 'Syifa Rahman', 'Syifa', 'P', 'Mojokerto', '2017-09-16', 'Islam', 'O', 'Debu', 'Desa Mojogeneng, Mojoanyar', 3, 7, 1, '2027-07-01', 'aktif', 2, 0, null, '', '2026-12-28 02:03:42'),
-(96, 'AM24096', '0055987717', 'Zahra Saputra', 'Zahra', 'P', 'Mojokerto', '2017-12-02', 'Islam', 'AB', '-', 'Desa Mojogeneng, Kota Mojokerto', 3, 7, 1, '2027-07-01', 'aktif', 1, 0, null, '', '2026-12-28 02:03:42');
+(96, 'AM24096', '0055987717', 'Zahra Saputra', 'Zahra', 'P', 'Mojokerto', '2017-12-02', 'Islam', 'AB', '-', 'Desa Mojogeneng, Kota Mojokerto', 3, 7, 1, '2027-07-01', 'aktif', 1, 0, null, '', '2026-12-28 02:03:42')
+on conflict do nothing;
 insert into "assessments" ("id", "student_id", "term_id", "tp_code", "scale", "evidence", "assessed_by", "assessed_on") values
 (1, 1, 1, 'NABP.1', 'BSH', null, 2, '2027-09-29'),
 (2, 1, 1, 'NABP.2', 'BSB', null, 2, '2027-09-29'),
@@ -687,7 +704,8 @@ insert into "assessments" ("id", "student_id", "term_id", "tp_code", "scale", "e
 (247, 13, 1, 'DLM.8', 'BSH', null, 2, '2027-09-29'),
 (248, 14, 1, 'NABP.1', 'BSB', null, 2, '2027-09-29'),
 (249, 14, 1, 'NABP.2', 'BSB', null, 2, '2027-09-29'),
-(250, 14, 1, 'NABP.3', 'BSH', null, 2, '2027-09-29');
+(250, 14, 1, 'NABP.3', 'BSH', null, 2, '2027-09-29')
+on conflict do nothing;
 insert into "assessments" ("id", "student_id", "term_id", "tp_code", "scale", "evidence", "assessed_by", "assessed_on") values
 (251, 14, 1, 'NABP.4', 'MB', null, 2, '2027-09-29'),
 (252, 14, 1, 'NABP.5', 'BSH', null, 2, '2027-09-29'),
@@ -938,7 +956,8 @@ insert into "assessments" ("id", "student_id", "term_id", "tp_code", "scale", "e
 (497, 27, 1, 'NABP.3', 'BSB', null, 2, '2027-09-29'),
 (498, 27, 1, 'NABP.4', 'BSH', null, 2, '2027-09-29'),
 (499, 27, 1, 'NABP.5', 'BSB', null, 2, '2027-09-29'),
-(500, 27, 1, 'NABP.6', 'BSB', null, 2, '2027-09-29');
+(500, 27, 1, 'NABP.6', 'BSB', null, 2, '2027-09-29')
+on conflict do nothing;
 insert into "assessments" ("id", "student_id", "term_id", "tp_code", "scale", "evidence", "assessed_by", "assessed_on") values
 (501, 27, 1, 'JD.1', 'MB', null, 2, '2027-09-29'),
 (502, 27, 1, 'JD.2', 'BSH', null, 2, '2027-09-29'),
@@ -1189,7 +1208,8 @@ insert into "assessments" ("id", "student_id", "term_id", "tp_code", "scale", "e
 (747, 40, 1, 'NABP.6', 'BSH', null, 2, '2027-09-29'),
 (748, 40, 1, 'JD.1', 'BSH', null, 2, '2027-09-29'),
 (749, 40, 1, 'JD.2', 'BSB', null, 2, '2027-09-29'),
-(750, 40, 1, 'JD.3', 'MB', null, 2, '2027-09-29');
+(750, 40, 1, 'JD.3', 'MB', null, 2, '2027-09-29')
+on conflict do nothing;
 insert into "assessments" ("id", "student_id", "term_id", "tp_code", "scale", "evidence", "assessed_by", "assessed_on") values
 (751, 40, 1, 'JD.4', 'BSH', null, 2, '2027-09-29'),
 (752, 40, 1, 'JD.5', 'BB', null, 2, '2027-09-29'),
@@ -1440,5 +1460,5 @@ insert into "assessments" ("id", "student_id", "term_id", "tp_code", "scale", "e
 (997, 53, 1, 'JD.3', 'BSH', null, 2, '2027-09-29'),
 (998, 53, 1, 'JD.4', 'BB', null, 2, '2027-09-29'),
 (999, 53, 1, 'JD.5', 'BSH', null, 2, '2027-09-29'),
-(1000, 53, 1, 'DLM.1', 'BSB', null, 2, '2027-09-29');
-set session_replication_role = origin;
+(1000, 53, 1, 'DLM.1', 'BSB', null, 2, '2027-09-29')
+on conflict do nothing;

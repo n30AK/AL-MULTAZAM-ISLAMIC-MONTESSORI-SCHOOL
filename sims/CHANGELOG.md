@@ -11,6 +11,9 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
   dengan RLS aktif dan tabel `sims_meta` sebagai penanda versi.
 
 ### Diperbaiki
+- Berkas seed PostgreSQL kini **idempoten** (`on conflict do nothing`) dan tidak lagi memakai
+  `set session_replication_role` — aman dijalankan di SQL Editor Supabase yang sudah berisi data.
+  Ditambahkan `07_seed_00_reset.sql` (kosongkan sebelum muat ulang) dan `08_verify.sql`.
 - Jurnal saldo awal `JU-2027-07-0001`: total header (250.000.000) tidak sama dengan jumlah
   barisnya (267.510.000). Kini total dihitung dari baris sehingga neraca saldo konsisten
   di SQLite maupun PostgreSQL (952.365.900 D = K).

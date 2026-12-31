@@ -197,6 +197,21 @@ h2 { font-size:14pt; color:#0f4d3a; letter-spacing:-.01em; line-height:1.2; }
     box-shadow:0 24px 40px rgba(0,0,0,.10);font-size:.92rem;color:var(--muted)}
   .burger{display:block}
 }
+
+  /* --- tampilan layar untuk brosur A4: pas di ponsel tanpa terpotong --- */
+  @media screen {
+    html, body { overflow: auto !important; }
+    body::after {
+      content: "Pratinjau brosur A4 — gunakan Ctrl/Cmd + P untuk menyimpan PDF";
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 999;
+      background: #0f4d3a; color: #f7efd6; text-align: center;
+      font: 500 12px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;
+      padding: 8px 12px;
+    }
+  }
+  @media screen and (min-width: 1100px) { body::after { display: none; } }
+  @media screen and (max-width: 900px) and (min-width: 521px) { body { zoom: .6; } }
+  @media screen and (max-width: 520px) { body { zoom: .48; } }
 </style><!-- go-live:begin (dibuat otomatis oleh build_golive.py) -->
 <link rel="canonical" href="https://almultazammontessori.sch.id/brosur.html">
 <link rel="manifest" href="/site.webmanifest">

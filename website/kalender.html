@@ -55,6 +55,23 @@ body { font-family:"DejaVu Sans",sans-serif; color:#22312b; width:420mm; height:
 
 .ft { position:absolute; bottom:0; left:0; right:0; background:#0b3a2c; color:#8fb0a5; padding:3.2mm 12mm; display:flex; justify-content:space-between; font-size:6.4pt; letter-spacing:.06em; }
 .ft b { color:#f2d477; }
+
+  /* --- tampilan layar untuk halaman cetak: konten tidak terpotong di ponsel --- */
+  @media screen {
+    html, body { overflow: auto !important; height: auto !important; }
+    body::after {
+      content: "Pratinjau cetak — geser atau gunakan Ctrl/Cmd + P untuk menyimpan PDF";
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 999;
+      background: #0f4d3a; color: #f7efd6; text-align: center;
+      font: 500 12px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;
+      padding: 8px 12px;
+    }
+  }
+  @media screen and (min-width: 1100px) { body::after { display: none; } }
+  @media screen and (max-width: 1700px) and (min-width: 1200px) { body { zoom: .84; } }
+  @media screen and (max-width: 1199px) and (min-width: 901px) { body { zoom: .62; } }
+  @media screen and (max-width: 900px) and (min-width: 521px) { body { zoom: .42; } }
+  @media screen and (max-width: 520px) { body { zoom: .24; } }
 </style><!-- go-live:begin (dibuat otomatis oleh build_golive.py) -->
 <link rel="canonical" href="https://almultazammontessori.sch.id/kalender.html">
 <link rel="manifest" href="/site.webmanifest">

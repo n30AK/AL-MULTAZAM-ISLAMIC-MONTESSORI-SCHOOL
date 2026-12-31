@@ -1,0 +1,51 @@
+# ============================================================
+# .htaccess — TK Al-Multazam Islamic Montessori School
+# Untuk hosting Apache / cPanel.  Uji di server sebelum publik.
+# ============================================================
+
+ErrorDocument 404 /404.html
+
+# --- 1. Paksa HTTPS + hilangkan www (aktifkan setelah SSL terpasang)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+# --- 2. Halaman utama default
+DirectoryIndex index.html
+
+# --- 3. Kompresi
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript
+  AddOutputFilterByType DEFLATE application/json application/xml image/svg+xml
+</IfModule>
+
+# --- 4. Cache
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 1 hour"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType application/pdf "access plus 1 month"
+</IfModule>
+
+# --- 5. Header keamanan
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+  # Aktifkan hanya setelah seluruh halaman tidak memakai inline script:
+  # Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'"
+</IfModule>
+
+# --- 6. Lindungi berkas sistem
+<FilesMatch "^\.(htaccess|htpasswd|git|env)">
+  Require all denied
+</FilesMatch>

@@ -1,0 +1,19 @@
+{
+  "name": "TK Al-Multazam Islamic Montessori School",
+  "short_name": "Al-Multazam Montessori",
+  "description": "TK Islam Montessori di Mojokerto. Program Toddler, TPQ, dan Kindergarten di bawah naungan Pondok Pesantren Al-Multazam.",
+  "lang": "id",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fdfbf6",
+  "theme_color": "#0f4d3a",
+  "categories": ["education"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

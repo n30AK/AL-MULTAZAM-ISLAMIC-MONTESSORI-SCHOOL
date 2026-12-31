@@ -1,16 +1,16 @@
 # Unggah repo lewat peramban — 3 kali seret, selesai
 
 Repo GitHub Anda **kosong**, dan peramban GitHub hanya menerima **maksimal 100 berkas
-per unggahan**. Karena itu seluruh isi repo (144 berkas) sudah saya pecah menjadi tiga
+per unggahan**. Karena itu seluruh isi repo (147 berkas) sudah saya pecah menjadi tiga
 paket, masing-masing di bawah batas tersebut dan **struktur foldernya utuh**.
 
 | Paket | Isi | Berkas | Ukuran |
 |---|---|---|---|
-| `unggah_github_1_situs_dan_dokumen.zip` | `README.md`, `.gitignore`, `CARA_PUSH.md`, `website/`, `logo/` | 32 | 3,3 MB |
+| `unggah_github_1_situs_dan_dokumen.zip` | `README.md`, `.gitignore`, `CARA_PUSH.md`, `UNGGAH_LEWAT_PERAMBAN.md`, `website/`, `logo/` | 33 | 3,4 MB |
 | `unggah_github_2_dokumen_dan_skrip.zip` | `dokumen/`, `scripts/` | 50 | 1,8 MB |
-| `unggah_github_3_aplikasi_sims.zip` | `sims/` (aplikasi + db/postgres + deploy + uji) | 62 | 0,3 MB |
+| `unggah_github_3_aplikasi_sims.zip` | `sims/` (aplikasi + db/postgres + deploy + uji) | 64 | 0,3 MB |
 
-Total: **144 berkas** (riwayat commit tidak ikut pada cara peramban).
+Total: **147 berkas** (riwayat commit tidak ikut pada cara peramban).
 
 ---
 
@@ -27,7 +27,7 @@ Total: **144 berkas** (riwayat commit tidak ikut pada cara peramban).
 6. Tulis pesan commit: `feat: situs sekolah, logo, dan indeks dokumen`
    → **Commit changes**.
 7. Ulangi untuk paket 2 (`feat: dokumen yayasan, kurikulum, dan skrip pembangun`)
-   dan paket 3 (`feat(sims): aplikasi SIMS v1.3.1 + jalur PostgreSQL/Supabase`).
+   dan paket 3 (`feat(sims): aplikasi SIMS v1.3.2 + jalur PostgreSQL/Supabase`).
 
 Setelah ketiga paket masuk, repo berisi:
 
@@ -53,7 +53,7 @@ sims/                  aplikasi + db/postgres + deploy + uji + dokumentasi
   ada di repo lokal dan saya bisa tambahkan belakangan lewat token, atau Anda buat manual:
   **Add file → Create new file**, nama `sims/.github/workflows/ci.yml`, tempel isinya.
 - **Riwayat commit tidak terbawa** pada cara peramban. Bila nanti Anda ingin riwayatnya
-  (termasuk tag `v1.3.0` dan `v1.3.1`), cukup kirim token fine-grained atau jalankan
+  (termasuk tag `v1.3.0`, `v1.3.1`, dan `v1.3.2`), cukup kirim token fine-grained atau jalankan
   `git push` dari folder `repo_almultazam` — langkahnya ada di `CARA_PUSH.md`.
 - **Jangan** mengunggah `sims/sims.db` manual: data contoh sudah dimuat ke Supabase, dan
   berkas itu bisa dibangun ulang dengan `python3 seed.py`.
@@ -61,10 +61,25 @@ sims/                  aplikasi + db/postgres + deploy + uji + dokumentasi
 
 ---
 
+
+## Catatan tentang SQL manual di Supabase
+
+Proyek Supabase **sudah terisi penuh** (54 tabel + 7 view + 11.734 baris). Bila Anda
+menempelkan `07_seed_01.sql` … `07_seed_10.sql` versi lama, PostgreSQL menolak dengan
+`23505 duplicate key value violates unique constraint` — bukan kerusakan, hanya karena
+barisnya sudah ada.
+
+Berkas seed terbaru (v1.3.2) sudah **idempoten** (`on conflict do nothing`), jadi aman
+dijalankan berapa pun kali. Untuk memeriksa keadaan sekarang, jalankan **satu** berkas:
+`sims/db/postgres/08_verify.sql`. Untuk memuat ulang dari nol: `07_seed_00_reset.sql`
+lalu `07_seed_01.sql` … `07_seed_10.sql`, terakhir `05_sequences.sql`.
+
+Rincian lengkap + tabel troubleshooting: `sims/db/README.md`.
+
 ## Status pekerjaan lain
 
 | Target | Status |
 |---|---|
-| Supabase `dnigifcrdnnzawtqvlwp` | **Selesai** — 54 tabel + 7 view + 73 kunci asing + 14 indeks, 11.734 baris data contoh, RLS aktif tanpa policy, tabel `sims_meta` menandai versi. 7 migrasi tercatat. |
-| Repo lokal `repo_almultazam` | **Siap** — 144 berkas, riwayat SIMS dipertahankan (subtree), tag `v1.3.0`/`v1.3.1`, tanpa berkas rahasia. |
+| Supabase `dnigifcrdnnzawtqvlwp` | **Selesai & terverifikasi** — 55 tabel (54 + `sims_meta`), 7 view, 73 kunci asing, 67 indeks, 11.734 baris, RLS aktif tanpa policy, 7 migrasi tercatat, urutan id benar. |
+| Repo lokal `repo_almultazam` | **Siap** — 147 berkas, riwayat SIMS dipertahankan (subtree), tag `v1.3.0`/`v1.3.1`/`v1.3.2`, tanpa berkas rahasia. |
 | GitHub | **Menunggu unggahan Anda** (tidak ada kredensial di lingkungan kerja saya). |

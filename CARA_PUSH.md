@@ -41,10 +41,10 @@ git push -u origin main --tags
 
 ## Pilihan 3 — dari berkas bundle (tanpa perlu folder ini)
 
-`AL-Multazam_Repo_v1.3.1.bundle` memuat seluruh riwayat commit.
+`AL-Multazam_Repo_v1.3.2.bundle` memuat seluruh riwayat commit.
 
 ```bash
-git clone AL-Multazam_Repo_v1.3.1.bundle al-multazam
+git clone AL-Multazam_Repo_v1.3.2.bundle al-multazam
 cd al-multazam
 git remote add origin https://github.com/n30AK/AL-MULTAZAM-ISLAMIC-MONTESSORI-SCHOOL.git
 git push -u origin main --tags
@@ -52,7 +52,7 @@ git push -u origin main --tags
 
 ## Pilihan 4 — unggah lewat peramban (tanpa terminal)
 
-1. Buka `AL-Multazam_Repo_v1.3.1.zip`, ekstrak.
+1. Buka `AL-Multazam_Repo_v1.3.2.zip`, ekstrak.
 2. Di halaman repo GitHub → **Add file → Upload files**, seret seluruh isi folder.
 3. Commit. (Riwayat commit tidak ikut; isi berkas tetap lengkap.)
 

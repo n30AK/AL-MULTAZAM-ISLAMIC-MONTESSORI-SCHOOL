@@ -1,0 +1,4 @@
+-- Kosongkan seluruh tabel data sebelum memuat ulang dari awal.
+-- Jalankan berkas ini HANYA bila ingin mengganti data contoh yang sudah ada.
+-- (Peringatan: seluruh baris pada tabel di bawah akan dihapus.)
+truncate table academic_years, accounts, announcements, approvals, assessments, assets, attendance, audit_log, book_loans, books, budgets, campaigns, canteen_products, canteen_sales, classes, employee_attendance, employee_kpi, employees, events, expenses, guardians, import_log, invoices, item_categories, items, job_runs, journal_lines, journals, lead_activities, leads, learning_objectives, leave_requests, lesson_plans, message_templates, pages, payment_requests, payments, payroll_components, payrolls, posts, programs, report_cards, sessions, settings, stock_moves, students, subjects, tahfidz_records, teacher_skills, terms, users, vendors, wa_outbox, wallet_txns restart identity cascade;

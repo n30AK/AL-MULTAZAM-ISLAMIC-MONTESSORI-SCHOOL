@@ -33,7 +33,9 @@ python3 server.py 8090
 | `04_views.sql` | 7 view, `julianday()` SQLite diganti aritmetika tanggal PostgreSQL |
 | `05_sequences.sql` | menyetel urutan identity setelah data masuk |
 | `06_rls.sql` | mengaktifkan Row Level Security di semua tabel |
-| `07_seed_01..10.sql` | **data contoh lengkap 11.734 baris** (opsional) |
+| `07_seed_00_reset.sql` | mengosongkan seluruh tabel data (untuk memuat ulang dari nol) |
+| `07_seed_01..10.sql` | **data contoh lengkap 11.734 baris**, idempoten (`on conflict do nothing`) |
+| `08_verify.sql` | pemeriksaan setelah pemuatan: jumlah baris, neraca saldo, baris yatim |
 | `gen_pg.py` | pembangkit berkas di atas dari `sims.db` — jalankan ulang bila skema berubah |
 
 ```bash
@@ -42,10 +44,28 @@ python3 db/postgres/gen_pg.py     # bangkitkan ulang seluruh berkas SQL
 
 ### Cara memasang di proyek Supabase
 
-1. Buka **SQL Editor** proyek Supabase Anda.
-2. Jalankan berurutan: `01_tables.sql` → `02_constraints.sql` → `03_indexes.sql` →
-   `04_views.sql` → `07_seed_*.sql` (bila ingin data contoh) → `05_sequences.sql` → `06_rls.sql`.
-3. Periksa: `select sum(total_debit), sum(total_credit) from journals;` harus **sama**.
+**Penting:** proyek `dnigifcrdnnzawtqvlwp` **sudah terisi lengkap** (skema + data).
+Jangan jalankan `01`–`06` lagi di sana: `02_constraints.sql` akan menolak dengan
+`constraint … already exists` — itu wajar, bukan kerusakan. Cukup jalankan
+`08_verify.sql` untuk memeriksa keutuhan.
+
+Urutan untuk **proyek baru yang masih kosong**:
+
+| Langkah | Berkas | Bila skema sudah ada |
+|---|---|---|
+| 1 | `01_tables.sql` | lewati (`create table if not exists` aman, tapi tidak perlu) |
+| 2 | `02_constraints.sql` | **lewati** (akan error `already exists`) |
+| 3 | `03_indexes.sql` | aman diulang (`if not exists`) |
+| 4 | `04_views.sql` | aman diulang (`create or replace`) |
+| 5 | `07_seed_00_reset.sql` **hanya** bila ingin menghapus data lama | — |
+| 6 | `07_seed_01.sql` … `07_seed_10.sql` | **aman diulang**: idempoten (`on conflict do nothing`) |
+| 7 | `05_sequences.sql` | jalankan setelah data masuk |
+| 8 | `06_rls.sql` | aktifkan RLS paling akhir |
+| 9 | `08_verify.sql` | pemeriksaan angka |
+
+Periksa hasilnya: `08_verify.sql` menampilkan jumlah baris, neraca saldo
+(debit harus sama dengan kredit), piutang, saldo murid, dan penghitung baris yatim
+(semua harus 0).
 
 Berkas `07_seed_*.sql` berukuran ± 100 KB per potong; SQL Editor menerimanya.
 Bila memakai `psql`:
@@ -82,3 +102,28 @@ for f in db/postgres/0*.sql; do psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f "$f";
 
 Verifikasi: `select sum(total_debit), sum(total_credit) from v_trial_balance;` → **952.365.900**
 (kedua angka sama), `select sum(outstanding) from v_receivable;` → **29.425.000**.
+
+---
+
+## Troubleshooting
+
+| Gejala | Sebab | Tindakan |
+|---|---|---|
+| `23505 duplicate key value violates unique constraint` saat menjalankan `07_seed_*.sql` | Barisnya **sudah ada** (proyek ini sudah dimuat sebelumnya) | Tidak perlu apa-apa: berkas seed versi ini idempoten, jalankan ulang pun tidak error. Bila memakai berkas lama, jalankan `07_seed_00_reset.sql` lebih dulu. |
+| `42P07 relation … already exists` pada `01_tables.sql` | Tabel sudah dibuat | Aman, lanjutkan ke langkah berikutnya. |
+| `42710 constraint … already exists` pada `02_constraints.sql` | Kunci asing sudah terpasang | Lewati berkas itu. |
+| `permission denied to set parameter "session_replication_role"` | Versi lama berkas seed memakai `set session_replication_role` yang butuh hak superuser | Sudah dihapus dari berkas; pakai berkas terbaru. |
+| `23503 insert or update violates foreign key constraint` | Berkas seed dijalankan **tidak berurutan** (`01` → `10`) atau tabel induk kosong | Jalankan berurutan dari `07_seed_01.sql`. |
+| Neraca saldo tidak seimbang | Data lama bercampur data baru | Jalankan `07_seed_00_reset.sql` lalu seluruh seed lagi. |
+
+### Memuat ulang dari nol
+
+```sql
+-- 1. kosongkan
+\i 07_seed_00_reset.sql      -- atau tempel isinya di SQL Editor
+-- 2. isi lagi (berurutan)
+\i 07_seed_01.sql  …  \i 07_seed_10.sql
+-- 3. setel urutan id + pemeriksaan
+\i 05_sequences.sql
+\i 08_verify.sql
+```

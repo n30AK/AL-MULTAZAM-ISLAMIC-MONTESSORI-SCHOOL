@@ -1,0 +1,82 @@
+import sys, json, urllib.request, urllib.error, base64
+import os
+B = os.environ.get('SIMS_URL', 'http://127.0.0.1:8090').rstrip('/') + '/api/'
+def call(p,m='GET',b=None,t=None,heads=None):
+    r=urllib.request.Request(B+p,method=m); r.add_header('Content-Type','application/json')
+    if t: r.add_header('Authorization','Bearer '+t)
+    for k,v in (heads or {}).items(): r.add_header(k,v)
+    try:
+        with urllib.request.urlopen(r, json.dumps(b).encode() if b is not None else None) as x:
+            return x.status, json.loads(x.read() or b'{}')
+    except urllib.error.HTTPError as e:
+        try: return e.code, json.loads(e.read() or b'{}')
+        except Exception: return e.code, {}
+ok=fail=0
+def ck(n,c,x=''):
+    global ok,fail
+    if c: ok+=1; print('  OK ',n,x)
+    else: fail+=1; print('  X  ',n,x)
+
+s,r=call('auth/login','POST',{'username':'admin','password':'Almultazam2027!'}); A=r['token']
+
+print('== integrasi ==')
+s,d=call('integrations',t=A)
+ck('baca konfigurasi integrasi', s==200 and d['wa']['driver']=='manual' and d['pg']['driver']=='manual')
+ck('kunci disamarkan', 'token' in d['wa'] and d['wa']['token']=='', 'kosong = belum diisi')
+s,d=call('integrations',t=call('auth/login','POST',{'username':'bendahara','password':'Almultazam2027!'})[1]['token'])
+ck('bendahara ditolak', s==403)
+
+print('== penjadwal ==')
+s,d=call('jobs/run','POST',{'name':'publish'},A)
+ck('tugas publish manual', s==200 and 'terbit' in d['detail'], d.get('detail',''))
+s,d=call('jobs/run','POST',{},A)
+names=[x[0] for x in d['results']]
+ck('jalankan semua tugas', s==200 and 'backup' in names, str(names))
+ck('backup terbentuk', 'sims-' in ''.join(str(x[1]) for x in d['results']), str([x[1] for x in d['results'] if x[0]=='backup'])[:60])
+s,d=call('jobs',t=A)
+ck('riwayat tugas terlihat', s==200 and len(d['runs'])>=4, f"{len(d['runs'])} riwayat")
+
+print('== antrean WA ==')
+s,d=call('wa/queue',t=A)
+ck('antrean terbaca', s==200 and d['pending'] is not None, f"{len(d['pending'])} menunggu, driver {d['driver']}")
+s,d=call('wa/dispatch','POST',{},A)
+ck('dispatch mode manual tidak mengirim', s==200 and 'manual' in d['detail'], d.get('detail',''))
+
+print('== asesmen massal ==')
+hdr='NIS,'+','.join(['NABP.1','JD.1','DLM.1','DLM.2'])
+rows=['AM24001,BSB,BSH,MB,BB','AM24002,BSH,BSH,BSH,BSH','AM24003,BB,MB,BSB,BSB','AM99999,BSB,BSB,BSB,BSB']
+csv='\n'.join([hdr]+rows).encode()
+b64=base64.b64encode(csv).decode()
+s,d=call('reports/assess-bulk/preview','POST',{'filename':'n.csv','content':b64,'term_id':1},A)
+ck('pratinjau nilai pivot', s==200 and d['applied']==12 and len(d['failed'])==1,
+   f"{d.get('applied')} nilai, {len(d.get('failed',[]))} gagal")
+s,d=call('reports/assess-bulk/run','POST',{'filename':'n.csv','content':b64,'term_id':1},A)
+ck('simpan nilai massal', s==200 and d['applied']==12, str(d.get('failed'))[:60])
+s,d=call('reports/rapor?student_id=1&term_id=1',t=A)
+ck('rapor murid lengkap', s==200 and len(d['assessments'])>=4, f"{len(d.get('assessments',[]))} indikator")
+
+print('== narasi rapor ==')
+s,cls=call('r/classes?size=50',t=A)
+cid=cls['rows'][0]['id']
+s,d=call('reports/rapor/generate','POST',{'class_id':cid,'term_id':1},A)
+ck('susun narasi satu kelas', s==200 and d['generated']>0, f"{d.get('generated')} rapor")
+s,d=call('reports/rapor?student_id=1&term_id=1',t=A)
+nar=(d.get('report') or {}).get('narrative') or ''
+ck('narasi terisi', len(nar)>80, nar[:80]+'…')
+s,d=call('reports/rapor-kelas?class_id=%d&term_id=1'%cid,t=A)
+ck('matriks capaian kelas', s==200 and len(d['students'])>0 and sum(d['summary'].values())>0,
+   f"{len(d['students'])} murid, {d['summary']}")
+
+print('== 2FA berpindah tanpa QR ==')
+s,d=call('auth/2fa/setup','POST',{},A)
+ck('setup 2FA menyertakan QR', s==200 and d['qr'].startswith('data:image/svg'), f"{len(d.get('qr',''))} bita")
+
+print('== charge manual ==')
+s,inv=call('r/invoices?page=1&size=50',t=A)
+un=[x for x in inv['rows'] if x['status']!='lunas'][0]
+s,d=call(f'r/invoices/{un["id"]}/charge','POST',{'method':'va'},A)
+ck('tagihan charge (driver manual)', s==200 and d['provider']=='manual', (d.get('instructions') or '')[:50])
+s,d=call('public/pg/callback','POST',{'order_id':'X-1','status_code':'200','gross_amount':'1'})
+ck('webhook tanpa tanda tangan ditolak', s==401, str(d)[:60])
+print('\nHASIL', ok, 'lulus,', fail, 'gagal')
+sys.exit(1 if fail else 0)

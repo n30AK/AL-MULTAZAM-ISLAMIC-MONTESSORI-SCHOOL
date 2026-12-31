@@ -149,6 +149,27 @@ POST   /api/public/pg/callback      webhook payment gateway
 Semua endpoint kecuali `health`, `/public/*`, dan `login` memerlukan header
 `Authorization: Bearer <token>`. Unduhan menerima token lewat `?t=` agar bisa diklik.
 
+## Basis data: SQLite atau PostgreSQL/Supabase
+
+Bawaan aplikasi adalah **SQLite** (nol instalasi). Untuk server produksi tersedia jalur
+**PostgreSQL/Supabase** dengan model data identik — 54 tabel, 7 view, nama kolom sama.
+SQL siap pakai ada di [`db/postgres/`](db/postgres/README.md):
+
+```
+01_tables.sql 02_constraints.sql 03_indexes.sql 04_views.sql
+05_sequences.sql 06_rls.sql 07_seed_*.sql (data contoh 11.734 baris)
+```
+
+Jalankan berurutan di SQL Editor Supabase, atau:
+
+```bash
+for f in db/postgres/0*.sql; do psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f "$f"; done
+```
+
+RLS aktif di semua tabel tanpa policy: kunci `anon` tidak dapat membaca apa pun,
+hanya *service role key* (disimpan di server) atau koneksi Postgres langsung.
+Rincian konvensi tipe dan keamanan: [`db/README.md`](db/README.md).
+
 ## Konfigurasi
 
 Bawaan aplikasi adalah **mode manual**: WhatsApp lewat tautan wa.me, pembayaran lewat
@@ -166,6 +187,8 @@ Untuk mengaktifkan integrasi, salin `.env.example` → `.env` dan isi:
 | `SIMS_PG_MODE` | `sandbox` `production` |
 | `SIMS_PG_SERVER_KEY` / `SIMS_PG_CLIENT_KEY` | kunci gateway |
 | `SIMS_DB` | lokasi basis data alternatif |
+| `DATABASE_URL` | koneksi PostgreSQL/Supabase (opsional) |
+| `SUPABASE_URL` / `SUPABASE_ANON_KEY` / `SUPABASE_SERVICE_ROLE_KEY` | akses Supabase; service role hanya di server |
 
 Pengaturan yang sama bisa diisi dari antarmuka **Pengaturan → Integrasi**; variabel
 lingkungan menang atas nilai di basis data.

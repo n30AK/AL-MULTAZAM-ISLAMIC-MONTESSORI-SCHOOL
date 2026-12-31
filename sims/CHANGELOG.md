@@ -2,6 +2,19 @@
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [1.3.1] — 2026-12-31
+
+### Ditambahkan
+- **Jalur PostgreSQL/Supabase**: `db/postgres/` berisi SQL siap jalan (54 tabel, 75 kunci asing,
+  14 indeks, 7 view, RLS) plus `gen_pg.py` yang membangkitkannya dari `sims.db`.
+- Proyek Supabase `dnigifcrdnnzawtqvlwp` sudah berisi skema lengkap + 11.734 baris data contoh,
+  dengan RLS aktif dan tabel `sims_meta` sebagai penanda versi.
+
+### Diperbaiki
+- Jurnal saldo awal `JU-2027-07-0001`: total header (250.000.000) tidak sama dengan jumlah
+  barisnya (267.510.000). Kini total dihitung dari baris sehingga neraca saldo konsisten
+  di SQLite maupun PostgreSQL (952.365.900 D = K).
+
 ## [1.3.0] — 2026-12-28
 
 ### Ditambahkan

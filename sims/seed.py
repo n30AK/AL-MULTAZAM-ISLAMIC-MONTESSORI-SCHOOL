@@ -358,12 +358,16 @@ for code, name, typ, sub, nb in COA:
                                     'normal_balance': nb, 'is_active': 1})
 
 # saldo awal
+OPENING_LINES = [('1010', 180000000, 0), ('1000', 15000000, 0), ('1500', 72510000, 0),
+                 ('3000', 0, 267510000)]
+_od = sum(dr for _c, dr, _cr in OPENING_LINES)
+_oc = sum(cr for _c, _dr, cr in OPENING_LINES)
+assert _od == _oc, 'saldo awal tidak seimbang'
 insert('journals', {'journal_no': 'JU-2027-07-0001', 'date': '2027-07-01',
                     'description': 'Saldo awal yayasan per 1 Juli 2027',
-                    'source': 'MANUAL', 'total_debit': 250000000, 'total_credit': 250000000, 'posted': 1})
+                    'source': 'MANUAL', 'total_debit': _od, 'total_credit': _oc, 'posted': 1})
 j0 = cur.lastrowid
-for code, dr, cr in [('1010', 180000000, 0), ('1000', 15000000, 0), ('1500', 72510000, 0),
-                     ('3000', 0, 267510000)]:
+for code, dr, cr in OPENING_LINES:
     cur.execute('INSERT INTO journal_lines (journal_id,account_id,debit,credit) VALUES (?,?,?,?)',
                 (j0, acc[code], dr, cr))
 

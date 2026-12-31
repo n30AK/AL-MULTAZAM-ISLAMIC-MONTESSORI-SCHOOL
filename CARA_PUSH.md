@@ -1,6 +1,6 @@
 # Cara mengunggah repo ini ke GitHub
 
-Repo sudah **siap dorong**: 5 commit, `.gitignore` benar, tag `v1.3.1`, tanpa
+Repo sudah **siap dorong**: 7 commit, `.gitignore` benar, tag `v1.3.1`, tanpa
 berkas rahasia (`sims.db`, `.env`, unggahan tidak ikut).
 
 Repo tujuan: `https://github.com/n30AK/AL-MULTAZAM-ISLAMIC-MONTESSORI-SCHOOL`

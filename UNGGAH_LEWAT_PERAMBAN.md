@@ -10,7 +10,7 @@ paket, masing-masing di bawah batas tersebut dan **struktur foldernya utuh**.
 | `unggah_github_2_dokumen_dan_skrip.zip` | `dokumen/`, `scripts/` | 50 | 1,8 MB |
 | `unggah_github_3_aplikasi_sims.zip` | `sims/` (aplikasi + db/postgres + deploy + uji) | 62 | 0,3 MB |
 
-Total: **144 berkas, 24 commit di repo lokal** (riwayat tidak ikut pada cara peramban).
+Total: **144 berkas, 7 commit** di repo lokal (riwayat tidak ikut pada cara peramban).
 
 ---
 
@@ -66,5 +66,5 @@ sims/                  aplikasi + db/postgres + deploy + uji + dokumentasi
 | Target | Status |
 |---|---|
 | Supabase `dnigifcrdnnzawtqvlwp` | **Selesai** — 54 tabel + 7 view + 73 kunci asing + 14 indeks, 11.734 baris data contoh, RLS aktif tanpa policy, tabel `sims_meta` menandai versi. 7 migrasi tercatat. |
-| Repo lokal `repo_almultazam` | **Siap** — 24 commit, 144 berkas, tag `v1.3.0`/`v1.3.1`, tanpa berkas rahasia. |
+| Repo lokal `repo_almultazam` | **Siap** — 144 berkas, riwayat SIMS dipertahankan (subtree), tag `v1.3.0`/`v1.3.1`, tanpa berkas rahasia. |
 | GitHub | **Menunggu unggahan Anda** (tidak ada kredensial di lingkungan kerja saya). |

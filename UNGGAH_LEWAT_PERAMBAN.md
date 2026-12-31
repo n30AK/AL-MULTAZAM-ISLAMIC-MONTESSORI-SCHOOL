@@ -10,7 +10,7 @@ paket, masing-masing di bawah batas tersebut dan **struktur foldernya utuh**.
 | `unggah_github_2_dokumen_dan_skrip.zip` | `dokumen/`, `scripts/` | 50 | 1,8 MB |
 | `unggah_github_3_aplikasi_sims.zip` | `sims/` (aplikasi + db/postgres + deploy + uji) | 62 | 0,3 MB |
 
-Total: **144 berkas, 7 commit** di repo lokal (riwayat tidak ikut pada cara peramban).
+Total: **144 berkas** (riwayat commit tidak ikut pada cara peramban).
 
 ---
 

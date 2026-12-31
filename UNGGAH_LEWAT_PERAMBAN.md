@@ -61,10 +61,25 @@ sims/                  aplikasi + db/postgres + deploy + uji + dokumentasi
 
 ---
 
+
+## Catatan tentang SQL manual di Supabase
+
+Proyek Supabase **sudah terisi penuh** (54 tabel + 7 view + 11.734 baris). Bila Anda
+menempelkan `07_seed_01.sql` … `07_seed_10.sql` versi lama, PostgreSQL menolak dengan
+`23505 duplicate key value violates unique constraint` — bukan kerusakan, hanya karena
+barisnya sudah ada.
+
+Berkas seed terbaru (v1.3.2) sudah **idempoten** (`on conflict do nothing`), jadi aman
+dijalankan berapa pun kali. Untuk memeriksa keadaan sekarang, jalankan **satu** berkas:
+`sims/db/postgres/08_verify.sql`. Untuk memuat ulang dari nol: `07_seed_00_reset.sql`
+lalu `07_seed_01.sql` … `07_seed_10.sql`, terakhir `05_sequences.sql`.
+
+Rincian lengkap + tabel troubleshooting: `sims/db/README.md`.
+
 ## Status pekerjaan lain
 
 | Target | Status |
 |---|---|
-| Supabase `dnigifcrdnnzawtqvlwp` | **Selesai** — 54 tabel + 7 view + 73 kunci asing + 14 indeks, 11.734 baris data contoh, RLS aktif tanpa policy, tabel `sims_meta` menandai versi. 7 migrasi tercatat. |
+| Supabase `dnigifcrdnnzawtqvlwp` | **Selesai & terverifikasi** — 55 tabel (54 + `sims_meta`), 7 view, 73 kunci asing, 67 indeks, 11.734 baris, RLS aktif tanpa policy, 7 migrasi tercatat, urutan id benar. |
 | Repo lokal `repo_almultazam` | **Siap** — 144 berkas, riwayat SIMS dipertahankan (subtree), tag `v1.3.0`/`v1.3.1`, tanpa berkas rahasia. |
 | GitHub | **Menunggu unggahan Anda** (tidak ada kredensial di lingkungan kerja saya). |

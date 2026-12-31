@@ -1,0 +1,25 @@
+name: Uji SIMS
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Periksa sintaks
+        run: |
+          python -m compileall -q server.py resources.py jobs.py integrations.py seed.py export_static.py
+      - name: Jalankan seluruh rangkaian uji
+        run: python tests/run_all.py
+      - name: Pastikan tidak ada data rahasia ter-commit
+        run: |
+          if git ls-files | grep -E '(^|/)\.env$|sims\.db$'; then
+            echo "Berkas rahasia ikut ter-commit"; exit 1
+          fi

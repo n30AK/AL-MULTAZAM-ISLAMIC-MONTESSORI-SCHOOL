@@ -1,3 +1,18 @@
+## Isi repositori ini
+
+| Folder | Isi |
+|---|---|
+| `website/` | 13 halaman situs sekolah (beranda, Toddler, TPQ, Kindergarten, biaya, blog, 3 artikel, formulir PPDB, brosur, kalender, 404). Mandiri: tanpa CDN, gambar tertanam, bisa dibuka langsung dari berkas. |
+| `sims/` | **Aplikasi SIMS v1.3.1** — 8 modul, 54 tabel, RBAC 8 peran, integrasi WhatsApp & payment gateway, rapor massal, penjadwal, paket deploy (Docker/Nginx/systemd), 94 asersi uji, `db/postgres/` untuk Supabase. |
+| `dokumen/` | KOSP, ATP 32 pekan, RPPH, panduan ustadzah, SOP keuangan, rencana bisnis 5 tahun, modul pelatihan, panduan go-live, blueprint SIMS, demo SIMS satu berkas. |
+| `logo/` | Logo, mark, dan favicon. |
+| `scripts/` | Skrip pembangun dokumen (python-docx / openpyxl / reportlab) agar setiap dokumen dapat dibangun ulang. |
+
+**Mulai cepat:** `cd sims && python3 server.py 8090` → buka `http://localhost:8090`
+(login `admin` / `Almultazam2027!`). Basis data Supabase: lihat `sims/db/README.md`.
+
+---
+
 # PAKET DOKUMEN PENDIRIAN & OPERASIONAL
 ## TK Al-Multazam Islamic Montessori School — Mojokerto
 **Yayasan Pendidikan Islam (YPI) Al-Multazam Mojokerto · Draf 1.0 · Desember 2026**  

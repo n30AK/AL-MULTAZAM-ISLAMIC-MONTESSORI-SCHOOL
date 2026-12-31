@@ -1,8 +1,9 @@
 -- data contoh SIMS Al-Multazam (dibangkitkan dari seed.py)
-set session_replication_role = replica;
+-- idempoten: baris yang sudah ada dilewati (on conflict do nothing)
 insert into "academic_years" ("id", "name", "start_date", "end_date", "is_active", "status") values
 (1, '2027/2028', '2027-07-01', '2028-06-30', 1, 'aktif'),
-(2, '2026/2027', '2026-07-01', '2027-06-30', 0, 'tutup');
+(2, '2026/2027', '2026-07-01', '2027-06-30', 0, 'tutup')
+on conflict do nothing;
 insert into "accounts" ("id", "code", "name", "type", "subtype", "normal_balance", "parent_code", "is_active") values
 (1, '1000', 'Kas', 'aset', 'aset lancar', 'D', null, 1),
 (2, '1010', 'Bank BSI', 'aset', 'aset lancar', 'D', null, 1),
@@ -41,7 +42,8 @@ insert into "accounts" ("id", "code", "name", "type", "subtype", "normal_balance
 (35, '5400', 'Penyusutan', 'beban', 'beban non-kas', 'D', null, 1),
 (36, '5900', 'Beban Lain-lain', 'beban', 'beban lain', 'D', null, 1),
 (37, '2350', 'Titipan Saldo Murid Kantin', 'kewajiban', 'jangka pendek', 'K', null, 1),
-(38, '4070', 'Pendapatan Kantin', 'pendapatan', 'pendapatan lain', 'K', null, 1);
+(38, '4070', 'Pendapatan Kantin', 'pendapatan', 'pendapatan lain', 'K', null, 1)
+on conflict do nothing;
 insert into "audit_log" ("id", "user_id", "username", "action", "entity", "entity_id", "detail", "ip", "created_at") values
 (1, 1, 'demo', 'login', 'session', null, 'Login berhasil', '127.0.0.1', '2027-09-28 07:28:00'),
 (2, 4, 'demo', 'login', 'session', null, 'Login berhasil', '127.0.0.1', '2027-09-08 07:19:00'),
@@ -79,7 +81,8 @@ insert into "audit_log" ("id", "user_id", "username", "action", "entity", "entit
 (34, 1, 'admin', 'login', 'session', null, '', '127.0.0.1', '2026-12-28T02:08:16'),
 (35, 1, 'admin', 'login', 'session', null, '', '127.0.0.1', '2026-12-28T02:08:56'),
 (36, 1, 'admin', 'login', 'session', null, '', '127.0.0.1', '2026-12-28T02:09:09'),
-(37, 1, 'admin', 'login', 'session', null, '', '127.0.0.1', '2026-12-28T02:09:12');
+(37, 1, 'admin', 'login', 'session', null, '', '127.0.0.1', '2026-12-28T02:09:12')
+on conflict do nothing;
 insert into "books" ("id", "code", "title", "author", "category", "isbn", "year", "copies", "available", "shelf", "note") values
 (1, 'BK-001', 'The Absorbent Mind', 'Maria Montessori', 'Montessori', '9780805041563', 1995, 3, 2, 'R1-A', null),
 (2, 'BK-002', 'The Discovery of the Child', 'Maria Montessori', 'Montessori', '9780345330137', 1988, 3, 1, 'R1-A', null),
@@ -104,12 +107,14 @@ insert into "books" ("id", "code", "title", "author", "category", "isbn", "year"
 (21, 'BK-021', 'Bertani Kecil di Rumah', 'Agus Salim', 'Sains', '9786020000018', 2020, 2, 2, 'R2-B', null),
 (22, 'BK-022', 'Kumpulan Lagu Anak Islami', 'Tim Nada Madu', 'Kesenian', '9786020000019', 2021, 4, 3, 'R2-B', null),
 (23, 'BK-023', 'Gypsum Montessori Catalogue', 'Yayasan Al-Multazam', 'Panduan', '9786020000020', 2026, 1, 1, 'R2-A', null),
-(24, 'BK-024', 'Rahasia Anak Berkembang Pesat', 'Maria Fauziah', 'Parenting', '9786020000021', 2019, 3, 3, 'R1-A', null);
+(24, 'BK-024', 'Rahasia Anak Berkembang Pesat', 'Maria Fauziah', 'Parenting', '9786020000021', 2019, 3, 3, 'R1-A', null)
+on conflict do nothing;
 insert into "campaigns" ("id", "name", "channel", "date_start", "date_end", "budget", "spend", "leads_count", "conversions", "status") values
 (1, 'PPDB Gelombang 1 2027', 'instagram', '2027-07-01', '2027-09-30', 6000000, 5400000, 28, 9, 'selesai'),
 (2, 'Open House Juli', 'event', '2027-07-01', '2027-09-30', 3000000, 2750000, 19, 7, 'selesai'),
 (3, 'Iklan Google Ads', 'google', '2027-07-01', '2027-09-30', 4500000, 4100000, 12, 3, 'selesai'),
-(4, 'Referral Wali Murid', 'referral', '2027-07-01', '2027-09-30', 1500000, 900000, 14, 6, 'selesai');
+(4, 'Referral Wali Murid', 'referral', '2027-07-01', '2027-09-30', 1500000, 900000, 14, 6, 'selesai')
+on conflict do nothing;
 insert into "canteen_products" ("id", "code", "name", "category", "price", "stock", "is_active") values
 (1, 'KTN-01', 'Air Mineral 330 ml', 'Minuman', 3000, 240, 1),
 (2, 'KTN-02', 'Susu UHT Cokelat', 'Minuman', 6000, 120, 1),
@@ -124,7 +129,8 @@ insert into "canteen_products" ("id", "code", "name", "category", "price", "stoc
 (11, 'KTN-11', 'Buku Tulis Bergambar', 'Alat Tulis', 5000, 70, 1),
 (12, 'KTN-12', 'Pensil Warna 12', 'Alat Tulis', 15000, 30, 1),
 (13, 'KTN-13', 'Penghapus Lucu', 'Alat Tulis', 2500, 90, 1),
-(14, 'KTN-14', 'Masker Anak', 'Lainnya', 2000, 200, 1);
+(14, 'KTN-14', 'Masker Anak', 'Lainnya', 2000, 200, 1)
+on conflict do nothing;
 insert into "employees" ("id", "nip", "full_name", "nickname", "gender", "birth_place", "birth_date", "nik", "npwp", "religion", "address", "phone", "email", "position", "department", "employment_type", "join_date", "end_date", "education", "major", "certifications", "basic_salary", "allowance_role", "allowance_transport", "allowance_meal", "bpjs_kes_no", "bpjs_tk_no", "bank_name", "bank_account", "status", "created_at") values
 (1, 'AM-2015-001', 'Ustadzah Siti Nurhalizah, S.Pd.', 'Ustadzah Liza', 'P', 'Mojokerto', '1999-02-01', null, null, 'Islam', 'Mojokerto, Jawa Timur', '081297937993', 'staff1@almultazam.sch.id', 'Kepala Sekolah', 'Manajemen', 'tetap', '2015-07-01', null, 'S1 PAUD', null, null, 3000000, 900000, 400000, 400000, '0006410343', null, 'Mandiri', '4461248033', 'aktif', '2026-12-28 02:03:42'),
 (2, 'AM-2019-002', 'Ustadzah Nur Aini Rahmawati, S.Pd.', 'Ustadzah Aini', 'P', 'Gresik', '1990-06-20', null, null, 'Islam', 'Mojokerto, Jawa Timur', '081234035219', 'staff2@almultazam.sch.id', 'Ustadzah Kelas', 'Akademik', 'tetap', '2019-07-01', null, 'S1 PAUD', null, null, 2000000, 350000, 350000, 350000, '0005641944', null, 'Mandiri', '9919020562', 'aktif', '2026-12-28 02:03:42'),
@@ -139,14 +145,16 @@ insert into "employees" ("id", "nip", "full_name", "nickname", "gender", "birth_
 (11, 'AM-2020-011', 'Bapak Hendra Kusuma', 'Pak Hendra', 'L', 'Jombang', '1997-08-06', null, null, 'Islam', 'Mojokerto, Jawa Timur', '081274090575', 'staff11@almultazam.sch.id', 'Admin & AE PPDB', 'Umum', 'tetap', '2020-01-01', null, 'S1 Manajemen', null, null, 1800000, 250000, 350000, 350000, '0005512210', null, 'BSI', '3607176298', 'aktif', '2026-12-28 02:03:42'),
 (12, 'AM-2023-012', 'Bapak Yusuf Ramadhan', 'Pak Yusuf', 'L', 'Gresik', '1993-11-22', null, null, 'Islam', 'Mojokerto, Jawa Timur', '081288931568', 'staff12@almultazam.sch.id', 'Operator Dapodik & IT', 'Umum', 'kontrak', '2023-01-01', null, 'SMK TKJ', null, null, 900000, 150000, 250000, 250000, '0003558912', null, 'BSI', '1991607016', 'aktif', '2026-12-28 02:03:42'),
 (13, 'AM-2019-013', 'Bapak Suparman', 'Pak Parman', 'L', 'Mojokerto', '1994-08-14', null, null, 'Islam', 'Mojokerto, Jawa Timur', '081228724725', 'staff13@almultazam.sch.id', 'Petugas Kebersihan & Keamanan', 'Umum', 'kontrak', '2019-07-01', null, 'SMP', null, null, 1300000, 100000, 250000, 250000, '0005280612', null, 'Mandiri', '7900913530', 'aktif', '2026-12-28 02:03:42'),
-(14, 'AM-2021-014', 'Ibu Sriyatun', 'Bu Sri', 'P', 'Sidoarjo', '1996-04-19', null, null, 'Islam', 'Mojokerto, Jawa Timur', '081280914901', 'staff14@almultazam.sch.id', 'Juru Masak', 'Umum', 'kontrak', '2021-07-01', null, 'SMP', null, null, 1400000, 100000, 250000, 250000, '0007901276', null, 'BRI', '9706611291', 'aktif', '2026-12-28 02:03:42');
+(14, 'AM-2021-014', 'Ibu Sriyatun', 'Bu Sri', 'P', 'Sidoarjo', '1996-04-19', null, null, 'Islam', 'Mojokerto, Jawa Timur', '081280914901', 'staff14@almultazam.sch.id', 'Juru Masak', 'Umum', 'kontrak', '2021-07-01', null, 'SMP', null, null, 1400000, 100000, 250000, 250000, '0007901276', null, 'BRI', '9706611291', 'aktif', '2026-12-28 02:03:42')
+on conflict do nothing;
 insert into "item_categories" ("id", "name", "kind") values
 (1, 'Aparatus Montessori', 'aset'),
 (2, 'Media & Buku', 'buku'),
 (3, 'ATK & Habis Pakai', 'habis_pakai'),
 (4, 'Kebersihan', 'habis_pakai'),
 (5, 'Elektronik', 'aset'),
-(6, 'Furnitur', 'aset');
+(6, 'Furnitur', 'aset')
+on conflict do nothing;
 insert into "job_runs" ("id", "name", "started_at", "finished_at", "status", "detail") values
 (1, 'publish', '2026-12-28T02:03:52', '2026-12-28T02:03:52', 'sukses', '0 terbit, 0 diarsipkan'),
 (2, 'sessions', '2026-12-28T02:03:52', '2026-12-28T02:03:52', 'sukses', '0 sesi dibersihkan'),
@@ -158,7 +166,8 @@ insert into "job_runs" ("id", "name", "started_at", "finished_at", "status", "de
 (8, 'sessions', '2026-12-28T02:09:10', '2026-12-28T02:09:10', 'sukses', '0 sesi dibersihkan'),
 (9, 'wa_dispatch', '2026-12-28T02:09:10', '2026-12-28T02:09:10', 'sukses', 'mode manual — 2 pesan menunggu dikirim tangan'),
 (10, 'reminder', '2026-12-28T02:09:10', '2026-12-28T02:09:11', 'sukses', '0 pengingat disiapkan dari 0 tagihan jatuh tempo'),
-(11, 'backup', '2026-12-28T02:09:11', '2026-12-28T02:09:11', 'sukses', 'sims-20261228-0209.db (1424 KB), 0 berkas lama dihapus');
+(11, 'backup', '2026-12-28T02:09:11', '2026-12-28T02:09:11', 'sukses', 'sims-20261228-0209.db (1424 KB), 0 berkas lama dihapus')
+on conflict do nothing;
 insert into "learning_objectives" ("id", "code", "name", "domain", "level") values
 (1, 'NABP.1', 'Mengenal Allah melalui Asmaul Husna', 'NABP', 'TK A & TK B'),
 (2, 'NABP.2', 'Membiasakan adab harian', 'NABP', 'TK A & TK B'),
@@ -178,29 +187,34 @@ insert into "learning_objectives" ("id", "code", "name", "domain", "level") valu
 (16, 'DLM.5', 'Bentuk, pola, klasifikasi', 'DLM', 'TK A & TK B'),
 (17, 'DLM.6', 'Gejala alam', 'DLM', 'TK A & TK B'),
 (18, 'DLM.7', 'Sosial dan sejarah lokal', 'DLM', 'TK A & TK B'),
-(19, 'DLM.8', 'Seni dan kreativitas', 'DLM', 'TK A & TK B');
+(19, 'DLM.8', 'Seni dan kreativitas', 'DLM', 'TK A & TK B')
+on conflict do nothing;
 insert into "message_templates" ("id", "code", "name", "channel", "body") values
 (1, 'WA_TAGIHAN', 'Pengingat tagihan SPP', 'wa', 'Assalamualaikum {{nama_wali}}, SPP {{nama_anak}} periode {{periode}} sebesar {{jumlah}} belum kami terima. Mohon konfirmasi. Terima kasih.'),
 (2, 'WA_SETORAN', 'Laporan setoran hafalan', 'wa', 'Alhamdulillah, hari ini {{nama_anak}} menyetorkan hafalan {{surah}} ayat {{ayat}}. Barakallahu fiikum.'),
 (3, 'WA_ABSEN', 'Pemberitahuan ketidakhadiran', 'wa', 'Assalamualaikum, kami informasikan {{nama_anak}} tidak hadir hari ini dengan status {{status}}.'),
 (4, 'WA_UNDANGAN', 'Undangan pertemuan orang tua', 'wa', 'Assalamualaikum, kami mengundang Bapak/Ibu pada {{acara}} tanggal {{tanggal}} di {{lokasi}}.'),
-(5, 'WA_KUITANSI', 'Bukti penerimaan pembayaran', 'wa', 'Assalamualaikum {{nama_wali}}, pembayaran SPP {{nama_anak}} periode {{periode}} sebesar {{jumlah}} telah kami terima. Kuitansi resmi dapat diambil di kantor {{sekolah}}. Jazakumullahu khairan.');
+(5, 'WA_KUITANSI', 'Bukti penerimaan pembayaran', 'wa', 'Assalamualaikum {{nama_wali}}, pembayaran SPP {{nama_anak}} periode {{periode}} sebesar {{jumlah}} telah kami terima. Kuitansi resmi dapat diambil di kantor {{sekolah}}. Jazakumullahu khairan.')
+on conflict do nothing;
 insert into "pages" ("id", "slug", "title", "body", "status", "updated_at") values
 (1, 'beranda', 'Beranda', 'Konten halaman.', 'terbit', '2026-12-28 02:03:43'),
 (2, 'biaya', 'Biaya Pendidikan', 'Konten halaman.', 'terbit', '2026-12-28 02:03:43'),
 (3, 'profil', 'Profil Sekolah', 'Konten halaman.', 'terbit', '2026-12-28 02:03:43'),
-(4, 'ppdb', 'Penerimaan Murid Baru', 'Konten halaman.', 'terbit', '2026-12-28 02:03:43');
+(4, 'ppdb', 'Penerimaan Murid Baru', 'Konten halaman.', 'terbit', '2026-12-28 02:03:43')
+on conflict do nothing;
 insert into "payroll_components" ("id", "code", "name", "type", "formula", "is_fixed", "taxable", "is_active") values
 (1, 'TUNJ_ROLE', 'Tunjangan Jabatan', 'tunjangan', null, 1, 1, 1),
 (2, 'TUNJ_TRANSPORT', 'Tunjangan Transport', 'tunjangan', null, 1, 1, 1),
 (3, 'TUNJ_MEAL', 'Tunjangan Makan', 'tunjangan', null, 1, 1, 1),
 (4, 'POT_BPJS_KES', 'Potongan BPJS Kesehatan', 'potongan', null, 1, 1, 1),
 (5, 'POT_BPJS_TK', 'Potongan BPJS Ketenagakerjaan', 'potongan', null, 1, 1, 1),
-(6, 'POT_PPH21', 'PPh 21', 'potongan', null, 1, 1, 1);
+(6, 'POT_PPH21', 'PPh 21', 'potongan', null, 1, 1, 1)
+on conflict do nothing;
 insert into "programs" ("id", "code", "name", "age_min", "age_max", "monthly_fee", "entry_fee", "reg_fee", "capacity", "is_active") values
 (1, 'KINDY', 'Kindergarten', 3, 6, 700000, 1500000, 300000, 90, 1),
 (2, 'TOD', 'Toddler Class', 1, 3, 500000, 1000000, 300000, 40, 1),
-(3, 'TPQ', 'TPQ Class', 3, 13, 300000, 400000, 150000, 160, 1);
+(3, 'TPQ', 'TPQ Class', 3, 13, 300000, 400000, 150000, 160, 1)
+on conflict do nothing;
 insert into "settings" ("key", "value", "updated_at") values
 ('school_name', 'TK Al-Multazam Islamic Montessori School', '2026-12-28 02:03:42'),
 ('school_short', 'Al-Multazam Montessori', '2026-12-28 02:03:42'),
@@ -234,11 +248,13 @@ insert into "settings" ("key", "value", "updated_at") values
 ('job_interval_minutes', '5', '2026-12-28 02:03:42'),
 ('backup_retention', '14', '2026-12-28 02:03:42'),
 ('reminder_days_before', '3', '2026-12-28 02:03:42'),
-('reminder_after_due', '1', '2026-12-28 02:03:42');
+('reminder_after_due', '1', '2026-12-28 02:03:42')
+on conflict do nothing;
 insert into "subjects" ("id", "code", "name", "area", "kind") values
 (1, 'NABP', 'Nilai Agama & Budi Pekerti', '8 Stars', 'keislaman'),
 (2, 'JD', 'Jati Diri', '8 Stars', 'karakter'),
-(3, 'DLM', 'Dasar Literasi & Matematika', '8 Stars', 'akademik');
+(3, 'DLM', 'Dasar Literasi & Matematika', '8 Stars', 'akademik')
+on conflict do nothing;
 insert into "users" ("id", "username", "password_hash", "salt", "full_name", "role", "email", "phone", "employee_id", "student_id", "is_active", "must_change_pw", "totp_secret", "totp_enabled", "recovery_codes", "last_login", "created_at") values
 (1, 'admin', '1f74f5907cea7f915c27e1694e19c649ff2596d1b077d2fa9f856edb59373967', 'f63507235e298a673afa25d473ea6c31', 'Administrator Sistem', 'super_admin', 'admin@almultazam.sch.id', null, null, null, 1, 0, null, 0, null, '2026-12-28T02:09:12', '2026-12-28 02:03:43'),
 (2, 'kepsek', '3d4e9dfe1bf6dc401806fcc5cfe39b458436b5665a01ca290c2b20bd67de2876', 'a696d6851ef400292b8cce729278e913', 'Ustadzah Siti Nurhalizah', 'kepala_sekolah', 'kepsek@almultazam.sch.id', null, 1, null, 1, 0, null, 0, null, null, '2026-12-28 02:03:43'),
@@ -247,7 +263,8 @@ insert into "users" ("id", "username", "password_hash", "salt", "full_name", "ro
 (5, 'ustadzah', '3710ea78d5499ffe628bfd3d8dd86c55bd4761d04494e3f4b2e6857e18938df4', '5540e1aaf6cad478188c54c08f15d1a5', 'Ustadzah Dewi Masitoh', 'ustadzah', 'ustadzah@almultazam.sch.id', null, 3, null, 1, 1, null, 0, null, null, '2026-12-28 02:03:43'),
 (6, 'hrd', 'a0968ecf1893d1e927a8a763214aeff839d4650b3b610f6f842151ac0c8128f8', 'd1058e7be503dfb94368c284c6b13c9e', 'Bapak Hendra Kusuma', 'hrd', 'hrd@almultazam.sch.id', null, 11, null, 1, 0, null, 0, null, null, '2026-12-28 02:03:43'),
 (7, 'inventaris', '948a37b0a2da5539b653a012b839f8b36d4776b1def75a54a503d477ba32eb39', 'b927859b9c0b5e80209dbafa9ada6f3d', 'Bapak Yusuf Ramadhan', 'inventaris', 'inventaris@almultazam.sch.id', null, 12, null, 1, 0, null, 0, null, null, '2026-12-28 02:03:43'),
-(8, 'orangtua', '6478d524bc7b6b32e43aaa1879dca26f060f1294f1475f097f5fe3a7f6d331db', '23492e772515e2974f49672af3dadfca', 'Bapak Wali Murid (contoh)', 'orang_tua', 'orangtua@almultazam.sch.id', null, null, 1, 1, 0, null, 0, null, null, '2026-12-28 02:03:43');
+(8, 'orangtua', '6478d524bc7b6b32e43aaa1879dca26f060f1294f1475f097f5fe3a7f6d331db', '23492e772515e2974f49672af3dadfca', 'Bapak Wali Murid (contoh)', 'orang_tua', 'orangtua@almultazam.sch.id', null, null, 1, 1, 0, null, 0, null, null, '2026-12-28 02:03:43')
+on conflict do nothing;
 insert into "vendors" ("id", "name", "category", "contact", "phone", "email", "address", "npwp", "is_active") values
 (1, 'CV Media Edukasi Surabaya', 'media', null, '08170633532', null, 'Mojokerto', null, 1),
 (2, 'Toko Bangunan Mojokerto Jaya', 'material', null, '08123611001', null, 'Mojokerto', null, 1),
@@ -256,11 +273,13 @@ insert into "vendors" ("id", "name", "category", "contact", "phone", "email", "a
 (5, 'Toko Alat Tulis Barokah', 'ATK', null, '08164119903', null, 'Mojokerto', null, 1),
 (6, 'Bengkel Service AC Sejuk', 'perawatan', null, '08124470005', null, 'Mojokerto', null, 1),
 (7, 'Percetakan Aneka Jaya', 'cetak', null, '08169727729', null, 'Mojokerto', null, 1),
-(8, 'Telkom IndiHome', 'internet', null, '08155493391', null, 'Mojokerto', null, 1);
+(8, 'Telkom IndiHome', 'internet', null, '08155493391', null, 'Mojokerto', null, 1)
+on conflict do nothing;
 insert into "approvals" ("id", "module", "ref_id", "amount", "title", "requested_by", "requested_at", "status", "approver_id", "decided_at", "note") values
 (1, 'expense', 1, 4500000, 'Pembelian apparatus tambahan', 3, '2026-12-28 02:03:43', 'menunggu', null, null, null),
 (2, 'expense', 2, 1800000, 'Service AC ruang kelas', 3, '2026-12-28 02:03:43', 'menunggu', null, null, null),
-(3, 'expense', 3, 7500000, 'Perpanjangan domain dan hosting', 3, '2026-12-28 02:03:43', 'menunggu', null, null, null);
+(3, 'expense', 3, 7500000, 'Perpanjangan domain dan hosting', 3, '2026-12-28 02:03:43', 'menunggu', null, null, null)
+on conflict do nothing;
 insert into "assets" ("id", "asset_no", "name", "category", "location", "acquisition_date", "acquisition_cost", "useful_life_years", "salvage_value", "accumulated_dep", "condition", "assigned_to", "vendor_id", "warranty_until", "note") values
 (1, 'AST-2027-001', 'Peralatan Montessori lima area (paket)', 'apparatus', 'Ruang Kelas', '2027-07-01', 72510000, 8, 0, 0, 'baik', null, null, null, null),
 (2, 'AST-2027-002', 'Laptop admin', 'elektronik', 'Ruang Guru', '2027-07-01', 7500000, 4, 0, 0, 'baik', null, null, null, null),
@@ -269,7 +288,8 @@ insert into "assets" ("id", "asset_no", "name", "category", "location", "acquisi
 (5, 'AST-2027-005', 'Meja & kursi anak (48 set)', 'furnitur', 'Ruang Kelas', '2027-07-01', 9600000, 8, 0, 0, 'baik', null, null, null, null),
 (6, 'AST-2027-006', 'Rak apparatus (8 unit)', 'furnitur', 'Ruang Kelas', '2027-07-01', 6800000, 8, 0, 0, 'baik', null, null, null, null),
 (7, 'AST-2027-007', 'Printer inkjet', 'elektronik', 'Ruang Guru', '2027-07-01', 1850000, 4, 0, 0, 'baik', null, null, null, null),
-(8, 'AST-2027-008', 'Playground outdoor', 'gedung', 'Halaman', '2027-08-01', 15000000, 10, 0, 0, 'baik', null, null, null, null);
+(8, 'AST-2027-008', 'Playground outdoor', 'gedung', 'Halaman', '2027-08-01', 15000000, 10, 0, 0, 'baik', null, null, null, null)
+on conflict do nothing;
 insert into "budgets" ("id", "account_id", "academic_year_id", "amount", "note") values
 (1, 23, 1, 168000000, 'Anggaran tahun ajaran 2027/2028'),
 (2, 25, 1, 12000000, 'Anggaran tahun ajaran 2027/2028'),
@@ -282,7 +302,8 @@ insert into "budgets" ("id", "account_id", "academic_year_id", "amount", "note")
 (9, 32, 1, 18000000, 'Anggaran tahun ajaran 2027/2028'),
 (10, 33, 1, 6000000, 'Anggaran tahun ajaran 2027/2028'),
 (11, 34, 1, 6000000, 'Anggaran tahun ajaran 2027/2028'),
-(12, 36, 1, 5000000, 'Anggaran tahun ajaran 2027/2028');
+(12, 36, 1, 5000000, 'Anggaran tahun ajaran 2027/2028')
+on conflict do nothing;
 insert into "classes" ("id", "program_id", "academic_year_id", "name", "level", "capacity", "homeroom_employee_id", "room", "is_active") values
 (1, 1, 1, 'Kinder A1', 'TK A', 15, 2, 'Ruang 1', 1),
 (2, 1, 1, 'Kinder A2', 'TK A', 15, 3, 'Ruang 2', 1),
@@ -290,7 +311,8 @@ insert into "classes" ("id", "program_id", "academic_year_id", "name", "level", 
 (4, 2, 1, 'Toddler T1', 'Toddler', 10, 5, 'Ruang Toddler', 1),
 (5, 2, 1, 'Toddler T2', 'Toddler', 10, 6, 'Ruang Toddler 2', 1),
 (6, 3, 1, 'TPQ Pagi', 'TPQ', 20, 8, 'Aula', 1),
-(7, 3, 1, 'TPQ Sore', 'TPQ', 20, 9, 'Aula', 1);
+(7, 3, 1, 'TPQ Sore', 'TPQ', 20, 9, 'Aula', 1)
+on conflict do nothing;
 insert into "employee_attendance" ("id", "employee_id", "date", "status", "check_in", "check_out", "late_minutes", "overtime_min", "note") values
 (1, 1, '2027-07-05', 'H', '07:05', '14:05', 0, 0, null),
 (2, 1, '2027-07-06', 'H', '07:05', '14:05', 0, 0, null),
@@ -541,7 +563,8 @@ insert into "employee_attendance" ("id", "employee_id", "date", "status", "check
 (247, 4, '2027-09-17', 'H', '07:05', '14:05', 15, 0, null),
 (248, 4, '2027-09-20', 'H', '07:05', '14:05', 15, 0, null),
 (249, 4, '2027-09-21', 'H', '07:05', '14:05', 0, 0, null),
-(250, 4, '2027-09-22', 'H', '07:05', '14:05', 0, 0, null);
+(250, 4, '2027-09-22', 'H', '07:05', '14:05', 0, 0, null)
+on conflict do nothing;
 insert into "employee_attendance" ("id", "employee_id", "date", "status", "check_in", "check_out", "late_minutes", "overtime_min", "note") values
 (251, 4, '2027-09-23', 'H', '07:05', '14:05', 10, 0, null),
 (252, 4, '2027-09-24', 'H', '07:05', '14:05', 0, 0, null),
@@ -792,7 +815,8 @@ insert into "employee_attendance" ("id", "employee_id", "date", "status", "check
 (497, 8, '2027-09-09', 'H', '07:05', '14:05', 0, 0, null),
 (498, 8, '2027-09-10', 'H', '07:05', '14:05', 0, 0, null),
 (499, 8, '2027-09-13', 'H', '07:05', '14:05', 0, 0, null),
-(500, 8, '2027-09-14', 'H', '07:05', '14:05', 10, 0, null);
+(500, 8, '2027-09-14', 'H', '07:05', '14:05', 10, 0, null)
+on conflict do nothing;
 insert into "employee_attendance" ("id", "employee_id", "date", "status", "check_in", "check_out", "late_minutes", "overtime_min", "note") values
 (501, 8, '2027-09-15', 'H', '07:05', '14:05', 0, 0, null),
 (502, 8, '2027-09-16', 'C', null, null, 0, 0, null),
@@ -1043,7 +1067,8 @@ insert into "employee_attendance" ("id", "employee_id", "date", "status", "check
 (747, 12, '2027-09-01', 'H', '07:05', '14:05', 0, 0, null),
 (748, 12, '2027-09-02', 'H', '07:05', '14:05', 5, 0, null),
 (749, 12, '2027-09-03', 'H', '07:05', '14:05', 10, 0, null),
-(750, 12, '2027-09-06', 'S', null, null, 0, 0, null);
+(750, 12, '2027-09-06', 'S', null, null, 0, 0, null)
+on conflict do nothing;
 insert into "employee_attendance" ("id", "employee_id", "date", "status", "check_in", "check_out", "late_minutes", "overtime_min", "note") values
 (751, 12, '2027-09-07', 'H', '07:05', '14:05', 15, 0, null),
 (752, 12, '2027-09-08', 'H', '07:05', '14:05', 5, 0, null),
@@ -1190,7 +1215,8 @@ insert into "employee_attendance" ("id", "employee_id", "date", "status", "check
 (893, 14, '2027-09-27', 'H', '07:05', '14:05', 0, 0, null),
 (894, 14, '2027-09-28', 'H', '07:05', '14:05', 10, 0, null),
 (895, 14, '2027-09-29', 'H', '07:05', '14:05', 0, 0, null),
-(896, 14, '2027-09-30', 'H', '07:05', '14:05', 5, 0, null);
+(896, 14, '2027-09-30', 'H', '07:05', '14:05', 5, 0, null)
+on conflict do nothing;
 insert into "expenses" ("id", "voucher_no", "date", "account_id", "amount", "description", "vendor_id", "payment_method", "status", "requested_by", "approved_by", "approved_at", "attachment", "created_at") values
 (1, 'VCH/202707/0001', '2027-07-25', 26, 5150000, 'Sewa gedung bulanan', null, 'transfer', 'dibayar', 3, 2, '2027-07-05', null, '2026-12-28 02:03:43'),
 (2, 'VCH/202707/0002', '2027-07-17', 27, 2050000, 'Listrik & PDAM', 4, 'transfer', 'dibayar', 3, 2, '2027-07-05', null, '2026-12-28 02:03:43'),
@@ -1218,7 +1244,8 @@ insert into "expenses" ("id", "voucher_no", "date", "account_id", "amount", "des
 (24, 'VCH/202709/0024', '2027-09-12', 31, 1250000, 'Iklan Instagram & cetak brosur', 7, 'transfer', 'dibayar', 3, 2, '2027-09-05', null, '2026-12-28 02:03:43'),
 (25, 'VCH/202709/0025', '2027-09-07', 33, 850000, 'Service AC dan perbaikan', 6, 'transfer', 'dibayar', 3, 2, '2027-09-05', null, '2026-12-28 02:03:43'),
 (26, 'VCH/202709/0026', '2027-09-11', 34, 600000, 'Transportasi operasional', null, 'transfer', 'dibayar', 3, 2, '2027-09-05', null, '2026-12-28 02:03:43'),
-(27, 'VCH/202709/0027', '2027-09-17', 29, 1550000, 'ATK dan kertas', 5, 'transfer', 'dibayar', 3, 2, '2027-09-05', null, '2026-12-28 02:03:43');
+(27, 'VCH/202709/0027', '2027-09-17', 29, 1550000, 'ATK dan kertas', 5, 'transfer', 'dibayar', 3, 2, '2027-09-05', null, '2026-12-28 02:03:43')
+on conflict do nothing;
 insert into "items" ("id", "sku", "name", "category_id", "unit", "min_stock", "current_stock", "unit_cost", "location", "is_active") values
 (1, 'APR-001', 'Cylinder Blocks', 1, 'set', 1, 2, 1850000, 'Aula', 1),
 (2, 'APR-002', 'Pink Tower', 1, 'set', 1, 6, 950000, 'Ruang Kelas', 1),
@@ -1249,9 +1276,10 @@ insert into "items" ("id", "sku", "name", "category_id", "unit", "min_stock", "c
 (27, 'FRN-002', 'Meja anak 6 seat', 6, 'unit', 8, 13, 1200000, 'Ruang Kelas', 1),
 (28, 'FRN-003', 'Kursi anak', 6, 'unit', 48, 92, 185000, 'Ruang Guru', 1),
 (29, 'FRN-004', 'Lemari arsip', 6, 'unit', 2, 1, 1650000, 'Ruang Guru', 1),
-(30, 'FRN-005', 'Meja ustadzah', 6, 'unit', 4, 3, 750000, 'Gudang', 1);
+(30, 'FRN-005', 'Meja ustadzah', 6, 'unit', 4, 3, 750000, 'Gudang', 1)
+on conflict do nothing;
 insert into "journals" ("id", "journal_no", "date", "description", "source", "ref_table", "ref_id", "total_debit", "total_credit", "posted", "created_by", "created_at") values
-(1, 'JU-2027-07-0001', '2027-07-01', 'Saldo awal yayasan per 1 Juli 2027', 'MANUAL', null, null, 250000000, 250000000, 1, null, '2026-12-28 02:03:43'),
+(1, 'JU-2027-07-0001', '2027-07-01', 'Saldo awal yayasan per 1 Juli 2027', 'MANUAL', null, null, 267510000, 267510000, 1, null, '2026-12-28 02:03:43'),
 (2, 'JU-2027-07-0002', '2027-07-01', 'Penagihan SPP 2027-07', 'SPP', null, null, 48460000, 48460000, 1, null, '2026-12-28 02:03:43'),
 (3, 'JU-2027-07-0003', '2027-07-28', 'Penerimaan pembayaran SPP 2027-07', 'SPP', null, null, 47660000, 47660000, 1, null, '2026-12-28 02:03:43'),
 (4, 'JU-2027-08-0004', '2027-08-01', 'Penagihan SPP 2027-08', 'SPP', null, null, 48515000, 48515000, 1, null, '2026-12-28 02:03:43'),
@@ -1292,14 +1320,16 @@ insert into "journals" ("id", "journal_no", "date", "description", "source", "re
 (39, 'JU-2027-08-0039', '2027-08-28', 'Pembayaran gaji 2027-08', 'PAYROLL', null, null, 40872150, 40872150, 1, null, '2026-12-28 02:03:43'),
 (40, 'JU-2027-09-0040', '2027-09-28', 'Beban gaji & tunjangan 2027-09', 'PAYROLL', null, null, 40872150, 40872150, 1, null, '2026-12-28 02:03:43'),
 (41, 'JU-2027-09-0041', '2027-09-28', 'Pembayaran gaji 2027-09', 'PAYROLL', null, null, 40872150, 40872150, 1, null, '2026-12-28 02:03:43'),
-(42, 'JU-2027-09-0042', '2027-09-30', 'Rekap penjualan kantin Jul-Sep 2027', 'KANTIN', null, null, 11578000, 11578000, 1, null, '2026-12-28 02:03:43');
+(42, 'JU-2027-09-0042', '2027-09-30', 'Rekap penjualan kantin Jul-Sep 2027', 'KANTIN', null, null, 11578000, 11578000, 1, null, '2026-12-28 02:03:43')
+on conflict do nothing;
 insert into "leave_requests" ("id", "employee_id", "type", "date_start", "date_end", "days", "reason", "status", "approved_by", "decided_at", "created_at") values
 (1, 7, 'penting', '2027-08-19', '2027-08-21', 3, 'Urusan administrasi', 'disetujui', 1, null, '2026-12-28 02:03:43'),
 (2, 3, 'sakit', '2027-08-25', '2027-08-27', 3, 'Urusan administrasi', 'disetujui', 1, null, '2026-12-28 02:03:43'),
 (3, 8, 'tahunan', '2027-08-17', '2027-08-17', 1, 'Urusan administrasi', 'disetujui', 1, null, '2026-12-28 02:03:43'),
 (4, 9, 'penting', '2027-09-06', '2027-09-06', 1, 'Sakit demam', 'diajukan', 1, null, '2026-12-28 02:03:43'),
 (5, 11, 'sakit', '2027-08-14', '2027-08-15', 2, 'Sakit demam', 'diajukan', 1, null, '2026-12-28 02:03:43'),
-(6, 1, 'izin', '2027-08-25', '2027-08-27', 3, 'Acara keluarga', 'diajukan', 1, null, '2026-12-28 02:03:43');
+(6, 1, 'izin', '2027-08-25', '2027-08-27', 3, 'Acara keluarga', 'diajukan', 1, null, '2026-12-28 02:03:43')
+on conflict do nothing;
 insert into "payrolls" ("id", "payroll_no", "period", "employee_id", "basic", "allowance_role", "allowance_transport", "allowance_meal", "allowance_other", "gross", "deduction_bpjs_kes", "deduction_bpjs_tk", "deduction_pph21", "deduction_absence", "deduction_other", "total_deduction", "net", "employer_bpjs", "status", "paid_date", "approved_by", "created_at") values
 (1, 'PRL/202707/0001', '2027-07', 1, 3000000, 900000, 400000, 400000, 0, 4700000, 47000, 94000, 10000, 0, 0, 151000, 4549000, 361900, 'dibayar', '2027-07-28', 2, '2026-12-28 02:03:43'),
 (2, 'PRL/202707/0002', '2027-07', 2, 2000000, 350000, 350000, 350000, 0, 3050000, 30500, 61000, 0, 0, 0, 91500, 2958500, 234850, 'dibayar', '2027-07-28', 2, '2026-12-28 02:03:43'),
@@ -1342,20 +1372,13 @@ insert into "payrolls" ("id", "payroll_no", "period", "employee_id", "basic", "a
 (39, 'PRL/202709/0011', '2027-09', 11, 1800000, 250000, 350000, 350000, 0, 2750000, 27500, 55000, 0, 0, 0, 82500, 2667500, 211750, 'dibayar', '2027-09-28', 2, '2026-12-28 02:03:43'),
 (40, 'PRL/202709/0012', '2027-09', 12, 900000, 150000, 250000, 250000, 0, 1550000, 15500, 31000, 0, 0, 0, 46500, 1503500, 119350, 'dibayar', '2027-09-28', 2, '2026-12-28 02:03:43'),
 (41, 'PRL/202709/0013', '2027-09', 13, 1300000, 100000, 250000, 250000, 0, 1900000, 19000, 38000, 0, 0, 0, 57000, 1843000, 146300, 'dibayar', '2027-09-28', 2, '2026-12-28 02:03:43'),
-(42, 'PRL/202709/0014', '2027-09', 14, 1400000, 100000, 250000, 250000, 0, 2000000, 20000, 40000, 0, 0, 0, 60000, 1940000, 154000, 'dibayar', '2027-09-28', 2, '2026-12-28 02:03:43');
+(42, 'PRL/202709/0014', '2027-09', 14, 1400000, 100000, 250000, 250000, 0, 2000000, 20000, 40000, 0, 0, 0, 60000, 1940000, 154000, 'dibayar', '2027-09-28', 2, '2026-12-28 02:03:43')
+on conflict do nothing;
 insert into "posts" ("id", "slug", "title", "excerpt", "body", "category", "tags", "status", "author_id", "views", "published_at", "created_at") values
 (1, 'memilih-tk-montessori-mojokerto', 'Memilih TK Montessori di Mojokerto: 7 Hal yang Perlu Diperiksa Orang Tua', 'Ringkasan artikel untuk halaman daftar dan mesin pencari.', 'Isi lengkap artikel.', 'Parenting', null, 'terbit', 1, 1107, '2027-07-14', '2026-12-28 02:03:43'),
 (2, 'mengajari-anak-hafal-quran-sejak-usia-3-tahun', 'Mengajari Anak Hafal Al-Qur''an Sejak Usia 3 Tahun', 'Ringkasan artikel untuk halaman daftar dan mesin pencari.', 'Isi lengkap artikel.', 'Tahfidz', null, 'terbit', 1, 1122, '2027-07-11', '2026-12-28 02:03:43'),
 (3, 'anak-kecanduan-hp', 'Anak Kecanduan HP? Ini Pendekatan Montessori', 'Ringkasan artikel untuk halaman daftar dan mesin pencari.', 'Isi lengkap artikel.', 'Parenting', null, 'terbit', 1, 1208, '2027-07-14', '2026-12-28 02:03:43'),
 (4, 'adab-sebelum-ilmu', 'Adab Sebelum Ilmu: Urutan Mendidik yang Sering Terlewat', 'Ringkasan artikel untuk halaman daftar dan mesin pencari.', 'Isi lengkap artikel.', 'Tauhid', null, 'terbit', 1, 145, '2027-08-16', '2026-12-28 02:03:43'),
 (5, 'rutinitas-pagi-anak', 'Membangun Rutinitas Pagi yang Tenang untuk Anak Usia Dini', 'Ringkasan artikel untuk halaman daftar dan mesin pencari.', 'Isi lengkap artikel.', 'Parenting', null, 'terbit', 1, 1758, '2027-09-12', '2026-12-28 02:03:43'),
-(6, 'fieldtrip-trowulan', 'Belajar Sejarah di Trowulan Bersama Anak Usia Dini', 'Ringkasan artikel untuk halaman daftar dan mesin pencari.', 'Isi lengkap artikel.', 'Kegiatan', null, 'terbit', 1, 743, '2027-07-16', '2026-12-28 02:03:43');
-insert into "sessions" ("token", "user_id", "created_at", "expires_at", "ip", "user_agent") values
-('AHV2qiX3CRg_G6xp1HpVE2rLp5Qj6yFECSqLNP_BQ44', 1, '2026-12-28T02:03:52', '2026-12-28T14:03:52', '127.0.0.1', 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36'),
-('jS3feB5-OBYkiQB9sjV1SKK4vQQxaEOKKhCH_-3DTlI', 1, '2026-12-28T02:08:03', '2026-12-28T14:08:03', '127.0.0.1', 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36'),
-('FY3CGP9GPChCwxR84MrLjvYKn2qwCj63HOcWGrgAb-g', 1, '2026-12-28T02:08:10', '2026-12-28T14:08:10', '127.0.0.1', 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36'),
-('xZbWK7Ralrz5sn8468H5_f4LUNOeWSQ5xgNEoXKFv_g', 1, '2026-12-28T02:08:16', '2026-12-28T14:08:16', '127.0.0.1', 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36'),
-('Z0IThHQ42c66hyOACZS_0Cm6ABwYAtTCdoYOV1p_K_s', 1, '2026-12-28T02:08:56', '2026-12-28T14:08:56', '127.0.0.1', 'curl/8.14.1'),
-('YSnUVboXnLJO-yEtX-df_In7KtWJXhoy82w6HRO5GaQ', 1, '2026-12-28T02:09:09', '2026-12-28T14:09:09', '127.0.0.1', 'Python-urllib/3.13'),
-('PNtjc7_jM0v4m7aNqNdsyPOqEsD8m4tydsRAnlo-_5Y', 1, '2026-12-28T02:09:12', '2026-12-28T14:09:12', '127.0.0.1', 'Python-urllib/3.13');
-set session_replication_role = origin;
+(6, 'fieldtrip-trowulan', 'Belajar Sejarah di Trowulan Bersama Anak Usia Dini', 'Ringkasan artikel untuk halaman daftar dan mesin pencari.', 'Isi lengkap artikel.', 'Kegiatan', null, 'terbit', 1, 743, '2027-07-16', '2026-12-28 02:03:43')
+on conflict do nothing;

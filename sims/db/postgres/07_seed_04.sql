@@ -1,5 +1,4 @@
 -- lanjutan
-set session_replication_role = replica;
 insert into "attendance" ("id", "student_id", "date", "status", "check_in", "check_out", "note", "recorded_by", "created_at") values
 (751, 12, '2027-09-07', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
 (752, 12, '2027-09-08', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
@@ -250,7 +249,8 @@ insert into "attendance" ("id", "student_id", "date", "status", "check_in", "che
 (997, 16, '2027-08-24', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
 (998, 16, '2027-08-25', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
 (999, 16, '2027-08-26', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
-(1000, 16, '2027-08-27', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43');
+(1000, 16, '2027-08-27', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43')
+on conflict do nothing;
 insert into "attendance" ("id", "student_id", "date", "status", "check_in", "check_out", "note", "recorded_by", "created_at") values
 (1001, 16, '2027-08-30', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
 (1002, 16, '2027-08-31', 'S', null, null, null, 2, '2026-12-28 02:03:43'),
@@ -501,7 +501,8 @@ insert into "attendance" ("id", "student_id", "date", "status", "check_in", "che
 (1247, 20, '2027-08-16', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
 (1248, 20, '2027-08-17', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
 (1249, 20, '2027-08-18', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
-(1250, 20, '2027-08-19', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43');
+(1250, 20, '2027-08-19', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43')
+on conflict do nothing;
 insert into "attendance" ("id", "student_id", "date", "status", "check_in", "check_out", "note", "recorded_by", "created_at") values
 (1251, 20, '2027-08-20', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
 (1252, 20, '2027-08-23', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
@@ -752,7 +753,8 @@ insert into "attendance" ("id", "student_id", "date", "status", "check_in", "che
 (1497, 24, '2027-08-06', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
 (1498, 24, '2027-08-09', 'S', null, null, null, 2, '2026-12-28 02:03:43'),
 (1499, 24, '2027-08-10', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
-(1500, 24, '2027-08-11', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43');
+(1500, 24, '2027-08-11', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43')
+on conflict do nothing;
 insert into "attendance" ("id", "student_id", "date", "status", "check_in", "check_out", "note", "recorded_by", "created_at") values
 (1501, 24, '2027-08-12', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
 (1502, 24, '2027-08-13', 'I', null, null, null, 2, '2026-12-28 02:03:43'),
@@ -1003,7 +1005,8 @@ insert into "attendance" ("id", "student_id", "date", "status", "check_in", "che
 (1747, 28, '2027-07-29', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
 (1748, 28, '2027-07-30', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
 (1749, 28, '2027-08-02', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
-(1750, 28, '2027-08-03', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43');
+(1750, 28, '2027-08-03', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43')
+on conflict do nothing;
 insert into "attendance" ("id", "student_id", "date", "status", "check_in", "check_out", "note", "recorded_by", "created_at") values
 (1751, 28, '2027-08-04', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
 (1752, 28, '2027-08-05', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
@@ -1254,5 +1257,5 @@ insert into "attendance" ("id", "student_id", "date", "status", "check_in", "che
 (1997, 32, '2027-07-21', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
 (1998, 32, '2027-07-22', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
 (1999, 32, '2027-07-23', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43'),
-(2000, 32, '2027-07-26', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43');
-set session_replication_role = origin;
+(2000, 32, '2027-07-26', 'H', '07:20', null, null, 2, '2026-12-28 02:03:43')
+on conflict do nothing;

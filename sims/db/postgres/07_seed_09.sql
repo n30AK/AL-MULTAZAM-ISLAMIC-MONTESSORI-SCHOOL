@@ -1,5 +1,4 @@
 -- lanjutan
-set session_replication_role = replica;
 insert into "invoices" ("id", "invoice_no", "student_id", "term_id", "period", "due_date", "description", "amount", "discount", "total", "paid_amount", "status", "created_at") values
 (1, 'INV/202707/00001', 1, 1, '2027-07', '2027-07-10', 'SPP KINDY 2027-07', 700000, 0, 700000, 700000, 'lunas', '2026-12-28 02:03:43'),
 (2, 'INV/202707/00002', 2, 1, '2027-07', '2027-07-10', 'SPP KINDY 2027-07', 700000, 0, 700000, 700000, 'lunas', '2026-12-28 02:03:43'),
@@ -250,7 +249,8 @@ insert into "invoices" ("id", "invoice_no", "student_id", "term_id", "period", "
 (247, 'INV/202709/00247', 55, 1, '2027-09', '2027-09-10', 'SPP TOD 2027-09', 500000, 0, 500000, 0, 'belum', '2026-12-28 02:03:43'),
 (248, 'INV/202709/00248', 56, 1, '2027-09', '2027-09-10', 'SPP TOD 2027-09', 500000, 75000, 425000, 425000, 'lunas', '2026-12-28 02:03:43'),
 (249, 'INV/202709/00249', 57, 1, '2027-09', '2027-09-10', 'SPP TOD 2027-09', 500000, 0, 500000, 250000, 'sebagian', '2026-12-28 02:03:43'),
-(250, 'INV/202709/00250', 58, 1, '2027-09', '2027-09-10', 'SPP TOD 2027-09', 500000, 0, 500000, 500000, 'lunas', '2026-12-28 02:03:43');
+(250, 'INV/202709/00250', 58, 1, '2027-09', '2027-09-10', 'SPP TOD 2027-09', 500000, 0, 500000, 500000, 'lunas', '2026-12-28 02:03:43')
+on conflict do nothing;
 insert into "invoices" ("id", "invoice_no", "student_id", "term_id", "period", "due_date", "description", "amount", "discount", "total", "paid_amount", "status", "created_at") values
 (251, 'INV/202709/00251', 59, 1, '2027-09', '2027-09-10', 'SPP TOD 2027-09', 500000, 0, 500000, 500000, 'lunas', '2026-12-28 02:03:43'),
 (252, 'INV/202709/00252', 60, 1, '2027-09', '2027-09-10', 'SPP TOD 2027-09', 500000, 25000, 475000, 475000, 'lunas', '2026-12-28 02:03:43'),
@@ -385,7 +385,8 @@ insert into "invoices" ("id", "invoice_no", "student_id", "term_id", "period", "
 (381, 'INV/202707/90093', 93, 1, '2027-07', '2027-07-05', 'Uang pangkal & biaya pendaftaran', 550000, 0, 550000, 550000, 'lunas', '2026-12-28 02:03:43'),
 (382, 'INV/202707/90094', 94, 1, '2027-07', '2027-07-05', 'Uang pangkal & biaya pendaftaran', 550000, 0, 550000, 550000, 'lunas', '2026-12-28 02:03:43'),
 (383, 'INV/202707/90095', 95, 1, '2027-07', '2027-07-05', 'Uang pangkal & biaya pendaftaran', 550000, 0, 550000, 550000, 'lunas', '2026-12-28 02:03:43'),
-(384, 'INV/202707/90096', 96, 1, '2027-07', '2027-07-05', 'Uang pangkal & biaya pendaftaran', 550000, 0, 550000, 550000, 'lunas', '2026-12-28 02:03:43');
+(384, 'INV/202707/90096', 96, 1, '2027-07', '2027-07-05', 'Uang pangkal & biaya pendaftaran', 550000, 0, 550000, 550000, 'lunas', '2026-12-28 02:03:43')
+on conflict do nothing;
 insert into "leads" ("id", "reg_no", "child_name", "child_birth_date", "child_gender", "parent_name", "relation", "phone", "whatsapp", "email", "address", "source", "program_id", "academic_year_id", "stage", "score", "owner_id", "next_action", "next_action_date", "lost_reason", "converted_student_id", "created_at", "updated_at") values
 (1, 'PPDB/2027/0001', 'Faris Firdaus', '2022-01-21', 'L', 'Bapak Ibrahim Pratama', 'Ayah', '08128402091', null, null, null, 'brosur', 3, 1, 'mendaftar', 67, 6, 'Jadwalkan survei', '2027-07-25', null, null, '2027-07-19 09:00:00', '2027-07-19 15:00:00'),
 (2, 'PPDB/2027/0002', 'Fatimah Nugroho', '2026-05-07', 'P', 'Bapak Syafiq Zulkarnain', 'Ayah', '08114684489', null, null, null, 'walkin', 1, 1, 'dihubungi', 69, 6, null, '2027-07-28', null, null, '2027-07-17 09:00:00', '2027-07-17 15:00:00'),
@@ -450,7 +451,8 @@ insert into "leads" ("id", "reg_no", "child_name", "child_birth_date", "child_ge
 (61, 'PPDB/2027/0061', 'Husain Iskandar', '2023-05-07', 'L', 'Bapak Ahmad Hidayat', 'Ayah', '08228225101', null, null, null, 'brosur', 1, 1, 'survei', 43, 3, 'Jadwalkan survei', '2027-08-03', null, null, '2027-07-25 09:00:00', '2027-07-25 15:00:00'),
 (62, 'PPDB/2027/0062', 'Naila Syahputra', '2024-10-20', 'P', 'Bapak Umar Syahputra', 'Ayah', '08219500498', null, null, null, 'google', 1, 1, 'baru', 53, 6, 'Jadwalkan survei', '2027-09-02', null, null, '2027-08-23 09:00:00', '2027-08-23 15:00:00'),
 (63, 'PPDB/2027/0063', 'Aisyah Wijaya', '2022-09-11', 'P', 'Bapak Rafi Nugroho', 'Ayah', '08225378096', null, null, null, 'wa', 1, 1, 'dihubungi', 39, 6, 'Kirim brosur', '2027-10-02', null, null, '2027-09-22 09:00:00', '2027-09-22 15:00:00'),
-(64, 'PPDB/2027/0064', 'Ali Saputra', '2024-08-12', 'L', 'Bapak Syafiq Rahman', 'Ayah', '08561820114', null, null, null, 'google', 2, 1, 'dingin', 46, 4, null, '2027-07-07', null, null, '2027-07-03 09:00:00', '2027-07-03 15:00:00');
+(64, 'PPDB/2027/0064', 'Ali Saputra', '2024-08-12', 'L', 'Bapak Syafiq Rahman', 'Ayah', '08561820114', null, null, null, 'google', 2, 1, 'dingin', 46, 4, null, '2027-07-07', null, null, '2027-07-03 09:00:00', '2027-07-03 15:00:00')
+on conflict do nothing;
 insert into "tahfidz_records" ("id", "student_id", "date", "kind", "surah", "ayah_from", "ayah_to", "juz", "fluency", "tajwid", "score", "note", "teacher_id", "parent_notified") values
 (1, 1, '2027-09-08', 'tahfidz', 'Al-Lahab', 3, 3, null, 'terbata', 'baik', 70, null, 9, 0),
 (2, 1, '2027-09-08', 'tahfidz', 'Al-Ikhlas', 1, 2, null, 'terbata', 'cukup', 76, null, 2, 1),
@@ -701,7 +703,8 @@ insert into "tahfidz_records" ("id", "student_id", "date", "kind", "surah", "aya
 (247, 62, '2027-09-07', 'tahfidz', 'Al-Kafirun', 1, 1, null, 'terbata', 'baik', 100, null, 9, 0),
 (248, 62, '2027-09-18', 'tahfidz', 'An-Nasr', 1, 2, null, 'lancar', 'cukup', 72, null, 9, 0),
 (249, 63, '2027-09-03', 'tahfidz', 'Al-Maun', 1, 1, null, 'lancar', 'baik', 74, null, 8, 1),
-(250, 63, '2027-09-14', 'tahfidz', 'Al-Lahab', 2, 3, null, 'lancar', 'baik', 87, null, 2, 1);
+(250, 63, '2027-09-14', 'tahfidz', 'Al-Lahab', 2, 3, null, 'lancar', 'baik', 87, null, 2, 1)
+on conflict do nothing;
 insert into "tahfidz_records" ("id", "student_id", "date", "kind", "surah", "ayah_from", "ayah_to", "juz", "fluency", "tajwid", "score", "note", "teacher_id", "parent_notified") values
 (251, 63, '2027-09-16', 'tahfidz', 'An-Nasr', 1, 3, null, 'perlu diulang', 'baik', 98, null, 9, 0),
 (252, 63, '2027-09-01', 'tahfidz', 'Al-Lahab', 1, 2, null, 'lancar', 'cukup', 71, null, 9, 0),
@@ -836,7 +839,8 @@ insert into "tahfidz_records" ("id", "student_id", "date", "kind", "surah", "aya
 (381, 96, '2027-09-10', 'tahfidz', 'Al-Ikhlas', 1, 3, null, 'lancar', 'baik', 81, null, 2, 0),
 (382, 96, '2027-09-06', 'tahfidz', 'Al-Lahab', 2, 4, null, 'terbata', 'cukup', 81, null, 2, 1),
 (383, 96, '2027-09-24', 'tahfidz', 'Al-Falaq', 1, 2, null, 'lancar', 'baik', 71, null, 8, 1),
-(384, 96, '2027-09-10', 'tahfidz', 'An-Nasr', 1, 2, null, 'lancar', 'baik', 71, null, 8, 1);
+(384, 96, '2027-09-10', 'tahfidz', 'An-Nasr', 1, 2, null, 'lancar', 'baik', 71, null, 8, 1)
+on conflict do nothing;
 insert into "wa_outbox" ("id", "created_at", "user_id", "student_id", "phone", "kind", "body", "status", "sent_at", "ref_table", "ref_id", "provider", "attempts", "last_error") values
 (1, '2027-09-19 08:00:00', 2, 69, '628138363830', 'tagihan', 'Contoh pesan tagihan untuk Rizqy Nugroho', 'siap', null, null, null, null, 0, null),
 (2, '2027-09-28 08:00:00', 2, 73, '628136719778', 'tagihan', 'Contoh pesan tagihan untuk Hasan Pratama', 'terkirim', '2027-09-29 08:05:00', null, null, null, 0, null),
@@ -845,5 +849,5 @@ insert into "wa_outbox" ("id", "created_at", "user_id", "student_id", "phone", "
 (5, '2027-09-15 08:00:00', 1, 70, '628564849832', 'tagihan', 'Contoh pesan tagihan untuk Hana Ramadhan', 'terkirim', '2027-09-29 08:05:00', null, null, null, 0, null),
 (6, '2027-09-17 08:00:00', 4, 51, '628578548132', 'pengumuman', 'Contoh pesan pengumuman untuk Syafiq Anwar', 'siap', null, null, null, null, 0, null),
 (7, '2027-09-02 08:00:00', 5, 43, '628119558970', 'kuitansi', 'Contoh pesan kuitansi untuk Alya Saputra', 'terkirim', '2027-09-29 08:05:00', null, null, null, 0, null),
-(8, '2027-09-26 08:00:00', 6, 54, '628576171890', 'tagihan', 'Contoh pesan tagihan untuk Adiba Syahputra', 'gagal', null, null, null, null, 0, null);
-set session_replication_role = origin;
+(8, '2027-09-26 08:00:00', 6, 54, '628576171890', 'tagihan', 'Contoh pesan tagihan untuk Adiba Syahputra', 'gagal', null, null, null, null, 0, null)
+on conflict do nothing;

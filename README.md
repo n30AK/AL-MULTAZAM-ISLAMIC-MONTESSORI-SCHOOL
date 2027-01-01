@@ -7,7 +7,7 @@ Berjalan tanpa dependensi wajib: **Python 3 + SQLite**. Satu-satunya pustaka pih
 (`vendor/segno`, pembuat kode QR, lisensi BSD) disertakan di dalam repo sehingga tidak ada
 `pip install`, tidak ada `node_modules`, dan tidak ada CDN.
 
-**Versi 1.7.3** — lihat [`CHANGELOG.md`](CHANGELOG.md).
+**Versi 1.7.4** — lihat [`CHANGELOG.md`](CHANGELOG.md).
 
 ---
 
@@ -50,6 +50,24 @@ Akun `ustadzah` sengaja bertanda *wajib ganti sandi* agar alurnya bisa dicoba.
 - **CMS & Komunikasi** — artikel, halaman, pengumuman berjadwal, agenda, antrean WhatsApp
 - **Laporan** — 20 laporan siap cetak (akademik, keuangan, SDM, operasional, dokumen) dengan
   tombol **Cetak / PDF** dan **Ekspor CSV**
+
+## Yang baru di v1.7.4
+
+- **Lembar cetak diperiksa sampai ke PDF-nya, bukan hanya DOM.** 20 laporan dicetak
+  sungguhan (A4 tegak) lalu setiap halaman diukur: tidak ada halaman nyaris kosong dan
+  blok tanda tangan selalu ada. Hasil: **20/20 laporan · 38 halaman · 0 halaman kosong**.
+- **Blok tanda tangan tidak lagi terpotong antarhalaman.** Dulu tanda tangan dan kaki
+  laporan bisa terpisah — pada *Rekap Pengeluaran* malah menyisakan satu lembar berisi
+  satu baris kaki laporan saja. Sekarang tanda tangan + kaki laporan jadi satu kesatuan
+  (`break-inside: avoid`), dan bila harus pindah halaman ia tampil sebagai
+  **Lembar Pengesahan** yang menyebut judul laporan, jumlah baris, dan tanggal acuan.
+- **20 laporan × 8 peran disisir dengan mengklik tombol Cetak.** 75 lembar cetak berisi
+  (admin 20, kepsek 20, bendahara 10, akademik 8, ustadzah 9, hrd 6, inventaris 2),
+  semuanya dengan kop sekolah, baris data, dan dua tanda tangan; peran yang tidak berhak
+  diarahkan ke Pusat Laporan (bukan lembar kosong).
+- **Akun wali tidak lagi menemui jalan buntu** di Pusat Laporan: ada penjelasan + tombol
+  *Buka Portal Wali* yang langsung menuju data anaknya.
+- Alat baru `tools/cek_cetak_pdf.py` — penjaga tetap untuk hal di atas.
 
 ## Yang baru di v1.7.3
 

@@ -1036,6 +1036,17 @@ if os.path.exists(_STRUKTUR):
                 'detail': (b.get('detail') or '')[:400] or None,
                 'ref': f"{info.get('jenis', '')} · {info.get('meta', '')}"})
 
+
+# --- acuan biaya resmi (dari dokumen P3), dipakai pemeriksa konsistensi ---
+_ACUAN = os.path.join(os.path.dirname(__file__), 'db', 'biaya_referensi.json')
+if os.path.exists(_ACUAN):
+    _acuan = json.load(open(_ACUAN, encoding='utf-8'))
+    for kode, b in _acuan.get('program', {}).items():
+        insert('biaya_referensi', {'code': kode, 'program_name': b['program_name'],
+                                   'monthly_fee': b['monthly_fee'], 'entry_fee': b['entry_fee'],
+                                   'reg_fee': b['reg_fee'], 'sumber': _acuan['sumber'],
+                                   'diperiksa': _acuan['diperiksa']})
+
 # wajib ganti sandi untuk satu akun contoh
 cur.execute("UPDATE users SET must_change_pw = 1 WHERE username = 'ustadzah'")
 

@@ -2,6 +2,29 @@
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [1.3.9] — 2027-01-01
+
+### Ditambahkan
+- **Penjagaan tarif (guard) berbasis dokumen P3.** Tabel `biaya_referensi` diisi dari
+  `db/biaya_referensi.json` (dibangkitkan `scripts/gen_biaya_referensi.py` dari berkas
+  `Daftar_Biaya_dan_Simulasi_2027_2028.xlsx`). Setiap penyimpanan `programs` (POST/PUT) kini
+  diperiksa: tarif yang menyimpang dari P3 **ditolak HTTP 422** beserta rincian selisih.
+  Perubahan yang memang disengaja dapat dikirim ulang dengan `_konfirmasi_biaya` + `_alasan`
+  (tercatat di audit log).
+- Halaman **Keuangan & Akuntansi → Konsistensi Biaya** (`#biaya`): perbandingan SPP/uang pangkal/
+  biaya formulir per program (sekarang vs acuan P3) dan tombol **Selaraskan dengan P3**
+  (super_admin/kepala_sekolah/bendahara, dicatat di audit log). API: `GET /api/v1/finance/biaya`,
+  `POST /api/v1/finance/biaya/selaraskan`.
+- Resource **Acuan Biaya (P3)** di modul Dokumen & Kurikulum untuk melihat/mengubah angka acuan.
+- Uji: 5 asersi baru (acuan terbaca, KINDY dibandingkan, tarif menyimpang 422, peran ustadzah
+  403) → **total 123 asersi lulus** (57+17+31+18). Rangkaian uji kini **dapat dijalankan berulang**
+  (dokumen uji dihapus otomatis, payroll idempoten).
+
+### Catatan
+- Data contoh `programs` masih memakai tarif lama (KINDY 700rb, TOD 500rb, TPQ 300rb) sehingga
+  halaman Konsistensi Biaya menampilkan **8 angka beda**. Tekan “Selaraskan dengan P3” untuk
+  menjadikannya 450rb/350rb/400rb. Tagihan yang sudah terbit tidak diubah (arsip historis).
+
 ## [1.3.8] — 2027-01-01
 
 ### Ditambahkan

@@ -793,6 +793,37 @@ CREATE TABLE job_runs (
     detail      TEXT
 );
 
+
+-- ================================================================
+-- 15. PERPUSTAKAAN DOKUMEN (kurikulum, SOP, legal, komersial)
+-- ================================================================
+CREATE TABLE documents (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    code        TEXT NOT NULL UNIQUE,          -- K1, K2, ... P1, M1
+    title       TEXT NOT NULL,
+    category    TEXT,                          -- Kurikulum / Pendirian / Pemasaran / Legal / Komersial
+    file_path   TEXT,                          -- lokasi berkas di repo (dokumen/...)
+    file_kind   TEXT,                          -- docx / xlsx / pdf / md / html
+    audience    TEXT,                          -- peran yang berhak membaca (dipisah koma)
+    owner_role  TEXT,                          -- pemilik/penanggung jawab dokumen
+    version     TEXT DEFAULT '1.0',
+    status      TEXT DEFAULT 'berlaku' CHECK (status IN ('draf','berlaku','arsip')),
+    review_on   TEXT,                          -- tanggal tinjau ulang berikutnya
+    summary     TEXT,
+    updated_at  TEXT
+);
+
+CREATE TABLE document_reads (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    document_id INTEGER NOT NULL REFERENCES documents(id) ON DELETE CASCADE,
+    user_id     INTEGER NOT NULL REFERENCES users(id),
+    read_at     TEXT NOT NULL,
+    note        TEXT
+);
+
+CREATE UNIQUE INDEX ix_document_reads_unique ON document_reads (document_id, user_id);
+CREATE INDEX ix_documents_category ON documents (category);
+
 CREATE UNIQUE INDEX ix_assess_unique ON assessments (student_id, term_id, tp_code);
 
 -- ================================================================

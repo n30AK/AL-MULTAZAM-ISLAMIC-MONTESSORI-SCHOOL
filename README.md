@@ -22,22 +22,26 @@
 
 ## A. DOKUMEN KURIKULUM (inti pendidikan)
 
+> **Semua dokumen di bawah tersimpan di folder `dokumen/`** (bukan `Kurikulum/`) dan sudah
+> terdaftar di **SIMS → modul Dokumen & Kurikulum**, sehingga setiap peran hanya melihat
+> dokumen yang relevan dengan tugasnya. Peta akses per peran: `dokumen/Matriks_Akses_Dokumen.md`.
+
 | # | Berkas | Isi | Untuk siapa |
 |---|---|---|---|
-| **K1** | `Kurikulum/KOSP_Kurikulum_Operasional_AlMultazam.docx` | **Dokumen kurikulum resmi** 11 bab + 4 lampiran: dasar hukum, struktur kurikulum, CP–TP, program tahunan & semester, modul ajar, asesmen, pengelolaan kelas, SDM, kemitraan orang tua, evaluasi kurikulum | Kepala Sekolah, Yayasan, pengawas Dinas Pendidikan |
-| **K2** | `Kurikulum/ATP_32_Pekan_TKA_TKB.xlsx` | **Alur Tujuan Pembelajaran per pekan** — 6 lembar: Kode TP (19 butir), TK A S1/S2, TK B S1/S2, Rekap Ketercapaian | Ustadzah, Koordinator Kurikulum |
+| **K1** | `dokumen/KOSP_Kurikulum_Operasional_AlMultazam.docx` | **Dokumen kurikulum resmi** 11 bab + 4 lampiran: dasar hukum, struktur kurikulum, CP–TP, program tahunan & semester, modul ajar, asesmen, pengelolaan kelas, SDM, kemitraan orang tua, evaluasi kurikulum | Kepala Sekolah, Yayasan, pengawas Dinas Pendidikan |
+| **K2** | `dokumen/ATP_32_Pekan_TKA_TKB.xlsx` | **Alur Tujuan Pembelajaran per pekan** — 6 lembar: Kode TP (19 butir), TK A S1/S2, TK B S1/S2, Rekap Ketercapaian | Ustadzah, Koordinator Kurikulum |
 | **K3** | `RPPH_32_Pekan_TKA_TKB_AlMultazam.docx` | **Rencana harian 32 pekan** TK A & TK B + template RPPH + rubrik BB/MB/BSH/BSB | Ustadzah kelas |
 | **K4** | `Modul_Toddler_TPQ_Kindy_AlMultazam.md` | Kerangka modul Toddler (3 tema × 12 pertemuan), TPQ (Tilawati 6 level, Tahfidz 24 bulan), Kindergarten | Ustadzah Toddler & TPQ |
-| **K5** | `Kurikulum/Buku_Panduan_Ustadzah.docx` | **Panduan operasional harian** — rutinitas pagi, presentasi 3 tahap, bahasa yang menumbuhkan, penanganan perilaku, contoh pesan WhatsApp, 30 hari pertama | Ustadzah baru |
+| **K5** | `dokumen/Buku_Panduan_Ustadzah.docx` | **Panduan operasional harian** — rutinitas pagi, presentasi 3 tahap, bahasa yang menumbuhkan, penanganan perilaku, contoh pesan WhatsApp, 30 hari pertama | Ustadzah baru |
 | **K6** | `Formulir_Cetak_AlMultazam_Montessori.pdf` | 5 formulir cetak: kartu tahfidz, kartu tahsin, observasi harian, pembiasaan ibadah, rekap kelas | Ustadzah & orang tua |
-| **K7** | `Kurikulum/Inventaris_Aparatus_dan_Anggaran.xlsx` | Daftar 41 apparatus Montessori + media + sarpras, dengan harga dan rekap anggaran **Rp72,5 juta** | Yayasan, bagian sarpras |
-| **K8** | `Kurikulum/Poster_Kalender_Akademik_2027_2028.pdf` | **Poster kalender akademik A3** — 32 pekan tema, tanggal penting, alur harian, agenda orang tua | Ditempel di kelas & ruang tunggu |
-| **K9** | `Kurikulum/Silabus_Ekstrakurikuler_Berenang_Berkuda.docx` | Silabus 10 sesi berenang & 10 sesi berkuda, adab-fiqih, standar keselamatan, rubrik, anggaran | Instruktur & Kepala Sekolah |
-| **K10** | `Kurikulum/Panduan_17_Fieldtrip.docx` | 17 lokasi fieldtrip: rute, jarak, biaya, perizinan, risiko, lembar kerja anak, template LK | Koordinator fieldtrip |
-| **K11** | `Kurikulum/Panduan_Anak_Berkebutuhan_Khusus.docx` | **Panduan ABK** — lanjutan Bab VII KOSP. 7 bab + 3 lampiran: prinsip non-labeling, alur 7 tahap, tanda per usia, akomodasi per kondisi, RPI 9 komponen, kapasitas inklusi, formulir catatan perilaku & RPI | Ustadzah, Kepala Sekolah, orang tua |
-| **K12** | `Kurikulum/Modul_Pelatihan_Montessori_12_Pertemuan.docx` | **Pelatihan ustadzah baru** — 12 sesi × 90 menit selama 6 pekan, peta kompetensi, rincian tiap sesi, rubrik micro teaching 7 aspek, portofolio, anggaran Rp6,3 juta | Kepala Sekolah, calon ustadzah |
-| **K13** | `Kurikulum/Template_Laporan_Keuangan_Sekolah.xlsx` | **Spreadsheet keuangan berformula** — 11 lembar, 817 rumus: daftar siswa, SPP tahunan, penerimaan, pengeluaran, kas harian, rekap & laporan bulanan, anggaran vs realisasi, tunggakan | Bendahara, admin |
-| **K14** | `Kurikulum/Rencana_Bisnis_5_Tahun.docx` | **Rencana bisnis 5 tahun** untuk pengajuan pembiayaan: proyeksi 2027/28–2031/32, 3 grafik, kebutuhan dana Rp180 juta, NPV/IRR/payback, sensitivitas, risiko, peta jalan | Yayasan, bank/mitra pendana |
+| **K7** | `dokumen/Inventaris_Aparatus_dan_Anggaran.xlsx` | Daftar 41 apparatus Montessori + media + sarpras, dengan harga dan rekap anggaran **Rp72,5 juta** | Yayasan, bagian sarpras |
+| **K8** | `dokumen/Poster_Kalender_Akademik_2027_2028.pdf` | **Poster kalender akademik A3** — 32 pekan tema, tanggal penting, alur harian, agenda orang tua | Ditempel di kelas & ruang tunggu |
+| **K9** | `dokumen/Silabus_Ekstrakurikuler_Berenang_Berkuda.docx` | Silabus 10 sesi berenang & 10 sesi berkuda, adab-fiqih, standar keselamatan, rubrik, anggaran | Instruktur & Kepala Sekolah |
+| **K10** | `dokumen/Panduan_17_Fieldtrip.docx` | 17 lokasi fieldtrip: rute, jarak, biaya, perizinan, risiko, lembar kerja anak, template LK | Koordinator fieldtrip |
+| **K11** | `dokumen/Panduan_Anak_Berkebutuhan_Khusus.docx` | **Panduan ABK** — lanjutan Bab VII KOSP. 7 bab + 3 lampiran: prinsip non-labeling, alur 7 tahap, tanda per usia, akomodasi per kondisi, RPI 9 komponen, kapasitas inklusi, formulir catatan perilaku & RPI | Ustadzah, Kepala Sekolah, orang tua |
+| **K12** | `dokumen/Modul_Pelatihan_Montessori_12_Pertemuan.docx` | **Pelatihan ustadzah baru** — 12 sesi × 90 menit selama 6 pekan, peta kompetensi, rincian tiap sesi, rubrik micro teaching 7 aspek, portofolio, anggaran Rp6,3 juta | Kepala Sekolah, calon ustadzah |
+| **K13** | `dokumen/Template_Laporan_Keuangan_Sekolah.xlsx` | **Spreadsheet keuangan berformula** — 11 lembar, 817 rumus: daftar siswa, SPP tahunan, penerimaan, pengeluaran, kas harian, rekap & laporan bulanan, anggaran vs realisasi, tunggakan | Bendahara, admin |
+| **K14** | `dokumen/Rencana_Bisnis_5_Tahun.docx` | **Rencana bisnis 5 tahun** untuk pengajuan pembiayaan: proyeksi 2027/28–2031/32, 3 grafik, kebutuhan dana Rp180 juta, NPV/IRR/payback, sensitivitas, risiko, peta jalan | Yayasan, bank/mitra pendana |
 
 ### Alur kerja dokumen kurikulum
 ```
@@ -55,7 +59,7 @@ KOSP (K1)  →  ATP 32 pekan (K2)  →  RPPH harian (K3)  →  Formulir observas
 | **P1** | `Blueprint_AL-Multazam_Montessori_Mojokerto.md` | Cetak biru induk: visi, legalitas 8 tahap, program, kurikulum, manajemen, RAB, timeline 12 bulan, risiko |
 | **P2** | `Proposal_Pendirian_AlMultazam_Montessori.docx` | Proposal resmi 11 bab untuk diajukan ke Pengasuh & Pengurus Yayasan, lengkap dengan tanda tangan |
 | **P3** | `Kit_Rekrutmen_AlMultazam_Montessori.docx` | 3 teks lowongan, template surat lamaran, alur seleksi 5 tahap, instrumen wawancara 10 butir, supervisi 12 butir, orientasi 30 hari |
-| **P4** | `Kurikulum/SOP_Keuangan_dan_Administrasi.docx` | SOP keuangan & administrasi: batas kewenangan, pemisahan tugas, alur penerimaan SPP, pengadaan, kas kecil, payroll, pelaporan, 12 formulir standar |
+| **P4** | `dokumen/SOP_Keuangan_dan_Administrasi.docx` | SOP keuangan & administrasi: batas kewenangan, pemisahan tugas, alur penerimaan SPP, pengadaan, kas kecil, payroll, pelaporan, 12 formulir standar |
 
 ---
 
@@ -67,8 +71,8 @@ KOSP (K1)  →  ATP 32 pekan (K2)  →  RPPH harian (K3)  →  Formulir observas
 | **M2** | `logo/` | Logo resmi 4 ukuran: `logo_mark_512.png`, `logo_mark_192.png`, `favicon_32.png`, `logo_mark_full.png` |
 | **M3** | `website/` | 12 halaman web: `index`, `toddler`, `tpq`, `kindergarten`, `biaya`, `blog`, 3 artikel SEO, `brosur`, `formulir`, `kalender` |
 | **M4** | `website/blog.html` + `artikel-1/2/3.html` | **Blog SEO** — 3 artikel panjang (memilih TK Montessori, tahfidz usia 3 tahun, anak & HP) + 3 artikel mendatang, lengkap meta & JSON-LD |
-| **M5** | `Kurikulum/Storyboard_Video_Profil_Sekolah.docx` | **Storyboard video profil 2:30** — 12 scene, shot list 12 item, jadwal produksi 4 hari, anggaran, formulir izin orang tua |
-| **M6** | `Kurikulum/Panduan_GoLive_Website_AlMultazam.docx` | **Panduan go-live** 10 bab: batas peran, checklist 12 langkah, memilih domain, hosting & SSL, unggah, 8 titik pemeriksaan, Search Console, Google Bisnisku, biaya, perawatan | Yayasan, operator situs |
+| **M5** | `dokumen/Storyboard_Video_Profil_Sekolah.docx` | **Storyboard video profil 2:30** — 12 scene, shot list 12 item, jadwal produksi 4 hari, anggaran, formulir izin orang tua |
+| **M6** | `dokumen/Panduan_GoLive_Website_AlMultazam.docx` | **Panduan go-live** 10 bab: batas peran, checklist 12 langkah, memilih domain, hosting & SSL, unggah, 8 titik pemeriksaan, Search Console, Google Bisnisku, biaya, perawatan | Yayasan, operator situs |
 | **M7** | `website/` — paket teknis | `robots.txt`, `sitemap.xml` (12 URL), `site.webmanifest`, `404.html`, `.htaccess`, 6 ikon + favicon, canonical/Open Graph/JSON-LD di seluruh halaman | Operator hosting |
 
 ---

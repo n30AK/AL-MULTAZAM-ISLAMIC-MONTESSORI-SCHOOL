@@ -955,6 +955,70 @@ for kind, status, uid in WAC:
                          'status': status,
                          'sent_at': f'2027-09-29 08:05:00' if status == 'terkirim' else None})
 
+
+# ================================================================
+# PERPUSTAKAAN DOKUMEN — 14 dokumen kurikulum, pendirian, legal, komersial
+# ================================================================
+DOK = [
+    ('K1', 'KOSP — Kurikulum Operasional Satuan Pendidikan', 'Kurikulum',
+     'dokumen/KOSP_Kurikulum_Operasional_AlMultazam.docx', 'docx', 'kepala_sekolah,akademik,ustadzah',
+     'kepala_sekolah', '11 bab + 4 lampiran: dasar hukum, struktur kurikulum, CP-TP, program tahunan, modul ajar, asesmen, pengelolaan kelas, SDM, kemitraan orang tua, evaluasi'),
+    ('K2', 'ATP 32 Pekan TK A & TK B', 'Kurikulum',
+     'dokumen/ATP_32_Pekan_TKA_TKB.xlsx', 'xlsx', 'kepala_sekolah,akademik,ustadzah',
+     'akademik', 'Alur Tujuan Pembelajaran per pekan, 6 lembar, 19 butir kode TP, rekap ketercapaian'),
+    ('K3', 'RPPH 32 Pekan TK A & TK B', 'Kurikulum',
+     'dokumen/RPPH_32_Pekan_TKA_TKB_AlMultazam.docx', 'docx', 'akademik,ustadzah',
+     'akademik', 'Rencana harian 32 pekan, template RPPH, rubrik BB/MB/BSH/BSB'),
+    ('K4', 'Modul Toddler, TPQ & Kindergarten', 'Kurikulum',
+     'dokumen/Modul_Toddler_TPQ_Kindy_AlMultazam.md', 'md', 'akademik,ustadzah',
+     'akademik', 'Toddler 3 tema x 12 pertemuan, TPQ Tilawati 6 level + Tahfidz 24 bulan, Kindergarten'),
+    ('K5', 'Buku Panduan Ustadzah', 'Kurikulum',
+     'dokumen/Buku_Panduan_Ustadzah.docx', 'docx', 'akademik,ustadzah',
+     'kepala_sekolah', 'Rutinitas pagi, presentasi 3 tahap, bahasa yang menumbuhkan, penanganan perilaku, 30 hari pertama'),
+    ('K6', 'Formulir Cetak (5 formulir)', 'Kurikulum',
+     'dokumen/Formulir_Cetak_AlMultazam_Montessori.pdf', 'pdf', 'akademik,ustadzah,kepala_sekolah',
+     'akademik', 'Kartu tahfidz, kartu tahsin, observasi harian, pembiasaan ibadah, rekap kelas'),
+    ('K7', 'Inventaris Aparatus Montessori & Anggaran', 'Kurikulum',
+     'dokumen/Inventaris_Aparatus_dan_Anggaran.xlsx', 'xlsx', 'kepala_sekolah,inventaris',
+     'inventaris', '41 apparatus + media + sarpras dengan harga, rekap anggaran Rp72,5 juta'),
+    ('K8', 'Poster Kalender Akademik 2027/2028', 'Kurikulum',
+     'dokumen/Poster_Kalender_Akademik_2027_2028.pdf', 'pdf', 'kepala_sekolah,akademik,ustadzah',
+     'akademik', 'Poster A3: 32 pekan tema, tanggal penting, alur harian, agenda orang tua'),
+    ('K9', 'Silabus Ekstrakurikuler Berenang & Berkuda', 'Kurikulum',
+     'dokumen/Silabus_Ekstrakurikuler_Berenang_Berkuda.docx', 'docx', 'kepala_sekolah,akademik',
+     'akademik', '10 sesi berenang + 10 sesi berkuda: adab-fiqih, keselamatan, rubrik, anggaran'),
+    ('K10', 'Panduan 17 Fieldtrip', 'Kurikulum',
+     'dokumen/Panduan_17_Fieldtrip.docx', 'docx', 'kepala_sekolah,akademik',
+     'akademik', '17 lokasi: rute, jarak, biaya, perizinan, risiko, lembar kerja anak'),
+    ('K11', 'Panduan Anak Berkebutuhan Khusus (ABK)', 'Kurikulum',
+     'dokumen/Panduan_Anak_Berkebutuhan_Khusus.docx', 'docx', 'kepala_sekolah,akademik,ustadzah',
+     'kepala_sekolah', '7 bab + 3 lampiran: non-labeling, alur 7 tahap, akomodasi, RPI 9 komponen, kapasitas inklusi'),
+    ('K12', 'Modul Pelatihan Montessori 12 Pertemuan', 'Kurikulum',
+     'dokumen/Modul_Pelatihan_Montessori_12_Pertemuan.docx', 'docx', 'kepala_sekolah,hrd',
+     'kepala_sekolah', '12 sesi x 90 menit selama 6 pekan, rubrik micro teaching 7 aspek, anggaran Rp6,3 juta'),
+    ('K13', 'Template Laporan Keuangan Sekolah', 'Kurikulum',
+     'dokumen/Template_Laporan_Keuangan_Sekolah.xlsx', 'xlsx', 'bendahara,kepala_sekolah',
+     'bendahara', '11 lembar berformula: daftar siswa, SPP, penerimaan, pengeluaran, kas, rekap, anggaran vs realisasi, tunggakan'),
+    ('K14', 'Rencana Bisnis 5 Tahun', 'Pendirian',
+     'dokumen/Rencana_Bisnis_5_Tahun.docx', 'docx', 'kepala_sekolah',
+     'kepala_sekolah', 'Proyeksi 2027/28-2031/32, 3 grafik, kebutuhan dana Rp180 juta, NPV/IRR/payback, sensitivitas, peta jalan'),
+    ('P1', 'Kebijakan Privasi', 'Legal',
+     'dokumen/Kebijakan_Privasi_AlMultazam.docx', 'docx', 'kepala_sekolah,akademik',
+     'kepala_sekolah', '9 bagian: kategori data, dasar pemrosesan, masa simpan, hak subjek data (UU 27/2022)'),
+    ('P2', 'Syarat dan Ketentuan', 'Legal',
+     'dokumen/Syarat_dan_Ketentuan_AlMultazam.docx', 'docx', 'kepala_sekolah,bendahara,akademik',
+     'kepala_sekolah', '9 bagian: PPDB, biaya, keterlambatan, pengunduran diri, keselamatan, sengketa'),
+    ('P3', 'Daftar Biaya & Simulasi 2027/2028', 'Komersial',
+     'dokumen/Daftar_Biaya_dan_Simulasi_2027_2028.xlsx', 'xlsx', 'kepala_sekolah,bendahara',
+     'bendahara', '4 lembar berformula: biaya 3 program, simulasi pembayaran, beasiswa, target & titik impas'),
+]
+for kode, judul, kategori, path, jenis, audiens, pemilik, ringkas in DOK:
+    insert('documents', {
+        'code': kode, 'title': judul, 'category': kategori, 'file_path': path,
+        'file_kind': jenis, 'audience': audiens, 'owner_role': pemilik,
+        'version': '1.0', 'status': 'berlaku', 'review_on': '2027-06-30',
+        'summary': ringkas, 'updated_at': '2027-01-01 08:00:00'})
+
 # wajib ganti sandi untuk satu akun contoh
 cur.execute("UPDATE users SET must_change_pw = 1 WHERE username = 'ustadzah'")
 

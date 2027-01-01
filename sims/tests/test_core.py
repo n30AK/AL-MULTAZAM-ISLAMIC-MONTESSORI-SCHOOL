@@ -41,7 +41,9 @@ s,r=call('r/students',token=roles['inventaris'])
 check('petugas inventaris tidak boleh lihat murid', s==403)
 s,r=call('me',token=roles['inventaris'])
 mods=[m['key'] for m in r['modules']]
-check('menu petugas inventaris terbatas', mods==['dashboard','inventaris','kantin'], str(mods))
+check('menu petugas inventaris terbatas',
+      mods==['dashboard','inventaris','kantin','dokumen']
+      and 'keuangan' not in mods and 'master' not in mods, str(mods))
 s,r=call('r/users',token=roles['kepsek'])
 check('kepsek tidak boleh lihat akun pengguna', s==403)
 s,r=call('r/students','POST',{'full_name':'X'},token=roles['ustadzah'])
@@ -109,5 +111,39 @@ check('neraca saldo D=K', tb['total_debit']==tb['total_credit'], f"D={tb['total_
 s,r=call('dashboard',token=A)
 check('dashboard lengkap', all(k in r for k in ('students_total','surplus_ytd','funnel','aging')))
 
+# ---------------------------------------------------------------- dokumen & kurikulum
+s,r=call('r/documents',token=roles['kepsek'])
+rows=r.get('rows',[])
+check('perpustakaan dokumen terbaca', s==200 and len(rows)>=14, f'{len(rows)} dokumen')
+kode=[x['code'] for x in rows]
+check('14 dokumen kurikulum ada', all(f'K{i}' in kode for i in range(1,15)), str(sorted(kode))[:90])
+doc=[x for x in rows if x['code']=='K1'][0]
+check('dokumen punya audiens & penanggung jawab', bool(doc.get('audience')) and bool(doc.get('owner_role')))
+check('ringkasan dokumen terbaca', bool((doc.get('summary') or '').strip()))
+s,r=call('r/documents','POST',{'code':'X99','title':'Dokumen Uji'},token=roles['ustadzah'])
+check('ustadzah tidak boleh tambah dokumen', s==403, str(s))
+s,r=call('r/documents','POST',{'code':'X99','title':'Dokumen Uji','category':'Kurikulum'},token=roles['kepsek'])
+check('kepsek boleh tambah dokumen', s in (200,201), str(s))
+s,r=call('r/document_reads',token=roles['kepsek'])
+check('catatan dokumen dibaca terbaca', s==200)
+s,r=call('r/documents',token=roles['ustadzah'])
+check('ustadzah tetap bisa membaca dokumen', s==200)
+
 print('\nHASIL', ok, 'lulus,', fail, 'gagal')
 sys.exit(1 if fail else 0)
+
+# ---------------------------------------------------------------- dokumen & kurikulum
+s,r=call('r/documents',token=roles['kepsek'])
+rows=r.get('rows',[])
+check('perpustakaan dokumen terbaca', s==200 and len(rows)>=14, f'{len(rows)} dokumen')
+kode=[x['code'] for x in rows]
+check('14 dokumen kurikulum ada', all(f'K{i}' in kode for i in range(1,15)), str(sorted(kode))[:90])
+doc=[x for x in rows if x['code']=='K1'][0]
+check('dokumen punya audiens & penanggung jawab', bool(doc.get('audience')) and bool(doc.get('owner_role')))
+check('ringkasan dokumen terbaca', bool((doc.get('summary') or '').strip()))
+s,r=call('r/documents','POST',{'code':'X99','title':'Dokumen Uji'},token=roles['ustadzah'])
+check('ustadzah tidak boleh tambah dokumen', s==403, str(s))
+s,r=call('r/documents','POST',{'code':'X99','title':'Dokumen Uji','category':'Kurikulum'},token=roles['kepsek'])
+check('kepsek boleh tambah dokumen', s in (200,201), str(s))
+s,r=call('r/document_reads',token=roles['kepsek'])
+check('catatan dokumen dibaca terbaca', s==200)

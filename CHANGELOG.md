@@ -2,6 +2,35 @@
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [1.6.1] — 2027-01-01
+
+Demo satu berkas (`SIMS_AlMultazam_Demo.html`) disusulkan ke rilis terakhir — sebelumnya masih
+berhenti di v1.3, sehingga halaman baru tampil kosong.
+
+### Diperbaiki
+- **`export_static.py` mengekspor fitur v1.4–v1.6.** Lapisan tiruan API (`shim`) menambah rute:
+  `finance/journals` + `finance/journal?id=` + `finance/biaya` (halaman **Akuntansi**),
+  `situs/pengaturan` (**CMS website**, simpan dijawab "demo statis"), `announcements/sebaran`
+  (**Sebaran pengumuman**), `dokumen/kesehatan` + `dokumen/sosialisasi` + `dokumen/tinjauan` +
+  `dokumen/pengingat` + `dokumen/<kode>` (**perpustakaan dokumen K1–K14**, kini lengkap dengan
+  bukti baca, riwayat tinjauan, dan rincian per bab), serta `health` yang menyebut backend.
+- **Rincian dokumen di demo mengikuti bentuk server** (`dokumen`, `bagian`, `dibaca`, `audiens`,
+  `belum_baca`, `terkait`, `tinjauan`, `ringkas`) — sebelumnya halaman `#dok/K1` gagal dirender
+  karena `d.ringkas` tidak ada.
+- Label versi demo menjadi **SIMS v1.6**; teks bilah bawah tidak lagi menyisakan kotak gelap
+  (`<code>` di atas latar hijau).
+
+### Ditambahkan
+- **`tools/cek_demo.py`** — memeriksa hasil ekspor: 11 rute tiruan, 5 kelompok data yang
+  dibekukan, 0 temuan pemeriksa dokumen, label versi, dan **tidak ada aset luar/CDN**
+  (supaya demo tetap aman dibuka luring/lampiran surel).
+- **`make demo`** — ekspor demo + pemeriksaan otomatis dalam satu perintah.
+
+### Pengujian
+- Demo hasil ekspor diuji di peramban: `#akuntansi` (118 baris teks), `#situs`, `#sebaran`,
+  `#kesehatan` (42 baris, 0 temuan), `#sosialisasi`, `#tinjauan`, `#biaya`, `#dok/K1` (180 baris,
+  60 bab), `#portal` — tanpa galat JavaScript. `tools/cek_demo.py`: **19 lulus, 0 gagal**.
+
 ## [1.6.0] — 2027-01-01
 
 Rilis "dua arah yang selama ini menggantung": SIMS bisa dijalankan di atas PostgreSQL/Supabase,

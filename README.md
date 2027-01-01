@@ -49,6 +49,13 @@ Akun `ustadzah` sengaja bertanda *wajib ganti sandi* agar alurnya bisa dicoba.
 - **CRM & PPDB** — lead, funnel, aktivitas, kampanye, konversi
 - **CMS & Komunikasi** — artikel, halaman, pengumuman berjadwal, agenda, antrean WhatsApp
 
+## Yang baru di v1.6.1
+
+- **Demo satu berkas ikut mutakhir** — `make demo` menghasilkan `SIMS_AlMultazam_Demo.html`
+  (2,7 MB, tanpa server & internet) yang memuat Akuntansi, CMS website, Sebaran pengumuman,
+  dan perpustakaan dokumen K1–K14 lengkap dengan bukti baca & riwayat tinjauan.
+- **`tools/cek_demo.py`** memeriksa hasil ekspor (rute tiruan, data, 0 temuan, tanpa CDN).
+
 ## Yang baru di v1.6
 
 - **Bisa jalan di PostgreSQL/Supabase** — `dbdriver.py` memilih backend dari `SIMS_DB_URL`

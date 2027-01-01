@@ -80,29 +80,6 @@ many('settings', [
     {'key': 'backup_retention', 'value': '14'},
     {'key': 'reminder_days_before', 'value': '3'},
     {'key': 'reminder_after_due', 'value': '1'},
-    {'key': 'dokumen_review_days', 'value': '30'},
-    # --- CMS pengaturan website sekolah & kiosk
-    {'key': 'web_hero_judul', 'value': 'TK Islam Montessori pertama di Mojokerto'},
-    {'key': 'web_hero_sub', 'value': "Kurikulum Qur'an & Sunnah dengan metode Montessori, "
-                                     "naungan Pondok Pesantren Al-Multazam sejak 1994."},
-    {'key': 'web_cta_teks', 'value': 'Daftar PPDB 2027/2028'},
-    {'key': 'web_ppdb_status', 'value': 'dibuka'},
-    {'key': 'web_ppdb_info', 'value': 'Gelombang 1: 1 Nov - 31 Des 2026 · Gelombang 2: 1 Feb - 30 Apr 2027'},
-    {'key': 'web_jam', 'value': 'Senin-Jumat 07.30-15.00 WIB'},
-    {'key': 'web_wa', 'value': '628567300519'},
-    {'key': 'web_instagram', 'value': 'https://instagram.com/almultazam.mojokerto'},
-    {'key': 'web_facebook', 'value': ''},
-    {'key': 'web_youtube', 'value': ''},
-    {'key': 'web_kepsek_nama', 'value': 'Ustadzah Siti Nurhalizah'},
-    {'key': 'web_kepsek_sambutan', 'value': "Bismillah. Al-Multazam Montessori tumbuh dari satu "
-                                            "keyakinan sederhana: anak sholih lahir dari lingkungan "
-                                            "yang sholih. Kami menemani setiap anak dengan adab, "
-                                            "bahasa cinta, dan kemandirian Montessori."},
-    {'key': 'web_running_text', 'value': 'PPDB 2027/2028 dibuka · Fieldtrip Trowulan 18 Agustus 2027 '
-                                         '· Parenting Day setiap Sabtu pekan ke-2'},
-    {'key': 'web_kiosk_judul', 'value': 'Papan Informasi Digital Al-Multazam'},
-    {'key': 'web_kiosk_detik', 'value': '12'},
-    {'key': 'web_kiosk_aktif', 'value': '1'},
 ])
 
 # ---------- academic ----------
@@ -281,19 +258,19 @@ for wk in range(1, 9):
 # ---------- users ----------
 PW = 'Almultazam2027!'
 USERS = [
-    ('admin', 'Administrator Sistem', 'super_admin', None, None, '6281234500000'),
-    ('kepsek', 'Ustadzah Siti Nurhalizah', 'kepala_sekolah', emp_ids[0], None, '6281234500001'),
-    ('bendahara', 'Ibu Endang Sri Wahyuni', 'bendahara', emp_ids[9], None, '6281234500002'),
-    ('akademik', 'Ustadzah Nur Aini Rahmawati', 'akademik', emp_ids[1], None, '6281234500003'),
-    ('ustadzah', 'Ustadzah Dewi Masitoh', 'ustadzah', emp_ids[2], None, '6281234500004'),
-    ('hrd', 'Bapak Hendra Kusuma', 'hrd', emp_ids[10], None, '6281234500005'),
-    ('inventaris', 'Bapak Yusuf Ramadhan', 'inventaris', emp_ids[11], None, '6281234500006'),
-    ('orangtua', 'Bapak Wali Murid (contoh)', 'orang_tua', None, students[0]['id'], '6281234500007'),
+    ('admin', 'Administrator Sistem', 'super_admin', None, None),
+    ('kepsek', 'Ustadzah Siti Nurhalizah', 'kepala_sekolah', emp_ids[0], None),
+    ('bendahara', 'Ibu Endang Sri Wahyuni', 'bendahara', emp_ids[9], None),
+    ('akademik', 'Ustadzah Nur Aini Rahmawati', 'akademik', emp_ids[1], None),
+    ('ustadzah', 'Ustadzah Dewi Masitoh', 'ustadzah', emp_ids[2], None),
+    ('hrd', 'Bapak Hendra Kusuma', 'hrd', emp_ids[10], None),
+    ('inventaris', 'Bapak Yusuf Ramadhan', 'inventaris', emp_ids[11], None),
+    ('orangtua', 'Bapak Wali Murid (contoh)', 'orang_tua', None, students[0]['id']),
 ]
-for uname, name, role, eid, sid, phone in USERS:
+for uname, name, role, eid, sid in USERS:
     h, s = hash_pw(PW)
     insert('users', {'username': uname, 'password_hash': h, 'salt': s, 'full_name': name,
-                     'role': role, 'email': f'{uname}@almultazam.sch.id', 'phone': phone,
+                     'role': role, 'email': f'{uname}@almultazam.sch.id',
                      'employee_id': eid, 'student_id': sid, 'is_active': 1})
 
 # ---------- attendance ----------
@@ -779,9 +756,7 @@ for code, name, body in [
         ('WA_SETORAN', 'Laporan setoran hafalan', 'Alhamdulillah, hari ini {{nama_anak}} menyetorkan hafalan {{surah}} ayat {{ayat}}. Barakallahu fiikum.'),
         ('WA_ABSEN', 'Pemberitahuan ketidakhadiran', 'Assalamualaikum, kami informasikan {{nama_anak}} tidak hadir hari ini dengan status {{status}}.'),
         ('WA_UNDANGAN', 'Undangan pertemuan orang tua', 'Assalamualaikum, kami mengundang Bapak/Ibu pada {{acara}} tanggal {{tanggal}} di {{lokasi}}.'),
-        ('WA_KUITANSI', 'Bukti penerimaan pembayaran', 'Assalamualaikum {{nama_wali}}, pembayaran SPP {{nama_anak}} periode {{periode}} sebesar {{jumlah}} telah kami terima. Kuitansi resmi dapat diambil di kantor {{sekolah}}. Jazakumullahu khairan.'),
-        ('WA_REVIEW', 'Pengingat tinjauan dokumen', 'Assalamualaikum {{nama}}, dokumen {{kode}} - {{judul}} dijadwalkan tinjau ulang {{tanggal}} ({{waktu}}). Mohon diperiksa dan diperbarui di SIMS - Dokumen & Kurikulum. Terima kasih. - {{sekolah}}'),
-        ('WA_SOSIALISASI', 'Permintaan bukti baca dokumen', 'Assalamualaikum {{nama}}, ada {{jumlah}} dokumen sekolah yang belum tercatat Anda baca: {{daftar}}. Mohon dibuka di SIMS - Dokumen & Kurikulum, lalu tekan "Saya sudah membaca" sebagai bukti sosialisasi. Terima kasih. - {{sekolah}}')]:
+        ('WA_KUITANSI', 'Bukti penerimaan pembayaran', 'Assalamualaikum {{nama_wali}}, pembayaran SPP {{nama_anak}} periode {{periode}} sebesar {{jumlah}} telah kami terima. Kuitansi resmi dapat diambil di kantor {{sekolah}}. Jazakumullahu khairan.')]:
     insert('message_templates', {'code': code, 'name': name, 'channel': 'wa', 'body': body})
 
 EVENTS = [
@@ -998,7 +973,7 @@ DOK = [
      'dokumen/Modul_Toddler_TPQ_Kindy_AlMultazam.md', 'md', 'akademik,ustadzah',
      'akademik', 'Toddler 3 tema x 12 pertemuan, TPQ Tilawati 6 level + Tahfidz 24 bulan, Kindergarten'),
     ('K5', 'Buku Panduan Ustadzah', 'Kurikulum',
-     'dokumen/Buku_Panduan_Ustadzah.docx', 'docx', 'kepala_sekolah,akademik,ustadzah',
+     'dokumen/Buku_Panduan_Ustadzah.docx', 'docx', 'akademik,ustadzah',
      'kepala_sekolah', 'Rutinitas pagi, presentasi 3 tahap, bahasa yang menumbuhkan, penanganan perilaku, 30 hari pertama'),
     ('K6', 'Formulir Cetak (5 formulir)', 'Kurikulum',
      'dokumen/Formulir_Cetak_AlMultazam_Montessori.pdf', 'pdf', 'akademik,ustadzah,kepala_sekolah',
@@ -1037,47 +1012,12 @@ DOK = [
      'dokumen/Daftar_Biaya_dan_Simulasi_2027_2028.xlsx', 'xlsx', 'kepala_sekolah,bendahara',
      'bendahara', '4 lembar berformula: biaya 3 program, simulasi pembayaran, beasiswa, target & titik impas'),
 ]
-# jadwal tinjau ulang per dokumen (acuan data: 30 September 2027)
-REVIEW_ON = {
-    'K1': '2027-10-14', 'K3': '2027-09-20', 'K4': '2027-10-27', 'K5': '2028-01-15',
-    'K7': '2027-10-05', 'K9': '2027-10-20', 'K11': '2027-11-15', 'K13': '2027-10-31',
-    'P1': '2027-09-30', 'P3': '2027-07-15',
-}
 for kode, judul, kategori, path, jenis, audiens, pemilik, ringkas in DOK:
     insert('documents', {
         'code': kode, 'title': judul, 'category': kategori, 'file_path': path,
         'file_kind': jenis, 'audience': audiens, 'owner_role': pemilik,
-        'version': '1.0', 'status': 'berlaku',
-        'review_on': REVIEW_ON.get(kode, '2028-06-30'),
+        'version': '1.0', 'status': 'berlaku', 'review_on': '2027-06-30',
         'summary': ringkas, 'updated_at': '2027-01-01 08:00:00'})
-
-
-# --- rincian isi dokumen (hasil ekstraksi struktur berkas asli) ---
-_STRUKTUR = os.path.join(os.path.dirname(__file__), '..', 'repo_almultazam', 'dokumen', '_struktur_dokumen.json')
-if not os.path.exists(_STRUKTUR):
-    _STRUKTUR = os.path.join(os.path.dirname(__file__), 'db', '_struktur_dokumen.json')
-if os.path.exists(_STRUKTUR):
-    _struktur = json.load(open(_STRUKTUR, encoding='utf-8'))
-    for kode, info in _struktur.items():
-        baris = cur.execute('SELECT id FROM documents WHERE code = ?', (kode,)).fetchone()
-        if not baris:
-            continue
-        for b in info.get('bagian', []):
-            insert('document_sections', {
-                'document_id': baris[0], 'seq': b['no'], 'title': b['judul'][:180],
-                'detail': (b.get('detail') or '')[:400] or None,
-                'ref': f"{info.get('jenis', '')} · {info.get('meta', '')}"})
-
-
-# --- acuan biaya resmi (dari dokumen P3), dipakai pemeriksa konsistensi ---
-_ACUAN = os.path.join(os.path.dirname(__file__), 'db', 'biaya_referensi.json')
-if os.path.exists(_ACUAN):
-    _acuan = json.load(open(_ACUAN, encoding='utf-8'))
-    for kode, b in _acuan.get('program', {}).items():
-        insert('biaya_referensi', {'code': kode, 'program_name': b['program_name'],
-                                   'monthly_fee': b['monthly_fee'], 'entry_fee': b['entry_fee'],
-                                   'reg_fee': b['reg_fee'], 'sumber': _acuan['sumber'],
-                                   'diperiksa': _acuan['diperiksa']})
 
 # wajib ganti sandi untuk satu akun contoh
 cur.execute("UPDATE users SET must_change_pw = 1 WHERE username = 'ustadzah'")

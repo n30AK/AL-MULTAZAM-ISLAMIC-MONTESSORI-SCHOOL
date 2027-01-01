@@ -821,42 +821,7 @@ CREATE TABLE document_reads (
     note        TEXT
 );
 
-CREATE TABLE biaya_referensi (
-    code         TEXT PRIMARY KEY,            -- kode program (TOD/TPQ/KINDY)
-    program_name TEXT NOT NULL,               -- nama program pada dokumen P3
-    monthly_fee  INTEGER,
-    entry_fee    INTEGER,
-    reg_fee      INTEGER,
-    sumber       TEXT,                        -- berkas asal angka acuan
-    diperiksa    TEXT
-);
-
-CREATE TABLE document_sections (
-    id          INTEGER PRIMARY KEY AUTOINCREMENT,
-    document_id INTEGER NOT NULL REFERENCES documents(id) ON DELETE CASCADE,
-    seq         INTEGER NOT NULL,              -- urutan bagian dalam dokumen
-    title       TEXT NOT NULL,                 -- nama bab / lembar / sesi
-    detail      TEXT,                          -- isi ringkas bagian itu
-    ref         TEXT,                          -- rujukan halaman / pekan / lembar
-    UNIQUE (document_id, seq)
-);
-
--- riwayat tindak lanjut tinjauan dokumen (menutup lingkaran pengingat WA)
-CREATE TABLE document_reviews (
-    id             INTEGER PRIMARY KEY AUTOINCREMENT,
-    document_id    INTEGER NOT NULL REFERENCES documents(id) ON DELETE CASCADE,
-    reviewed_at    TEXT NOT NULL,
-    reviewer_id    INTEGER REFERENCES users(id),
-    reviewer_name  TEXT,
-    version_from   TEXT,
-    version_to     TEXT,
-    next_review_on TEXT,
-    note           TEXT
-);
-
 CREATE UNIQUE INDEX ix_document_reads_unique ON document_reads (document_id, user_id);
-CREATE INDEX ix_document_reviews_doc ON document_reviews (document_id, reviewed_at DESC);
-CREATE INDEX ix_document_sections_doc ON document_sections (document_id, seq);
 CREATE INDEX ix_documents_category ON documents (category);
 
 CREATE UNIQUE INDEX ix_assess_unique ON assessments (student_id, term_id, tp_code);

@@ -73,25 +73,3 @@ Modul ini memakai login SIMS yang sama — **tidak ada aplikasi/dashboard kedua*
 akses diatur di `resources.py` (`ROLE_MODULES` + `roles`/`write_roles` per sumber daya), dan
 tabelnya dilindungi RLS di Supabase (aktif di semua tabel, tanpa policy → hanya service role
 backend yang dapat membaca/menulis).
-
----
-
-## Melihat dokumen tanpa login SIMS
-
-Untuk rapat yayasan, akreditasi, atau pengawasan, gunakan
-**`dokumen/Dashboard_Dokumen_Kurikulum.html`** — buka dengan peramban (Chrome/Edge/Firefox), lalu:
-
-1. **Klik kartu dokumen** (mis. K1) → terbuka **dasbor khusus dokumen itu**: ringkasan, isi per bab,
-   tabel/lembar kerja asli, angka kunci, dan dokumen terkait. Tombol *Cetak / PDF* mencetak dasbor.
-   Ingin berbagi satu dokumen saja? Pakai berkas terpisah `dokumen/dasbor/K1.html` … `P3.html`.
-2. Pilih peran di menu **Semua peran** untuk melihat dokumen yang menjadi hak peran itu.
-3. Ketik kata kunci (mis. "tahfidz", "BAB IV", "tunggakan") untuk mencari sampai ke judul bab.
-4. Di dalam dasbor, daftar isi di sisi kiri melompat ke bab tertentu.
-5. Tekan **Ctrl+P** untuk mencetak/menyimpan PDF sebagai bukti fisik.
-
-Berkas ini memuat ringkasan isi dokumen (judul bab, potongan teks, tabel, nama lembar, jumlah rumus),
-bukan salinan penuh dokumen — salinan penuh tetap di berkas aslinya agar tidak ada versi ganda yang beredar.
-
-Di dalam SIMS, dasbor yang sama tersedia dengan menambahkan data internal: **siapa sudah membaca dan
-siapa belum**, riwayat baca, dan pemilik dokumen. Buka lewat menu *Dokumen & Kurikulum → Dokumen*, klik
-kode dokumennya (alamat `#dok/K1`).

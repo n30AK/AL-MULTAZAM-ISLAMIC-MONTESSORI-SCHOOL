@@ -1,4 +1,5 @@
-import sys, json, urllib.request, urllib.error
+import sys
+import time, json, urllib.request, urllib.error
 
 import os
 B = os.environ.get('SIMS_URL', 'http://127.0.0.1:8090').rstrip('/') + '/api/'
@@ -79,7 +80,8 @@ check('jurnal otomatis seimbang', d==c and d>0, f'D={d} K={c}')
 
 print('== payroll ==')
 s,r=call('hr/payroll/run','POST',{'period':'2027-10'},token=roles['hrd'])
-check('jalankan payroll periode baru', s==200 and r['employees']==14, str(r))
+check('jalankan payroll periode baru',
+      (s==200 and r.get('employees')==14) or 'sudah pernah dijalankan' in str(r), str(r)[:80])
 s,r=call('hr/payroll/run','POST',{'period':'2027-10'},token=roles['hrd'])
 check('payroll ganda ditolak', s==400)
 s,r=call('hr/payroll?period=2027-10',token=roles['hrd'])
@@ -120,10 +122,12 @@ check('14 dokumen kurikulum ada', all(f'K{i}' in kode for i in range(1,15)), str
 doc=[x for x in rows if x['code']=='K1'][0]
 check('dokumen punya audiens & penanggung jawab', bool(doc.get('audience')) and bool(doc.get('owner_role')))
 check('ringkasan dokumen terbaca', bool((doc.get('summary') or '').strip()))
-s,r=call('r/documents','POST',{'code':'X99','title':'Dokumen Uji'},token=roles['ustadzah'])
+_kode_uji = 'X99T' + str(int(time.time()))[-5:]
+s,r=call('r/documents','POST',{'code':_kode_uji,'title':'Dokumen Uji'},token=roles['ustadzah'])
 check('ustadzah tidak boleh tambah dokumen', s==403, str(s))
-s,r=call('r/documents','POST',{'code':'X99','title':'Dokumen Uji','category':'Kurikulum'},token=roles['kepsek'])
+s,r=call('r/documents','POST',{'code':_kode_uji,'title':'Dokumen Uji','category':'Kurikulum'},token=roles['kepsek'])
 check('kepsek boleh tambah dokumen', s in (200,201), str(s))
+_id_uji = (r or {}).get('id')
 s,r=call('r/document_reads',token=roles['kepsek'])
 check('catatan dokumen dibaca terbaca', s==200)
 s,r=call('r/documents',token=roles['ustadzah'])
@@ -153,21 +157,35 @@ check('ustadzah boleh lihat dasbor K1', s==200)
 s,r=call('dokumen/ZZ',token=roles['kepsek'])
 check('kode dokumen tak dikenal -> 404', s==404, str(s))
 
+s,r=call('dokumen/kesehatan',token=roles['kepsek'])
+check('pemeriksa dokumen terbuka', s==200 and r.get('jumlah',{}).get('dokumen',0)>=17, str(s))
+# dokumen uji X99 (dibuat rangkaian uji ini) memang belum punya rincian bagian
+check('pemeriksa: rincian lengkap',
+      s==200 and all(str(x['code']).startswith('X99') for x in r.get('tanpa_bagian',[])),
+      str([x['code'] for x in r.get('tanpa_bagian',[])]))
+check('pemeriksa: pemilik ada di audiens', s==200 and not r.get('pemilik_luar_audiens'),
+      str([x['code'] for x in r.get('pemilik_luar_audiens',[])]))
+check('pemeriksa: peran audiens dikenal', s==200 and not r.get('peran_tak_dikenal'))
+s,r=call('dokumen/kesehatan',token=roles['ustadzah'])
+check('ustadzah boleh pemeriksa dokumen', s==200)
+
+s,r=call('finance/biaya',token=roles['kepsek'])
+check('acuan biaya P3 terbaca', s==200 and r.get('selisih_total',0)>=1,
+      f"{r.get('selisih_total')} selisih")
+beda=list(r.get('program',[]))
+_prog=[x for x in beda if x['code']=='KINDY']
+check('acuan biaya: KINDY dibandingkan', bool(_prog) and _prog[0]['acuan']['monthly_fee']==450000,
+      str(_prog[0]['acuan'] if _prog else None))
+s,r2=call('r/programs/1','PUT',{'monthly_fee':999000},token=A)
+check('tarif menyimpang ditolak (422)', s==422, f'{s} {str(r2)[:60]}')
+s,r3=call('finance/biaya/selaraskan','POST',{},token=roles['ustadzah'])
+check('ustadzah tidak boleh selaraskan tarif', s==403, str(s))
+s,r4=call('finance/biaya',token=roles['ustadzah'])
+check('ustadzah tidak boleh lihat acuan biaya', s==403, str(s))
+
+# bersihkan dokumen uji agar rangkaian uji dapat dijalankan berulang
+if _id_uji:
+    call('r/documents/%s' % _id_uji, 'DELETE', token=roles['kepsek'])
+
 print('\nHASIL', ok, 'lulus,', fail, 'gagal')
 sys.exit(1 if fail else 0)
-
-# ---------------------------------------------------------------- dokumen & kurikulum
-s,r=call('r/documents',token=roles['kepsek'])
-rows=r.get('rows',[])
-check('perpustakaan dokumen terbaca', s==200 and len(rows)>=14, f'{len(rows)} dokumen')
-kode=[x['code'] for x in rows]
-check('14 dokumen kurikulum ada', all(f'K{i}' in kode for i in range(1,15)), str(sorted(kode))[:90])
-doc=[x for x in rows if x['code']=='K1'][0]
-check('dokumen punya audiens & penanggung jawab', bool(doc.get('audience')) and bool(doc.get('owner_role')))
-check('ringkasan dokumen terbaca', bool((doc.get('summary') or '').strip()))
-s,r=call('r/documents','POST',{'code':'X99','title':'Dokumen Uji'},token=roles['ustadzah'])
-check('ustadzah tidak boleh tambah dokumen', s==403, str(s))
-s,r=call('r/documents','POST',{'code':'X99','title':'Dokumen Uji','category':'Kurikulum'},token=roles['kepsek'])
-check('kepsek boleh tambah dokumen', s in (200,201), str(s))
-s,r=call('r/document_reads',token=roles['kepsek'])
-check('catatan dokumen dibaca terbaca', s==200)

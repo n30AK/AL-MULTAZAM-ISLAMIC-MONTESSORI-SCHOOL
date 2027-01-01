@@ -677,6 +677,22 @@ R('document_sections', label='Rincian Isi Dokumen', module='dokumen', table='doc
   roles=['super_admin', 'kepala_sekolah', 'akademik', 'ustadzah', 'bendahara', 'hrd', 'inventaris'],
   write_roles=['super_admin', 'kepala_sekolah', 'akademik'])
 
+
+R('biaya_referensi', label='Acuan Biaya (P3)', module='dokumen', table='biaya_referensi',
+  icon='dollar', sql="""SELECT b.code, b.program_name, b.monthly_fee, b.entry_fee, b.reg_fee,
+                              b.sumber, b.diperiksa,
+                              (SELECT p.monthly_fee FROM programs p WHERE p.code = b.code) AS fee_sekarang
+                         FROM biaya_referensi b""",
+  search=['b.code', 'b.program_name'], order='b.code',
+  cols=[('code', 'Kode'), ('program_name', 'Program'), ('monthly_fee', 'SPP Acuan'),
+        ('fee_sekarang', 'SPP di SIMS'), ('entry_fee', 'Uang Pangkal'), ('reg_fee', 'Formulir'),
+        ('diperiksa', 'Diperiksa')],
+  fields=[F('code', 'Kode Program', req=True), F('program_name', 'Nama Program', req=True),
+          F('monthly_fee', 'SPP Acuan', MONEY), F('entry_fee', 'Uang Pangkal', MONEY),
+          F('reg_fee', 'Biaya Formulir', MONEY), F('sumber', 'Berkas Sumber'),
+          F('diperiksa', 'Tanggal Diperiksa')],
+  roles=['super_admin', 'kepala_sekolah', 'bendahara'], write_roles=['super_admin'])
+
 # ---------------------------------------------------------------- modules
 MODULES = [
     {'key': 'dashboard', 'label': 'Dashboard', 'icon': 'grid'},
@@ -700,7 +716,7 @@ MODULES = [
     {'key': 'kantin', 'label': 'Kantin & Saldo', 'icon': 'wallet',
      'res': ['canteen_products', 'canteen_sales', 'wallet_txns']},
     {'key': 'dokumen', 'label': 'Dokumen & Kurikulum', 'icon': 'file',
-     'res': ['documents', 'document_sections', 'document_reads']},
+     'res': ['documents', 'document_sections', 'document_reads', 'biaya_referensi']},
 ]
 
 ROLE_LABEL = {

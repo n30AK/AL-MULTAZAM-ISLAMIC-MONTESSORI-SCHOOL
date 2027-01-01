@@ -17,10 +17,13 @@
 |---|---|
 | `dokumen/Dashboard_Dokumen_Kurikulum.html` | **Pusat dokumen**: 17 kartu. Klik kartu mana pun → **dasbor khusus dokumen itu** (isi per bab, tabel asli, lembar kerja, angka kunci, dokumen terkait). Siap dicetak (Ctrl+P) |
 | `dokumen/dasbor/K1.html` … `P3.html` | 17 dasbor terpisah — untuk dibagikan atau dicetak satu dokumen saja |
+| `dokumen/Pembanding_Dokumen.html` | **Pembanding & pemeriksa konsistensi**: K2↔K3 (pekan), P3↔K13↔SIMS (biaya), K7↔K14 (anggaran) + daftar temuan |
 | `dokumen/Breakdown_Dokumen_K1-K14.md` | Breakdown tiap dokumen (K1–K14, P1–P3) dalam bentuk teks — untuk rapat/akreditasi |
 | `dokumen/_struktur_dokumen.json` | Data mentah 261 bagian, dipakai dashboard + SIMS |
 | SIMS → Dokumen & Kurikulum → **Dokumen** → klik kode (mis. K1) | Dasbor dokumen **di dalam aplikasi**: bab, KPI, siapa sudah/belum membaca, dokumen terkait. Alamat langsung: `#dok/K1` |
 | SIMS → Dokumen & Kurikulum → **Rincian Isi Dokumen** | Versi CRUD 261 bagian (satu login, satu RBAC) |
+| SIMS → Dokumen & Kurikulum → **Pemeriksa dokumen** (`#kesehatan`) | Pemeriksaan otomatis: tinjau ulang lewat, belum dibaca, tanpa rincian, pemilik di luar audiens |
+| SIMS → Keuangan → **Konsistensi Biaya** (`#biaya`) | Tarif program dibandingkan acuan P3; tarif menyimpang ditolak saat disimpan; tombol *Selaraskan dengan P3* |
 
 Cara memperbarui (setelah dokumen direvisi):
 
@@ -29,6 +32,8 @@ python3 scripts/extract_doc_structure.py    # 261 bagian (judul bab/lembar)
 python3 scripts/extract_doc_detail.py       # isi nyata: teks, tabel, lembar, angka kunci
 python3 scripts/build_dasbor_dokumen.py     # pusat dokumen + 17 dasbor
 python3 scripts/build_breakdown_md.py       # breakdown Markdown
+python3 scripts/build_pembanding.py         # pembanding antar dokumen + temuan
+python3 scripts/gen_biaya_referensi.py      # acuan biaya P3 → sims/db/biaya_referensi.json
 ```
 
 ## TK Al-Multazam Islamic Montessori School — Mojokerto

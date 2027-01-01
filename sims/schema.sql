@@ -821,6 +821,16 @@ CREATE TABLE document_reads (
     note        TEXT
 );
 
+CREATE TABLE biaya_referensi (
+    code         TEXT PRIMARY KEY,            -- kode program (TOD/TPQ/KINDY)
+    program_name TEXT NOT NULL,               -- nama program pada dokumen P3
+    monthly_fee  INTEGER,
+    entry_fee    INTEGER,
+    reg_fee      INTEGER,
+    sumber       TEXT,                        -- berkas asal angka acuan
+    diperiksa    TEXT
+);
+
 CREATE TABLE document_sections (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
     document_id INTEGER NOT NULL REFERENCES documents(id) ON DELETE CASCADE,

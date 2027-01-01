@@ -9,7 +9,7 @@ import csv, io, hmac, base64, struct, zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 # Versi tunggal — dipakai health check, OpenAPI, dan demo statis.
-VERSI_SIMS = '1.7.2'
+VERSI_SIMS = '1.7.3'
 
 import xml.etree.ElementTree as ET
 import integrations
@@ -495,7 +495,8 @@ def parent_overview(user, student_id=None):
         tah = q("""SELECT date, surah, ayah_from, ayah_to, fluency, score FROM tahfidz_records
                    WHERE student_id=? ORDER BY date DESC LIMIT 6""", (sid,))
         ass = q('SELECT tp_code, scale FROM assessments WHERE student_id=? ORDER BY tp_code', (sid,))
-        rep = q('SELECT * FROM report_cards WHERE student_id=?', (sid,), one=True)
+        rep = q("SELECT * FROM report_cards WHERE student_id=? "
+                 "AND status IN ('final','terkirim')", (sid,), one=True)
         g = q('SELECT relation, full_name, phone, whatsapp FROM guardians WHERE student_id=?', (sid,))
         out.append({'student': st, 'attendance': att, 'invoices': inv, 'payments': pays,
                     'tahfidz': tah, 'assessments': ass, 'report': rep, 'guardians': g,
@@ -1609,9 +1610,11 @@ def kiosk_cari_anak(nis, tgl_lahir, ip=''):
                             (total - COALESCE(paid_amount,0)) AS outstanding
                      FROM invoices WHERE student_id = ? AND status <> 'lunas'
                     ORDER BY due_date LIMIT 5""", (sw['id'],))
+    # Hanya rapor yang sudah difinalkan yang boleh tampil di layar lobi —
+    # draf masih bisa berubah dan bukan untuk dibaca orang tua.
     rapor = q("""SELECT term_id, narrative, strengths, growth_areas, final_note,
                         attendance_h, attendance_s, attendance_i, attendance_a, status
-                   FROM report_cards WHERE student_id = ?
+                   FROM report_cards WHERE student_id = ? AND status IN ('final','terkirim')
                   ORDER BY term_id DESC LIMIT 1""", (sw['id'],), one=True)
     setoran = q("""SELECT date, kind, surah, ayah_from, ayah_to, score, fluency, tajwid
                      FROM tahfidz_records WHERE student_id = ?

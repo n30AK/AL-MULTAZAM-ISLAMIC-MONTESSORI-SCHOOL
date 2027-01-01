@@ -507,7 +507,7 @@ html = f"""<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SIMS Al-Multazam Montessori — Demo v1.7</title>
+<title>SIMS Al-Multazam Montessori — Demo v{VERSI}</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f4d3a'/><path d='M50 22 L74 36 L74 64 L50 78 L26 64 L26 36 Z' fill='none' stroke='%23c9a227' stroke-width='6'/><circle cx='50' cy='50' r='8' fill='%23c9a227'/></svg>">
 <style>
 {css}
@@ -538,7 +538,7 @@ html = f"""<!DOCTYPE html>
   <aside class="sidebar">
     <div class="brand">
       <svg viewBox="0 0 100 100" width="34" height="34"><rect width="100" height="100" rx="22" fill="#c9a227"/><path d="M50 22 L74 36 L74 64 L50 78 L26 64 L26 36 Z" fill="none" stroke="#0f4d3a" stroke-width="6"/><circle cx="50" cy="50" r="8" fill="#0f4d3a"/></svg>
-      <div class="brand-txt"><b>Al-Multazam</b><span>SIMS v1.7</span></div>
+      <div class="brand-txt"><b>Al-Multazam</b><span>SIMS v{VERSI}</span></div>
     </div>
     <nav id="nav"></nav>
     <div class="sidebar-foot">

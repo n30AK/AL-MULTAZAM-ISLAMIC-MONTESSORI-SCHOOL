@@ -7,7 +7,7 @@ Berjalan tanpa dependensi wajib: **Python 3 + SQLite**. Satu-satunya pustaka pih
 (`vendor/segno`, pembuat kode QR, lisensi BSD) disertakan di dalam repo sehingga tidak ada
 `pip install`, tidak ada `node_modules`, dan tidak ada CDN.
 
-**Versi 1.7.2** — lihat [`CHANGELOG.md`](CHANGELOG.md).
+**Versi 1.7.3** — lihat [`CHANGELOG.md`](CHANGELOG.md).
 
 ---
 
@@ -50,6 +50,21 @@ Akun `ustadzah` sengaja bertanda *wajib ganti sandi* agar alurnya bisa dicoba.
 - **CMS & Komunikasi** — artikel, halaman, pengumuman berjadwal, agenda, antrean WhatsApp
 - **Laporan** — 20 laporan siap cetak (akademik, keuangan, SDM, operasional, dokumen) dengan
   tombol **Cetak / PDF** dan **Ekspor CSV**
+
+## Yang baru di v1.7.3
+
+- **Menu "Rapor Naratif" tidak lagi kosong.** Data contoh ternyata tidak pernah mengisi
+  tabel `report_cards`, sehingga menu itu menampilkan *0 data* dan terlihat rusak. Kini
+  seed menyusun narasi untuk **26 murid** (Kinder A1 & B1, Semester 1) memakai penulis
+  narasi yang sama dengan tombol *Susun narasi* di aplikasi — 24 berstatus **final**, 2
+  sengaja dibiarkan **draf** agar status di laporan terlihat apa adanya.
+- **Rapor draf tidak lagi tampil di tempat umum.** Layar kiosk di lobi dan portal wali
+  sebelumnya menampilkan rapor apa pun statusnya, termasuk draf yang belum diperiksa
+  ustadzah. Sekarang keduanya hanya menampilkan rapor `final`/`terkirim`.
+- `tests/test_ops.py` menambah **5 pemeriksaan privasi rapor** (total **255 asersi**):
+  draf tersembunyi di kiosk, tampil setelah difinalkan, narasi tidak kosong, portal wali
+  tidak membocorkan draf, dan seed menyiapkan rapor.
+- Kartu kiosk untuk `AM24001` kini menampilkan rapor final 585 huruf — ikut tersemat di demo.
 
 ## Yang baru di v1.7.2
 

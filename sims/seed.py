@@ -80,6 +80,29 @@ many('settings', [
     {'key': 'backup_retention', 'value': '14'},
     {'key': 'reminder_days_before', 'value': '3'},
     {'key': 'reminder_after_due', 'value': '1'},
+    {'key': 'dokumen_review_days', 'value': '30'},
+    # --- CMS pengaturan website sekolah & kiosk
+    {'key': 'web_hero_judul', 'value': 'TK Islam Montessori pertama di Mojokerto'},
+    {'key': 'web_hero_sub', 'value': "Kurikulum Qur'an & Sunnah dengan metode Montessori, "
+                                     "naungan Pondok Pesantren Al-Multazam sejak 1994."},
+    {'key': 'web_cta_teks', 'value': 'Daftar PPDB 2027/2028'},
+    {'key': 'web_ppdb_status', 'value': 'dibuka'},
+    {'key': 'web_ppdb_info', 'value': 'Gelombang 1: 1 Nov - 31 Des 2026 · Gelombang 2: 1 Feb - 30 Apr 2027'},
+    {'key': 'web_jam', 'value': 'Senin-Jumat 07.30-15.00 WIB'},
+    {'key': 'web_wa', 'value': '628567300519'},
+    {'key': 'web_instagram', 'value': 'https://instagram.com/almultazam.mojokerto'},
+    {'key': 'web_facebook', 'value': ''},
+    {'key': 'web_youtube', 'value': ''},
+    {'key': 'web_kepsek_nama', 'value': 'Ustadzah Siti Nurhalizah'},
+    {'key': 'web_kepsek_sambutan', 'value': "Bismillah. Al-Multazam Montessori tumbuh dari satu "
+                                            "keyakinan sederhana: anak sholih lahir dari lingkungan "
+                                            "yang sholih. Kami menemani setiap anak dengan adab, "
+                                            "bahasa cinta, dan kemandirian Montessori."},
+    {'key': 'web_running_text', 'value': 'PPDB 2027/2028 dibuka · Fieldtrip Trowulan 18 Agustus 2027 '
+                                         '· Parenting Day setiap Sabtu pekan ke-2'},
+    {'key': 'web_kiosk_judul', 'value': 'Papan Informasi Digital Al-Multazam'},
+    {'key': 'web_kiosk_detik', 'value': '12'},
+    {'key': 'web_kiosk_aktif', 'value': '1'},
 ])
 
 # ---------- academic ----------
@@ -258,19 +281,19 @@ for wk in range(1, 9):
 # ---------- users ----------
 PW = 'Almultazam2027!'
 USERS = [
-    ('admin', 'Administrator Sistem', 'super_admin', None, None),
-    ('kepsek', 'Ustadzah Siti Nurhalizah', 'kepala_sekolah', emp_ids[0], None),
-    ('bendahara', 'Ibu Endang Sri Wahyuni', 'bendahara', emp_ids[9], None),
-    ('akademik', 'Ustadzah Nur Aini Rahmawati', 'akademik', emp_ids[1], None),
-    ('ustadzah', 'Ustadzah Dewi Masitoh', 'ustadzah', emp_ids[2], None),
-    ('hrd', 'Bapak Hendra Kusuma', 'hrd', emp_ids[10], None),
-    ('inventaris', 'Bapak Yusuf Ramadhan', 'inventaris', emp_ids[11], None),
-    ('orangtua', 'Bapak Wali Murid (contoh)', 'orang_tua', None, students[0]['id']),
+    ('admin', 'Administrator Sistem', 'super_admin', None, None, '6281234500000'),
+    ('kepsek', 'Ustadzah Siti Nurhalizah', 'kepala_sekolah', emp_ids[0], None, '6281234500001'),
+    ('bendahara', 'Ibu Endang Sri Wahyuni', 'bendahara', emp_ids[9], None, '6281234500002'),
+    ('akademik', 'Ustadzah Nur Aini Rahmawati', 'akademik', emp_ids[1], None, '6281234500003'),
+    ('ustadzah', 'Ustadzah Dewi Masitoh', 'ustadzah', emp_ids[2], None, '6281234500004'),
+    ('hrd', 'Bapak Hendra Kusuma', 'hrd', emp_ids[10], None, '6281234500005'),
+    ('inventaris', 'Bapak Yusuf Ramadhan', 'inventaris', emp_ids[11], None, '6281234500006'),
+    ('orangtua', 'Bapak Wali Murid (contoh)', 'orang_tua', None, students[0]['id'], '6281234500007'),
 ]
-for uname, name, role, eid, sid in USERS:
+for uname, name, role, eid, sid, phone in USERS:
     h, s = hash_pw(PW)
     insert('users', {'username': uname, 'password_hash': h, 'salt': s, 'full_name': name,
-                     'role': role, 'email': f'{uname}@almultazam.sch.id',
+                     'role': role, 'email': f'{uname}@almultazam.sch.id', 'phone': phone,
                      'employee_id': eid, 'student_id': sid, 'is_active': 1})
 
 # ---------- attendance ----------
@@ -756,7 +779,10 @@ for code, name, body in [
         ('WA_SETORAN', 'Laporan setoran hafalan', 'Alhamdulillah, hari ini {{nama_anak}} menyetorkan hafalan {{surah}} ayat {{ayat}}. Barakallahu fiikum.'),
         ('WA_ABSEN', 'Pemberitahuan ketidakhadiran', 'Assalamualaikum, kami informasikan {{nama_anak}} tidak hadir hari ini dengan status {{status}}.'),
         ('WA_UNDANGAN', 'Undangan pertemuan orang tua', 'Assalamualaikum, kami mengundang Bapak/Ibu pada {{acara}} tanggal {{tanggal}} di {{lokasi}}.'),
-        ('WA_KUITANSI', 'Bukti penerimaan pembayaran', 'Assalamualaikum {{nama_wali}}, pembayaran SPP {{nama_anak}} periode {{periode}} sebesar {{jumlah}} telah kami terima. Kuitansi resmi dapat diambil di kantor {{sekolah}}. Jazakumullahu khairan.')]:
+        ('WA_KUITANSI', 'Bukti penerimaan pembayaran', 'Assalamualaikum {{nama_wali}}, pembayaran SPP {{nama_anak}} periode {{periode}} sebesar {{jumlah}} telah kami terima. Kuitansi resmi dapat diambil di kantor {{sekolah}}. Jazakumullahu khairan.'),
+        ('WA_REVIEW', 'Pengingat tinjauan dokumen', 'Assalamualaikum {{nama}}, dokumen {{kode}} - {{judul}} dijadwalkan tinjau ulang {{tanggal}} ({{waktu}}). Mohon diperiksa dan diperbarui di SIMS - Dokumen & Kurikulum. Terima kasih. - {{sekolah}}'),
+        ('WA_SOSIALISASI', 'Permintaan bukti baca dokumen', 'Assalamualaikum {{nama}}, ada {{jumlah}} dokumen sekolah yang belum tercatat Anda baca: {{daftar}}. Mohon dibuka di SIMS - Dokumen & Kurikulum, lalu tekan "Saya sudah membaca" sebagai bukti sosialisasi. Terima kasih. - {{sekolah}}'),
+        ('WA_PENGUMUMAN', 'Sebaran pengumuman sekolah', 'Assalamualaikum {{nama_wali}}, pengumuman sekolah: {{judul}}. {{isi}} Selengkapnya di Portal Wali SIMS. Terima kasih. - {{sekolah}}')]:
     insert('message_templates', {'code': code, 'name': name, 'channel': 'wa', 'body': body})
 
 EVENTS = [
@@ -973,7 +999,7 @@ DOK = [
      'dokumen/Modul_Toddler_TPQ_Kindy_AlMultazam.md', 'md', 'akademik,ustadzah',
      'akademik', 'Toddler 3 tema x 12 pertemuan, TPQ Tilawati 6 level + Tahfidz 24 bulan, Kindergarten'),
     ('K5', 'Buku Panduan Ustadzah', 'Kurikulum',
-     'dokumen/Buku_Panduan_Ustadzah.docx', 'docx', 'akademik,ustadzah',
+     'dokumen/Buku_Panduan_Ustadzah.docx', 'docx', 'kepala_sekolah,akademik,ustadzah',
      'kepala_sekolah', 'Rutinitas pagi, presentasi 3 tahap, bahasa yang menumbuhkan, penanganan perilaku, 30 hari pertama'),
     ('K6', 'Formulir Cetak (5 formulir)', 'Kurikulum',
      'dokumen/Formulir_Cetak_AlMultazam_Montessori.pdf', 'pdf', 'akademik,ustadzah,kepala_sekolah',
@@ -1012,15 +1038,145 @@ DOK = [
      'dokumen/Daftar_Biaya_dan_Simulasi_2027_2028.xlsx', 'xlsx', 'kepala_sekolah,bendahara',
      'bendahara', '4 lembar berformula: biaya 3 program, simulasi pembayaran, beasiswa, target & titik impas'),
 ]
+# jadwal tinjau ulang per dokumen (acuan data: 30 September 2027)
+REVIEW_ON = {
+    'K1': '2027-10-14', 'K3': '2027-09-20', 'K4': '2027-10-27', 'K5': '2028-01-15',
+    'K7': '2027-10-05', 'K9': '2027-10-20', 'K11': '2027-11-15', 'K13': '2027-10-31',
+    'P1': '2027-09-30', 'P3': '2027-07-15',
+}
 for kode, judul, kategori, path, jenis, audiens, pemilik, ringkas in DOK:
     insert('documents', {
         'code': kode, 'title': judul, 'category': kategori, 'file_path': path,
         'file_kind': jenis, 'audience': audiens, 'owner_role': pemilik,
-        'version': '1.0', 'status': 'berlaku', 'review_on': '2027-06-30',
+        'version': '1.0', 'status': 'berlaku',
+        'review_on': REVIEW_ON.get(kode, '2028-06-30'),
         'summary': ringkas, 'updated_at': '2027-01-01 08:00:00'})
+
+
+# --- rincian isi dokumen (hasil ekstraksi struktur berkas asli) ---
+_STRUKTUR = os.path.join(os.path.dirname(__file__), '..', 'repo_almultazam', 'dokumen', '_struktur_dokumen.json')
+if not os.path.exists(_STRUKTUR):
+    _STRUKTUR = os.path.join(os.path.dirname(__file__), 'db', '_struktur_dokumen.json')
+if os.path.exists(_STRUKTUR):
+    _struktur = json.load(open(_STRUKTUR, encoding='utf-8'))
+    for kode, info in _struktur.items():
+        baris = cur.execute('SELECT id FROM documents WHERE code = ?', (kode,)).fetchone()
+        if not baris:
+            continue
+        for b in info.get('bagian', []):
+            insert('document_sections', {
+                'document_id': baris[0], 'seq': b['no'], 'title': b['judul'][:180],
+                'detail': (b.get('detail') or '')[:400] or None,
+                'ref': f"{info.get('jenis', '')} · {info.get('meta', '')}"})
+
+
+# --- acuan biaya resmi (dari dokumen P3), dipakai pemeriksa konsistensi ---
+_ACUAN = os.path.join(os.path.dirname(__file__), 'db', 'biaya_referensi.json')
+if os.path.exists(_ACUAN):
+    _acuan = json.load(open(_ACUAN, encoding='utf-8'))
+    for kode, b in _acuan.get('program', {}).items():
+        insert('biaya_referensi', {'code': kode, 'program_name': b['program_name'],
+                                   'monthly_fee': b['monthly_fee'], 'entry_fee': b['entry_fee'],
+                                   'reg_fee': b['reg_fee'], 'sumber': _acuan['sumber'],
+                                   'diperiksa': _acuan['diperiksa']})
+
+# --- bukti sosialisasi dokumen: catatan baca + riwayat tinjau ulang (v1.6.0) ---
+# Tanpa contoh ini, pemeriksa dokumen selalu melaporkan "17 dokumen belum pernah
+# dibaca" dan dua tinjauan yang lewat — padahal fiturnya sudah ada.
+PERAN_NAMA = {r[2]: r[1] for r in USERS}
+_peran_ke_id = {}
+for uname, nama, role, eid, sid, phone in USERS:
+    _peran_ke_id.setdefault(role, []).append(
+        cur.execute('SELECT id FROM users WHERE username = ?', (uname,)).fetchone()[0])
+
+DOK_BACA = {  # kode -> (hari setelah 1 Juli 2027, keterangan opsional)
+    'K1': [2, 5, 9], 'K2': [3, 6], 'K3': [4, 7, 12, 20], 'K4': [5, 8, 15],
+    'K5': [6, 9, 14, 21], 'K6': [7, 10], 'K7': [8, 16], 'K8': [9, 13, 22],
+    'K9': [10, 17], 'K10': [11], 'K11': [12, 19], 'K12': [13, 24],
+    'K13': [14, 18], 'K14': [15], 'P1': [16, 23], 'P2': [17, 25], 'P3': [18, 26],
+}
+CATATAN = ['Sudah dibaca, dipahami.', 'Perlu sosialisasi ke tim.', 'Catatan: poin biaya dicek ulang.',
+           'Siap dijalankan semester ini.', None, None, None]
+_acuan_tgl = d('2027-07-01')
+for kode, hari in DOK_BACA.items():
+    baris = cur.execute('SELECT id, audience, owner_role FROM documents WHERE code = ?',
+                        (kode,)).fetchone()
+    if not baris:
+        continue
+    did, audiens, pemilik = baris
+    aud = [x.strip() for x in (audiens or '').split(',') if x.strip()]
+    wajib = []
+    for role in [pemilik] + aud:
+        for uid in _peran_ke_id.get(role, []):
+            if uid not in wajib:
+                wajib.append(uid)
+    if not wajib:
+        wajib = [_peran_ke_id['kepala_sekolah'][0]]
+    # tidak semua kewajiban dibaca (supaya halaman sosialisasi punya sisa nyata)
+    jumlah = max(1, min(len(hari), round(len(wajib) * 0.55)))
+    for i, uid in enumerate(wajib[:jumlah]):
+        insert('document_reads', {
+            'document_id': did, 'user_id': uid,
+            'read_at': (_acuan_tgl + dt.timedelta(days=hari[i % len(hari)])).isoformat()
+                       + ' 09:%02d:00' % (7 + i),
+            'note': CATATAN[(hari[i % len(hari)] + i) % len(CATATAN)]})
+
+# dua dokumen yang jadwal tinjau ulangnya sudah lewat: dicatat sudah ditinjau
+# (versi naik 1.0 -> 1.1, jadwal berikutnya +12 bulan)
+TINJAU = [
+    ('K3', '2027-09-22', 'Rubrik BB/MB/BSH/BSB diselaraskan dengan asesmen 4 skala.'),
+    ('P3', '2027-09-24', 'Angka SPP Kindergarten disamakan dengan P3 revisi YPI.'),
+]
+for kode, tgl_tinjau, catatan in TINJAU:
+    baris = cur.execute('SELECT id, version, review_on FROM documents WHERE code = ?',
+                        (kode,)).fetchone()
+    if not baris:
+        continue
+    did, versi, jadwal = baris
+    baru = '1.1'
+    berikut = (d(jadwal) + dt.timedelta(days=365)).isoformat()
+    insert('document_reviews', {
+        'document_id': did, 'reviewed_at': tgl_tinjau + ' 10:30:00',
+        'reviewer_id': _peran_ke_id['kepala_sekolah'][0],
+        'reviewer_name': PERAN_NAMA['kepala_sekolah'],
+        'version_from': versi, 'version_to': baru,
+        'next_review_on': berikut, 'note': catatan})
+    cur.execute('UPDATE documents SET version = ?, review_on = ? WHERE id = ?',
+                (baru, berikut, did))
 
 # wajib ganti sandi untuk satu akun contoh
 cur.execute("UPDATE users SET must_change_pw = 1 WHERE username = 'ustadzah'")
+
+# ---------- rapor naratif (modul akademik) ----------
+# Sebelum v1.7.3 tabel report_cards dibiarkan kosong sehingga menu "Rapor Naratif"
+# tampak rusak (0 data). Narasi disusun dengan penulis yang sama dengan aplikasi
+# (server._compose_narrative) agar hasil seed = hasil tombol "Susun narasi" di aplikasi.
+con.commit()
+try:
+    import server as _srv
+    import datetime as _dt
+    _term = cur.execute("SELECT id FROM terms WHERE is_active=1").fetchone()
+    _term = _term[0] if _term else 1
+    _kelas = [r[0] for r in cur.execute(
+        "SELECT id FROM classes WHERE is_active=1 AND name IN ('Kinder A1','Kinder B1')"
+        " ORDER BY name").fetchall()]
+    _admin = {'id': 1, 'username': 'admin', 'role': 'super_admin'}
+    for _cid in _kelas:
+        _srv.rapor_generate(_cid, _term, _admin)
+    # mayoritas difinalkan (tayang di kiosk & portal wali), dua dibiarkan draf
+    cur.execute("UPDATE report_cards SET status='final', published_at=?",
+                (str(d('2027-09-30')) + ' 16:00:00',))
+    _draf = cur.execute(
+        "SELECT r.id FROM report_cards r JOIN students s ON s.id=r.student_id "
+        "JOIN classes c ON c.id=s.class_id WHERE c.name='Kinder B1' "
+        "ORDER BY r.id DESC LIMIT 2").fetchall()
+    for (_id,) in _draf:
+        cur.execute("UPDATE report_cards SET status='draf', published_at=NULL WHERE id=?", (_id,))
+    con.commit()
+    _tot = cur.execute('SELECT COUNT(*) FROM report_cards').fetchone()[0]
+    print(f'  rapor naratif  : {_tot} baris ({len(_draf)} draf, sisanya final)')
+except Exception as _e:      # seeding tetap jalan bila penulis narasi berubah
+    print('  ! rapor naratif dilewati:', _e)
 
 # ---------- tanggal acuan ----------
 cur.execute("UPDATE settings SET value = (SELECT MAX(date) FROM attendance) WHERE key='data_reference_date'")
@@ -1029,6 +1185,7 @@ con.commit()
 # ---------- ringkasan ----------
 print('\n=== BASIS DATA SIMS DIBANGUN ===')
 for tbl in ['students', 'guardians', 'employees', 'classes', 'attendance', 'assessments',
+            'report_cards',
             'tahfidz_records', 'invoices', 'payments', 'journals', 'journal_lines', 'expenses',
             'payrolls', 'items', 'stock_moves', 'assets', 'leads', 'posts',
             'books', 'book_loans', 'canteen_products', 'canteen_sales', 'wallet_txns',

@@ -2,6 +2,29 @@
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [1.7.3] — 2027-01-01
+
+### Diperbaiki
+- **Menu "Rapor Naratif" tampil kosong (0 data).** Penyebabnya bukan kode tampilan, melainkan
+  data: dari 41 tabel resource, hanya `report_cards` yang tidak pernah diisi seed, padahal
+  modulnya sudah lengkap (form, generator narasi, laporan status rapor per kelas). Seed kini
+  menyusun narasi untuk 26 murid kelas Kinder A1 & Kinder B1 pada Semester 1 dengan
+  `server._compose_narrative` — sumber teks yang sama dengan tombol *Susun narasi*, jadi
+  hasil data contoh = hasil pemakaian nyata. 24 final, 2 draf (agar kolom *Final* dan
+  *Belum* pada laporan tidak seragam).
+- **Kebocoran rapor draf di layar publik.** `POST /api/public/kiosk/anak` dan `GET /portal`
+  mengambil `report_cards` tanpa menyaring status, sehingga narasi yang masih **draf** —
+  belum diperiksa ustadzah, masih bisa berubah — bisa dibaca siapa pun di lobi sekolah atau
+  oleh wali di portal. Keduanya sekarang hanya menampilkan `final`/`terkirim`.
+
+### Ditambahkan
+- `tests/test_ops.py`: 5 pemeriksaan privasi rapor (draf tersembunyi di kiosk, tampil setelah
+  final, narasi tidak kosong, portal wali bersih dari draf, seed menyiapkan rapor).
+  Total **255 asersi**.
+- `tools/cek_demo.py`: penjaga bahwa contoh kiosk di demo membawa narasi rapor final (**41**).
+- Judul & bilah demo kini menyebut versi dari satu konstanta `VERSI_SIMS` (tidak lagi ditulis
+  tangan di beberapa tempat).
+
 ## [1.7.2] — 2027-01-01
 
 ### Diperbaiki

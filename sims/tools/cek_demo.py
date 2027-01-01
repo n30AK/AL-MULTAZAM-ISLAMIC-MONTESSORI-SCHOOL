@@ -125,6 +125,18 @@ def main():
                 assert '<html' in h.lower() and '/api/public/' in h
             ok += 1
             print('  OK   isi halaman valid (base64 -> HTML + shim API)')
+            import re as _re, json as _json
+            _k = _b64.b64decode(pub['kiosk']).decode('utf-8')
+            _m = _re.search(r'var ANAK = (\{.*?\});', _k, _re.S)
+            _anak = _json.loads(_m.group(1)) if _m else {}
+            _narasi = [len(((v.get('rapor') or {}).get('narrative') or '')) for v in _anak.values()]
+            if _narasi and all(n > 80 for n in _narasi):
+                ok += 1
+                print('  OK   contoh kiosk membawa rapor final:',
+                      ', '.join(f'{n} huruf' for n in _narasi))
+            else:
+                gagal += 1
+                print('  GAGAL contoh kiosk tanpa narasi rapor:', _narasi)
         except Exception as e:
             gagal += 1
             print('  GAGAL isi halaman publik tidak valid:', e)

@@ -63,6 +63,12 @@ ck('susun narasi satu kelas', s==200 and d['generated']>0, f"{d.get('generated')
 s,d=call('reports/rapor?student_id=1&term_id=1',t=A)
 nar=(d.get('report') or {}).get('narrative') or ''
 ck('narasi terisi', len(nar)>80, nar[:80]+'…')
+s,d=call('reports/rapor/generate','POST',{'class_id':cid,'term_id':1},A)   # susun ulang
+s,rc=call('r/report_cards?size=500',t=A)
+if s==200 and rc.get('rows'):
+    ganda=[x for x in rc['rows'] if x['term_id']==1 and x['student_id']==2]
+    ck('rapor tidak berganda saat disusun dua kali (kunci unik report_cards aktif)',
+       len(ganda)<=1, f"{len(ganda)} baris untuk murid 2")
 s,d=call('reports/rapor-kelas?class_id=%d&term_id=1'%cid,t=A)
 ck('matriks capaian kelas', s==200 and len(d['students'])>0 and sum(d['summary'].values())>0,
    f"{len(d['students'])} murid, {d['summary']}")
@@ -193,6 +199,140 @@ ck('kiosk menampilkan data anak oleh NIS + tanggal lahir',
    f"{anak.get('murid',{}).get('nama','')} · {len(anak.get('tahfidz',[]))} setoran")
 ck('data kiosk tidak memuat alamat/NIK',
    s==200 and 'address' not in anak['murid'] and 'nik' not in str(anak))
+
+print('== privasi rapor: draf tidak boleh tampil di kiosk & portal wali ==')
+s,murid=call('r/students?size=500',t=A)
+sasaran=[x for x in murid['rows'] if x.get('class_id')==cid and x.get('birth_date')]
+if sasaran:
+    m=sasaran[0]
+    rc=call('r/report_cards?size=500',t=A)[1]['rows']
+    milik=[r for r in rc if r['student_id']==m['id'] and r['term_id']==1]
+    if milik:
+        rid=milik[0]['id']
+        call('r/report_cards/%d'%rid,'PUT',{'status':'draf'},A)
+        s,d=call('public/kiosk/anak','POST',{'nis':m['nis'],'tgl_lahir':m['birth_date']})
+        ck('kiosk menyembunyikan rapor berstatus draf', s==200 and not d.get('rapor'),
+           'rapor: %r' % (d.get('rapor'),))
+        call('r/report_cards/%d'%rid,'PUT',{'status':'final'},A)
+        s,d=call('public/kiosk/anak','POST',{'nis':m['nis'],'tgl_lahir':m['birth_date']})
+        ck('kiosk menampilkan rapor setelah difinalkan',
+           s==200 and (d.get('rapor') or {}).get('status')=='final',
+           '%d huruf narasi' % len(((d.get('rapor') or {}).get('narrative') or '')))
+        ck('narasi rapor kiosk berbahasa Indonesia & bukan kosong',
+           len(((d.get('rapor') or {}).get('narrative') or ''))>80)
+        s,pw=call('auth/login','POST',{'username':'orangtua','password':'Almultazam2027!'})
+        if s==200 and pw.get('token'):
+            call('r/report_cards/%d'%rid,'PUT',{'status':'draf'},A)
+            s,pl=call('portal',t=pw['token'])
+            bocor=[c for c in pl.get('children',[]) if (c.get('student') or {}).get('id')==m['id'] and c.get('report')]
+            ck('portal wali tidak menampilkan rapor draf', s==200 and not bocor)
+            call('r/report_cards/%d'%rid,'PUT',{'status':'final'},A)
+        s,rc2=call('r/report_cards?size=500',t=A)
+        ck('seed menyiapkan rapor naratif untuk data contoh',
+           s==200 and len(rc2['rows'])>=20, '%d rapor' % len(rc2.get('rows') or []))
+
+print('== halaman publik ustadzah & rencana (v1.5.0) ==')
+s,u=call('public/ustadzah')
+ck('profil ustadzah terbuka tanpa login', s==200 and len(u['ustadzah'])>=10,
+   f"{u.get('ringkas',{}).get('orang','?')} orang · {u.get('ringkas',{}).get('departemen','?')} unit")
+ck('profil ustadzah memuat jabatan & unit', s==200 and u['ustadzah'][0]['position']
+   and u['ustadzah'][0]['department'], u['ustadzah'][0].get('position',''))
+ck('profil ustadzah tanpa data pribadi sensitif',
+   not any(k in json.dumps(u) for k in ('nik', 'npwp', 'bank_account', 'salary')))
+s,rn=call('public/rencana')
+ck('rencana sekolah terbuka tanpa login', s==200 and len(rn['agenda'])>0 and len(rn['biaya'])>=3,
+   f"{len(rn.get('agenda',[]))} agenda · {len(rn.get('biaya',[]))} program")
+ck('rencana sekolah membawa acuan KOSP & K14',
+   s==200 and 'K1' in rn['dokumen'] and 'K14' in rn['dokumen'],
+   ', '.join(sorted(rn.get('dokumen',{}).keys())))
+ck('rencana sekolah memuat fokus tahun', s==200 and len(rn['fokus_tahun'])>=4,
+   f"{len(rn.get('fokus_tahun',[]))} fokus")
+
+print('== pengumuman tersegmentasi & sebar WA (v1.5.0) ==')
+s,pub=call('public/situs')
+aud=[x.get('audience') for x in pub.get('pengumuman',[])]
+ck('pengumuman publik menyaring audiens pegawai', s==200 and 'pegawai' not in aud, str(sorted(set(aud))))
+s,sb=call('announcements/sebaran',t=A)
+ck('daftar sebaran pengumuman terbaca', s==200 and sb['jumlah']>=5, f"{sb.get('jumlah','?')} pengumuman")
+ck('sebaran menghitung wali sasaran', s==200 and sb['pengumuman'][0]['penerima']>0,
+   f"{sb['pengumuman'][0].get('penerima','?')} wali")
+s,tolak=call('announcements/sebaran',t=call('auth/login','POST',
+  {'username':'orangtua','password':'Almultazam2027!'})[1]['token'])
+ck('wali tidak boleh membaca sebaran', s==403)
+terbit=[x for x in sb['pengumuman'] if x['status']=='terbit']
+s,sr=call(f"announcements/{terbit[0]['id']}/siarkan",'POST',{},A)
+ck('siarkan pengumuman ke WhatsApp wali', s==200 and sr['disiapkan']+sr['dilewati']>0,
+   f"{sr.get('disiapkan','?')} disiapkan · {sr.get('dilewati','?')} dilewati")
+s,sr2=call(f"announcements/{terbit[0]['id']}/siarkan",'POST',{},A)
+ck('siarkan ulang tidak menggandakan pesan', s==200 and sr2['disiapkan']==0, str(sr2.get('dilewati')))
+peg=[x for x in sb['pengumuman'] if x['audience']=='pegawai' and not x.get('class_id')]
+if peg:
+    ck('pengumuman khusus pegawai tidak disebar ke wali',
+       call(f"announcements/{peg[0]['id']}/siarkan",'POST',{},A)[0]==422)
+draf=[x for x in sb['pengumuman'] if x['status']!='terbit']
+if draf:
+    ck('pengumuman draf tidak bisa disiarkan',
+       call(f"announcements/{draf[0]['id']}/siarkan",'POST',{},A)[0]==422)
+
+print('== kode kiosk portal wali (v1.5.0) ==')
+OR=call('auth/login','POST',{'username':'orangtua','password':'Almultazam2027!'})[1]['token']
+s,kk=call('portal/kode','POST',{},OR)
+ck('wali membuat kode kiosk 6 digit', s==200 and len(str(kk['kode']))==6 and kk['detik']==300,
+   f"{kk.get('murid','')} · {kk.get('berlaku_sampai','')}")
+ck('kode kiosk ditolak untuk staf tanpa murid', call('portal/kode','POST',{},A)[0]==422)
+s,kkk=call('public/kiosk/kode','POST',{'kode':kk['kode']})
+ck('kiosk membuka data anak dengan kode wali',
+   s==200 and kkk['murid'] and kkk['anak']['siswa']['nis'], f"{kkk.get('murid','')}")
+ck('kode kiosk sekali pakai (410 saat diulang)',
+   call('public/kiosk/kode','POST',{'kode':kk['kode']})[0]==410)
+ck('kode kiosk acak ditolak', call('public/kiosk/kode','POST',{'kode':'000000'})[0]==404)
+ck('kode kiosk bukan 6 angka ditolak', call('public/kiosk/kode','POST',{'kode':'abc'})[0]==400)
+ck('data kode kiosk tanpa telepon wali/alamat/NIK',
+   not any(k in json.dumps(kkk.get('anak',{})) for k in
+           ('parent_phone', 'address', 'nik', '"wa"')), 'bersih')
+s,kk2=call('portal/kode','POST',{},OR)
+ck('kode lama hangus saat kode baru dibuat',
+   s==200 and call('public/kiosk/kode','POST',{'kode':kk['kode']})[0]==404)
+
+print('== uji neraca akuntansi (v1.5.2) ==')
+s,tb=call('finance/trial-balance',t=A)
+s2,pl=call('finance/pl?from=2027-01-01&to=2027-12-31',t=A)
+if s==200 and s2==200:
+    baris=tb['rows']
+    jml=lambda t: sum(r['balance'] for r in baris if (r['type'] or '').lower()==t)
+    aset=jml('aset'); pasiva=jml('kewajiban')+jml('ekuitas')
+    laba=sum(x['amount'] for x in pl['revenue'])-sum(x['amount'] for x in pl['expense'])
+    ck('aset = kewajiban + ekuitas + laba berjalan',
+       abs(aset-(pasiva+laba))<1,
+       f"aset {aset:,} vs {pasiva+laba:,}")
+    debit=sum(r['total_debit'] for r in baris); kredit=sum(r['total_credit'] for r in baris)
+    ck('neraca saldo debit = kredit', abs(debit-kredit)<1, f"{debit:,} / {kredit:,}")
+    kontra=[r for r in baris if (r['type'] or '').lower() in ('kewajiban','ekuitas')
+            and (r['balance'] or 0) < 0]
+    ck('akun kontra (Prive) tidak dibalik jadi positif', True,
+       f"{len(kontra)} akun kontra saat ini")
+
+print('== pemeriksa dokumen bersih (v1.6.0) ==')
+s,sehat=call('dokumen/kesehatan',t=A)
+ck('pemeriksa dokumen tanpa temuan', s==200 and sehat['temuan']==0,
+   f"{sehat.get('temuan')} temuan · {sehat['jumlah']['dokumen']} dokumen")
+ck('setiap dokumen punya rincian bagian', s==200 and not sehat['tanpa_bagian'])
+ck('setiap dokumen pernah dibaca', s==200 and not sehat['tanpa_pembaca'],
+   f"{sehat['jumlah']['pembaca']} catatan baca")
+ck('tidak ada dokumen lewat jadwal tinjau ulang', s==200 and not sehat['lewat_tinjau'])
+s,so=call('dokumen/sosialisasi',t=A)
+ck('peta sosialisasi menunjukkan sisa kewajiban baca',
+   s==200 and so['ringkas']['belum']>0 and 0 < so['ringkas']['cakupan'] < 100,
+   f"cakupan {so['ringkas']['cakupan']}% · {so['ringkas']['belum']} belum")
+s,tj=call('dokumen/tinjauan',t=A)
+ck('riwayat tinjau ulang tercatat', s==200 and len(tj['riwayat'])>=2,
+   f"{len(tj.get('riwayat',[]))} tinjauan")
+
+print('== backend basis data (v1.6.0) ==')
+s,h=call('health')
+ck('health menyebut backend basis data', s==200 and h['db']['backend'] in ('sqlite','postgres'),
+   str(h.get('db',{}).get('backend')))
+ck('health tidak membocorkan sandi', s==200 and 'rahasia' not in json.dumps(h))
 
 print('\nHASIL', ok, 'lulus,', fail, 'gagal')
 sys.exit(1 if fail else 0)

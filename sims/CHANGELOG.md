@@ -2,6 +2,38 @@
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [1.8.0] — 2026-12-27
+
+### Diubah — situs publik dibangun ulang dengan rujukan templat Parallo
+- **Satu lapisan desain bersama** (`website/assets/situs.css` 25,7 KB + `situs.js` 8,1 KB
+  + `logo-al-multazam.svg`) menggantikan gaya tempelan per halaman. Token: hijau
+  `#0f4d3a`, emas `#c9a227`, krem `#fdfbf6`, header tetap 74 px, lebar isi 1120 px.
+- **6 halaman dibangun ulang**: `index`, `toddler`, `tpq`, `kindergarten`, `biaya`,
+  `daftar-online`. Irama tata letak mengikuti Parallo (hero penuh + panel translusen,
+  tiga kartu fitur, blok gambar↔teks bergantian, pita aksen, satu ajakan utama per layar).
+  Aset templat tidak dipakai karena lisensinya melarang redistribusi; Bootstrap 4 tidak
+  disertakan.
+- **4 foto AI baru** (tanpa wajah) dalam 3 lebar: 1600/900/600 px, dipakai lewat
+  `srcset` + `sizes` dan `preload imagesrcset`.
+- **HTML 16 halaman: 2.223 KB → 287 KB (−87 %).** Penyebab utamanya logo base64
+  33–221 KB yang ditempel berulang: `brosur.html` 615 KB → 24 KB, `kalender.html`
+  309 KB → 14 KB, `formulir.html` 244 KB → 24 KB. Tidak ada lagi `data:image` di HTML.
+
+### Diperbaiki — aksesibilitas
+- `skip link` "Lompat ke isi utama" di 16/16 halaman + `assets/poles.css` (cincin fokus
+  emas 3 px, target sentuh 44 px di ponsel, `prefers-reduced-motion`, aturan cetak).
+- Target sentuh < 36 px di beranda 22 → 0; toddler/tpq/kindergarten/biaya 6–7 → 0.
+- Kontras teks < 4.5:1 di beranda 25 → 0; empat halaman program 11–18 → 0
+  (hijau tombol WhatsApp digelapkan ke `#0c7038`, tautan footer dinaikkan ke 44 px).
+- Navigasi ponsel kini ada di `daftar-online.html` (sebelumnya tidak ada menu sama sekali).
+- Luapan horizontal 0 px di 7 lebar uji 360–1440 px; nama sekolah selalu satu baris.
+
+### Catatan
+- Generator baru: `scripts/buat_halaman_situs.py`, `scripts/poles_halaman_lain.py`,
+  `scripts/siapkan_pages.py`.
+- Analisis lengkap: `dokumen/AUDIT_UIUX_SITUS_v1.8.0.md`.
+- Tahap 2 (belum): `<h1>` + tata letak A4 untuk `kalender.html` & `formulir.html`.
+
 ## [1.7.4] — 2027-01-01
 
 ### Diperbaiki

@@ -1,0 +1,283 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><style>
+@page { size: A3 landscape; margin: 0; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:"DejaVu Sans",sans-serif; color:#22312b; width:420mm; height:297mm; overflow:hidden; }
+
+.hd { background:linear-gradient(120deg,#0f4d3a,#1a6b52); color:#fff; padding:8mm 12mm; display:flex; align-items:center; gap:6mm; position:relative; }
+.hd:after { content:""; position:absolute; right:-30mm; top:-40mm; width:150mm; height:150mm; border-radius:50%; background:radial-gradient(circle,rgba(201,162,39,.28),transparent 62%); }
+.hd img { width:20mm; height:20mm; border-radius:4mm; position:relative; z-index:2; }
+.hd .tt { position:relative; z-index:2; }
+.hd .tt b { display:block; font-size:9pt; letter-spacing:.16em; }
+.hd .tt span { display:block; font-size:6pt; letter-spacing:.24em; color:#a9c7bc; text-transform:uppercase; margin-top:1mm; }
+.hd .rt { margin-left:auto; text-align:right; position:relative; z-index:2; }
+.hd .rt b { display:block; font-size:19pt; letter-spacing:-.01em; line-height:1; }
+.hd .rt span { display:block; font-size:7pt; letter-spacing:.22em; color:#f2d477; text-transform:uppercase; margin-top:2mm; }
+
+.body { display:flex; gap:6mm; padding:7mm 12mm 0; }
+.main { flex:1; }
+.side { width:92mm; }
+
+.sec { margin-bottom:8mm; }
+.sechd { display:flex; align-items:center; gap:3mm; margin-bottom:4.5mm; }
+.sechd .tag { background:#0f4d3a; color:#fff; font-size:8pt; font-weight:bold; letter-spacing:.16em; padding:1.4mm 4mm; border-radius:20mm; }
+.sechd .mo { font-size:7.6pt; color:#5f7168; letter-spacing:.14em; text-transform:uppercase; }
+.sechd .ln { flex:1; height:1px; background:#d9d2c0; }
+
+.grid { display:grid; grid-template-columns:repeat(4,1fr); gap:3.4mm; }
+.blk { border-radius:3.5mm; padding:4mm 4mm; border:.9pt solid #d8d2c2; background:#fdfbf6; min-height:33mm; display:flex; flex-direction:column; }
+.blk.tk { background:#e8f2ed; border-color:#bcd6cb; }
+.blk.as { background:#f7efd6; border-color:#e0cd97; }
+.blk.rm { background:#fdeee4; border-color:#e8c3ab; }
+.blk .wk { font-size:6.4pt; font-weight:bold; letter-spacing:.14em; color:#8a9a92; text-transform:uppercase; }
+.blk .tm { font-size:11pt; font-weight:bold; color:#0f4d3a; line-height:1.2; margin:1.6mm 0 2mm; }
+.blk .ev { font-size:7.2pt; color:#5f7168; line-height:1.35; margin-top:auto; padding-top:2mm; border-top:.6pt dashed rgba(15,77,58,.18); }
+.blk.as .tm { color:#8a6d14; }
+
+.ruler { display:grid; grid-template-columns:repeat(4,1fr); gap:3.4mm; margin-top:3mm; }
+.ruler div { text-align:center; font-size:7pt; letter-spacing:.14em; text-transform:uppercase; color:#a8b3ac; border-top:1px solid #e2ded4; padding-top:1.2mm; }
+
+.card { background:#fff; border:.7pt solid #d8d2c2; border-radius:3.5mm; padding:5mm; margin-bottom:5mm; }
+.card h3 { font-size:8.4pt; letter-spacing:.14em; text-transform:uppercase; color:#9a7a14; margin-bottom:2.6mm; }
+.card p { font-size:7.8pt; color:#3d4a44; line-height:1.5; }
+.lg { display:flex; align-items:center; gap:2.6mm; font-size:7.8pt; margin-bottom:2.4mm; color:#3d4a44; }
+.lg .sw { width:5mm; height:5mm; border-radius:1.2mm; border:.7pt solid #ccc; flex:0 0 5mm; }
+
+.ev-list div { display:flex; gap:2.6mm; font-size:7.6pt; margin-bottom:2.4mm; line-height:1.4; }
+.ev-list div b { color:#0f4d3a; flex:0 0 18mm; font-size:7.4pt; }
+.ev-list div span { color:#5f7168; }
+
+
+.dayband { display:flex; gap:3mm; }
+.dayband .d { flex:1; background:#fff; border:.9pt solid #d8d2c2; border-radius:3mm; padding:3.4mm 3mm; text-align:center; }
+.dayband .d b { display:block; font-size:8pt; color:#0f4d3a; line-height:1.2; }
+.dayband .d span { display:block; font-size:6.6pt; color:#8a9a92; margin-top:1mm; }
+.dayband .d .tm2 { font-size:7.4pt; font-weight:bold; color:#c9a227; letter-spacing:.06em; margin-bottom:1.4mm; }
+
+.ft { position:absolute; bottom:0; left:0; right:0; background:#0b3a2c; color:#8fb0a5; padding:3.2mm 12mm; display:flex; justify-content:space-between; font-size:6.4pt; letter-spacing:.06em; }
+.ft b { color:#f2d477; }
+
+  /* --- tampilan layar untuk halaman cetak: konten tidak terpotong di ponsel --- */
+  @media screen {
+    html, body { overflow: auto !important; height: auto !important; }
+    body::after {
+      content: "Pratinjau cetak — geser atau gunakan Ctrl/Cmd + P untuk menyimpan PDF";
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 999;
+      background: #0f4d3a; color: #f7efd6; text-align: center;
+      font: 500 12px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;
+      padding: 8px 12px;
+    }
+  }
+  @media screen and (min-width: 1100px) { body::after { display: none; } }
+  @media screen and (max-width: 1700px) and (min-width: 1200px) { body { zoom: .84; } }
+  @media screen and (max-width: 1199px) and (min-width: 901px) { body { zoom: .62; } }
+  @media screen and (max-width: 900px) and (min-width: 521px) { body { zoom: .42; } }
+  @media screen and (max-width: 520px) { body { zoom: .24; } }
+</style><!-- go-live:begin (dibuat otomatis oleh build_golive.py) -->
+<link rel="canonical" href="https://almultazammontessori.sch.id/kalender.html">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta name="theme-color" content="#0f4d3a">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="geo.region" content="ID-JI">
+<meta name="geo.placename" content="Mojokerto">
+<meta property="og:title" content="TK Al-Multazam Islamic Montessori School Mojokerto">
+<meta property="og:description" content="TK Islam Montessori di Mojokerto. Program Toddler, TPQ, dan Kindergarten di bawah naungan Pondok Pesantren Al-Multazam.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://almultazammontessori.sch.id/kalender.html">
+<meta property="og:image" content="https://almultazammontessori.sch.id/icon-512.png">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Al-Multazam Montessori Mojokerto">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://almultazammontessori.sch.id/" },
+    { "@type": "ListItem", "position": 2, "name": "Kalender Akademik", "item": "https://almultazammontessori.sch.id/kalender.html" }
+  ]
+}
+</script>
+<!-- go-live:end -->
+<link rel="stylesheet" href="/assets/poles.css">
+</head><body>
+<span id="isi" tabindex="-1"></span>
+<a class="skip-link" href="#isi">Lompat ke isi utama</a>
+
+<div class="hd">
+  <img src="/assets/logo-al-multazam.svg">
+  <div class="tt"><b>AL-MULTAZAM MONTESSORI</b><span>Mojokerto &middot; Islamic School</span></div>
+  <div class="rt"><b>Kalender Akademik</b><span>Tahun Ajaran 2027 / 2028</span></div>
+</div>
+
+<div class="body">
+  <div class="main">
+
+    <div class="sec">
+      <div class="sechd"><span class="tag">SEMESTER 1</span><span class="mo">Juli — Desember 2027</span><span class="ln"></span></div>
+      <div class="grid">
+<div class="blk tk">
+  <div class="wk">PEKAN 1–2</div>
+  <div class="tm">Diriku & Keluargaku</div>
+  <div class="ev">Buku Foto Keluarga</div>
+</div>
+<div class="blk tk">
+  <div class="wk">PEKAN 3–4</div>
+  <div class="tm">Masjid & Adab Ibadah</div>
+  <div class="ev">Fieldtrip Masjid</div>
+</div>
+<div class="blk tk">
+  <div class="wk">PEKAN 5–6</div>
+  <div class="tm">Hewan Ciptaan Allah</div>
+  <div class="ev">Fieldtrip Kebun Hewan</div>
+</div>
+<div class="blk as">
+  <div class="wk">PEKAN 7–8</div>
+  <div class="tm">Tubuhku & Kebersihan</div>
+  <div class="ev">Asesmen Tengah · Klinik Gigi</div>
+</div>
+<div class="blk tk">
+  <div class="wk">PEKAN 9–10</div>
+  <div class="tm">Buah & Makanan Halal</div>
+  <div class="ev">Projek 1 · Market Day</div>
+</div>
+<div class="blk tk">
+  <div class="wk">PEKAN 11–12</div>
+  <div class="tm">Kendaraan & Adab Jalan</div>
+  <div class="ev">Fieldtrip Terminal</div>
+</div>
+<div class="blk tk">
+  <div class="wk">PEKAN 13–14</div>
+  <div class="tm">Cuaca & Alam Semesta</div>
+  <div class="ev">Sains Siklus Hujan</div>
+</div>
+<div class="blk as">
+  <div class="wk">PEKAN 15–16</div>
+  <div class="tm">Lingkungan Sekolahku</div>
+  <div class="ev">Pentas Hafalan · Rapor</div>
+</div>
+      </div>
+      <div class="ruler"><div>Juli</div><div>Agustus</div><div>September</div><div>Oktober — Desember</div></div>
+    </div>
+
+    <div class="sec">
+      <div class="sechd"><span class="tag">SEMESTER 2</span><span class="mo">Januari — Juni 2028</span><span class="ln"></span></div>
+      <div class="grid">
+<div class="blk tk">
+  <div class="wk">PEKAN 17–18</div>
+  <div class="tm">Tanaman & Berkah Alam</div>
+  <div class="ev">Kebun Mini</div>
+</div>
+<div class="blk tk">
+  <div class="wk">PEKAN 19–20</div>
+  <div class="tm">Air & Hujan</div>
+  <div class="ev">Eksperimen Terapung</div>
+</div>
+<div class="blk tk">
+  <div class="wk">PEKAN 21–22</div>
+  <div class="tm">Pekerjaan & Rezeki Halal</div>
+  <div class="ev">Market Day & Sedekah</div>
+</div>
+<div class="blk tk">
+  <div class="wk">PEKAN 23–24</div>
+  <div class="tm">Rumahku & Tetanggaku</div>
+  <div class="ev">Fieldtrip Trowulan</div>
+</div>
+<div class="blk as">
+  <div class="wk">PEKAN 25–26</div>
+  <div class="tm">Panca Indera & Sains</div>
+  <div class="ev">Pekan Sains · Pameran</div>
+</div>
+<div class="blk tk">
+  <div class="wk">PEKAN 27–28</div>
+  <div class="tm">Kisah Nabi & Hewan</div>
+  <div class="ev">Pentas Cerita</div>
+</div>
+<div class="blk rm">
+  <div class="wk">PEKAN 29–30</div>
+  <div class="tm">Ramadhan & Amal</div>
+  <div class="ev">Buka Puasa Bersama</div>
+</div>
+<div class="blk as">
+  <div class="wk">PEKAN 31–32</div>
+  <div class="tm">Idul Fitri & Silaturahmi</div>
+  <div class="ev">Wisuda Tahfidz · Rapor</div>
+</div>
+      </div>
+      <div class="ruler"><div>Januari</div><div>Februari</div><div>Maret — April</div><div>Mei — Juni</div></div>
+    </div>
+
+    <div class="sechd" style="margin-top:2mm"><span class="tag" style="background:#c9a227;color:#2b2200">ALUR HARIAN</span><span class="mo">Setiap Hari Belajar</span><span class="ln"></span></div>
+    <div class="dayband">
+      <div class="d"><div class="tm2">07.30</div><b>Circle Time</b><span>Doa · hafalan · hijaiyah</span></div>
+      <div class="d"><div class="tm2">07.45</div><b>Morning Habit</b><span>Dhuha · Tahsin · Tahfidz</span></div>
+      <div class="d"><div class="tm2">08.30</div><b>Montessori I</b><span>Practical Life · Sensorial</span></div>
+      <div class="d"><div class="tm2">09.15</div><b>Montessori II</b><span>Language · Math · Culture</span></div>
+      <div class="d"><div class="tm2">10.00</div><b>Snack Time</b><span>Adab makan · bereskan</span></div>
+      <div class="d"><div class="tm2">10.50</div><b>Closing</b><span>Refleksi · doa · penjemputan</span></div>
+    </div>
+
+    <div class="card" style="margin-top:6mm;margin-bottom:0;background:#0f4d3a;border-color:#0f4d3a">
+      <p style="color:#d9e9e2;font-size:7.2pt;line-height:1.55">
+      <b style="color:#f2d477">Catatan penting:</b> 32 pekan tema di atas berada di dalam 36 pekan efektif.
+      Tanggal pasti hari besar keagamaan dan nasional mengikuti kalender resmi pemerintah dan ditetapkan
+      dalam surat edaran Kepala Sekolah. Perubahan jadwal diberitahukan minimal 7 hari sebelumnya
+      melalui grup WhatsApp wali murid.</p>
+    </div>
+  </div>
+
+  <div class="side">
+    <div class="card">
+      <h3>Keterangan Warna</h3>
+      <div class="lg"><span class="sw" style="background:#e8f2ed;border-color:#bcd6cb"></span>Pekan tema pembelajaran</div>
+      <div class="lg"><span class="sw" style="background:#f7efd6;border-color:#e0cd97"></span>Pekan asesmen &amp; rapor</div>
+      <div class="lg"><span class="sw" style="background:#fdeee4;border-color:#e8c3ab"></span>Pekan Ramadhan</div>
+    </div>
+
+    <div class="card">
+      <h3>Tanggal Penting</h3>
+      <div class="ev-list">
+        <div><b>Pekan 1</b><span>Masa Pengenalan Lingkungan Sekolah &amp; pertemuan orang tua</span></div>
+        <div><b>Pekan 8</b><span>Asesmen tengah semester 1</span></div>
+        <div><b>Pekan 10</b><span>Puncak Projek 1 &amp; market day halal</span></div>
+        <div><b>Pekan 16</b><span>Pentas hafalan, rapor naratif, libur semester</span></div>
+        <div><b>Pekan 25</b><span>Pekan Sains &amp; asesmen tengah semester 2</span></div>
+        <div><b>Pekan 29</b><span>Ramadhan: buka puasa bersama &amp; kaleng sedekah</span></div>
+        <div><b>Pekan 31</b><span>Idul Fitri &amp; libur menyesuaikan kalender</span></div>
+        <div><b>Pekan 32</b><span>Wisuda tahfidz, pentas akhir, rapor</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Agenda Orang Tua</h3>
+      <div class="ev-list">
+        <div><b>Bulanan</b><span>Webinar parenting Islam</span></div>
+        <div><b>Mingguan</b><span>Tahsin for Parents (gratis)</span></div>
+        <div><b>Per semester</b><span>Konferensi one-on-one dengan ustadzah</span></div>
+        <div><b>Harian</b><span>Laporan kegiatan via WhatsApp</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Pendaftaran &amp; Kontak</h3>
+      <div class="ev-list">
+        <div><b>Kampus</b><span>Jl. Raya Kepuhanyar No. 24, Mojoanyar, Mojokerto</span></div>
+        <div><b>WhatsApp</b><span>+62 856-7300-519</span></div>
+        <div><b>Program</b><span>Toddler 1–3 th · TPQ 3–13 th · Kindergarten 3–6 th</span></div>
+        <div><b>PPDB</b><span>Kuota maksimal 15 murid per kelas</span></div>
+        <div><b>Jam Belajar</b><span>Senin–Jumat, 07.30–11.00 WIB · gerbang dibuka 07.15</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="ft">
+  <span><b>TK AL-MULTAZAM ISLAMIC MONTESSORI SCHOOL</b> &nbsp;·&nbsp; Jl. Raya Kepuhanyar No. 24, Mojoanyar, Mojokerto</span>
+  <span>+62 856-7300-519 &nbsp;·&nbsp; @almultazam.montessori &nbsp;·&nbsp; PPDB 2027/2028 dibuka</span>
+</div>
+
+</body></html>

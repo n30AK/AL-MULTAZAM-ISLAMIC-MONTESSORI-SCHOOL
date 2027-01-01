@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: SIMS Al-Multazam Montessori
-  version: 1.5.1
+  version: 1.5.2
   description: >
     API Sistem Informasi Manajemen Sekolah. Seluruh endpoint mengembalikan JSON.
     Autentikasi memakai Bearer token hasil `/api/auth/login`; endpoint bertanda

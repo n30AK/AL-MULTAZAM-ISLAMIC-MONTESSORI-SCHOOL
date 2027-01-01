@@ -8,7 +8,13 @@ Aplikasi ini dapat berjalan dengan **dua basis data**:
 | **PostgreSQL / Supabase** | `db/postgres/*.sql` | server produksi, akses daring, banyak pengguna serentak |
 
 Keduanya memakai **model data yang sama**: 60 tabel, 7 view, nama kolom identik.
-Karena itu kode aplikasi cukup mengganti lapisan koneksi, bukan menulis ulang logika.
+
+> **Catatan jujur (v1.5.2):** `server.py` **hanya** memakai `sqlite3` — belum ada adaptor
+> PostgreSQL di dalam repo. Jadi saat ini: SIMS berjalan di SQLite, sedangkan proyek Supabase
+> adalah **cermin** untuk pelaporan, pemeriksaan silang, dan persiapan pindah. Skema yang identik
+> membuat pemindahan itu mungkin tanpa menulis ulang logika, tetapi pekerjaan adaptornya
+> (driver `psycopg`, penyesuaian `?` → `%s`, `GROUP_CONCAT` → `string_agg`, `INSERT OR IGNORE`)
+> **belum dikerjakan**.
 
 ---
 

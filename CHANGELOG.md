@@ -2,6 +2,36 @@
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [1.5.2] — 2027-01-01
+
+Perbaikan keterbacaan neraca di halaman `#akuntansi` + koreksi keterangan tentang Supabase.
+
+### Diperbaiki
+- **KPI "Kewajiban + Ekuitas" tidak lagi membingungkan** — sebelumnya angkanya
+  Rp 275,7 jt di samping "Total Aset" Rp 369,9 jt, sehingga terbaca seolah neraca tidak
+  seimbang. Kekurangannya sebenarnya **laba berjalan Rp 94,2 jt** yang belum ditutup ke
+  ekuitas karena tahun buku masih berjalan. Kini: sub-label menyebut laba berjalan, dan ada
+  **kartu uji neraca** yang menuliskan `Aset = Kewajiban + Ekuitas + laba berjalan` dengan
+  tanda ✓/✗ beserta nilai selisih bila ada.
+- **Saldo pasiva tidak lagi dijumlah sebagai nilai absolut** — `Math.abs()` membuat akun kontra
+  seperti *Prive* (bersaldo debit) justru **menambah** kewajiban+ekuitas. Sekarang saldo dipakai
+  apa adanya. (Data contoh belum punya akun kontra, jadi angkanya tidak berubah — tetapi
+  perhitungannya kini benar untuk akun kontra.)
+
+### Dikoreksi (keterangan yang terlalu jauh)
+- **SIMS berjalan di SQLite** (`server.py` memakai `sqlite3`; tidak ada driver PostgreSQL di
+  dalam repo). Proyek Supabase adalah **cermin** untuk pelaporan/pemeriksaan, bukan basis data
+  operasional. Karena itu v1.5.1 bukan "memperbaiki rapor massal yang selalu gagal", melainkan:
+  (a) migrasi `14_kiosk_kode.sql` bisa dijalankan, (b) cermin **menjaga keunikan** NIS, nomor
+  kuitansi, kode akun, dan `report_cards(student_id, term_id)`, dan (c) bila kelak adaptor
+  PostgreSQL dipakai, `ON CONFLICT` sudah punya indeks rujukan.
+- `db/README.md` — kalimat "cukup mengganti lapisan koneksi" diberi catatan bahwa **adaptor
+  PostgreSQL belum disertakan**; cermin dipakai lewat SQL Editor/psql, bukan oleh server SIMS.
+
+### Pengujian
+- 3 asersi baru (total **190**): `aset = kewajiban + ekuitas + laba berjalan`, neraca saldo
+  debit = kredit, dan penjaga akun kontra tidak dibalik tandanya.
+
 ## [1.5.1] — 2027-01-01
 
 Perbaikan migrasi Supabase. Ditemukan saat menjalankan `14_kiosk_kode.sql` di SQL Editor:

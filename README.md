@@ -49,6 +49,14 @@ Akun `ustadzah` sengaja bertanda *wajib ganti sandi* agar alurnya bisa dicoba.
 - **CRM & PPDB** — lead, funnel, aktivitas, kampanye, konversi
 - **CMS & Komunikasi** — artikel, halaman, pengumuman berjadwal, agenda, antrean WhatsApp
 
+## Yang baru di v1.5.2
+
+- **Neraca di `#akuntansi` lebih jujur** — KPI "Kewajiban + Ekuitas" menyebut laba berjalan,
+  dan kartu uji neraca menuliskan `Aset = Kewajiban + Ekuitas + laba` dengan tanda ✓.
+  Saldo akun kontra (Prive) tidak lagi dibalik menjadi positif.
+- **Keterangan Supabase dikoreksi** — SIMS berjalan di SQLite; proyek Supabase adalah cermin
+  pelaporan. Adaptor PostgreSQL belum disertakan (lihat `db/README.md`).
+
 ## Yang baru di v1.5.1
 
 - **Migrasi Supabase diperbaiki** — `14_kiosk_kode.sql` tidak lagi memakai `ON CONFLICT`
@@ -129,7 +137,7 @@ sims/
 ├── openapi.yaml         kontrak API (OpenAPI 3.0)
 ├── static/              index.html · styles.css · app.js · bayar.html · kiosk.html · ustadzah.html · rencana.html
 ├── vendor/segno/        pustaka kode QR (BSD, disertakan)
-├── tests/               run_all.py + 4 rangkaian uji (187 asersi)
+├── tests/               run_all.py + 4 rangkaian uji (190 asersi)
 ├── deploy/              nginx.conf · sims.service · deploy.sh · backup.sh
 ├── docs/                ARCHITECTURE · DEPLOY · SECURITY · OPERATIONS
 ├── Dockerfile · docker-compose.yml · Makefile · .env.example
@@ -141,7 +149,7 @@ sims/
 ```bash
 make run       # jalankan server
 make seed      # bangun ulang basis data + data contoh
-make test      # 187 asersi pada basis data sementara
+make test      # 190 asersi pada basis data sementara
 make backup    # cadangkan basis data ke backups/
 make lint      # periksa sintaks
 make docker    # bangun image

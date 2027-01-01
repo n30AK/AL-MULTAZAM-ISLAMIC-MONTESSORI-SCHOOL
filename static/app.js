@@ -717,11 +717,17 @@ async function renderAkuntansi() {
   const pasiva = rows.filter(r => tipe(r.type) === 'kewajiban' || tipe(r.type) === 'ekuitas');
   const totalDebit = jumlah(rows, 'total_debit'), totalKredit = jumlah(rows, 'total_credit');
   const totalAset = aset.reduce((a, r) => a + (r.balance || 0), 0);
-  const totalPasiva = pasiva.reduce((a, r) => a + Math.abs(r.balance || 0), 0);
+  // Saldo dipakai apa adanya (bukan nilai absolut): akun kontra seperti Prive
+  // memang bersaldo debit dan harus MENGURANGI ekuitas, bukan menambah.
+  const totalPasiva = pasiva.reduce((a, r) => a + (r.balance || 0), 0);
   const pendapatan = jumlah(pl.revenue || [], 'amount');
   const beban = jumlah(pl.expense || [], 'amount');
   const laba = pendapatan - beban;
   const seimbang = Math.abs(totalDebit - totalKredit) < 1;
+  // Neraca seimbang bila Aset = Kewajiban + Ekuitas + laba berjalan
+  // (laba belum ditutup ke ekuitas karena tahun buku masih berjalan).
+  const selisihNeraca = totalAset - (totalPasiva + laba);
+  const neracaCocok = Math.abs(selisihNeraca) < 1;
   const kpi = (lbl, val, sub, cls = '') => `<div class="card kpi ${cls}"><div class="bar"></div>
       <div class="lbl">${esc(lbl)}</div><div class="val">${val}</div><div class="sub">${sub}</div></div>`;
   const barisNeraca = (r) => `<tr>
@@ -756,9 +762,19 @@ async function renderAkuntansi() {
   </div>
   <div class="grid g4" style="margin-bottom:16px">
     ${kpi('Total Aset', rpShort(totalAset), `${aset.length} akun aset`)}
-    ${kpi('Kewajiban + Ekuitas', rpShort(totalPasiva), `${pasiva.length} akun`, 'blue')}
+    ${kpi('Kewajiban + Ekuitas', rpShort(totalPasiva), `${pasiva.length} akun + laba ${rpShort(laba)} berjalan`, 'blue')}
     ${kpi('Pendapatan (YTD)', rpShort(pendapatan), '2027-01-01 s.d. 2027-12-31')}
     ${kpi('Laba Bersih', rpShort(laba), `Beban ${rpShort(beban)}`, laba >= 0 ? 'gold' : 'red')}
+  </div>
+  <div class="card" style="margin-bottom:16px;border-left:4px solid ${neracaCocok ? '#1a6b52' : '#b5482f'}">
+    <div class="card-body" style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:12.5px">
+      <b style="color:${neracaCocok ? '#0f4d3a' : '#b5482f'}">
+        ${neracaCocok ? '✓ Neraca seimbang' : '✗ Neraca belum seimbang'}</b>
+      <span style="color:#5f7168">Aset ${rp(totalAset)} = Kewajiban + Ekuitas ${rp(totalPasiva)}
+        + laba berjalan ${rp(laba)}${neracaCocok ? '' : ' → selisih ' + rp(selisihNeraca)}</span>
+      <span style="margin-left:auto;color:#5f7168;font-size:11.5px">
+        Laba belum ditutup ke ekuitas karena tahun buku masih berjalan.</span>
+    </div>
   </div>
   <div class="card" style="margin-bottom:16px">
     <div class="card-head"><h3>Neraca Saldo</h3>

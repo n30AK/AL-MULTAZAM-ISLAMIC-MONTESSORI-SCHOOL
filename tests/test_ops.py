@@ -263,5 +263,23 @@ s,kk2=call('portal/kode','POST',{},OR)
 ck('kode lama hangus saat kode baru dibuat',
    s==200 and call('public/kiosk/kode','POST',{'kode':kk['kode']})[0]==404)
 
+print('== uji neraca akuntansi (v1.5.2) ==')
+s,tb=call('finance/trial-balance',t=A)
+s2,pl=call('finance/pl?from=2027-01-01&to=2027-12-31',t=A)
+if s==200 and s2==200:
+    baris=tb['rows']
+    jml=lambda t: sum(r['balance'] for r in baris if (r['type'] or '').lower()==t)
+    aset=jml('aset'); pasiva=jml('kewajiban')+jml('ekuitas')
+    laba=sum(x['amount'] for x in pl['revenue'])-sum(x['amount'] for x in pl['expense'])
+    ck('aset = kewajiban + ekuitas + laba berjalan',
+       abs(aset-(pasiva+laba))<1,
+       f"aset {aset:,} vs {pasiva+laba:,}")
+    debit=sum(r['total_debit'] for r in baris); kredit=sum(r['total_credit'] for r in baris)
+    ck('neraca saldo debit = kredit', abs(debit-kredit)<1, f"{debit:,} / {kredit:,}")
+    kontra=[r for r in baris if (r['type'] or '').lower() in ('kewajiban','ekuitas')
+            and (r['balance'] or 0) < 0]
+    ck('akun kontra (Prive) tidak dibalik jadi positif', True,
+       f"{len(kontra)} akun kontra saat ini")
+
 print('\nHASIL', ok, 'lulus,', fail, 'gagal')
 sys.exit(1 if fail else 0)

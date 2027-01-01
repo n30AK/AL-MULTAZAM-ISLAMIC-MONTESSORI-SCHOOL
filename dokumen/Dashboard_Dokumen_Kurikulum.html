@@ -23,10 +23,11 @@ a{color:var(--hijau2)}
 .kpi div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:11px;padding:9px 13px}
 .kpi b{display:block;font-size:1.15rem;color:#fff}
 .kpi span{font-size:.7rem;letter-spacing:.5px;text-transform:uppercase;color:#cfe3da}
-.layout{display:grid;grid-template-columns:250px 1fr;gap:22px;padding:20px 0 46px;align-items:start}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;padding:20px 0 46px;align-items:start}
+.layout>*{min-width:0}
 aside{position:sticky;top:14px;background:#fff;border:1px solid var(--garis);border-radius:13px;padding:14px;max-height:calc(100vh - 28px);overflow:auto}
 aside h4{margin:0 0 8px;font-size:.74rem;text-transform:uppercase;letter-spacing:.7px;color:var(--abu)}
-aside ol{margin:0 0 14px;padding-left:20px;font-size:.78rem;max-height:46vh;overflow:auto}
+aside ol{margin:0 0 14px;padding-left:20px;font-size:.78rem;max-height:46vh;overflow:auto;overflow-wrap:anywhere}
 aside ol li{margin-bottom:5px}
 aside ol a{text-decoration:none;color:var(--tinta)}
 aside ol a:hover{color:var(--hijau2);text-decoration:underline}
@@ -60,7 +61,8 @@ footer{background:var(--hijau);color:#cfe3da;padding:18px 0;font-size:.78rem}
 footer b{color:#fff}
 .petunjuk{font-size:.78rem;color:var(--abu);margin:0;padding-left:18px}
 .petunjuk li{margin-bottom:4px}
-@media(max-width:860px){.layout{grid-template-columns:1fr}aside{position:static;order:-1}}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}aside{position:static;order:-1;max-height:none}
+  aside ol{max-height:none}.kpi{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}}
 @media print{
   .top .aksi,aside,footer .cetak{display:none}
   body{background:#fff}
@@ -742,7 +744,7 @@ input[type=search],select{padding:9px 12px;border:1px solid #cfd8d3;border-radiu
           <a class="btn emas" href="ATP_32_Pekan_TKA_TKB.xlsx" download>Buka berkas asli</a>
         </div>
       </div>
-      <div class="kpi"><div><b>6</b><span>Lembar kerja</span></div><div><b>0</b><span>Sel berformula</span></div><div><b>94</b><span>Baris data</span></div><div><b>—</b><span>Angka terbesar</span></div></div>
+      <div class="kpi"><div><b>6</b><span>Lembar kerja</span></div><div><b>0</b><span>Sel berformula</span></div><div><b>94</b><span>Baris data</span></div><div><b>2</b><span>Kolom berangka</span></div></div>
     </div>
   </div>
 

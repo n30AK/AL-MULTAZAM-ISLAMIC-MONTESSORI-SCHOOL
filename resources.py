@@ -624,6 +624,45 @@ R('wa_outbox', label='Outbox WhatsApp', module='cms', table='wa_outbox', icon='b
   roles=['super_admin', 'kepala_sekolah', 'bendahara', 'akademik', 'hrd'],
   write_roles=['super_admin', 'kepala_sekolah', 'bendahara', 'akademik', 'hrd'])
 
+
+# ============================ DOKUMEN & KURIKULUM ============================
+R('documents', label='Perpustakaan Dokumen', module='dokumen', table='documents', icon='file',
+  sql="""SELECT d.id, d.code, d.title, d.category, d.audience, d.owner_role, d.version,
+                d.status, d.review_on, d.file_kind, d.file_path, d.summary,
+                (SELECT COUNT(*) FROM document_reads r WHERE r.document_id = d.id) AS dibaca
+         FROM documents d""",
+  search=['d.code', 'd.title', 'd.category', 'd.summary'], order='d.code',
+  cols=[('code', 'Kode'), ('title', 'Judul Dokumen'), ('category', 'Kategori'),
+        ('version', 'Versi'), ('status', 'Status'), ('review_on', 'Tinjau Ulang'),
+        ('dibaca', 'Sudah Dibaca'), ('audience', 'Untuk Peran')],
+  fields=[F('code', 'Kode', req=True), F('title', 'Judul Dokumen', req=True),
+          F('category', 'Kategori', 'select', opts=['Kurikulum', 'Pendirian', 'Pemasaran',
+                                                    'Legal', 'Komersial', 'Operasional']),
+          F('audience', 'Audiens (peran, pisah koma)'),
+          F('owner_role', 'Penanggung Jawab', 'select',
+            opts=['kepala_sekolah', 'akademik', 'bendahara', 'hrd', 'inventaris']),
+          F('version', 'Versi'), F('status', 'Status', 'select', opts=['draf', 'berlaku', 'arsip']),
+          F('review_on', 'Tinjau Ulang', DATE), F('file_kind', 'Jenis Berkas'),
+          F('file_path', 'Lokasi Berkas (dokumen/...)', 'textarea'),
+          F('summary', 'Ringkasan', 'textarea')],
+  roles=['super_admin', 'kepala_sekolah', 'akademik', 'ustadzah', 'bendahara', 'hrd', 'inventaris'],
+  write_roles=['super_admin', 'kepala_sekolah', 'akademik'])
+
+R('document_reads', label='Catatan Dokumen Dibaca', module='dokumen', table='document_reads',
+  icon='check', sql="""SELECT r.id, r.document_id, d.code AS doc_code, d.title AS doc_title,
+                              u.full_name AS user_name, u.role AS user_role, r.read_at, r.note
+                       FROM document_reads r
+                       JOIN documents d ON d.id = r.document_id
+                       JOIN users u ON u.id = r.user_id""",
+  search=['d.title', 'd.code', 'u.full_name'], order='r.read_at DESC',
+  cols=[('doc_code', 'Kode'), ('doc_title', 'Dokumen'), ('user_name', 'Pembaca'),
+        ('user_role', 'Peran'), ('read_at', 'Dibaca Pada'), ('note', 'Catatan')],
+  fields=[F('document_id', 'Dokumen', 'lookup', lookup='documents', req=True),
+          F('user_id', 'Pengguna', 'lookup', lookup='users', req=True),
+          F('read_at', 'Dibaca Pada', DATE, req=True), F('note', 'Catatan', 'textarea')],
+  roles=['super_admin', 'kepala_sekolah', 'akademik', 'ustadzah', 'bendahara', 'hrd', 'inventaris'],
+  write_roles=['super_admin', 'kepala_sekolah', 'akademik', 'ustadzah', 'bendahara', 'hrd', 'inventaris'])
+
 # ---------------------------------------------------------------- modules
 MODULES = [
     {'key': 'dashboard', 'label': 'Dashboard', 'icon': 'grid'},
@@ -646,6 +685,8 @@ MODULES = [
      'res': ['books', 'book_loans']},
     {'key': 'kantin', 'label': 'Kantin & Saldo', 'icon': 'wallet',
      'res': ['canteen_products', 'canteen_sales', 'wallet_txns']},
+    {'key': 'dokumen', 'label': 'Dokumen & Kurikulum', 'icon': 'file',
+     'res': ['documents', 'document_reads']},
 ]
 
 ROLE_LABEL = {
@@ -656,14 +697,14 @@ ROLE_LABEL = {
 
 ROLE_MODULES = {
     'super_admin': ['dashboard', 'master', 'akademik', 'keuangan', 'hrd', 'inventaris',
-                    'crm', 'cms', 'perpustakaan', 'kantin'],
+                    'crm', 'cms', 'perpustakaan', 'kantin', 'dokumen'],
     'kepala_sekolah': ['dashboard', 'master', 'akademik', 'keuangan', 'hrd', 'inventaris',
-                       'crm', 'cms', 'perpustakaan', 'kantin'],
-    'bendahara': ['dashboard', 'keuangan', 'inventaris', 'master', 'kantin'],
-    'akademik': ['dashboard', 'master', 'akademik', 'crm', 'cms', 'perpustakaan'],
-    'ustadzah': ['dashboard', 'akademik', 'master', 'perpustakaan'],
-    'hrd': ['dashboard', 'master', 'hrd', 'crm', 'cms', 'inventaris', 'perpustakaan'],
-    'inventaris': ['dashboard', 'inventaris', 'kantin'],
+                       'crm', 'cms', 'perpustakaan', 'kantin', 'dokumen'],
+    'bendahara': ['dashboard', 'keuangan', 'inventaris', 'master', 'kantin', 'dokumen'],
+    'akademik': ['dashboard', 'master', 'akademik', 'crm', 'cms', 'perpustakaan', 'dokumen'],
+    'ustadzah': ['dashboard', 'akademik', 'master', 'perpustakaan', 'dokumen'],
+    'hrd': ['dashboard', 'master', 'hrd', 'crm', 'cms', 'inventaris', 'perpustakaan', 'dokumen'],
+    'inventaris': ['dashboard', 'inventaris', 'kantin', 'dokumen'],
     'orang_tua': ['portal'],
 }
 

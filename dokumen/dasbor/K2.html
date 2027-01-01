@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K2 — ATP 32 Pekan TK A &amp; TK B · Al-Multazam</title>
+<style>
+:root{--hijau:#0f4d3a;--hijau2:#1a6b52;--emas:#c9a227;--krem:#f7efd6;--kertas:#fdfbf6;--tinta:#22312b;--abu:#5f7168;--garis:#e2ded4}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:var(--kertas);color:var(--tinta);line-height:1.62}
+a{color:var(--hijau2)}
+.wrap{width:min(1220px,95vw);margin:0 auto}
+.top{background:linear-gradient(160deg,var(--hijau),var(--hijau2));color:#fff;padding:16px 0 20px}
+.crumb{font-size:.78rem;color:#cfe3da;margin-bottom:8px}
+.crumb a{color:#fff;text-decoration:none;border-bottom:1px dotted rgba(255,255,255,.5)}
+.judulbaris{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.kode{background:var(--emas);color:#2a2205;font-weight:800;border-radius:10px;padding:8px 12px;font-size:1rem;letter-spacing:.5px}
+.top h1{margin:0;font-size:clamp(1.15rem,2.6vw,1.5rem);line-height:1.25}
+.top .sub{color:#cfe3da;font-size:.85rem;margin-top:4px}
+.aksi{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:9px;padding:8px 13px;font:inherit;font-size:.8rem;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{background:rgba(255,255,255,.22)}
+.btn.emas{background:var(--emas);border-color:var(--emas);color:#2a2205;font-weight:600}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.kpi div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:11px;padding:9px 13px}
+.kpi b{display:block;font-size:1.15rem;color:#fff}
+.kpi span{font-size:.7rem;letter-spacing:.5px;text-transform:uppercase;color:#cfe3da}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;padding:20px 0 46px;align-items:start}
+.layout>*{min-width:0}
+aside{position:sticky;top:14px;background:#fff;border:1px solid var(--garis);border-radius:13px;padding:14px;max-height:calc(100vh - 28px);overflow:auto}
+aside h4{margin:0 0 8px;font-size:.74rem;text-transform:uppercase;letter-spacing:.7px;color:var(--abu)}
+aside ol{margin:0 0 14px;padding-left:20px;font-size:.78rem;max-height:46vh;overflow:auto;overflow-wrap:anywhere}
+aside ol li{margin-bottom:5px}
+aside ol a{text-decoration:none;color:var(--tinta)}
+aside ol a:hover{color:var(--hijau2);text-decoration:underline}
+.info{font-size:.75rem;border-top:1px solid var(--garis);padding-top:10px;color:var(--abu);word-break:break-word;overflow-wrap:anywhere}
+.info b{color:var(--tinta);font-weight:600}
+section.kartu{background:#fff;border:1px solid var(--garis);border-radius:14px;padding:16px 18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(15,77,58,.05)}
+section.kartu>h2{margin:0 0 4px;font-size:1rem;color:var(--hijau)}
+section.kartu>.ket{font-size:.78rem;color:var(--abu);margin:0 0 12px}
+.bagian{border-top:1px solid #eef0ec;padding:12px 0 4px}
+.bagian:first-of-type{border-top:none}
+.bagian h3{margin:0 0 6px;font-size:.88rem;color:var(--jijau,#0f4d3a);display:flex;gap:8px;align-items:baseline}
+.bagian h3 .n{background:#eef3f1;color:var(--hijau2);border-radius:6px;padding:1px 7px;font-size:.72rem}
+.bagian p{margin:0 0 8px;font-size:.83rem;color:#33463d}
+.tabelwrap{overflow:auto;max-height:340px;border:1px solid var(--garis);border-radius:10px;margin:8px 0 12px}
+.tabjudul{position:sticky;top:0;background:var(--krem);border-bottom:1px solid #e6dcbd;font-size:.72rem;color:#6b5c1f;padding:5px 9px}
+table{border-collapse:collapse;width:100%;font-size:.76rem}
+th,td{border-bottom:1px solid #eef0ec;padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#f4f7f5;color:var(--hijau);font-size:.72rem;position:sticky;top:0}
+tbody tr:nth-child(even){background:#fbfdfc}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.kotak{background:#f7faf8;border:1px solid #dfeae4;border-radius:10px;padding:11px 13px;font-size:.8rem}
+.kotak b{color:var(--hijau)}
+.angka{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.angka div{background:var(--krem);border:1px solid #e6dcbd;border-radius:10px;padding:10px 12px;font-size:.78rem}
+.angka b{display:block;font-size:1rem;color:#6b5c1f}
+.angka span{color:#7a6a2a}
+.chip{display:inline-block;background:#eef3f1;border:1px solid #d8e6df;border-radius:999px;padding:2px 9px;font-size:.72rem;margin:0 5px 4px 0;color:var(--hijau2)}
+.terkait a{display:inline-block;margin:0 8px 8px 0;padding:6px 11px;border:1px solid var(--garis);border-radius:9px;text-decoration:none;font-size:.78rem;background:#fff}
+.terkait a:hover{border-color:var(--hijau2);background:#f4faf7}
+footer{background:var(--hijau);color:#cfe3da;padding:18px 0;font-size:.78rem}
+footer b{color:#fff}
+.petunjuk{font-size:.78rem;color:var(--abu);margin:0;padding-left:18px}
+.petunjuk li{margin-bottom:4px}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}aside{position:static;order:-1;max-height:none}
+  aside ol{max-height:none}.kpi{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}}
+@media print{
+  .top .aksi,aside,footer .cetak{display:none}
+  body{background:#fff}
+  .layout{display:block}
+  section.kartu{break-inside:avoid;box-shadow:none}
+  .tabelwrap{max-height:none;overflow:visible}
+  th{position:static}
+}
+</style></head><body>
+
+<div class="dokhalaman" data-kode="K2">
+  <div class="top">
+    <div class="wrap">
+      <div class="crumb"><a href="../Dashboard_Dokumen_Kurikulum.html">← Semua dokumen</a> · Dasbor dokumen</div>
+      <div class="judulbaris">
+        <span class="kode">K2</span>
+        <div>
+          <h1>ATP 32 Pekan TK A &amp; TK B</h1>
+          <div class="sub">Kurikulum · penanggung jawab: Admin Akademik · versi 1.0 · status: berlaku · tinjau ulang: 30 Juni 2027</div>
+        </div>
+        <div class="aksi">
+          <button class="btn" onclick="window.print()">Cetak / PDF</button>
+          <a class="btn emas" href="" download>Buka berkas asli</a>
+        </div>
+      </div>
+      <div class="kpi"><div><b>6</b><span>Lembar kerja</span></div><div><b>0</b><span>Sel berformula</span></div><div><b>94</b><span>Baris data</span></div><div><b>2</b><span>Kolom berangka</span></div></div>
+    </div>
+  </div>
+
+  <div class="wrap layout">
+    <aside>
+      <h4>Daftar isi dasbor</h4>
+      <ol>
+        <li><a href="#ringkas-K2">Ringkasan &amp; siapa memakai</a></li>
+        <li><a href="#K2-bag-1">Kode TP</a></li><li><a href="#K2-bag-2">TK A S1</a></li><li><a href="#K2-bag-3">TK A S2</a></li><li><a href="#K2-bag-4">TK B S1</a></li><li><a href="#K2-bag-5">TK B S2</a></li><li><a href="#K2-bag-6">Rekap Ketercapaian</a></li>
+        <li><a href="#angka-K2">Angka kunci</a></li>
+        <li><a href="#terkait-K2">Dokumen terkait</a></li>
+      </ol>
+      <div class="info">
+        <div><b>Berkas</b><br>dokumen/ATP_32_Pekan_TKA_TKB.xlsx</div>
+        <div style="margin-top:8px"><b>Ukuran</b> 17 KB · <b>Jenis</b> XLSX</div>
+        <div style="margin-top:8px"><b>Diperiksa</b> 2027-01-01</div>
+        <div style="margin-top:8px"><b>Pemilik</b> Admin Akademik</div>
+      </div>
+    </aside>
+
+    <main>
+      <section class="kartu" id="ringkas-K2">
+        <h2>Ringkasan &amp; siapa memakai</h2>
+        <p class="ket">Dasbor ini dibangun dari isi berkas asli — 6 lembar, 0 sel berformula, 94 baris.</p>
+        <p style="font-size:.86rem">Alur Tujuan Pembelajaran per pekan untuk TK A dan TK B: kode TP, urutan pekan, dan rekap ketercapaian.</p>
+        <div class="grid2">
+          <div class="kotak"><b>Untuk siapa</b><br><span class="chip">Kepala Sekolah</span><span class="chip">Admin Akademik</span><span class="chip">Ustadzah</span></div>
+          <div class="kotak"><b>Cara memakai</b><ol class="petunjuk"><li>Buka berkas Excel untuk mengisi data; kolom berformula jangan ditimpa manual.</li><li>Angka pada dasbor dihitung ulang dari isi berkas, jadi bisa dipakai sebagai pemeriksaan cepat.</li><li>Cetak halaman ini untuk lampiran laporan.</li></ol></div>
+        </div>
+      </section>
+
+      <section class="kartu" id="isi-K2">
+        <h2>Isi per lembar kerja</h2>
+        <p class="ket">6 lembar ·
+           teks di bawah dipotong agar ringkas; versi penuh ada di berkas asli.</p>
+        
+      <div class="bagian" id="K2-bag-1">
+        <h3><span class="n">1</span>Kode TP</h3>
+        <p>DAFTAR KODE TUJUAN PEMBELAJARAN (TP) — FASE FONDASI · Sembilan belas butir TP ini menjadi rujukan seluruh RPPH, program semester, dan instrumen asesmen. · 23 baris × 4 kolom · 0 sel berformula</p>
+        
+        
+        <div class="tabelwrap"><div class=tabjudul>Cuplikan isi (baris awal)</div><table><thead><tr><th>Kode</th><th>Elemen CP</th><th>Tujuan Pembelajaran</th><th>Muatan 8 Stars / Area</th></tr></thead><tbody><tr><td>NABP.1</td><td>Nilai Agama &amp; Budi Pekerti</td><td>Mengenal Allah melalui ciptaan-Nya dan menyebut Asmaul Husna</td><td>Tauhid</td></tr><tr><td>NABP.2</td><td>Nilai Agama &amp; Budi Pekerti</td><td>Membiasakan adab dan akhlak mulia dalam interaksi sehari-hari</td><td>Adab &amp; Akhlak</td></tr><tr><td>NABP.3</td><td>Nilai Agama &amp; Budi Pekerti</td><td>Melaksanakan ibadah sederhana: wudhu, sholat, puasa, doa harian</td><td>Fiqih</td></tr><tr><td>NABP.4</td><td>Nilai Agama &amp; Budi Pekerti</td><td>Mengenal dan meneladani kisah Nabi, sahabat, dan orang saleh</td><td>Sirah</td></tr><tr><td>NABP.5</td><td>Nilai Agama &amp; Budi Pekerti</td><td>Membaca huruf hijaiyah dan Al-Qur’an secara bertahap</td><td>Tahsin</td></tr><tr><td>NABP.6</td><td>Nilai Agama &amp; Budi Pekerti</td><td>Menghafal surah pendek dan mencintai Al-Qur’an</td><td>Tahfidz</td></tr><tr><td>JD.1</td><td>Jati Diri</td><td>Mengenal identitas diri, keluarga, dan lingkungan terdekat</td><td>Culture</td></tr><tr><td>JD.2</td><td>Jati Diri</td><td>Mengelola emosi dan menunjukkan sikap sabar serta syukur</td><td>Practical Life</td></tr><tr><td>JD.3</td><td>Jati Diri</td><td>Menunjukkan kemandirian dalam kegiatan harian</td><td>Practical Life</td></tr><tr><td>JD.4</td><td>Jati Diri</td><td>Berinteraksi sosial dengan adab: berbagi, bergiliran, menolong</td><td>Practical Life</td></tr><tr><td>JD.5</td><td>Jati Diri</td><td>Mengembangkan motorik kasar dan halus</td><td>Sensorial &amp; Practical Life</td></tr><tr><td>DLM.1</td><td>Dasar Literasi, Matematika, Sains, Teknologi, Rekayasa, Seni</td><td>Menyimak, memahami, dan berbicara dalam bahasa Indonesia</td><td>Language</td></tr><tr><td>DLM.2</td><td>Dasar Literasi, Matematika, Sains, Teknologi, Rekayasa, Seni</td><td>Mengenal huruf, bunyi, dan menulis tahap awal</td><td>Language</td></tr><tr><td>DLM.3</td><td>Dasar Literasi, Matematika, Sains, Teknologi, Rekayasa, Seni</td><td>Menggunakan kosakata dasar Inggris dan Arab</td><td>Trilingual</td></tr><tr><td>DLM.4</td><td>Dasar Literasi, Matematika, Sains, Teknologi, Rekayasa, Seni</td><td>Memahami konsep bilangan dan operasi sederhana</td><td>Math</td></tr><tr><td>DLM.5</td><td>Dasar Literasi, Matematika, Sains, Teknologi, Rekayasa, Seni</td><td>Mengenal bentuk, ukuran, pola, dan klasifikasi</td><td>Sensorial &amp; Math</td></tr><tr><td>DLM.6</td><td>Dasar Literasi, Matematika, Sains, Teknologi, Rekayasa, Seni</td><td>Mengamati dan menyelidiki gejala alam sederhana</td><td>Culture &amp; Sains</td></tr><tr><td>DLM.7</td><td>Dasar Literasi, Matematika, Sains, Teknologi, Rekayasa, Seni</td><td>Mengenal lingkungan sosial, budaya, dan sejarah lokal</td><td>Culture</td></tr><tr><td>DLM.8</td><td>Dasar Literasi, Matematika, Sains, Teknologi, Rekayasa, Seni</td><td>Berekspresi melalui seni musik, gerak, dan rupa</td><td>Culture &amp; Seni</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K2-bag-2">
+        <h3><span class="n">2</span>TK A S1</h3>
+        <p>AL-MULTAZAM ISLAMIC MONTESSORI SCHOOL — ALUR TUJUAN PEMBELAJARAN · TK A · Semester 1 · Pekan 1–16 · Juli–Desember 2027 · 12 baris × 7 kolom · 0 sel berformula</p>
+        
+        
+        <div class="tabelwrap"><div class=tabjudul>Cuplikan isi (baris awal)</div><table><thead><tr><th>Pekan</th><th>Tema</th><th>Sub-tema</th><th>Kode TP</th><th>Fokus 8 Stars</th><th>Aktivitas Kunci</th><th>Indikator Asesmen Pekan</th></tr></thead><tbody><tr><td>1–2</td><td>Diriku &amp; Keluargaku</td><td>Identitas, nama, anggota keluarga</td><td>NABP.1, JD.1, DLM.1, DLM.3</td><td>Tauhid, Adab</td><td>Knob cylinder, buku foto keluarga, kosakata anggota keluarga 3 bahasa</td><td>Menyebut nama sendiri dan anggota keluarga; BSH bila menyebut tanpa dibantu</td></tr><tr><td>3–4</td><td>Masjid &amp; Adab Ibadah</td><td>Bagian masjid, adab masuk masjid</td><td>NABP.3, NABP.2, DLM.7, JD.3</td><td>Fiqih, Adab</td><td>Praktik melepas sandal dan merapikan sajadah; fieldtrip masjid; miniatur masjid</td><td>Praktik adab masjid dan wudhu dengan bimbingan</td></tr><tr><td>5–6</td><td>Hewan Ciptaan Allah</td><td>Hewan darat, air, udara</td><td>NABP.1, NABP.4, DLM.6, DLM.5</td><td>Tauhid, Sirah</td><td>Klasifikasi hewan 3 kategori; diorama; fieldtrip kebun binatang</td><td>Mengelompokkan hewan berdasarkan tempat hidup</td></tr><tr><td>7–8</td><td>Tubuhku &amp; Kebersihan</td><td>Anggota tubuh dan cara merawat</td><td>NABP.3, JD.3, DLM.1, DLM.6</td><td>Fiqih, Adab</td><td>Cuci tangan 5 langkah, sikat gigi, poster adab toilet; fieldtrip klinik gigi</td><td>Melakukan cuci tangan mandiri; menyebut 5 anggota tubuh</td></tr><tr><td>9–10</td><td>Buah &amp; Makanan Halal</td><td>Buah lokal, halal dan thayyib</td><td>NABP.3, NABP.2, DLM.4, DLM.5</td><td>Fiqih, Adab</td><td>Mencuci dan memotong buah, sortir warna-bentuk; fieldtrip pasar buah; kebun mini</td><td>Doa sebelum makan; menghitung 1–10 buah dengan benar</td></tr><tr><td>11–12</td><td>Kendaraan &amp; Adab Jalan</td><td>Transportasi darat, laut, udara</td><td>NABP.2, DLM.3, DLM.7, JD.4, JD.5</td><td>Adab, Tauhid</td><td>Kolase kendaraan, menyusun rel dan jalan; fieldtrip terminal</td><td>Menyebut 6 kendaraan 3 bahasa; doa naik kendaraan</td></tr><tr><td>13–14</td><td>Cuaca &amp; Alam Semesta</td><td>Panas, hujan, awan, bintang</td><td>NABP.1, DLM.6, DLM.1, DLM.8</td><td>Tauhid, Adab</td><td>Eksperimen siklus hujan dalam toples; melukis awan; menyanyi tema cuaca</td><td>Menjelaskan urutan hujan dengan bahasa sendiri</td></tr><tr><td>15–16</td><td>Lingkungan Sekolahku</td><td>Adab menuntut ilmu dan berteman</td><td>NABP.2, NABP.6, NABP.5, JD.4, DLM.2</td><td>Adab, Tahfidz</td><td>Pohon kebaikan kelas; pentas hafalan semester; merapikan rak</td><td>Murojaah 5 surah; menyebut aturan kelas dan mematuhinya</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K2-bag-3">
+        <h3><span class="n">3</span>TK A S2</h3>
+        <p>AL-MULTAZAM ISLAMIC MONTESSORI SCHOOL — ALUR TUJUAN PEMBELAJARAN · TK A · Semester 2 · Pekan 17–32 · Januari–Juni 2028 · 12 baris × 7 kolom · 0 sel berformula</p>
+        
+        
+        <div class="tabelwrap"><div class=tabjudul>Cuplikan isi (baris awal)</div><table><thead><tr><th>Pekan</th><th>Tema</th><th>Sub-tema</th><th>Kode TP</th><th>Fokus 8 Stars</th><th>Aktivitas Kunci</th><th>Indikator Asesmen Pekan</th></tr></thead><tbody><tr><td>17–18</td><td>Tanaman &amp; Berkah Alam</td><td>Bagian tanaman, menanam</td><td>NABP.1, DLM.6, DLM.4, JD.3</td><td>Tauhid, Adab</td><td>Kebun mini per anak, kartu pertumbuhan, menyiram tanaman</td><td>Menyebut 4 bagian tanaman; menyiram tanpa dibantu</td></tr><tr><td>19–20</td><td>Air &amp; Hujan</td><td>Manfaat air, hemat air</td><td>NABP.3, NABP.2, DLM.6, DLM.5, JD.5</td><td>Fiqih, Adab</td><td>Eksperimen terapung-tenggelam, menuang air, kampanye hemat air</td><td>Menuang tanpa tumpah; membedakan terapung dan tenggelam</td></tr><tr><td>21–22</td><td>Pekerjaan &amp; Rezeki Halal</td><td>Petani, pedagang, guru, dokter</td><td>NABP.1, NABP.2, DLM.4, DLM.7</td><td>Tauhid, Adab</td><td>Market day mini, main peran berdagang, wawancara pekerja sekolah</td><td>Menyebut 6 profesi; berterima kasih kepada pekerja</td></tr><tr><td>23–24</td><td>Rumahku &amp; Tetanggaku</td><td>Adab bertetangga, silaturahmi</td><td>NABP.2, NABP.4, JD.4, DLM.1, JD.1</td><td>Adab, Sirah</td><td>Berkunjung ke rumah tetangga sekolah; menyusun rumah dari balok</td><td>Mengucap salam saat bertamu; berbagi dengan teman</td></tr><tr><td>25–26</td><td>Panca Indera &amp; Nikmat Allah</td><td>Lima indera dan fungsinya</td><td>NABP.1, NABP.2, DLM.6, DLM.5</td><td>Tauhid, Adab</td><td>Sensory bags, tebak bau dan rasa, eksperimen mata tertutup</td><td>Menghubungkan indera dengan fungsinya dengan benar</td></tr><tr><td>27–28</td><td>Kisah Nabi &amp; Hewan</td><td>Nabi Nuh, Nabi Sulaiman, Nabi Yunus</td><td>NABP.4, NABP.2, JD.2, DLM.8</td><td>Sirah, Adab</td><td>Pentas cerita boneka, kolase kapal Nabi Nuh, menyusun perahu stik</td><td>Menceritakan ulang satu kisah Nabi dengan runtut</td></tr><tr><td>29–30</td><td>Ramadhan &amp; Amal</td><td>Puasa, sedekah, tarawih</td><td>NABP.3, NABP.6, NABP.5, JD.2, DLM.8</td><td>Fiqih, Tahfidz</td><td>Kaleng sedekah kelas, kalender Ramadhan, buka puasa bersama</td><td>Menyebut 3 amalan Ramadhan; menambah 2 surah hafalan</td></tr><tr><td>31–32</td><td>Idul Fitri &amp; Silaturahmi</td><td>Maaf-memaafkan, silaturahmi</td><td>NABP.2, NABP.6, JD.4, DLM.2</td><td>Adab, Tahfidz</td><td>Wisuda mini, pentas tahfidz, kartu ucapan Idul Fitri</td><td>Setoran akhir Juz 30; mengucapkan maaf kepada teman</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K2-bag-4">
+        <h3><span class="n">4</span>TK B S1</h3>
+        <p>AL-MULTAZAM ISLAMIC MONTESSORI SCHOOL — ALUR TUJUAN PEMBELAJARAN · TK B · Semester 1 · Pekan 1–16 · Juli–Desember 2027 · 12 baris × 7 kolom · 0 sel berformula</p>
+        
+        
+        <div class="tabelwrap"><div class=tabjudul>Cuplikan isi (baris awal)</div><table><thead><tr><th>Pekan</th><th>Tema</th><th>Sub-tema</th><th>Kode TP</th><th>Fokus 8 Stars</th><th>Aktivitas Kunci</th><th>Indikator Asesmen Pekan</th></tr></thead><tbody><tr><td>1–2</td><td>Diriku &amp; Silsilahku</td><td>Identitas, silsilah, cita-cita</td><td>NABP.1, JD.1, DLM.2, DLM.7</td><td>Tauhid, Adab</td><td>Poster silsilah 3 generasi, pohon cita-cita, menulis nama sendiri</td><td>Menulis nama sendiri; menyebut garis keturunan 2 tingkat</td></tr><tr><td>3–4</td><td>Adab Menuntut Ilmu</td><td>Masjid, majelis, adab murid</td><td>NABP.2, NABP.3, JD.3, DLM.1, JD.2</td><td>Adab, Fiqih</td><td>Menyiapkan alat tulis, mengatur meja belajar, fieldtrip perpustakaan pesantren</td><td>Menyiapkan perlengkapan belajar mandiri; adab bertanya</td></tr><tr><td>5–6</td><td>Hewan &amp; Klasifikasi</td><td>Vertebrata, makanan, habitat</td><td>NABP.1, NABP.4, DLM.5, DLM.6, JD.4</td><td>Tauhid, Sirah</td><td>Klasifikasi 5 kelompok hewan, buku klasifikasi buatan anak, memberi makan hewan </td><td>Mengelompokkan hewan ke 5 kelompok dengan alasan</td></tr><tr><td>7–8</td><td>Tubuhku &amp; Kesehatan</td><td>Organ dalam, gizi, olahraga</td><td>NABP.3, JD.3, DLM.6, DLM.3</td><td>Fiqih, Adab</td><td>Puzzle organ tubuh, piramida makanan, fieldtrip puskesmas</td><td>Menyebut 5 organ dan fungsinya; menyusun menu sehat</td></tr><tr><td>9–10</td><td>Makanan Halal &amp; Thayyib</td><td>Label halal, gizi seimbang</td><td>NABP.3, NABP.2, DLM.4, DLM.6</td><td>Fiqih, Adab</td><td>Membaca label halal, market day halal, memasak sandwich sehat</td><td>Mengidentifikasi logo halal; berhitung harga sederhana</td></tr><tr><td>11–12</td><td>Kendaraan &amp; Peta</td><td>Transportasi dan rute</td><td>NABP.2, DLM.7, DLM.5, DLM.4, JD.5</td><td>Adab, Tauhid</td><td>Maket kota dengan rambu, menggambar rute rumah–sekolah, arah mata angin</td><td>Menggambar rute dan menyebut 4 arah mata angin</td></tr><tr><td>13–14</td><td>Alam Semesta &amp; Waktu</td><td>Tata surya, siang-malam, kalender</td><td>NABP.1, NABP.3, DLM.6, DLM.4, DLM.3</td><td>Tauhid, Fiqih</td><td>Model tata surya, jam matahari, kalender hijriah kelas</td><td>Membaca jam bulat; menyebut urutan waktu sholat</td></tr><tr><td>15–16</td><td>Bumi &amp; Benua</td><td>Peta dunia, laut, gunung</td><td>NABP.1, NABP.2, NABP.5, DLM.7, DLM.5</td><td>Tauhid, Adab</td><td>Globe papier-mâché, presentasi benua, peta kontinen</td><td>Menyebut 5 benua; presentasi singkat di depan kelas</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K2-bag-5">
+        <h3><span class="n">5</span>TK B S2</h3>
+        <p>AL-MULTAZAM ISLAMIC MONTESSORI SCHOOL — ALUR TUJUAN PEMBELAJARAN · TK B · Semester 2 · Pekan 17–32 · Januari–Juni 2028 · 12 baris × 7 kolom · 0 sel berformula</p>
+        
+        
+        <div class="tabelwrap"><div class=tabjudul>Cuplikan isi (baris awal)</div><table><thead><tr><th>Pekan</th><th>Tema</th><th>Sub-tema</th><th>Kode TP</th><th>Fokus 8 Stars</th><th>Aktivitas Kunci</th><th>Indikator Asesmen Pekan</th></tr></thead><tbody><tr><td>17–18</td><td>Tanaman &amp; Fotosintesis</td><td>Bagian, fungsi, siklus</td><td>NABP.1, DLM.6, DLM.2, DLM.4, JD.5</td><td>Tauhid, Adab</td><td>Tiga pot percobaan cahaya &amp; air, laporan pengamatan, mengukur tinggi tanaman</td><td>Mencatat hasil pengamatan; menjelaskan kebutuhan tanaman</td></tr><tr><td>19–20</td><td>Air &amp; Siklus Hidup</td><td>Siklus air, ekosistem air</td><td>NABP.3, NABP.2, DLM.6, DLM.5</td><td>Fiqih, Adab</td><td>Mini water filter, presentasi hasil filtrasi, pembagian air dalam fiqih</td><td>Menjelaskan urutan siklus air; menyimpulkan hasil percobaan</td></tr><tr><td>21–22</td><td>Profesi &amp; Sedekah</td><td>Ekonomi sederhana, zakat, sedekah</td><td>NABP.3, NABP.2, DLM.4, DLM.7, JD.4</td><td>Fiqih, Adab</td><td>Market day dengan penghitungan laba, sedekah kelas, main peran kasir</td><td>Menghitung uang kembalian; menyisihkan sebagian untuk sedekah</td></tr><tr><td>23–24</td><td>Kampungku &amp; Sejarah</td><td>Mojokerto, Trowulan, Majapahit</td><td>NABP.4, NABP.2, DLM.7, DLM.1, JD.1</td><td>Adab, Sirah</td><td>Maket kampung, garis waktu sejarah, fieldtrip Trowulan</td><td>Menceritakan satu fakta sejarah lokal; membuat garis waktu</td></tr><tr><td>25–26</td><td>Panca Indera &amp; Sains</td><td>Pengamatan ilmiah</td><td>NABP.1, NABP.2, DLM.6, DLM.8</td><td>Tauhid, Adab</td><td>Pekan Sains, pameran eksperimen, pencatatan hipotesis sederhana</td><td>Menyampaikan dugaan lalu menguji; mempresentasikan hasil</td></tr><tr><td>27–28</td><td>Sirah: Ulama &amp; Sahabat</td><td>Abu Bakar, Umar, Utsman, Ali</td><td>NABP.4, NABP.2, JD.2, DLM.1</td><td>Sirah, Adab</td><td>Pentas drama sirah, garis waktu tokoh, menulis 3 kalimat kisah</td><td>Menceritakan satu kisah sahabat; menulis 3 kalimat</td></tr><tr><td>29–30</td><td>Ramadhan &amp; Al-Qur’an</td><td>Puasa, tarawih, tadarus</td><td>NABP.3, NABP.6, NABP.5, DLM.8</td><td>Fiqih, Tahfidz</td><td>Buku doa Ramadhan karya anak, tadarus bersama, buka bersama</td><td>Menyebut hal yang membatalkan puasa; tadarus mandiri</td></tr><tr><td>31–32</td><td>Idul Fitri &amp; Persiapan SD</td><td>Silaturahmi, kemandirian</td><td>NABP.2, NABP.6, JD.3, DLM.2</td><td>Adab, Tahfidz</td><td>Wisuda tahfidz, asesmen akhir membaca-menulis-berhitung, pentas akhir</td><td>Membaca kata sederhana; menulis 5 kata; berhitung 1–20</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K2-bag-6">
+        <h3><span class="n">6</span>Rekap Ketercapaian</h3>
+        <p>REKAP KETER CAPAIAN TIAP TP SEPANJANG TAHUN · Memastikan seluruh 19 TP tercapai minimal dua kali dalam satu tahun ajaran. · 23 baris × 6 kolom · 0 sel berformula</p>
+        
+        
+        <div class="tabelwrap"><div class=tabjudul>Cuplikan isi (baris awal)</div><table><thead><tr><th>Kode TP</th><th>Tujuan Pembelajaran</th><th>Pekan di TK A</th><th>Jumlah (TK A)</th><th>Pekan di TK B</th><th>Jumlah (TK B)</th></tr></thead><tbody><tr><td>NABP.1</td><td>Mengenal Allah melalui ciptaan-Nya dan menyebut Asmaul Husna</td><td>1–2, 5–6, 13–14, 17–18, 21–22, 25–26</td><td>6</td><td>1–2, 5–6, 13–14, 15–16, 17–18, 25–26</td><td>6</td></tr><tr><td>NABP.2</td><td>Membiasakan adab dan akhlak mulia dalam interaksi sehari-hari</td><td>3–4, 9–10, 11–12, 15–16, 19–20, 21–22, 23–24, 25–26, 27–28, 31–32</td><td>10</td><td>3–4, 9–10, 11–12, 15–16, 19–20, 21–22, 23–24, 25–26, 27–28, 31–32</td><td>10</td></tr><tr><td>NABP.3</td><td>Melaksanakan ibadah sederhana: wudhu, sholat, puasa, doa harian</td><td>3–4, 7–8, 9–10, 19–20, 29–30</td><td>5</td><td>3–4, 7–8, 9–10, 13–14, 19–20, 21–22, 29–30</td><td>7</td></tr><tr><td>NABP.4</td><td>Mengenal dan meneladani kisah Nabi, sahabat, dan orang saleh</td><td>5–6, 23–24, 27–28</td><td>3</td><td>5–6, 23–24, 27–28</td><td>3</td></tr><tr><td>NABP.5</td><td>Membaca huruf hijaiyah dan Al-Qur’an secara bertahap</td><td>15–16, 29–30</td><td>2</td><td>15–16, 29–30</td><td>2</td></tr><tr><td>NABP.6</td><td>Menghafal surah pendek dan mencintai Al-Qur’an</td><td>15–16, 29–30, 31–32</td><td>3</td><td>29–30, 31–32</td><td>2</td></tr><tr><td>JD.1</td><td>Mengenal identitas diri, keluarga, dan lingkungan terdekat</td><td>1–2, 23–24</td><td>2</td><td>1–2, 23–24</td><td>2</td></tr><tr><td>JD.2</td><td>Mengelola emosi dan menunjukkan sikap sabar serta syukur</td><td>27–28, 29–30</td><td>2</td><td>3–4, 27–28</td><td>2</td></tr><tr><td>JD.3</td><td>Menunjukkan kemandirian dalam kegiatan harian</td><td>3–4, 7–8, 17–18</td><td>3</td><td>3–4, 7–8, 31–32</td><td>3</td></tr><tr><td>JD.4</td><td>Berinteraksi sosial dengan adab: berbagi, bergiliran, menolong</td><td>11–12, 15–16, 23–24, 31–32</td><td>4</td><td>5–6, 21–22</td><td>2</td></tr><tr><td>JD.5</td><td>Mengembangkan motorik kasar dan halus</td><td>11–12, 19–20</td><td>2</td><td>11–12, 17–18</td><td>2</td></tr><tr><td>DLM.1</td><td>Menyimak, memahami, dan berbicara dalam bahasa Indonesia</td><td>1–2, 7–8, 13–14, 23–24</td><td>4</td><td>3–4, 23–24, 27–28</td><td>3</td></tr><tr><td>DLM.2</td><td>Mengenal huruf, bunyi, dan menulis tahap awal</td><td>15–16, 31–32</td><td>2</td><td>1–2, 17–18, 31–32</td><td>3</td></tr><tr><td>DLM.3</td><td>Menggunakan kosakata dasar Inggris dan Arab</td><td>1–2, 11–12</td><td>2</td><td>7–8, 13–14</td><td>2</td></tr><tr><td>DLM.4</td><td>Memahami konsep bilangan dan operasi sederhana</td><td>9–10, 17–18, 21–22</td><td>3</td><td>9–10, 11–12, 13–14, 17–18, 21–22</td><td>5</td></tr><tr><td>DLM.5</td><td>Mengenal bentuk, ukuran, pola, dan klasifikasi</td><td>5–6, 9–10, 19–20, 25–26</td><td>4</td><td>5–6, 11–12, 15–16, 19–20</td><td>4</td></tr><tr><td>DLM.6</td><td>Mengamati dan menyelidiki gejala alam sederhana</td><td>5–6, 7–8, 13–14, 17–18, 19–20, 25–26</td><td>6</td><td>5–6, 7–8, 9–10, 13–14, 17–18, 19–20, 25–26</td><td>7</td></tr><tr><td>DLM.7</td><td>Mengenal lingkungan sosial, budaya, dan sejarah lokal</td><td>3–4, 11–12, 21–22</td><td>3</td><td>1–2, 11–12, 15–16, 21–22, 23–24</td><td>5</td></tr><tr><td>DLM.8</td><td>Berekspresi melalui seni musik, gerak, dan rupa</td><td>13–14, 27–28, 29–30</td><td>3</td><td>25–26, 29–30</td><td>2</td></tr></tbody></table></div>
+      </div>
+      </section>
+
+      <section class="kartu" id="angka-K2">
+        <h2>Angka kunci</h2>
+        <p class="ket">Diambil langsung dari isi berkas (angka rupiah terbesar lebih dulu).</p>
+        <p class="ket">Dokumen ini tidak memuat angka rupiah maupun persen — isinya normatif (aturan, alur, atau format).</p>
+      </section>
+
+      <section class="kartu" id="terkait-K2">
+        <h2>Dokumen terkait</h2>
+        <p class="ket">Dokumen yang paling sering dirujuk bersama dokumen ini.</p>
+        <div class="terkait"><a href="#dok-K3" data-buka="K3">K3 — RPPH 32 Pekan TK A &amp; TK B</a><a href="#dok-K1" data-buka="K1">K1 — KOSP — Kurikulum Operasional Satuan Pendidikan</a><a href="#dok-K8" data-buka="K8">K8 — Poster Kalender Akademik 2027/2028</a></div>
+      </section>
+    </main>
+  </div>
+
+  <footer><div class="wrap">
+    <b>TK Al-Multazam Islamic Montessori School</b> · Jl. Raya Kepuhanyar No. 24, Mojoanyar, Mojokerto 61364 ·
+    +62 856-7300-519 · almultazammojokerto@gmail.com<br>
+    Dasbor dibuat otomatis dari berkas asli (2027-01-01). Isi resmi tetap berkas dokumen/ATP_32_Pekan_TKA_TKB.xlsx.
+  </div></footer>
+</div>
+</body></html>

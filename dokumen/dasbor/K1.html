@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K1 — KOSP — Kurikulum Operasional Satuan Pendidikan · Al-Multazam</title>
+<style>
+:root{--hijau:#0f4d3a;--hijau2:#1a6b52;--emas:#c9a227;--krem:#f7efd6;--kertas:#fdfbf6;--tinta:#22312b;--abu:#5f7168;--garis:#e2ded4}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:var(--kertas);color:var(--tinta);line-height:1.62}
+a{color:var(--hijau2)}
+.wrap{width:min(1220px,95vw);margin:0 auto}
+.top{background:linear-gradient(160deg,var(--hijau),var(--hijau2));color:#fff;padding:16px 0 20px}
+.crumb{font-size:.78rem;color:#cfe3da;margin-bottom:8px}
+.crumb a{color:#fff;text-decoration:none;border-bottom:1px dotted rgba(255,255,255,.5)}
+.judulbaris{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.kode{background:var(--emas);color:#2a2205;font-weight:800;border-radius:10px;padding:8px 12px;font-size:1rem;letter-spacing:.5px}
+.top h1{margin:0;font-size:clamp(1.15rem,2.6vw,1.5rem);line-height:1.25}
+.top .sub{color:#cfe3da;font-size:.85rem;margin-top:4px}
+.aksi{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:9px;padding:8px 13px;font:inherit;font-size:.8rem;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{background:rgba(255,255,255,.22)}
+.btn.emas{background:var(--emas);border-color:var(--emas);color:#2a2205;font-weight:600}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.kpi div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:11px;padding:9px 13px}
+.kpi b{display:block;font-size:1.15rem;color:#fff}
+.kpi span{font-size:.7rem;letter-spacing:.5px;text-transform:uppercase;color:#cfe3da}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;padding:20px 0 46px;align-items:start}
+.layout>*{min-width:0}
+aside{position:sticky;top:14px;background:#fff;border:1px solid var(--garis);border-radius:13px;padding:14px;max-height:calc(100vh - 28px);overflow:auto}
+aside h4{margin:0 0 8px;font-size:.74rem;text-transform:uppercase;letter-spacing:.7px;color:var(--abu)}
+aside ol{margin:0 0 14px;padding-left:20px;font-size:.78rem;max-height:46vh;overflow:auto;overflow-wrap:anywhere}
+aside ol li{margin-bottom:5px}
+aside ol a{text-decoration:none;color:var(--tinta)}
+aside ol a:hover{color:var(--hijau2);text-decoration:underline}
+.info{font-size:.75rem;border-top:1px solid var(--garis);padding-top:10px;color:var(--abu);word-break:break-word;overflow-wrap:anywhere}
+.info b{color:var(--tinta);font-weight:600}
+section.kartu{background:#fff;border:1px solid var(--garis);border-radius:14px;padding:16px 18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(15,77,58,.05)}
+section.kartu>h2{margin:0 0 4px;font-size:1rem;color:var(--hijau)}
+section.kartu>.ket{font-size:.78rem;color:var(--abu);margin:0 0 12px}
+.bagian{border-top:1px solid #eef0ec;padding:12px 0 4px}
+.bagian:first-of-type{border-top:none}
+.bagian h3{margin:0 0 6px;font-size:.88rem;color:var(--jijau,#0f4d3a);display:flex;gap:8px;align-items:baseline}
+.bagian h3 .n{background:#eef3f1;color:var(--hijau2);border-radius:6px;padding:1px 7px;font-size:.72rem}
+.bagian p{margin:0 0 8px;font-size:.83rem;color:#33463d}
+.tabelwrap{overflow:auto;max-height:340px;border:1px solid var(--garis);border-radius:10px;margin:8px 0 12px}
+.tabjudul{position:sticky;top:0;background:var(--krem);border-bottom:1px solid #e6dcbd;font-size:.72rem;color:#6b5c1f;padding:5px 9px}
+table{border-collapse:collapse;width:100%;font-size:.76rem}
+th,td{border-bottom:1px solid #eef0ec;padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#f4f7f5;color:var(--hijau);font-size:.72rem;position:sticky;top:0}
+tbody tr:nth-child(even){background:#fbfdfc}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.kotak{background:#f7faf8;border:1px solid #dfeae4;border-radius:10px;padding:11px 13px;font-size:.8rem}
+.kotak b{color:var(--hijau)}
+.angka{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.angka div{background:var(--krem);border:1px solid #e6dcbd;border-radius:10px;padding:10px 12px;font-size:.78rem}
+.angka b{display:block;font-size:1rem;color:#6b5c1f}
+.angka span{color:#7a6a2a}
+.chip{display:inline-block;background:#eef3f1;border:1px solid #d8e6df;border-radius:999px;padding:2px 9px;font-size:.72rem;margin:0 5px 4px 0;color:var(--hijau2)}
+.terkait a{display:inline-block;margin:0 8px 8px 0;padding:6px 11px;border:1px solid var(--garis);border-radius:9px;text-decoration:none;font-size:.78rem;background:#fff}
+.terkait a:hover{border-color:var(--hijau2);background:#f4faf7}
+footer{background:var(--hijau);color:#cfe3da;padding:18px 0;font-size:.78rem}
+footer b{color:#fff}
+.petunjuk{font-size:.78rem;color:var(--abu);margin:0;padding-left:18px}
+.petunjuk li{margin-bottom:4px}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}aside{position:static;order:-1;max-height:none}
+  aside ol{max-height:none}.kpi{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}}
+@media print{
+  .top .aksi,aside,footer .cetak{display:none}
+  body{background:#fff}
+  .layout{display:block}
+  section.kartu{break-inside:avoid;box-shadow:none}
+  .tabelwrap{max-height:none;overflow:visible}
+  th{position:static}
+}
+</style></head><body>
+
+<div class="dokhalaman" data-kode="K1">
+  <div class="top">
+    <div class="wrap">
+      <div class="crumb"><a href="../Dashboard_Dokumen_Kurikulum.html">← Semua dokumen</a> · Dasbor dokumen</div>
+      <div class="judulbaris">
+        <span class="kode">K1</span>
+        <div>
+          <h1>KOSP — Kurikulum Operasional Satuan Pendidikan</h1>
+          <div class="sub">Kurikulum · penanggung jawab: Kepala Sekolah · versi 1.0 · status: berlaku · tinjau ulang: 30 Juni 2027</div>
+        </div>
+        <div class="aksi">
+          <button class="btn" onclick="window.print()">Cetak / PDF</button>
+          <a class="btn emas" href="" download>Buka berkas asli</a>
+        </div>
+      </div>
+      <div class="kpi"><div><b>73</b><span>Bagian/bab</span></div><div><b>26</b><span>Tabel</span></div><div><b>4.125</b><span>Kata</span></div><div><b>54</b><span>KB berkas</span></div></div>
+    </div>
+  </div>
+
+  <div class="wrap layout">
+    <aside>
+      <h4>Daftar isi dasbor</h4>
+      <ol>
+        <li><a href="#ringkas-K1">Ringkasan &amp; siapa memakai</a></li>
+        <li><a href="#K1-bag-1">DOKUMEN KURIKULUM OPERASIONAL SATUAN PENDIDIKAN (KOS</a></li><li><a href="#K1-bag-2">TK AL-MULTAZAM ISLAMIC MONTESSORI SCHOOL</a></li><li><a href="#K1-bag-3">DAFTAR ISI</a></li><li><a href="#K1-bag-4">BAB I PENDAHULUAN — latar belakang, dasar hukum, kar</a></li><li><a href="#K1-bag-5">BAB II VISI, MISI, TUJUAN, DAN PROFIL LULUSAN</a></li><li><a href="#K1-bag-6">BAB III STRUKTUR KURIKULUM — muatan, alokasi waktu, </a></li><li><a href="#K1-bag-7">BAB IV CAPAIAN PEMBELAJARAN, TUJUAN PEMBELAJARAN, DA</a></li><li><a href="#K1-bag-8">BAB V PROGRAM TAHUNAN DAN PROGRAM SEMESTER</a></li><li><a href="#K1-bag-9">BAB VI MODUL AJAR DAN RENCANA HARIAN (RPPH)</a></li><li><a href="#K1-bag-10">BAB VII ASESMEN PERKEMBANGAN ANAK</a></li><li><a href="#K1-bag-11">BAB VIII PENGELOLAAN KELAS DAN LINGKUNGAN BELAJAR</a></li><li><a href="#K1-bag-12">BAB IX SUMBER DAYA MANUSIA DAN PENGEMBANGAN PROFESIO</a></li><li><a href="#K1-bag-13">BAB X KEMITRAAN ORANG TUA DAN MASYARAKAT</a></li><li><a href="#K1-bag-14">BAB XI SUPERVISI, EVALUASI, DAN PENGEMBANGAN KURIKUL</a></li><li><a href="#K1-bag-15">LAMPIRAN 1 Daftar Aparatus Montessori dan Media Pemb</a></li><li><a href="#K1-bag-16">LAMPIRAN 2 Daftar Buku dan Sumber Belajar</a></li><li><a href="#K1-bag-17">LAMPIRAN 3 Kalender Akademik</a></li><li><a href="#K1-bag-18">LAMPIRAN 4 Format Rapor Naratif</a></li><li><a href="#K1-bag-19">BAB I — PENDAHULUAN</a></li><li><a href="#K1-bag-20">1.1 Latar Belakang</a></li><li><a href="#K1-bag-21">1.2 Dasar Hukum</a></li><li><a href="#K1-bag-22">1.3 Karakteristik Satuan Pendidikan</a></li><li><a href="#K1-bag-23">BAB II — VISI, MISI, TUJUAN, DAN PROFIL LULUSAN</a></li><li><a href="#K1-bag-24">2.1 Visi</a></li><li><a href="#K1-bag-25">2.2 Misi</a></li><li><a href="#K1-bag-26">2.3 Tujuan Satuan Pendidikan</a></li><li><a href="#K1-bag-27">2.4 Profil Lulusan</a></li><li><a href="#K1-bag-28">BAB III — STRUKTUR KURIKULUM</a></li><li><a href="#K1-bag-29">3.1 Kerangka Integrasi Tiga Kurikulum</a></li><li><a href="#K1-bag-30">3.2 Peta Keterkaitan 8 Stars dengan Elemen CP</a></li><li><a href="#K1-bag-31">3.3 Muatan Pembelajaran</a></li><li><a href="#K1-bag-32">3.4 Alokasi Waktu Pembelajaran</a></li><li><a href="#K1-bag-33">3.5 Minggu Efektif</a></li><li><a href="#K1-bag-34">BAB IV — CAPAIAN PEMBELAJARAN, TUJUAN PEMBELAJARAN, </a></li><li><a href="#K1-bag-35">4.1 Capaian Pembelajaran Fase Fondasi (Rujukan Resmi</a></li><li><a href="#K1-bag-36">4.2 Kode Tujuan Pembelajaran (TP)</a></li><li><a href="#K1-bag-37">4.3 Alur Tujuan Pembelajaran (ATP)</a></li><li><a href="#K1-bag-38">BAB V — PROGRAM TAHUNAN DAN PROGRAM SEMESTER</a></li><li><a href="#K1-bag-39">5.1 Program Tahunan (Prota)</a></li><li><a href="#K1-bag-40">5.2 Program Semester (Prosem)</a></li><li><a href="#K1-bag-41">5.3 Asesmen Semester</a></li><li><a href="#K1-bag-42">BAB VI — MODUL AJAR DAN RENCANA HARIAN</a></li><li><a href="#K1-bag-43">6.1 Komponen Modul Ajar</a></li><li><a href="#K1-bag-44">6.2 Prinsip Penyusunan RPPH</a></li><li><a href="#K1-bag-45">6.3 Alur Penyusunan dan Reviu</a></li><li><a href="#K1-bag-46">6.4 Dokumen Pendamping</a></li><li><a href="#K1-bag-47">BAB VII — ASESMEN PERKEMBANGAN ANAK</a></li><li><a href="#K1-bag-48">7.1 Prinsip Asesmen</a></li><li><a href="#K1-bag-49">7.2 Bentuk dan Instrumen Asesmen</a></li><li><a href="#K1-bag-50">7.3 Skala Capaian</a></li><li><a href="#K1-bag-51">7.4 Pelaporan kepada Orang Tua</a></li><li><a href="#K1-bag-52">7.5 Tindak Lanjut Hasil Asesmen</a></li><li><a href="#K1-bag-53">7.6 Layanan Inklusi</a></li><li><a href="#K1-bag-54">BAB VIII — PENGELOLAAN KELAS DAN LINGKUNGAN BELAJAR</a></li><li><a href="#K1-bag-55">8.1 Lingkungan yang Disiapkan (Prepared Environment)</a></li><li><a href="#K1-bag-56">8.2 Pengelompokan dan Rasio</a></li><li><a href="#K1-bag-57">8.3 Aturan Kelas (Ground Rules)</a></li><li><a href="#K1-bag-58">8.4 Rutinitas dan Transisi</a></li><li><a href="#K1-bag-59">8.5 Penanganan Perilaku</a></li><li><a href="#K1-bag-60">BAB IX — SUMBER DAYA MANUSIA DAN PENGEMBANGAN PROFES</a></li><li><a href="#K1-bag-61">9.1 Kualifikasi Minimum</a></li><li><a href="#K1-bag-62">9.2 Pengembangan Profesional Berkelanjutan</a></li><li><a href="#K1-bag-63">9.3 Supervisi</a></li><li><a href="#K1-bag-64">BAB X — KEMITRAAN ORANG TUA DAN MASYARAKAT</a></li><li><a href="#K1-bag-65">10.1 Program untuk Orang Tua</a></li><li><a href="#K1-bag-66">10.2 Keterlibatan Masyarakat</a></li><li><a href="#K1-bag-67">BAB XI — SUPERVISI, EVALUASI, DAN PENGEMBANGAN KURIK</a></li><li><a href="#K1-bag-68">11.1 Siklus Evaluasi Kurikulum</a></li><li><a href="#K1-bag-69">11.2 Indikator Keberhasilan Kurikulum</a></li><li><a href="#K1-bag-70">LAMPIRAN 1 — DAFTAR APARATUS MONTESSORI DAN MEDIA</a></li><li><a href="#K1-bag-71">LAMPIRAN 2 — DAFTAR BUKU DAN SUMBER BELAJAR</a></li><li><a href="#K1-bag-72">LAMPIRAN 3 — KALENDER AKADEMIK 2027/2028 (RINGKAS)</a></li><li><a href="#K1-bag-73">LAMPIRAN 4 — FORMAT RAPOR NARATIF</a></li>
+        <li><a href="#angka-K1">Angka kunci</a></li>
+        <li><a href="#terkait-K1">Dokumen terkait</a></li>
+      </ol>
+      <div class="info">
+        <div><b>Berkas</b><br>dokumen/KOSP_Kurikulum_Operasional_AlMultazam.docx</div>
+        <div style="margin-top:8px"><b>Ukuran</b> 54 KB · <b>Jenis</b> DOCX</div>
+        <div style="margin-top:8px"><b>Diperiksa</b> 2027-01-01</div>
+        <div style="margin-top:8px"><b>Pemilik</b> Kepala Sekolah</div>
+      </div>
+    </aside>
+
+    <main>
+      <section class="kartu" id="ringkas-K1">
+        <h2>Ringkasan &amp; siapa memakai</h2>
+        <p class="ket">Dasbor ini dibangun dari isi berkas asli — 73 bagian, 26 tabel, 4125 kata.</p>
+        <p style="font-size:.86rem">Dokumen kurikulum resmi sekolah: dasar hukum, visi-misi, struktur kurikulum, CP–TP, program tahunan, modul ajar, asesmen, pengelolaan kelas, SDM, kemitraan, dan evaluasi kurikulum.</p>
+        <div class="grid2">
+          <div class="kotak"><b>Untuk siapa</b><br><span class="chip">Kepala Sekolah</span><span class="chip">Admin Akademik</span><span class="chip">Ustadzah</span></div>
+          <div class="kotak"><b>Cara memakai</b><ol class="petunjuk"><li>Buka berkas Word untuk membaca versi penuh dan mengedit.</li><li>Gunakan daftar bagian di samping untuk melompat ke bab tertentu.</li><li>Cetak halaman ini (Ctrl+P) sebagai lembar verifikasi saat rapat.</li></ol></div>
+        </div>
+      </section>
+
+      <section class="kartu" id="isi-K1">
+        <h2>Isi dokumen per bab</h2>
+        <p class="ket">73 bagian ·
+           teks di bawah dipotong agar ringkas; versi penuh ada di berkas asli.</p>
+        
+      <div class="bagian" id="K1-bag-1">
+        <h3><span class="n">1</span>DOKUMEN KURIKULUM OPERASIONAL SATUAN PENDIDIKAN (KOSP)</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K1-bag-2">
+        <h3><span class="n">2</span>TK AL-MULTAZAM ISLAMIC MONTESSORI SCHOOL</h3>
+        <p>Tahun Ajaran 2027/2028 Kurikulum Merdeka PAUD · 8 Stars Program · Montessori Lima Area Disahkan oleh: Kepala Sekolah Ketua Yayasan (………………………………) (………………………………) Yayasan Pendidikan Islam Al-Multazam Mojokerto Jl. Raya Kepuhanyar No. 24, Mojoanyar, Kabupaten Mojokerto Dokumen Draf 1.0 — 2026</p>
+        
+      </div>
+      <div class="bagian" id="K1-bag-3">
+        <h3><span class="n">3</span>DAFTAR ISI</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K1-bag-4">
+        <h3><span class="n">4</span>BAB I PENDAHULUAN — latar belakang, dasar hukum, karakteristik satuan</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K1-bag-5">
+        <h3><span class="n">5</span>BAB II VISI, MISI, TUJUAN, DAN PROFIL LULUSAN</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K1-bag-6">
+        <h3><span class="n">6</span>BAB III STRUKTUR KURIKULUM — muatan, alokasi waktu, kokurikuler, ekstrakurikuler</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K1-bag-7">
+        <h3><span class="n">7</span>BAB IV CAPAIAN PEMBELAJARAN, TUJUAN PEMBELAJARAN, DAN ALUR (CP–TP–ATP)</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K1-bag-8">
+        <h3><span class="n">8</span>BAB V PROGRAM TAHUNAN DAN PROGRAM SEMESTER</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K1-bag-9">
+        <h3><span class="n">9</span>BAB VI MODUL AJAR DAN RENCANA HARIAN (RPPH)</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K1-bag-10">
+        <h3><span class="n">10</span>BAB VII ASESMEN PERKEMBANGAN ANAK</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K1-bag-11">
+        <h3><span class="n">11</span>BAB VIII PENGELOLAAN KELAS DAN LINGKUNGAN BELAJAR</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K1-bag-12">
+        <h3><span class="n">12</span>BAB IX SUMBER DAYA MANUSIA DAN PENGEMBANGAN PROFESIONAL</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K1-bag-13">
+        <h3><span class="n">13</span>BAB X KEMITRAAN ORANG TUA DAN MASYARAKAT</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K1-bag-14">
+        <h3><span class="n">14</span>BAB XI SUPERVISI, EVALUASI, DAN PENGEMBANGAN KURIKULUM</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K1-bag-15">
+        <h3><span class="n">15</span>LAMPIRAN 1 Daftar Aparatus Montessori dan Media Pembelajaran</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K1-bag-16">
+        <h3><span class="n">16</span>LAMPIRAN 2 Daftar Buku dan Sumber Belajar</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K1-bag-17">
+        <h3><span class="n">17</span>LAMPIRAN 3 Kalender Akademik</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K1-bag-18">
+        <h3><span class="n">18</span>LAMPIRAN 4 Format Rapor Naratif</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K1-bag-19">
+        <h3><span class="n">19</span>BAB I — PENDAHULUAN</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K1-bag-20">
+        <h3><span class="n">20</span>1.1 Latar Belakang</h3>
+        <p>TK Al-Multazam Islamic Montessori School didirikan sebagai perluasan layanan pendidikan Yayasan Pendidikan Islam Al-Multazam Mojokerto, yang sejak 25 September 1994 telah menyelenggarakan pendidikan dari tingkat kanak-kanak hingga menengah. Dokumen Kurikulum Operasional Satuan Pendidikan (KOSP) ini disusun sebagai acuan operasional seluruh kegiatan pembelajaran pada tahun ajaran 2027/2028. Kurikulum yang digunakan menggabungkan tiga kerangka yang saling menguatkan: (a) Kurikulum Merdeka PAUD dengan Capaian Pembelajaran Fase Fondasi sebagai kerangka resmi nasional; (b) 8 Stars Program sebagai muatan khas keislaman sekolah; dan (c) metode Montessori sebagai pendekatan pembelajaran. Ketiganya tidak berdiri sendiri, melainkan dipetakan satu sama lain agar tidak terjadi pengulangan maupun kekosongan muatan. Dokumen ini menjadi rujukan wajib bagi seluruh ustadzah dalam menyusun Rencana Pelaksanaan Pembelajaran Harian (RPPH), melaksanakan asesmen, dan melaporkan perkembangan anak kepada orang tua.</p>
+        
+      </div>
+      <div class="bagian" id="K1-bag-21">
+        <h3><span class="n">21</span>1.2 Dasar Hukum</h3>
+        <p>Undang-Undang Nomor 20 Tahun 2003 tentang Sistem Pendidikan Nasional. Peraturan Pemerintah Nomor 57 Tahun 2021 tentang Standar Nasional Pendidikan beserta perubahannya. Peraturan Menteri Pendidikan, Kebudayaan, Riset, dan Teknologi Nomor 12 Tahun 2024 tentang Kurikulum pada Pendidikan Anak Usia Dini, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah. Keputusan Kepala Badan Standar, Kurikulum, dan Asesmen Pendidikan tentang Capaian Pembelajaran pada Pendidikan Anak Usia Dini (versi terbaru yang berlaku). Peraturan Menteri Pendidikan dan Kebudayaan Nomor 137 Tahun 2014 tentang Standar Nasional Pendidikan Anak Usia Dini. Pedoman Penilaian Perkembangan Anak Usia Dini yang diterbitkan kementerian. Anggaran Dasar dan Anggaran Rumah Tangga Yayasan Pendidikan Islam Al-Multazam Mojokerto. Keputusan Yayasan tentang Pendirian TK Al-Multazam Islamic Montessori School. Catatan: nomor dan tahun peraturan agar diverifikasi ulang pada saat pengesahan dokumen, menyesuaikan peraturan yang berlaku pada tahun ajaran berjalan.</p>
+        
+      </div>
+      <div class="bagian" id="K1-bag-22">
+        <h3><span class="n">22</span>1.3 Karakteristik Satuan Pendidikan</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Aspek</th><th>Keterangan</th></tr></thead><tbody><tr><td>Nama satuan</td><td>TK Al-Multazam Islamic Montessori School</td></tr><tr><td>Penyelenggara</td><td>Yayasan Pendidikan Islam (YPI) Al-Multazam Mojokerto</td></tr><tr><td>Alamat</td><td>Jl. Raya Kepuhanyar No. 24, Mojoanyar, Kabupaten Mojokerto, Jawa Timur</td></tr><tr><td>Jenjang</td><td>PAUD — Taman Kanak-kanak (TK A dan TK B)</td></tr><tr><td>Status</td><td>Swasta, dalam proses perizinan Dinas Pendidikan Kabupaten Mojokerto</td></tr><tr><td>Kurikulum</td><td>Kurikulum Merdeka PAUD + 8 Stars Program + Montessori lima area</td></tr><tr><td>Peserta didik</td><td>Usia 3–6 tahun; minimal 3 tahun 8 bulan pada bulan Juli</td></tr><tr><td>Layanan tambahan</td><td>Toddler Class (1–3 tahun) dan TPQ Class (3–13 tahun), nonformal</td></tr><tr><td>Rombongan belajar</td><td>Maksimal 15 murid per kelas, pola vertical grouping</td></tr><tr><td>Waktu belajar</td><td>Senin–Jumat, 07.30–11.00 WIB (±3,5 jam per hari)</td></tr><tr><td>Bahasa</td><td>Bahasa Indonesia sebagai bahasa utama; Inggris dan Arab sebagai bahasa pengantar terbatas</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K1-bag-23">
+        <h3><span class="n">23</span>BAB II — VISI, MISI, TUJUAN, DAN PROFIL LULUSAN</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K1-bag-24">
+        <h3><span class="n">24</span>2.1 Visi</h3>
+        <p>“Mencetak generasi bertauhid kuat, berakhlak rabbani, mandiri, dan cerdas sejak usia dini melalui pendidikan Islam berbasis Montessori yang menyenangkan.”</p>
+        
+      </div>
+      <div class="bagian" id="K1-bag-25">
+        <h3><span class="n">25</span>2.2 Misi</h3>
+        <p>Menanamkan tauhid, adab, fiqih, sirah, tahsin, dan tahfidz sejak usia satu tahun. Mengembangkan aspek fisik, sosial-emosional, dan intelektual melalui lima area Montessori. Membiasakan ibadah dan akhlak mulia melalui rutinitas harian yang konsisten. Memberdayakan orang tua sebagai pendidik utama melalui program tahsin, webinar, dan konsultasi. Menjadi TK Islam Montessori pertama di Mojokerto yang terakreditasi A.</p>
+        
+      </div>
+      <div class="bagian" id="K1-bag-26">
+        <h3><span class="n">26</span>2.3 Tujuan Satuan Pendidikan</h3>
+        <p>Jangka pendek (1 tahun): seluruh murid menunjukkan pembiasaan ibadah harian, mampu membaca huruf hijaiyah, dan menguasai aktivitas dasar lima area Montessori sesuai tahapnya. Jangka menengah (3 tahun): sekolah memperoleh akreditasi A, memiliki kurikulum 8 Stars yang terdokumentasi lengkap, dan meluluskan angkatan pertama dengan capaian tahfidz minimal 20 surah. Jangka panjang (5 tahun): menjadi rujukan pendidikan anak usia dini berbasis Montessori Islam di wilayah Mojokerto dan sekitarnya, serta mengembangkan jejaring TPQ daring nasional.</p>
+        
+      </div>
+      <div class="bagian" id="K1-bag-27">
+        <h3><span class="n">27</span>2.4 Profil Lulusan</h3>
+        <p>Enam dimensi profil lulusan yang menjadi arah seluruh kegiatan pembelajaran:</p>
+        <div class="tabelwrap"><div class=tabjudul>Enam dimensi profil lulusan yang menjadi arah seluruh kegiatan pembelajaran:</div><table><thead><tr><th>Dimensi</th><th>Indikator Lulusan</th><th>Muatan Utama</th></tr></thead><tbody><tr><td>Bertauhid</td><td>Mengenal Allah melalui ciptaan-Nya, hafal Asmaul Husna, memahami rukun iman dasar</td><td>Tauhid</td></tr><tr><td>Beradab</td><td>Terbiasa salam, berterima kasih, meminta maaf, jujur, dan menghormati orang tua serta guru</td><td>Adab &amp; Akhlak</td></tr><tr><td>Beribadah</td><td>Mampu berwudhu, melaksanakan sholat dengan bacaan, dan berpuasa sesuai kemampuan</td><td>Fiqih</td></tr><tr><td>Mandiri</td><td>Mengurus kebutuhan diri sendiri, membereskan alat, dan menyelesaikan tugas sampai tuntas</td><td>Practical Life, Jati Diri</td></tr><tr><td>Literat &amp; Berpikir</td><td>Mengenal huruf dan bunyi, membaca kata sederhana, berhitung 1–20, mengamati dan bertanya</td><td>Language, Math, Sains</td></tr><tr><td>Pencinta Al-Qur’an</td><td>Membaca tartil level Tilawati 3 dan hafal 20–25 surah pendek</td><td>Tahsin, Tahfidz</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K1-bag-28">
+        <h3><span class="n">28</span>BAB III — STRUKTUR KURIKULUM</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K1-bag-29">
+        <h3><span class="n">29</span>3.1 Kerangka Integrasi Tiga Kurikulum</h3>
+        <p>Struktur kurikulum dibangun dari tiga lapis yang dipetakan secara eksplisit:</p>
+        <div class="tabelwrap"><div class=tabjudul>Struktur kurikulum dibangun dari tiga lapis yang dipetakan secara eksplisit:</div><table><thead><tr><th>Lapis</th><th>Kerangka</th><th>Fungsi</th><th>Bentuk Operasional</th></tr></thead><tbody><tr><td>1</td><td>Capaian Pembelajaran Fase Fondasi (Kurikulum Merdeka PAUD)</td><td>Kerangka resmi nasional; menjamin kesetaraan dan legalitas</td><td>Tiga elemen CP: Nilai Agama &amp; Budi Pekerti, Jati Diri, Dasar Literasi–Matematika–Sains–Teknologi–Rekayasa–Seni</td></tr><tr><td>2</td><td>8 Stars Program</td><td>Muatan khas keislaman sekolah</td><td>Delapan pilar: Tauhid, Adab, Fiqih, Sirah, Tahsin, Tahfidz, Trilingual, Montessori</td></tr><tr><td>3</td><td>Metode Montessori</td><td>Pendekatan dan cara belajar</td><td>Lima area: Practical Life, Sensorial, Language, Math, Culture; lingkungan yang disiapkan; kemandirian</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K1-bag-30">
+        <h3><span class="n">30</span>3.2 Peta Keterkaitan 8 Stars dengan Elemen CP</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Elemen CP Fase Fondasi</th><th>Diisi oleh muatan</th></tr></thead><tbody><tr><td>Nilai Agama dan Budi Pekerti</td><td>Tauhid, Adab &amp; Akhlak, Fiqih, Sirah, Tahsin, Tahfidz</td></tr><tr><td>Jati Diri</td><td>Practical Life (kemandirian), aktivitas motorik, pembiasaan adab sosial, Trilingual sebagai identitas</td></tr><tr><td>Dasar Literasi, Matematika, Sains, Teknologi, Rekayasa, dan Seni</td><td>Montessori Language, Math, Culture; Trilingual; projek kelas dan eksperimen; kegiatan seni</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K1-bag-31">
+        <h3><span class="n">31</span>3.3 Muatan Pembelajaran</h3>
+        <p>Intrakurikuler — seluruh kegiatan terjadwal dalam alur jam harian (lihat tabel 3.4): circle time, my morning habit, dua blok Montessori time, snack time, class project, dan closing. Kokurikuler — projek penguatan profil pelajar yang dilaksanakan dua kali per tahun. Projek tidak berdiri terpisah, melainkan menyatu dengan tema pekan yang sedang berjalan. Ekstrakurikuler — kegiatan pilihan di luar jam inti: berenang dan berkuda (bulanan), serta fieldtrip edukatif 17 kali per tahun yang terintegrasi dengan tema pekan.</p>
+        <div class="tabelwrap"><div class=tabjudul>Kokurikuler — projek penguatan profil pelajar yang dilaksanakan dua kali per tahun. Projek tidak berdiri terpisah, melainkan menyatu dengan tema pekan yang sedang berjalan.</div><table><thead><tr><th>Projek</th><th>Waktu</th><th>Tema</th><th>Produk Akhir</th></tr></thead><tbody><tr><td>Projek 1</td><td>Semester 1, pekan 9–12</td><td>“Ciptaan Allah di Sekitarku”</td><td>Diorama dan buku klasifikasi buatan anak</td></tr><tr><td>Projek 2</td><td>Semester 2, pekan 21–24</td><td>“Kampungku dan Sejarahnya”</td><td>Maket kampung dan pameran mini Trowulan</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K1-bag-32">
+        <h3><span class="n">32</span>3.4 Alokasi Waktu Pembelajaran</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Waktu</th><th>Kegiatan</th><th>Muatan</th><th>Menit</th></tr></thead><tbody><tr><td>07.30 – 07.45</td><td>Opening &amp; Circle Time</td><td>Doa, salam, absensi, hafalan, hijaiyah</td><td>15</td></tr><tr><td>07.45 – 08.30</td><td>My Morning Habit</td><td>Wudhu, sholat Dhuha, Tahsin Tilawati, Tahfidz</td><td>45</td></tr><tr><td>08.30 – 09.15</td><td>Montessori Time I</td><td>Practical Life &amp; Sensorial</td><td>45</td></tr><tr><td>09.15 – 10.00</td><td>Montessori Time II</td><td>Language, Math, Culture</td><td>45</td></tr><tr><td>10.00 – 10.30</td><td>Snack Time</td><td>Adab makan, doa, membereskan sendiri</td><td>30</td></tr><tr><td>10.30 – 10.50</td><td>Class Project</td><td>Projek pekan, eksperimen, seni</td><td>20</td></tr><tr><td>10.50 – 11.00</td><td>Closing</td><td>Refleksi, doa penutup, penjemputan</td><td>10</td></tr><tr><td></td><td>Jumlah</td><td></td><td>210 menit</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K1-bag-33">
+        <h3><span class="n">33</span>3.5 Minggu Efektif</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Komponen</th><th>Jumlah</th></tr></thead><tbody><tr><td>Jumlah pekan dalam satu tahun ajaran</td><td>± 42 pekan</td></tr><tr><td>Pekan tema pembelajaran (32 pekan)</td><td>32 pekan</td></tr><tr><td>Pekan asesmen tengah dan akhir semester</td><td>4 pekan</td></tr><tr><td>Pekan libur semester, hari besar, dan jeda</td><td>6 pekan</td></tr><tr><td>Total minggu efektif pembelajaran</td><td>36 pekan</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K1-bag-34">
+        <h3><span class="n">34</span>BAB IV — CAPAIAN PEMBELAJARAN, TUJUAN PEMBELAJARAN, DAN ALUR</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K1-bag-35">
+        <h3><span class="n">35</span>4.1 Capaian Pembelajaran Fase Fondasi (Rujukan Resmi)</h3>
+        <p>Tiga elemen CP digunakan sebagai acuan. Rumusan lengkap mengikuti dokumen CP yang diterbitkan kementerian; berikut ringkasan pokok yang menjadi pegangan ustadzah.</p>
+        <div class="tabelwrap"><div class=tabjudul>Tiga elemen CP digunakan sebagai acuan. Rumusan lengkap mengikuti dokumen CP yang diterbitkan kementerian; berikut ringkasan pokok yang menjadi pegangan ustadzah.</div><table><thead><tr><th>Elemen</th><th>Ringkasan Capaian Akhir Fase Fondasi</th></tr></thead><tbody><tr><td>Nilai Agama dan Budi Pekerti</td><td>Anak mengenal dan meyakini Allah melalui ciptaan-Nya, mengenal rukun iman dan dasar agama Islam, membiasakan akhlak mulia dalam interaksi, serta melaksanakan ibadah sederhana dengan bimbingan.</td></tr><tr><td>Jati Diri</td><td>Anak mengenal identitas diri dan keluarganya, mampu mengelola emosi, menunjukkan kemandirian, berinteraksi sosial dengan adab, serta berkembang motorik kasar dan halusnya.</td></tr><tr><td>Dasar Literasi, Matematika, Sains, Teknologi, Rekayasa, dan Seni</td><td>Anak menyimak dan berbicara dengan baik, mengenal huruf dan bunyi, memahami konsep bilangan, bentuk, pola dan klasifikasi, mengamati serta menyelidiki lingkungan, dan berekspresi melalui seni.</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K1-bag-36">
+        <h3><span class="n">36</span>4.2 Kode Tujuan Pembelajaran (TP)</h3>
+        <p>Setiap tujuan pembelajaran diberi kode agar dapat dirujuk dalam RPPH, program semester, dan instrumen asesmen. Kode terdiri atas singkatan elemen dan nomor urut. NABP — Nilai Agama dan Budi Pekerti JD — Jati Diri DLM — Dasar Literasi, Matematika, Sains, Teknologi, Rekayasa, dan Seni</p>
+        <div class="tabelwrap"><div class=tabjudul>NABP — Nilai Agama dan Budi Pekerti</div><table><thead><tr><th>Kode</th><th>Tujuan Pembelajaran</th><th>Bintang</th></tr></thead><tbody><tr><td>NABP.1</td><td>Mengenal Allah melalui ciptaan-Nya dan menyebut Asmaul Husna</td><td>Tauhid</td></tr><tr><td>NABP.2</td><td>Membiasakan adab dan akhlak mulia dalam interaksi sehari-hari</td><td>Adab &amp; Akhlak</td></tr><tr><td>NABP.3</td><td>Melaksanakan ibadah sederhana: wudhu, sholat, puasa, doa harian</td><td>Fiqih</td></tr><tr><td>NABP.4</td><td>Mengenal dan meneladani kisah Nabi, sahabat, dan orang saleh</td><td>Sirah</td></tr><tr><td>NABP.5</td><td>Membaca huruf hijaiyah dan Al-Qur’an secara bertahap</td><td>Tahsin</td></tr><tr><td>NABP.6</td><td>Menghafal surah pendek dan mencintai Al-Qur’an</td><td>Tahfidz</td></tr></tbody></table></div><div class="tabelwrap"><div class=tabjudul>JD — Jati Diri</div><table><thead><tr><th>Kode</th><th>Tujuan Pembelajaran</th><th>Area</th></tr></thead><tbody><tr><td>JD.1</td><td>Mengenal identitas diri, keluarga, dan lingkungan terdekat</td><td>Culture</td></tr><tr><td>JD.2</td><td>Mengelola emosi dan menunjukkan sikap sabar serta syukur</td><td>Practical Life</td></tr><tr><td>JD.3</td><td>Menunjukkan kemandirian dalam kegiatan harian</td><td>Practical Life</td></tr><tr><td>JD.4</td><td>Berinteraksi sosial dengan adab: berbagi, bergiliran, menolong</td><td>Practical Life</td></tr><tr><td>JD.5</td><td>Mengembangkan motorik kasar dan halus</td><td>Sensorial &amp; Practical Life</td></tr></tbody></table></div><div class="tabelwrap"><div class=tabjudul>DLM — Dasar Literasi, Matematika, Sains, Teknologi, Rekayasa, dan Seni</div><table><thead><tr><th>Kode</th><th>Tujuan Pembelajaran</th><th>Area</th></tr></thead><tbody><tr><td>DLM.1</td><td>Menyimak, memahami, dan berbicara dalam bahasa Indonesia</td><td>Language</td></tr><tr><td>DLM.2</td><td>Mengenal huruf, bunyi, dan menulis tahap awal</td><td>Language</td></tr><tr><td>DLM.3</td><td>Menggunakan kosakata dasar Inggris dan Arab</td><td>Trilingual</td></tr><tr><td>DLM.4</td><td>Memahami konsep bilangan dan operasi sederhana</td><td>Math</td></tr><tr><td>DLM.5</td><td>Mengenal bentuk, ukuran, pola, dan klasifikasi</td><td>Sensorial &amp; Math</td></tr><tr><td>DLM.6</td><td>Mengamati dan menyelidiki gejala alam sederhana</td><td>Culture &amp; Sains</td></tr><tr><td>DLM.7</td><td>Mengenal lingkungan sosial, budaya, dan sejarah lokal</td><td>Culture</td></tr><tr><td>DLM.8</td><td>Berekspresi melalui seni musik, gerak, dan rupa</td><td>Culture &amp; Seni</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K1-bag-37">
+        <h3><span class="n">37</span>4.3 Alur Tujuan Pembelajaran (ATP)</h3>
+        <p>ATP disusun per semester dan dijabarkan pekan demi pekan. Setiap pekan menargetkan dua sampai empat kode TP sekaligus, sehingga dalam satu tahun seluruh 19 butir TP tercapai. ATP lengkap per pekan untuk TK A dan TK B tersedia pada dokumen terpisah “ATP 32 Pekan” yang menyertai KOSP ini. Prinsip penyusunan ATP: Sederhana ke kompleks: dari mengenal, meniru, mencoba, hingga mandiri. Konkret ke abstrak: pengalaman langsung lebih dahulu, simbol dan tulisan kemudian. Berkelanjutan: setiap TP muncul lebih dari satu kali sepanjang tahun dengan tingkat kesulitan naik. Terpadu: satu kegiatan dapat mencapai beberapa TP sekaligus, tidak dipisah-pisah per mata pelajaran. Sesuai tahap anak: TK A lebih banyak pengenalan dan pembiasaan, TK B lebih banyak penerapan dan pemecahan masalah.</p>
+        
+      </div>
+      <div class="bagian" id="K1-bag-38">
+        <h3><span class="n">38</span>BAB V — PROGRAM TAHUNAN DAN PROGRAM SEMESTER</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K1-bag-39">
+        <h3><span class="n">39</span>5.1 Program Tahunan (Prota)</h3>
+        <p>Program tahunan memuat 32 pekan tema untuk TK A dan TK B, dengan fokus 8 Stars serta projek atau fieldtrip pendamping. Tema TK A dan TK B berjalan paralel agar dapat dilakukan kegiatan bersama, namun kedalaman materinya berbeda.</p>
+        <div class="tabelwrap"><div class=tabjudul>Program tahunan memuat 32 pekan tema untuk TK A dan TK B, dengan fokus 8 Stars serta projek atau fieldtrip pendamping. Tema TK A dan TK B berjalan paralel agar dapat dilakukan kegiatan bersama, namun kedalaman materinya berbeda.</div><table><thead><tr><th>Pekan</th><th>Tema TK A</th><th>Tema TK B</th><th>Fokus 8 Stars</th><th>Projek / Fieldtrip</th></tr></thead><tbody><tr><td>1–2</td><td>Diriku &amp; Keluargaku</td><td>Diriku &amp; Silsilahku</td><td>Tauhid, Adab</td><td>Buku foto keluarga / poster silsilah</td></tr><tr><td>3–4</td><td>Masjid &amp; Adab Ibadah</td><td>Adab Menuntut Ilmu</td><td>Fiqih, Adab</td><td>Fieldtrip masjid &amp; perpustakaan</td></tr><tr><td>5–6</td><td>Hewan Ciptaan Allah</td><td>Hewan &amp; Klasifikasi</td><td>Tauhid, Sirah</td><td>Fieldtrip kebun binatang / buku klasifikasi</td></tr><tr><td>7–8</td><td>Tubuhku &amp; Kebersihan</td><td>Tubuhku &amp; Kesehatan</td><td>Fiqih, Adab</td><td>Fieldtrip klinik gigi / piramida makanan</td></tr><tr><td>9–10</td><td>Buah &amp; Makanan Halal</td><td>Makanan Halal &amp; Thayyib</td><td>Fiqih, Adab</td><td>Projek 1 &amp; market day halal</td></tr><tr><td>11–12</td><td>Kendaraan &amp; Adab Jalan</td><td>Kendaraan &amp; Peta</td><td>Adab, Tauhid</td><td>Fieldtrip terminal / maket kota</td></tr><tr><td>13–14</td><td>Cuaca &amp; Alam Semesta</td><td>Alam Semesta &amp; Waktu</td><td>Tauhid, Adab</td><td>Sains siklus hujan / jam matahari</td></tr><tr><td>15–16</td><td>Lingkungan Sekolahku</td><td>Bumi &amp; Benua</td><td>Adab, Tahfidz</td><td>Pentas hafalan &amp; pameran globe</td></tr><tr><td>17–18</td><td>Tanaman &amp; Berkah Alam</td><td>Tanaman &amp; Fotosintesis</td><td>Tauhid, Adab</td><td>Kebun mini / eksperimen cahaya</td></tr><tr><td>19–20</td><td>Air &amp; Hujan</td><td>Air &amp; Siklus Hidup</td><td>Fiqih, Adab</td><td>Eksperimen terapung / filtrasi air</td></tr><tr><td>21–22</td><td>Pekerjaan &amp; Rezeki Halal</td><td>Profesi &amp; Sedekah</td><td>Tauhid, Adab</td><td>Projek 2, market day &amp; sedekah</td></tr><tr><td>23–24</td><td>Rumahku &amp; Tetanggaku</td><td>Kampungku &amp; Sejarah</td><td>Adab, Sirah</td><td>Berkunjung tetangga / fieldtrip Trowulan</td></tr><tr><td>25–26</td><td>Panca Indera &amp; Nikmat Allah</td><td>Panca Indera &amp; Sains</td><td>Tauhid, Adab</td><td>Pekan sains &amp; pameran eksperimen</td></tr><tr><td>27–28</td><td>Kisah Nabi &amp; Hewan</td><td>Sirah: Ulama &amp; Sahabat</td><td>Sirah, Adab</td><td>Pentas cerita / drama sirah</td></tr><tr><td>29–30</td><td>Ramadhan &amp; Amal</td><td>Ramadhan &amp; Al-Qur’an</td><td>Fiqih, Tahfidz</td><td>Kaleng sedekah / buku doa Ramadhan</td></tr><tr><td>31–32</td><td>Idul Fitri &amp; Silaturahmi</td><td>Idul Fitri &amp; Persiapan SD</td><td>Adab, Tahfidz</td><td>Wisuda tahfidz &amp; pentas akhir</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K1-bag-40">
+        <h3><span class="n">40</span>5.2 Program Semester (Prosem)</h3>
+        <p>Program semester diturunkan dari prota dengan menambahkan pekan asesmen dan pekan libur, serta menyelaraskan dengan kalender hijriah untuk tema Ramadhan dan Idul Fitri.</p>
+        <div class="tabelwrap"><div class=tabjudul>Program semester diturunkan dari prota dengan menambahkan pekan asesmen dan pekan libur, serta menyelaraskan dengan kalender hijriah untuk tema Ramadhan dan Idul Fitri.</div><table><thead><tr><th>Semester</th><th>Periode</th><th>Pekan Tema</th><th>Pekan Asesmen</th><th>Agenda Khusus</th></tr></thead><tbody><tr><td>1</td><td>Juli – Desember 2027</td><td>Pekan 1–16</td><td>Pekan 9 dan 16</td><td>Masa Pengenalan Lingkungan Sekolah (2 pekan), Projek 1, pentas hafalan semester, pembagian rapor naratif</td></tr><tr><td>2</td><td>Januari – Juni 2028</td><td>Pekan 17–32</td><td>Pekan 25 dan 32</td><td>Pekan Sains, peringatan Isra Mikraj, Ramadhan &amp; buka bersama, Idul Fitri, Projek 2, wisuda tahfidz</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K1-bag-41">
+        <h3><span class="n">41</span>5.3 Asesmen Semester</h3>
+        <p>Pekan asesmen tidak berisi tema baru. Kegiatan diisi dengan observasi menyeluruh, portofolio, dan konferensi orang tua. Hasilnya menjadi dasar penyusunan rapor naratif dan perbaikan program semester berikutnya.</p>
+        
+      </div>
+      <div class="bagian" id="K1-bag-42">
+        <h3><span class="n">42</span>BAB VI — MODUL AJAR DAN RENCANA HARIAN</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K1-bag-43">
+        <h3><span class="n">43</span>6.1 Komponen Modul Ajar</h3>
+        <p>Setiap modul ajar (RPPH) memuat komponen minimal berikut: Identitas: hari, tanggal, kelas, pekan ke-, nama ustadzah. Tema dan sub-tema pekan. Kode TP yang dituju (misalnya NABP.2, JD.3, DLM.5). Fokus 8 Stars pekan tersebut. Aktivitas per area Montessori untuk hari itu. Media, aparatus, dan bahan yang diperlukan. Rencana asesmen: indikator perilaku yang akan diamati. Rencana tindak lanjut bagi anak yang belum dan sudah mencapai.</p>
+        
+      </div>
+      <div class="bagian" id="K1-bag-44">
+        <h3><span class="n">44</span>6.2 Prinsip Penyusunan RPPH</h3>
+        <p>Satu tema pekan dipecah menjadi lima hari dengan aktivitas berbeda, bukan diulang sama. Setiap hari minimal ada satu aktivitas Practical Life dan satu aktivitas Sensorial. Blok tahsin dan tahfidz tidak boleh ditiadakan, sekalipun tema pekan bukan tema Al-Qur’an. Kegiatan dirancang untuk pengalaman langsung; menghindari lembar kerja berlebihan. Alokasi waktu disesuaikan kondisi anak; bila anak fokus lebih lama pada satu aktivitas, waktu boleh diperpanjang.</p>
+        
+      </div>
+      <div class="bagian" id="K1-bag-45">
+        <h3><span class="n">45</span>6.3 Alur Penyusunan dan Reviu</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Tahap</th><th>Pelaksana</th><th>Waktu</th><th>Keluaran</th></tr></thead><tbody><tr><td>Penyusunan RPPH pekanan</td><td>Ustadzah kelas</td><td>Setiap Kamis untuk pekan berikutnya</td><td>Dokumen RPPH 5 hari</td></tr><tr><td>Reviu dan persetujuan</td><td>Koordinator Kurikulum</td><td>Jumat</td><td>RPPH disetujui atau direvisi</td></tr><tr><td>Pelaksanaan dan pencatatan</td><td>Ustadzah kelas</td><td>Setiap hari</td><td>Lembar observasi harian terisi</td></tr><tr><td>Refleksi pekanan</td><td>Tim kelas</td><td>Jumat, 30 menit</td><td>Catatan perbaikan untuk pekan depan</td></tr><tr><td>Reviu bulanan</td><td>Kepala Sekolah</td><td>Akhir bulan</td><td>Laporan capaian bulanan</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K1-bag-46">
+        <h3><span class="n">46</span>6.4 Dokumen Pendamping</h3>
+        <p>KOSP ini disertai tiga dokumen turunan yang wajib digunakan bersamaan: (a) “RPPH 32 Pekan TK A dan TK B”; (b) “ATP 32 Pekan” berisi pemetaan kode TP per pekan; (c) “Formulir Cetak” berisi kartu setoran tahfidz, kartu tahsin, lembar observasi harian, kartu pembiasaan ibadah, dan rekap kelas.</p>
+        
+      </div>
+      <div class="bagian" id="K1-bag-47">
+        <h3><span class="n">47</span>BAB VII — ASESMEN PERKEMBANGAN ANAK</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K1-bag-48">
+        <h3><span class="n">48</span>7.1 Prinsip Asesmen</h3>
+        <p>Autentik: dinilai dari kegiatan nyata anak, bukan dari ujian khusus. Berkelanjutan: dilakukan setiap hari melalui pengamatan, bukan hanya di akhir semester. Menyeluruh: mencakup ketiga elemen CP, bukan hanya kemampuan akademik. Tidak menghakimi: hasil asesmen menggambarkan perkembangan, bukan memberi label pada anak. Bermakna: hasil asesmen digunakan untuk memperbaiki pembelajaran, bukan sekadar dilaporkan.</p>
+        
+      </div>
+      <div class="bagian" id="K1-bag-49">
+        <h3><span class="n">49</span>7.2 Bentuk dan Instrumen Asesmen</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Bentuk</th><th>Instrumen</th><th>Frekuensi</th><th>Pelaksana</th></tr></thead><tbody><tr><td>Observasi</td><td>Lembar Observasi Harian Anak</td><td>Harian</td><td>Ustadzah kelas</td></tr><tr><td>Catatan anekdot</td><td>Kolom catatan peristiwa penting</td><td>Saat kejadian</td><td>Ustadzah kelas</td></tr><tr><td>Hasil karya</td><td>Portofolio fisik dan galeri digital</td><td>Berkelanjutan</td><td>Ustadzah kelas</td></tr><tr><td>Ceklis capaian</td><td>Lembar capaian 8 Stars dan lima area</td><td>Bulanan</td><td>Ustadzah kelas</td></tr><tr><td>Kartu setoran</td><td>Kartu tahfidz dan kartu tahsin</td><td>Setiap pertemuan</td><td>Ustadzah tahsin</td></tr><tr><td>Asesmen semester</td><td>Rekap seluruh instrumen di atas</td><td>Pekan 9, 16, 25, 32</td><td>Kepala Sekolah</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K1-bag-50">
+        <h3><span class="n">50</span>7.3 Skala Capaian</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Kode</th><th>Tingkatan</th><th>Deskripsi</th></tr></thead><tbody><tr><td>BB</td><td>Belum Berkembang</td><td>Anak belum menunjukkan perilaku atau keterampilan meski telah dibantu dan dicontohkan.</td></tr><tr><td>MB</td><td>Mulai Berkembang</td><td>Anak mulai menunjukkan dengan bantuan dan pengingat dari ustadzah.</td></tr><tr><td>BSH</td><td>Berkembang Sesuai Harapan</td><td>Anak menunjukkan secara mandiri tanpa bantuan.</td></tr><tr><td>BSB</td><td>Berkembang Sangat Baik</td><td>Anak menunjukkan secara konsisten dan mampu membantu atau mencontohkan kepada teman.</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K1-bag-51">
+        <h3><span class="n">51</span>7.4 Pelaporan kepada Orang Tua</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Bentuk Laporan</th><th>Waktu</th><th>Isi</th></tr></thead><tbody><tr><td>Laporan harian</td><td>Setiap hari via WhatsApp</td><td>Satu paragraf singkat dan satu foto kegiatan</td></tr><tr><td>Kartu setoran</td><td>Setiap pertemuan</td><td>Capaian tahsin dan tahfidz hari itu</td></tr><tr><td>Laporan bulanan</td><td>Akhir bulan</td><td>Capaian 8 Stars, catatan anekdot, rekomendasi kegiatan di rumah</td></tr><tr><td>Rapor naratif</td><td>Akhir semester</td><td>Uraian perkembangan tiga elemen CP, capaian 8 Stars, rekomendasi</td></tr><tr><td>Konferensi orang tua</td><td>Satu kali per semester</td><td>Pertemuan tatap muka membahas perkembangan anak</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K1-bag-52">
+        <h3><span class="n">52</span>7.5 Tindak Lanjut Hasil Asesmen</h3>
+        <p>Anak dengan capaian MB pada suatu TP diberi pengulangan aktivitas dengan tingkat kesulitan yang sama pada pekan berikutnya, bukan dinaikkan tingkatnya. Anak dengan capaian BSB diberi aktivitas pengayaan, misalnya menjadi teman pendamping bagi anak lain atau mengerjakan variasi aktivitas yang lebih menantang pada area yang sama. Anak yang menunjukkan hambatan perkembangan dalam dua bulan berturut-turut dibahas dalam rapat kasus bersama Kepala Sekolah dan orang tua, lalu dirujuk ke layanan profesional bila diperlukan. Sekolah tidak melakukan diagnosis dan tidak memberi label pada anak.</p>
+        
+      </div>
+      <div class="bagian" id="K1-bag-53">
+        <h3><span class="n">53</span>7.6 Layanan Inklusi</h3>
+        <p>Sejak tahun kedua, sekolah menerima murid berkebutuhan khusus dengan ketentuan yang disepakati bersama orang tua, meliputi: hasil asesmen awal oleh psikolog, rencana pembelajaran individual, penyesuaian aktivitas dan lingkungan, serta komunikasi berkala dengan pendamping terapi anak.</p>
+        
+      </div>
+      <div class="bagian" id="K1-bag-54">
+        <h3><span class="n">54</span>BAB VIII — PENGELOLAAN KELAS DAN LINGKUNGAN BELAJAR</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K1-bag-55">
+        <h3><span class="n">55</span>8.1 Lingkungan yang Disiapkan (Prepared Environment)</h3>
+        <p>Aparatus tersusun di rak terbuka sesuai tinggi anak dan dikelompokkan per area. Setiap aparatus hanya ada satu set, untuk melatih kesabaran menunggu giliran. Aparatus selalu dalam keadaan lengkap dan siap dipakai; diperiksa setiap Jumat. Bahan yang rusak segera diperbaiki atau disingkirkan, tidak dibiarkan di rak. Ruangan memiliki area tenang untuk anak yang butuh menenangkan diri. Pencahayaan cukup, sirkulasi udara baik, dan lantai aman untuk aktivitas duduk di bawah.</p>
+        
+      </div>
+      <div class="bagian" id="K1-bag-56">
+        <h3><span class="n">56</span>8.2 Pengelompokan dan Rasio</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Kelas</th><th>Usia</th><th>Pola</th><th>Jumlah Murid</th><th>Ustadzah</th></tr></thead><tbody><tr><td>TK A</td><td>3–4 tahun</td><td>Kelompok kecil dengan rotasi area</td><td>Maks 15</td><td>1–2</td></tr><tr><td>TK B</td><td>4–6 tahun</td><td>Vertical grouping bersama TK A pada blok tertentu</td><td>Maks 15</td><td>1–2</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K1-bag-57">
+        <h3><span class="n">57</span>8.3 Aturan Kelas (Ground Rules)</h3>
+        <p>Aturan dibuat singkat, positif, dan dapat dipahami anak. Rumusan yang digunakan sekolah: Berjalan pelan di dalam kelas. Berbicara dengan suara lembut. Mengembalikan alat ke tempatnya setelah dipakai. Menunggu giliran dan berbagi. Menjaga tubuh sendiri dan tubuh teman.</p>
+        
+      </div>
+      <div class="bagian" id="K1-bag-58">
+        <h3><span class="n">58</span>8.4 Rutinitas dan Transisi</h3>
+        <p>Anak usia dini membutuhkan kepastian urutan kegiatan. Seluruh transisi antar kegiatan diberi penanda: lagu, tepuk, atau bunyi bel lembut. Ustadzah mengumumkan kegiatan berikutnya dua menit sebelum transisi agar anak dapat menyelesaikan aktivitasnya dengan tuntas.</p>
+        
+      </div>
+      <div class="bagian" id="K1-bag-59">
+        <h3><span class="n">59</span>8.5 Penanganan Perilaku</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Situasi</th><th>Tindakan Ustadzah</th><th>Yang Dihindari</th></tr></thead><tbody><tr><td>Anak menangis saat ditinggal</td><td>Mendampingi, memvalidasi perasaan, mengalihkan dengan aktivitas Practical Life</td><td>Membujuk dengan ancaman atau hadiah berlebihan</td></tr><tr><td>Anak berebut alat</td><td>Menunjukkan alat alternatif, melatih kalimat “boleh saya menunggu?”</td><td>Memisahkan anak sebagai hukuman</td></tr><tr><td>Anak memukul atau melukai</td><td>Menghentikan segera, menenangkan, mengajak memperbaiki dan meminta maaf</td><td>Memarahi di depan teman-temannya</td></tr><tr><td>Anak menolak kegiatan</td><td>Mengamati minat, menawarkan pilihan lain yang setara</td><td>Memaksa atau menakuti</td></tr><tr><td>Anak bosan dan mengganggu</td><td>Memberi peran atau tanggung jawab kecil di kelas</td><td>Mengabaikan berlarut-larut</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K1-bag-60">
+        <h3><span class="n">60</span>BAB IX — SUMBER DAYA MANUSIA DAN PENGEMBANGAN PROFESIONAL</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K1-bag-61">
+        <h3><span class="n">61</span>9.1 Kualifikasi Minimum</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Jabatan</th><th>Kualifikasi</th><th>Sertifikat Wajib</th></tr></thead><tbody><tr><td>Kepala Sekolah</td><td>S1 PAUD/PAI, pengalaman 3 tahun</td><td>Montessori, Tilawati</td></tr><tr><td>Ustadzah Kelas</td><td>S1 PAUD/PAI/jurusan relevan</td><td>Tilawati; Montessori dalam 6 bulan pertama</td></tr><tr><td>Ustadzah Tahsin/Tahfidz</td><td>Lulus Tilawati level 6, hafal Juz 30</td><td>Tilawati, tahfidz</td></tr><tr><td>Admin &amp; AE PPDB</td><td>D3/S1</td><td>Pelatihan layanan pelanggan internal</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K1-bag-62">
+        <h3><span class="n">62</span>9.2 Pengembangan Profesional Berkelanjutan</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Kegiatan</th><th>Frekuensi</th><th>Peserta</th></tr></thead><tbody><tr><td>Pelatihan Montessori internal</td><td>1 kali per bulan</td><td>Seluruh ustadzah</td></tr><tr><td>Talaqqi dan perbaikan bacaan</td><td>1 kali per pekan</td><td>Seluruh ustadzah</td></tr><tr><td>Bedah RPPH dan refleksi pembelajaran</td><td>1 kali per pekan</td><td>Ustadzah kelas</td></tr><tr><td>Workshop parenting dan komunikasi orang tua</td><td>1 kali per semester</td><td>Seluruh staf</td></tr><tr><td>Sertifikasi eksternal Montessori dan Tilawati</td><td>Sesuai jadwal lembaga</td><td>Bertahap sesuai kebutuhan</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K1-bag-63">
+        <h3><span class="n">63</span>9.3 Supervisi</h3>
+        <p>Kepala Sekolah melakukan supervisi kelas minimal satu kali per bulan untuk setiap ustadzah menggunakan instrumen 12 butir (tercantum dalam Kit Rekrutmen). Hasil supervisi dibahas secara pribadi, bukan di depan forum, dan dituangkan dalam rencana perbaikan yang disepakati kedua pihak.</p>
+        
+      </div>
+      <div class="bagian" id="K1-bag-64">
+        <h3><span class="n">64</span>BAB X — KEMITRAAN ORANG TUA DAN MASYARAKAT</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K1-bag-65">
+        <h3><span class="n">65</span>10.1 Program untuk Orang Tua</h3>
+        <p>Tahsin for Parents — kelas membaca Al-Qur’an gratis bagi wali murid, satu kali per pekan. Webinar parenting Islam — satu kali per bulan dengan tema bergilir. Konferensi orang tua — satu kali per semester bersama ustadzah kelas. Grup diskusi wali murid — wadah bertanya dan berbagi pengalaman asuh. Kartu Pembiasaan Ibadah Mingguan — menghubungkan pembiasaan sekolah dengan rumah. Market day dan pentas kelas — melibatkan orang tua dalam kegiatan anak.</p>
+        
+      </div>
+      <div class="bagian" id="K1-bag-66">
+        <h3><span class="n">66</span>10.2 Keterlibatan Masyarakat</h3>
+        <p>Sekolah menjalin kerja sama dengan masjid dan TPQ di sekitar Mojoanyar dan Sooko untuk kegiatan fieldtrip dan sosialisasi, dengan puskesmas untuk pemeriksaan kesehatan sederhana, serta dengan pengelola situs Trowulan untuk kegiatan edukasi sejarah lokal.</p>
+        
+      </div>
+      <div class="bagian" id="K1-bag-67">
+        <h3><span class="n">67</span>BAB XI — SUPERVISI, EVALUASI, DAN PENGEMBANGAN KURIKULUM</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K1-bag-68">
+        <h3><span class="n">68</span>11.1 Siklus Evaluasi Kurikulum</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Waktu</th><th>Kegiatan</th><th>Keluaran</th></tr></thead><tbody><tr><td>Mingguan</td><td>Refleksi tim kelas terhadap pelaksanaan RPPH</td><td>Catatan perbaikan pekan berikutnya</td></tr><tr><td>Bulanan</td><td>Rapat kurikulum dan reviu capaian anak</td><td>Laporan bulanan, penyesuaian aktivitas</td></tr><tr><td>Akhir semester</td><td>Evaluasi menyeluruh pelaksanaan KOSP</td><td>Laporan evaluasi semester, usulan revisi</td></tr><tr><td>Akhir tahun</td><td>Reviu KOSP dan penyusunan versi tahun berikutnya</td><td>KOSP revisi yang disahkan yayasan</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K1-bag-69">
+        <h3><span class="n">69</span>11.2 Indikator Keberhasilan Kurikulum</h3>
+        <p>Minimal 80% murid mencapai BSH atau BSB pada setiap elemen CP di akhir tahun. Seluruh murid menyelesaikan Tilawati level 1–2 pada tahun pertama, dan level 3 pada akhir TK B. Rata-rata capaian hafalan 20–25 surah pendek pada akhir TK B. Kepuasan orang tua minimal 85% berdasarkan survei semester. Tidak ada keluhan tertulis terkait perlakuan tidak pantas terhadap anak.</p>
+        
+      </div>
+      <div class="bagian" id="K1-bag-70">
+        <h3><span class="n">70</span>LAMPIRAN 1 — DAFTAR APARATUS MONTESSORI DAN MEDIA</h3>
+        <p>Daftar berikut menjadi acuan pengadaan. Rincian jumlah dan anggaran tersedia pada berkas “Inventaris Aparatus dan Media” dalam bentuk lembar kerja.</p>
+        <div class="tabelwrap"><div class=tabjudul>Daftar berikut menjadi acuan pengadaan. Rincian jumlah dan anggaran tersedia pada berkas “Inventaris Aparatus dan Media” dalam bentuk lembar kerja.</div><table><thead><tr><th>Area</th><th>Aparatus / Media</th><th>Fungsi</th></tr></thead><tbody><tr><td>Practical Life</td><td>Transferring set (sendok, penjepit, pipet)</td><td>Melatih koordinasi tangan dan konsentrasi</td></tr><tr><td>Practical Life</td><td>Pouring set (pitcher, gelas, jug-to-jug)</td><td>Melatih kontrol gerak dan ketelitian</td></tr><tr><td>Practical Life</td><td>Dressing frame (kancing, resleting, tali, karet)</td><td>Melatih kemandirian berpakaian</td></tr><tr><td>Practical Life</td><td>Folding, sweeping, mopping set</td><td>Melatih tanggung jawab dan merawat lingkungan</td></tr><tr><td>Practical Life</td><td>Washing &amp; polishing set</td><td>Melatih urutan kerja dan kebersihan</td></tr><tr><td>Sensorial</td><td>Knob cylinder, cylinder block</td><td>Melatih persepsi ukuran dan genggaman</td></tr><tr><td>Sensorial</td><td>Pink tower, brown stair, red rods</td><td>Mengenal dimensi dan urutan</td></tr><tr><td>Sensorial</td><td>Color box 1–3, geometric cabinet</td><td>Mengenal warna dan bentuk geometri</td></tr><tr><td>Sensorial</td><td>Sound boxes, fabric box, thermic tablets</td><td>Melatih indera pendengaran dan perabaan</td></tr><tr><td>Language</td><td>Sandpaper letters, movable alphabet</td><td>Mengenal huruf dan menyusun kata</td></tr><tr><td>Language</td><td>Object &amp; picture cards, miniatur hewan</td><td>Menambah kosakata tiga bahasa</td></tr><tr><td>Language</td><td>Metal insets, tracing tray</td><td>Melatih kesiapan menulis</td></tr><tr><td>Math</td><td>Number rods, sandpaper numbers, spindle box</td><td>Mengenal bilangan dan jumlah</td></tr><tr><td>Math</td><td>Golden beads, teen &amp; ten board, stamp game</td><td>Memahami nilai tempat dan operasi hitung</td></tr><tr><td>Culture</td><td>Globe, peta kontinen, bendera</td><td>Mengenal bumi dan negara</td></tr><tr><td>Culture</td><td>Land &amp; water form, siklus hidup</td><td>Mengenal bentuk alam dan makhluk hidup</td></tr><tr><td>Culture</td><td>Time line, kalender, jam model</td><td>Memahami waktu dan urutan peristiwa</td></tr><tr><td>Tahsin</td><td>Mushaf kecil, buku Tilawati 1–6, kartu hijaiyah</td><td>Pembelajaran baca Al-Qur’an</td></tr><tr><td>Tahfidz</td><td>Kartu setoran, papan murojaah, audio murottal</td><td>Mendukung hafalan dan murojaah</td></tr><tr><td>Media</td><td>Proyektor mini, speaker, mikrofon, papan tulis</td><td>Mendukung circle time dan presentasi anak</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K1-bag-71">
+        <h3><span class="n">71</span>LAMPIRAN 2 — DAFTAR BUKU DAN SUMBER BELAJAR</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Kategori</th><th>Judul / Jenis</th><th>Penggunaan</th></tr></thead><tbody><tr><td>Buku panduan guru</td><td>Buku Tilawati jilid 1–6 dan panduan pengajarannya</td><td>Tahsin harian</td></tr><tr><td>Buku panduan guru</td><td>Panduan Montessori lima area</td><td>Pelatihan dan persiapan aktivitas</td></tr><tr><td>Buku anak</td><td>Buku cerita 25 Nabi bergambar</td><td>Sirah dan circle time</td></tr><tr><td>Buku anak</td><td>Buku adab dan doa harian bergambar</td><td>Adab &amp; Fiqih</td></tr><tr><td>Buku anak</td><td>Ensiklopedia hewan dan tumbuhan bergambar</td><td>Tema hewan dan tanaman</td></tr><tr><td>Buku anak</td><td>Kamus bergambar tiga bahasa</td><td>Trilingual</td></tr><tr><td>Audio</td><td>Murottal Juz 30 anak dan lagu islami</td><td>Hafalan dan pembiasaan</td></tr><tr><td>Media digital</td><td>Video animasi kisah Nabi dan tata cara ibadah</td><td>Pengenalan konsep</td></tr><tr><td>Media lepas</td><td>Kartu huruf, kartu angka, kartu tema, kartu hijaiyah</td><td>Aktivitas language dan math</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K1-bag-72">
+        <h3><span class="n">72</span>LAMPIRAN 3 — KALENDER AKADEMIK 2027/2028 (RINGKAS)</h3>
+        <p>Tanggal pasti hari besar keagamaan dan nasional mengikuti kalender resmi pemerintah dan ditetapkan dalam kalender akademik terpisah yang disahkan Kepala Sekolah.</p>
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Periode</th><th>Kegiatan</th></tr></thead><tbody><tr><td>Pekan 1 (awal Juli)</td><td>Masa Pengenalan Lingkungan Sekolah, observasi awal, pertemuan orang tua</td></tr><tr><td>Pekan 2</td><td>Awal pembelajaran tema. Pembiasaan rutin dan penyesuaian</td></tr><tr><td>Pekan 9</td><td>Asesmen tengah semester, market day halal</td></tr><tr><td>Pekan 12</td><td>Puncak Projek 1 dan pameran karya</td></tr><tr><td>Pekan 16</td><td>Asesmen akhir semester, pentas hafalan, pembagian rapor naratif, libur semester</td></tr><tr><td>Pekan 17</td><td>Awal semester 2, penyegaran rutinitas</td></tr><tr><td>Pekan 25</td><td>Asesmen tengah semester 2, Pekan Sains</td></tr><tr><td>Pekan 29–30</td><td>Tema Ramadhan, buka puasa bersama, kaleng sedekah</td></tr><tr><td>Pekan 31</td><td>Tema Idul Fitri dan silaturahmi, libur Idul Fitri menyesuaikan kalender</td></tr><tr><td>Pekan 32</td><td>Asesmen akhir tahun, wisuda tahfidz, pentas akhir, pembagian rapor</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K1-bag-73">
+        <h3><span class="n">73</span>LAMPIRAN 4 — FORMAT RAPOR NARATIF</h3>
+        <p>Rapor diberikan satu kali per semester. Tidak memuat angka maupun peringkat kelas. Dokumen ini merupakan bagian tidak terpisahkan dari RPPH 32 Pekan, ATP 32 Pekan, dan Formulir Cetak yang telah disusun. Setiap perubahan wajib melalui persetujuan Kepala Sekolah dan diketahui Yayasan.</p>
+        <div class="tabelwrap"><div class=tabjudul>Rapor diberikan satu kali per semester. Tidak memuat angka maupun peringkat kelas.</div><table><thead><tr><th>Nama anak</th><th></th></tr></thead><tbody><tr><td>Kelas</td><td></td></tr><tr><td>Semester / Tahun ajaran</td><td></td></tr><tr><td>Nama ustadzah</td><td></td></tr><tr><td>Jumlah kehadiran</td><td></td></tr><tr><td>1. Nilai Agama dan Budi Pekerti</td><td>Uraian naratif 2–3 kalimat + bukti foto/karya</td></tr><tr><td>Capaian 8 Stars</td><td>Tabel capaian per bintang: BB / MB / BSH / BSB</td></tr><tr><td>2. Jati Diri</td><td>Uraian naratif tentang kemandirian, emosi, sosial, dan motorik</td></tr><tr><td>3. Dasar Literasi, Matematika, Sains, Teknologi, Rekayasa, dan Seni</td><td>Uraian naratif capaian bahasa, berhitung, pengamatan, dan seni</td></tr><tr><td>Capaian Tahsin</td><td>Level Tilawati yang dikuasai</td></tr><tr><td>Capaian Tahfidz</td><td>Daftar surah yang dihafal beserta jumlah ayat</td></tr><tr><td>Kekuatan anak</td><td>Dua sampai tiga hal yang menonjol</td></tr><tr><td>Hal yang perlu didampingi</td><td>Satu sampai dua hal, disampaikan dengan bahasa positif</td></tr><tr><td>Rekomendasi untuk orang tua</td><td>Dua kegiatan konkret yang dapat dilakukan di rumah</td></tr><tr><td>Catatan ustadzah</td><td></td></tr><tr><td>Tanda tangan ustadzah</td><td>Tanda tangan orang tua</td></tr></tbody></table></div>
+      </div>
+      </section>
+
+      <section class="kartu" id="angka-K1">
+        <h2>Angka kunci</h2>
+        <p class="ket">Diambil langsung dari isi berkas (angka rupiah terbesar lebih dulu).</p>
+        <div class="angka"><div><b>80%</b><span>disebut 1× dalam dokumen</span></div><div><b>85%</b><span>disebut 1× dalam dokumen</span></div><div><b>32 pekan</b><span>disebut 1× dalam dokumen</span></div><div><b>15 murid</b><span>disebut 1× dalam dokumen</span></div><div><b>42 pekan</b><span>disebut 1× dalam dokumen</span></div><div><b>4 pekan</b><span>disebut 1× dalam dokumen</span></div><div><b>6 pekan</b><span>disebut 1× dalam dokumen</span></div><div><b>36 pekan</b><span>disebut 1× dalam dokumen</span></div><div><b>16 pekan</b><span>disebut 1× dalam dokumen</span></div></div><p class="ket">Dokumen ini tidak memuat angka rupiah; yang ditampilkan adalah persen dan jumlah satuan yang disebut.</p>
+      </section>
+
+      <section class="kartu" id="terkait-K1">
+        <h2>Dokumen terkait</h2>
+        <p class="ket">Dokumen yang paling sering dirujuk bersama dokumen ini.</p>
+        <div class="terkait"><a href="#dok-K2" data-buka="K2">K2 — ATP 32 Pekan TK A &amp; TK B</a><a href="#dok-K3" data-buka="K3">K3 — RPPH 32 Pekan TK A &amp; TK B</a><a href="#dok-K4" data-buka="K4">K4 — Modul Toddler, TPQ &amp; Kindergarten</a><a href="#dok-K11" data-buka="K11">K11 — Panduan Anak Berkebutuhan Khusus (ABK)</a><a href="#dok-K5" data-buka="K5">K5 — Buku Panduan Ustadzah</a></div>
+      </section>
+    </main>
+  </div>
+
+  <footer><div class="wrap">
+    <b>TK Al-Multazam Islamic Montessori School</b> · Jl. Raya Kepuhanyar No. 24, Mojoanyar, Mojokerto 61364 ·
+    +62 856-7300-519 · almultazammojokerto@gmail.com<br>
+    Dasbor dibuat otomatis dari berkas asli (2027-01-01). Isi resmi tetap berkas dokumen/KOSP_Kurikulum_Operasional_AlMultazam.docx.
+  </div></footer>
+</div>
+</body></html>

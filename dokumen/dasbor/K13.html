@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K13 — Template Laporan Keuangan Sekolah · Al-Multazam</title>
+<style>
+:root{--hijau:#0f4d3a;--hijau2:#1a6b52;--emas:#c9a227;--krem:#f7efd6;--kertas:#fdfbf6;--tinta:#22312b;--abu:#5f7168;--garis:#e2ded4}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:var(--kertas);color:var(--tinta);line-height:1.62}
+a{color:var(--hijau2)}
+.wrap{width:min(1220px,95vw);margin:0 auto}
+.top{background:linear-gradient(160deg,var(--hijau),var(--hijau2));color:#fff;padding:16px 0 20px}
+.crumb{font-size:.78rem;color:#cfe3da;margin-bottom:8px}
+.crumb a{color:#fff;text-decoration:none;border-bottom:1px dotted rgba(255,255,255,.5)}
+.judulbaris{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.kode{background:var(--emas);color:#2a2205;font-weight:800;border-radius:10px;padding:8px 12px;font-size:1rem;letter-spacing:.5px}
+.top h1{margin:0;font-size:clamp(1.15rem,2.6vw,1.5rem);line-height:1.25}
+.top .sub{color:#cfe3da;font-size:.85rem;margin-top:4px}
+.aksi{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:9px;padding:8px 13px;font:inherit;font-size:.8rem;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{background:rgba(255,255,255,.22)}
+.btn.emas{background:var(--emas);border-color:var(--emas);color:#2a2205;font-weight:600}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.kpi div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:11px;padding:9px 13px}
+.kpi b{display:block;font-size:1.15rem;color:#fff}
+.kpi span{font-size:.7rem;letter-spacing:.5px;text-transform:uppercase;color:#cfe3da}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;padding:20px 0 46px;align-items:start}
+.layout>*{min-width:0}
+aside{position:sticky;top:14px;background:#fff;border:1px solid var(--garis);border-radius:13px;padding:14px;max-height:calc(100vh - 28px);overflow:auto}
+aside h4{margin:0 0 8px;font-size:.74rem;text-transform:uppercase;letter-spacing:.7px;color:var(--abu)}
+aside ol{margin:0 0 14px;padding-left:20px;font-size:.78rem;max-height:46vh;overflow:auto;overflow-wrap:anywhere}
+aside ol li{margin-bottom:5px}
+aside ol a{text-decoration:none;color:var(--tinta)}
+aside ol a:hover{color:var(--hijau2);text-decoration:underline}
+.info{font-size:.75rem;border-top:1px solid var(--garis);padding-top:10px;color:var(--abu);word-break:break-word;overflow-wrap:anywhere}
+.info b{color:var(--tinta);font-weight:600}
+section.kartu{background:#fff;border:1px solid var(--garis);border-radius:14px;padding:16px 18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(15,77,58,.05)}
+section.kartu>h2{margin:0 0 4px;font-size:1rem;color:var(--hijau)}
+section.kartu>.ket{font-size:.78rem;color:var(--abu);margin:0 0 12px}
+.bagian{border-top:1px solid #eef0ec;padding:12px 0 4px}
+.bagian:first-of-type{border-top:none}
+.bagian h3{margin:0 0 6px;font-size:.88rem;color:var(--jijau,#0f4d3a);display:flex;gap:8px;align-items:baseline}
+.bagian h3 .n{background:#eef3f1;color:var(--hijau2);border-radius:6px;padding:1px 7px;font-size:.72rem}
+.bagian p{margin:0 0 8px;font-size:.83rem;color:#33463d}
+.tabelwrap{overflow:auto;max-height:340px;border:1px solid var(--garis);border-radius:10px;margin:8px 0 12px}
+.tabjudul{position:sticky;top:0;background:var(--krem);border-bottom:1px solid #e6dcbd;font-size:.72rem;color:#6b5c1f;padding:5px 9px}
+table{border-collapse:collapse;width:100%;font-size:.76rem}
+th,td{border-bottom:1px solid #eef0ec;padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#f4f7f5;color:var(--hijau);font-size:.72rem;position:sticky;top:0}
+tbody tr:nth-child(even){background:#fbfdfc}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.kotak{background:#f7faf8;border:1px solid #dfeae4;border-radius:10px;padding:11px 13px;font-size:.8rem}
+.kotak b{color:var(--hijau)}
+.angka{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.angka div{background:var(--krem);border:1px solid #e6dcbd;border-radius:10px;padding:10px 12px;font-size:.78rem}
+.angka b{display:block;font-size:1rem;color:#6b5c1f}
+.angka span{color:#7a6a2a}
+.chip{display:inline-block;background:#eef3f1;border:1px solid #d8e6df;border-radius:999px;padding:2px 9px;font-size:.72rem;margin:0 5px 4px 0;color:var(--hijau2)}
+.terkait a{display:inline-block;margin:0 8px 8px 0;padding:6px 11px;border:1px solid var(--garis);border-radius:9px;text-decoration:none;font-size:.78rem;background:#fff}
+.terkait a:hover{border-color:var(--hijau2);background:#f4faf7}
+footer{background:var(--hijau);color:#cfe3da;padding:18px 0;font-size:.78rem}
+footer b{color:#fff}
+.petunjuk{font-size:.78rem;color:var(--abu);margin:0;padding-left:18px}
+.petunjuk li{margin-bottom:4px}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}aside{position:static;order:-1;max-height:none}
+  aside ol{max-height:none}.kpi{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}}
+@media print{
+  .top .aksi,aside,footer .cetak{display:none}
+  body{background:#fff}
+  .layout{display:block}
+  section.kartu{break-inside:avoid;box-shadow:none}
+  .tabelwrap{max-height:none;overflow:visible}
+  th{position:static}
+}
+</style></head><body>
+
+<div class="dokhalaman" data-kode="K13">
+  <div class="top">
+    <div class="wrap">
+      <div class="crumb"><a href="../Dashboard_Dokumen_Kurikulum.html">← Semua dokumen</a> · Dasbor dokumen</div>
+      <div class="judulbaris">
+        <span class="kode">K13</span>
+        <div>
+          <h1>Template Laporan Keuangan Sekolah</h1>
+          <div class="sub">Kurikulum · penanggung jawab: Bendahara · versi 1.0 · status: berlaku · tinjau ulang: 30 Juni 2027</div>
+        </div>
+        <div class="aksi">
+          <button class="btn" onclick="window.print()">Cetak / PDF</button>
+          <a class="btn emas" href="" download>Buka berkas asli</a>
+        </div>
+      </div>
+      <div class="kpi"><div><b>11</b><span>Lembar kerja</span></div><div><b>817</b><span>Sel berformula</span></div><div><b>878</b><span>Baris data</span></div><div><b>Rp366.000.000</b><span>Angka terbesar</span></div></div>
+    </div>
+  </div>
+
+  <div class="wrap layout">
+    <aside>
+      <h4>Daftar isi dasbor</h4>
+      <ol>
+        <li><a href="#ringkas-K13">Ringkasan &amp; siapa memakai</a></li>
+        <li><a href="#K13-bag-1">Petunjuk</a></li><li><a href="#K13-bag-2">Daftar_Siswa</a></li><li><a href="#K13-bag-3">SPP_Tahunan</a></li><li><a href="#K13-bag-4">Penerimaan</a></li><li><a href="#K13-bag-5">Pengeluaran</a></li><li><a href="#K13-bag-6">Kas_Harian</a></li><li><a href="#K13-bag-7">Rekap_Bulanan</a></li><li><a href="#K13-bag-8">Laporan_Bulanan</a></li><li><a href="#K13-bag-9">Anggaran_vs_Realisasi</a></li><li><a href="#K13-bag-10">Tunggakan</a></li><li><a href="#K13-bag-11">Referensi</a></li>
+        <li><a href="#angka-K13">Angka kunci</a></li>
+        <li><a href="#terkait-K13">Dokumen terkait</a></li>
+      </ol>
+      <div class="info">
+        <div><b>Berkas</b><br>dokumen/Template_Laporan_Keuangan_Sekolah.xlsx</div>
+        <div style="margin-top:8px"><b>Ukuran</b> 41 KB · <b>Jenis</b> XLSX</div>
+        <div style="margin-top:8px"><b>Diperiksa</b> 2027-01-01</div>
+        <div style="margin-top:8px"><b>Pemilik</b> Bendahara</div>
+      </div>
+    </aside>
+
+    <main>
+      <section class="kartu" id="ringkas-K13">
+        <h2>Ringkasan &amp; siapa memakai</h2>
+        <p class="ket">Dasbor ini dibangun dari isi berkas asli — 11 lembar, 817 sel berformula, 878 baris.</p>
+        <p style="font-size:.86rem">Buku kerja keuangan berformula: daftar siswa, SPP tahunan, penerimaan, pengeluaran, kas harian, rekap, anggaran vs realisasi, tunggakan.</p>
+        <div class="grid2">
+          <div class="kotak"><b>Untuk siapa</b><br><span class="chip">Kepala Sekolah</span><span class="chip">Bendahara</span></div>
+          <div class="kotak"><b>Cara memakai</b><ol class="petunjuk"><li>Buka berkas Excel untuk mengisi data; kolom berformula jangan ditimpa manual.</li><li>Angka pada dasbor dihitung ulang dari isi berkas, jadi bisa dipakai sebagai pemeriksaan cepat.</li><li>Cetak halaman ini untuk lampiran laporan.</li></ol></div>
+        </div>
+      </section>
+
+      <section class="kartu" id="isi-K13">
+        <h2>Isi per lembar kerja</h2>
+        <p class="ket">11 lembar ·
+           teks di bawah dipotong agar ringkas; versi penuh ada di berkas asli.</p>
+        
+      <div class="bagian" id="K13-bag-1">
+        <h3><span class="n">1</span>Petunjuk</h3>
+        <p>TEMPLATE LAPORAN KEUANGAN SEKOLAH · TK Al-Multazam Islamic Montessori School — Tahun Ajaran 2027/2028 · 33 baris × 6 kolom · 0 sel berformula</p>
+        
+        
+        <div class="tabelwrap"><div class=tabjudul>Cuplikan isi (baris awal)</div><table><thead><tr><th>TEMPLATE LAPORAN KEUANGAN SEKOLAH</th><th></th><th></th><th></th><th></th><th></th></tr></thead><tbody><tr><td>TK Al-Multazam Islamic Montessori School — Tahun Ajaran 2027/2028</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td>CARA PAKAI</td><td></td><td></td><td></td><td></td></tr><tr><td></td><td>Langkah 1</td><td>Isi lembar “Daftar_Siswa” dengan data murid dan besaran SPP masing-masing.</td><td></td><td></td><td></td></tr><tr><td></td><td>Langkah 2</td><td>Setiap ada pembayaran masuk, catat satu baris di lembar “Penerimaan”. Kolom Peri</td><td></td><td></td><td></td></tr><tr><td></td><td>Langkah 3</td><td>Setiap ada pengeluaran, catat satu baris di lembar “Pengeluaran”.</td><td></td><td></td><td></td></tr><tr><td></td><td>Langkah 4</td><td>Lembar “SPP_Tahunan” dipakai untuk memantau pembayaran per murid sepanjang tahun</td><td></td><td></td><td></td></tr><tr><td></td><td>Langkah 5</td><td>Lembar “Rekap_Bulanan” dan “Laporan_Bulanan” terisi otomatis. Jangan mengetik di</td><td></td><td></td><td></td></tr><tr><td></td><td>Langkah 6</td><td>Lembar “Anggaran_vs_Realisasi” dibandingkan otomatis dengan realisasi.</td><td></td><td></td><td></td></tr><tr><td></td><td>WARNA SEL</td><td></td><td></td><td></td><td></td></tr><tr><td></td><td>Kuning muda</td><td>Sel yang harus diisi manual (input).</td><td></td><td></td><td></td></tr><tr><td></td><td>Hijau muda</td><td>Sel yang berisi rumus otomatis. Jangan diubah.</td><td></td><td></td><td></td></tr><tr><td></td><td>Merah muda</td><td>Peringatan otomatis: tunggakan atau realisasi melebihi anggaran.</td><td></td><td></td><td></td></tr><tr><td></td><td>ATURAN PENTING</td><td></td><td></td><td></td><td></td></tr><tr><td></td><td>1</td><td>Format Periode wajib 7 karakter: TAHUN-BULAN, contoh 2027-07, 2028-01.</td><td></td><td></td><td></td></tr><tr><td></td><td>2</td><td>Jumlah uang diisi angka saja, tanpa titik dan tanpa “Rp”.</td><td></td><td></td><td></td></tr><tr><td></td><td>3</td><td>Jangan menyisipkan baris di tengah tabel; tambahkan di baris kosong paling bawah</td><td></td><td></td><td></td></tr><tr><td></td><td>4</td><td>Simpan salinan berkas setiap akhir bulan dengan nama Laporan_Keuangan_2027-07.xl</td><td></td><td></td><td></td></tr><tr><td></td><td>5</td><td>Data contoh yang ada (bertanda CONTOH) silakan dihapus sebelum dipakai.</td><td></td><td></td><td></td></tr><tr><td></td><td>ISI SHEET</td><td></td><td></td><td></td><td></td></tr><tr><td></td><td>Daftar_Siswa</td><td>Identitas murid dan besaran SPP</td><td></td><td></td><td></td></tr><tr><td></td><td>SPP_Tahunan</td><td>Matriks pembayaran SPP 12 bulan per murid</td><td></td><td></td><td></td></tr><tr><td></td><td>Penerimaan</td><td>Buku kas masuk harian</td><td></td><td></td><td></td></tr><tr><td></td><td>Pengeluaran</td><td>Buku kas keluar harian</td><td></td><td></td><td></td></tr><tr><td></td><td>Kas_Harian</td><td>Arus kas dengan saldo berjalan</td><td></td><td></td><td></td></tr><tr><td></td><td>Rekap_Bulanan</td><td>Ringkasan penerimaan, pengeluaran, dan saldo per bulan</td><td></td><td></td><td></td></tr><tr><td></td><td>Laporan_Bulanan</td><td>Laporan siap cetak untuk satu bulan terpilih</td><td></td><td></td><td></td></tr><tr><td></td><td>Anggaran_vs_Realisasi</td><td>Perbandingan anggaran dan realisasi per pos</td><td></td><td></td><td></td></tr><tr><td></td><td>Tunggakan</td><td>Daftar tunggakan SPP per murid</td><td></td><td></td><td></td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K13-bag-2">
+        <h3><span class="n">2</span>Daftar_Siswa</h3>
+        <p>DAFTAR SISWA · Isi data murid. Kolom SPP dipakai untuk menghitung tagihan otomatis. · 59 baris × 9 kolom · 0 sel berformula</p>
+        
+        <div class="angka"><div><b>Rp2.200.000</b><span>SPP / Bulan · 3 baris (min Rp700.000 – maks Rp800.000)</span></div></div>
+        <div class="tabelwrap"><div class=tabjudul>Cuplikan isi (baris awal)</div><table><thead><tr><th>No</th><th>NIS</th><th>Nama Murid</th><th>Kelas</th><th>Program</th><th>SPP / Bulan</th><th>Status</th><th>Tanggal Masuk</th><th>Catatan</th></tr></thead><tbody><tr><td>1</td><td>2027001</td><td>Aisyah Nur Rahma</td><td>TK A</td><td>Kindergarten</td><td>700000</td><td>Aktif</td><td>2027-07-12</td><td>CONTOH — hapus</td></tr><tr><td>2</td><td>2027002</td><td>Yusuf Abdillah</td><td>TK A</td><td>Kindergarten</td><td>700000</td><td>Aktif</td><td>2027-07-12</td><td>CONTOH — hapus</td></tr><tr><td>3</td><td>2027003</td><td>Khadijah Salma</td><td>TK B</td><td>Kindergarten</td><td>800000</td><td>Aktif</td><td>2027-07-12</td><td>CONTOH — hapus</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K13-bag-3">
+        <h3><span class="n">3</span>SPP_Tahunan</h3>
+        <p>MATRIKS PEMBAYARAN SPP 12 BULAN · Isi nominal yang dibayarkan pada bulan terkait. Kosongkan bila belum dibayar. · 44 baris × 19 kolom · 240 sel berformula</p>
+        
+        
+        <div class="tabelwrap"><div class=tabjudul>Cuplikan isi (baris awal)</div><table><thead><tr><th>No</th><th>Nama Murid</th><th>Kelas</th><th>SPP/Bln</th><th>Jul 2027</th><th>Agu 2027</th><th>Sep 2027</th><th>Okt 2027</th><th>Nov 2027</th></tr></thead><tbody><tr><td>1</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>2</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>3</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>4</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>5</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>6</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>7</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>8</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>9</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>10</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>11</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>12</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>13</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>14</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>15</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>16</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>17</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>18</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>19</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>20</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>21</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>22</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>23</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>24</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>25</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>26</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>27</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>28</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>29</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>30</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>31</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>32</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>33</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>34</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>35</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>36</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>37</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>38</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>39</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>40</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K13-bag-4">
+        <h3><span class="n">4</span>Penerimaan</h3>
+        <p>BUKU PENERIMAAN KAS · Catat setiap uang masuk. Satu baris untuk satu transaksi. · 204 baris × 9 kolom · 0 sel berformula</p>
+        
+        
+        <div class="tabelwrap"><div class=tabjudul>Cuplikan isi (baris awal)</div><table><thead><tr><th>Tanggal</th><th>No. Kuitansi</th><th>Nama Siswa / Pihak</th><th>Jenis</th><th>Periode</th><th>Metode</th><th>Jumlah</th><th>Keterangan</th><th></th></tr></thead><tbody><tr><td>2027-07-12</td><td>PDF/07/2027/0001</td><td>Aisyah Nur Rahma</td><td>Uang Pendaftaran</td><td>2027-07</td><td>Transfer</td><td>300000</td><td>CONTOH</td><td></td></tr><tr><td>2027-07-12</td><td>SPP/07/2027/0001</td><td>Aisyah Nur Rahma</td><td>SPP</td><td>2027-07</td><td>Transfer</td><td>700000</td><td>CONTOH</td><td></td></tr><tr><td>2027-07-15</td><td>SPP/07/2027/0002</td><td>Yusuf Abdillah</td><td>SPP</td><td>2027-07</td><td>Tunai</td><td>700000</td><td>CONTOH</td><td></td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K13-bag-5">
+        <h3><span class="n">5</span>Pengeluaran</h3>
+        <p>BUKU PENGELUARAN KAS · Catat setiap uang keluar. Wajib memiliki bukti. Satu baris untuk satu transaksi. · 204 baris × 9 kolom · 0 sel berformula</p>
+        
+        
+        <div class="tabelwrap"><div class=tabjudul>Cuplikan isi (baris awal)</div><table><thead><tr><th>Tanggal</th><th>No. Bukti</th><th>Kategori</th><th>Uraian</th><th>Periode</th><th>Jumlah</th><th>Disetujui</th><th>Keterangan</th><th></th></tr></thead><tbody><tr><td>2027-07-01</td><td>B-001/07/2027</td><td>Honor SDM</td><td>Honor ustadzah Juli 2027</td><td>2027-07</td><td>12000000</td><td>Kepala Sekolah</td><td>CONTOH</td><td></td></tr><tr><td>2027-07-05</td><td>B-002/07/2027</td><td>Bahan Habis Pakai</td><td>Snack dan perlengkapan kelas</td><td>2027-07</td><td>3000000</td><td>Kepala Sekolah</td><td>CONTOH</td><td></td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K13-bag-6">
+        <h3><span class="n">6</span>Kas_Harian</h3>
+        <p>BUKU KAS HARIAN · Saldo terisi otomatis. Isi saldo awal pada sel C5. · 206 baris × 6 kolom · 200 sel berformula</p>
+        
+        
+        <div class="tabelwrap"><div class=tabjudul>Cuplikan isi (baris awal)</div><table><thead><tr><th></th><th>Tanggal</th><th>Uraian</th><th>Masuk</th><th>Keluar</th><th>Saldo</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td>⟳ rumus</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K13-bag-7">
+        <h3><span class="n">7</span>Rekap_Bulanan</h3>
+        <p>REKAP BULANAN · Seluruh angka terisi otomatis dari lembar Penerimaan dan Pengeluaran. · 17 baris × 7 kolom · 63 sel berformula</p>
+        
+        
+        <div class="tabelwrap"><div class=tabjudul>Cuplikan isi (baris awal)</div><table><thead><tr><th>Periode</th><th>Bulan</th><th>Penerimaan</th><th>Pengeluaran</th><th>Selisih</th><th>Saldo Kumulatif</th><th>Status</th></tr></thead><tbody><tr><td>2027-07</td><td>Jul 2027</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>2027-08</td><td>Agu 2027</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>2027-09</td><td>Sep 2027</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>2027-10</td><td>Okt 2027</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>2027-11</td><td>Nov 2027</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>2027-12</td><td>Des 2027</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>2028-01</td><td>Jan 2028</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>2028-02</td><td>Feb 2028</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>2028-03</td><td>Mar 2028</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>2028-04</td><td>Apr 2028</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>2028-05</td><td>Mei 2028</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>2028-06</td><td>Jun 2028</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>TOTAL</td><td>Setahun</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td><td></td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K13-bag-8">
+        <h3><span class="n">8</span>Laporan_Bulanan</h3>
+        <p>LAPORAN KEUANGAN BULANAN · Pilih periode pada sel kuning, seluruh laporan menyesuaikan otomatis. · 34 baris × 5 kolom · 22 sel berformula</p>
+        
+        
+        <div class="tabelwrap"><div class=tabjudul>Cuplikan isi (baris awal)</div><table><thead><tr><th>LAPORAN KEUANGAN BULANAN</th><th></th><th></th><th></th><th></th></tr></thead><tbody><tr><td>Pilih periode pada sel kuning, seluruh laporan menyesuaikan otomatis.</td><td></td><td></td><td></td><td></td></tr><tr><td></td><td>Periode Laporan</td><td>2027-07</td><td></td><td></td></tr><tr><td></td><td>RINGKASAN</td><td>Jumlah</td><td></td><td></td></tr><tr><td></td><td>Total Penerimaan</td><td>⟳ rumus</td><td></td><td></td></tr><tr><td></td><td>Total Pengeluaran</td><td>⟳ rumus</td><td></td><td></td></tr><tr><td></td><td>Selisih (Surplus/Defisit)</td><td>⟳ rumus</td><td></td><td></td></tr><tr><td></td><td>PENERIMAAN PER JENIS</td><td></td><td></td><td></td></tr><tr><td></td><td>Jenis</td><td>Jumlah</td><td></td><td></td></tr><tr><td></td><td>Uang Pendaftaran</td><td>⟳ rumus</td><td></td><td></td></tr><tr><td></td><td>Uang Pangkal</td><td>⟳ rumus</td><td></td><td></td></tr><tr><td></td><td>SPP</td><td>⟳ rumus</td><td></td><td></td></tr><tr><td></td><td>Fieldtrip</td><td>⟳ rumus</td><td></td><td></td></tr><tr><td></td><td>Ekstrakurikuler</td><td>⟳ rumus</td><td></td><td></td></tr><tr><td></td><td>Donasi</td><td>⟳ rumus</td><td></td><td></td></tr><tr><td></td><td>Lain-lain</td><td>⟳ rumus</td><td></td><td></td></tr><tr><td></td><td>PENGELUARAN PER KATEGORI</td><td></td><td></td><td></td></tr><tr><td></td><td>Kategori</td><td>Jumlah</td><td></td><td></td></tr><tr><td></td><td>Honor SDM</td><td>⟳ rumus</td><td></td><td></td></tr><tr><td></td><td>Sewa Gedung</td><td>⟳ rumus</td><td></td><td></td></tr><tr><td></td><td>Listrik &amp; Air</td><td>⟳ rumus</td><td></td><td></td></tr><tr><td></td><td>Internet &amp; Telepon</td><td>⟳ rumus</td><td></td><td></td></tr><tr><td></td><td>Bahan Habis Pakai</td><td>⟳ rumus</td><td></td><td></td></tr><tr><td></td><td>Pengadaan Aset</td><td>⟳ rumus</td><td></td><td></td></tr><tr><td></td><td>Kegiatan &amp; Fieldtrip</td><td>⟳ rumus</td><td></td><td></td></tr><tr><td></td><td>Marketing</td><td>⟳ rumus</td><td></td><td></td></tr><tr><td></td><td>Perawatan</td><td>⟳ rumus</td><td></td><td></td></tr><tr><td></td><td>Transportasi</td><td>⟳ rumus</td><td></td><td></td></tr><tr><td></td><td>Konsumsi</td><td>⟳ rumus</td><td></td><td></td></tr><tr><td></td><td>Lain-lain</td><td>⟳ rumus</td><td></td><td></td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K13-bag-9">
+        <h3><span class="n">9</span>Anggaran_vs_Realisasi</h3>
+        <p>ANGGARAN VS REALISASI · Isi kolom Anggaran. Realisasi dihitung otomatis dari lembar Pengeluaran sepanjang tahun. · 17 baris × 6 kolom · 52 sel berformula</p>
+        
+        <div class="angka"><div><b>Rp366.000.000</b><span>Anggaran Setahun · 12 baris (min Rp5.000.000 – maks Rp168.000.000)</span></div></div>
+        <div class="tabelwrap"><div class=tabjudul>Cuplikan isi (baris awal)</div><table><thead><tr><th>Kategori</th><th>Anggaran Setahun</th><th>Realisasi</th><th>Selisih</th><th>Terpakai (%)</th><th>Status</th></tr></thead><tbody><tr><td>Honor SDM</td><td>168000000</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>Sewa Gedung</td><td>60000000</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>Listrik &amp; Air</td><td>18000000</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>Internet &amp; Telepon</td><td>6000000</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>Bahan Habis Pakai</td><td>36000000</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>Pengadaan Aset</td><td>25000000</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>Kegiatan &amp; Fieldtrip</td><td>18000000</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>Marketing</td><td>12000000</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>Perawatan</td><td>6000000</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>Transportasi</td><td>6000000</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>Konsumsi</td><td>6000000</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>Lain-lain</td><td>5000000</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>TOTAL</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td></td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K13-bag-10">
+        <h3><span class="n">10</span>Tunggakan</h3>
+        <p>DAFTAR TUNGGAKAN SPP · Terisi otomatis dari matriks SPP. Hanya murid aktif yang ditampilkan. · 44 baris × 6 kolom · 240 sel berformula</p>
+        
+        
+        <div class="tabelwrap"><div class=tabjudul>Cuplikan isi (baris awal)</div><table><thead><tr><th>Nama Murid</th><th>Kelas</th><th>Tagihan Setahun</th><th>Terbayar</th><th>Tunggakan</th><th>Status</th></tr></thead><tbody><tr><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr><tr><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td><td>⟳ rumus</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K13-bag-11">
+        <h3><span class="n">11</span>Referensi</h3>
+        <p>DATA REFERENSI · Jangan mengubah struktur kolom pada lembar ini. · 16 baris × 4 kolom · 0 sel berformula</p>
+        
+        
+        <div class="tabelwrap"><div class=tabjudul>Cuplikan isi (baris awal)</div><table><thead><tr><th>Periode</th><th>Label Bulan</th><th>Jenis Penerimaan</th><th>Kategori Pengeluaran</th></tr></thead><tbody><tr><td>2027-07</td><td>Jul 2027</td><td>Uang Pendaftaran</td><td>Honor SDM</td></tr><tr><td>2027-08</td><td>Agu 2027</td><td>Uang Pangkal</td><td>Sewa Gedung</td></tr><tr><td>2027-09</td><td>Sep 2027</td><td>SPP</td><td>Listrik &amp; Air</td></tr><tr><td>2027-10</td><td>Okt 2027</td><td>Fieldtrip</td><td>Internet &amp; Telepon</td></tr><tr><td>2027-11</td><td>Nov 2027</td><td>Ekstrakurikuler</td><td>Bahan Habis Pakai</td></tr><tr><td>2027-12</td><td>Des 2027</td><td>Donasi</td><td>Pengadaan Aset</td></tr><tr><td>2028-01</td><td>Jan 2028</td><td>Lain-lain</td><td>Kegiatan &amp; Fieldtrip</td></tr><tr><td>2028-02</td><td>Feb 2028</td><td></td><td>Marketing</td></tr><tr><td>2028-03</td><td>Mar 2028</td><td></td><td>Perawatan</td></tr><tr><td>2028-04</td><td>Apr 2028</td><td></td><td>Transportasi</td></tr><tr><td>2028-05</td><td>Mei 2028</td><td></td><td>Konsumsi</td></tr><tr><td>2028-06</td><td>Jun 2028</td><td></td><td>Lain-lain</td></tr></tbody></table></div>
+      </div>
+      </section>
+
+      <section class="kartu" id="angka-K13">
+        <h2>Angka kunci</h2>
+        <p class="ket">Diambil langsung dari isi berkas (angka rupiah terbesar lebih dulu).</p>
+        <div class="angka"><div><b>Rp366.000.000</b><span>Anggaran_vs_Realisasi · total Anggaran Setahun<br>12 baris · min 5.000.000 · maks 168.000.000</span></div><div><b>Rp2.200.000</b><span>Daftar_Siswa · total SPP / Bulan<br>3 baris · min 700.000 · maks 800.000</span></div></div>
+      </section>
+
+      <section class="kartu" id="terkait-K13">
+        <h2>Dokumen terkait</h2>
+        <p class="ket">Dokumen yang paling sering dirujuk bersama dokumen ini.</p>
+        <div class="terkait"><a href="#dok-P3" data-buka="P3">P3 — Daftar Biaya &amp; Simulasi 2027/2028</a><a href="#dok-K14" data-buka="K14">K14 — Rencana Bisnis 5 Tahun</a><a href="#dok-K7" data-buka="K7">K7 — Inventaris Aparatus &amp; Anggaran</a></div>
+      </section>
+    </main>
+  </div>
+
+  <footer><div class="wrap">
+    <b>TK Al-Multazam Islamic Montessori School</b> · Jl. Raya Kepuhanyar No. 24, Mojoanyar, Mojokerto 61364 ·
+    +62 856-7300-519 · almultazammojokerto@gmail.com<br>
+    Dasbor dibuat otomatis dari berkas asli (2027-01-01). Isi resmi tetap berkas dokumen/Template_Laporan_Keuangan_Sekolah.xlsx.
+  </div></footer>
+</div>
+</body></html>

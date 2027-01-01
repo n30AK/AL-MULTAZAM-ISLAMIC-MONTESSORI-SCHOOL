@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P1 — Kebijakan Privasi · Al-Multazam</title>
+<style>
+:root{--hijau:#0f4d3a;--hijau2:#1a6b52;--emas:#c9a227;--krem:#f7efd6;--kertas:#fdfbf6;--tinta:#22312b;--abu:#5f7168;--garis:#e2ded4}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:var(--kertas);color:var(--tinta);line-height:1.62}
+a{color:var(--hijau2)}
+.wrap{width:min(1220px,95vw);margin:0 auto}
+.top{background:linear-gradient(160deg,var(--hijau),var(--hijau2));color:#fff;padding:16px 0 20px}
+.crumb{font-size:.78rem;color:#cfe3da;margin-bottom:8px}
+.crumb a{color:#fff;text-decoration:none;border-bottom:1px dotted rgba(255,255,255,.5)}
+.judulbaris{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.kode{background:var(--emas);color:#2a2205;font-weight:800;border-radius:10px;padding:8px 12px;font-size:1rem;letter-spacing:.5px}
+.top h1{margin:0;font-size:clamp(1.15rem,2.6vw,1.5rem);line-height:1.25}
+.top .sub{color:#cfe3da;font-size:.85rem;margin-top:4px}
+.aksi{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:9px;padding:8px 13px;font:inherit;font-size:.8rem;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{background:rgba(255,255,255,.22)}
+.btn.emas{background:var(--emas);border-color:var(--emas);color:#2a2205;font-weight:600}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.kpi div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:11px;padding:9px 13px}
+.kpi b{display:block;font-size:1.15rem;color:#fff}
+.kpi span{font-size:.7rem;letter-spacing:.5px;text-transform:uppercase;color:#cfe3da}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;padding:20px 0 46px;align-items:start}
+.layout>*{min-width:0}
+aside{position:sticky;top:14px;background:#fff;border:1px solid var(--garis);border-radius:13px;padding:14px;max-height:calc(100vh - 28px);overflow:auto}
+aside h4{margin:0 0 8px;font-size:.74rem;text-transform:uppercase;letter-spacing:.7px;color:var(--abu)}
+aside ol{margin:0 0 14px;padding-left:20px;font-size:.78rem;max-height:46vh;overflow:auto;overflow-wrap:anywhere}
+aside ol li{margin-bottom:5px}
+aside ol a{text-decoration:none;color:var(--tinta)}
+aside ol a:hover{color:var(--hijau2);text-decoration:underline}
+.info{font-size:.75rem;border-top:1px solid var(--garis);padding-top:10px;color:var(--abu);word-break:break-word;overflow-wrap:anywhere}
+.info b{color:var(--tinta);font-weight:600}
+section.kartu{background:#fff;border:1px solid var(--garis);border-radius:14px;padding:16px 18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(15,77,58,.05)}
+section.kartu>h2{margin:0 0 4px;font-size:1rem;color:var(--hijau)}
+section.kartu>.ket{font-size:.78rem;color:var(--abu);margin:0 0 12px}
+.bagian{border-top:1px solid #eef0ec;padding:12px 0 4px}
+.bagian:first-of-type{border-top:none}
+.bagian h3{margin:0 0 6px;font-size:.88rem;color:var(--jijau,#0f4d3a);display:flex;gap:8px;align-items:baseline}
+.bagian h3 .n{background:#eef3f1;color:var(--hijau2);border-radius:6px;padding:1px 7px;font-size:.72rem}
+.bagian p{margin:0 0 8px;font-size:.83rem;color:#33463d}
+.tabelwrap{overflow:auto;max-height:340px;border:1px solid var(--garis);border-radius:10px;margin:8px 0 12px}
+.tabjudul{position:sticky;top:0;background:var(--krem);border-bottom:1px solid #e6dcbd;font-size:.72rem;color:#6b5c1f;padding:5px 9px}
+table{border-collapse:collapse;width:100%;font-size:.76rem}
+th,td{border-bottom:1px solid #eef0ec;padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#f4f7f5;color:var(--hijau);font-size:.72rem;position:sticky;top:0}
+tbody tr:nth-child(even){background:#fbfdfc}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.kotak{background:#f7faf8;border:1px solid #dfeae4;border-radius:10px;padding:11px 13px;font-size:.8rem}
+.kotak b{color:var(--hijau)}
+.angka{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.angka div{background:var(--krem);border:1px solid #e6dcbd;border-radius:10px;padding:10px 12px;font-size:.78rem}
+.angka b{display:block;font-size:1rem;color:#6b5c1f}
+.angka span{color:#7a6a2a}
+.chip{display:inline-block;background:#eef3f1;border:1px solid #d8e6df;border-radius:999px;padding:2px 9px;font-size:.72rem;margin:0 5px 4px 0;color:var(--hijau2)}
+.terkait a{display:inline-block;margin:0 8px 8px 0;padding:6px 11px;border:1px solid var(--garis);border-radius:9px;text-decoration:none;font-size:.78rem;background:#fff}
+.terkait a:hover{border-color:var(--hijau2);background:#f4faf7}
+footer{background:var(--hijau);color:#cfe3da;padding:18px 0;font-size:.78rem}
+footer b{color:#fff}
+.petunjuk{font-size:.78rem;color:var(--abu);margin:0;padding-left:18px}
+.petunjuk li{margin-bottom:4px}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}aside{position:static;order:-1;max-height:none}
+  aside ol{max-height:none}.kpi{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}}
+@media print{
+  .top .aksi,aside,footer .cetak{display:none}
+  body{background:#fff}
+  .layout{display:block}
+  section.kartu{break-inside:avoid;box-shadow:none}
+  .tabelwrap{max-height:none;overflow:visible}
+  th{position:static}
+}
+</style></head><body>
+
+<div class="dokhalaman" data-kode="P1">
+  <div class="top">
+    <div class="wrap">
+      <div class="crumb"><a href="../Dashboard_Dokumen_Kurikulum.html">← Semua dokumen</a> · Dasbor dokumen</div>
+      <div class="judulbaris">
+        <span class="kode">P1</span>
+        <div>
+          <h1>Kebijakan Privasi</h1>
+          <div class="sub">Legal · penanggung jawab: Kepala Sekolah · versi 1.0 · status: berlaku · tinjau ulang: 30 Juni 2027</div>
+        </div>
+        <div class="aksi">
+          <button class="btn" onclick="window.print()">Cetak / PDF</button>
+          <a class="btn emas" href="" download>Buka berkas asli</a>
+        </div>
+      </div>
+      <div class="kpi"><div><b>12</b><span>Bagian/bab</span></div><div><b>2</b><span>Tabel</span></div><div><b>621</b><span>Kata</span></div><div><b>39</b><span>KB berkas</span></div></div>
+    </div>
+  </div>
+
+  <div class="wrap layout">
+    <aside>
+      <h4>Daftar isi dasbor</h4>
+      <ol>
+        <li><a href="#ringkas-P1">Ringkasan &amp; siapa memakai</a></li>
+        <li><a href="#P1-bag-1">TK AL-MULTAZAM ISLAMIC MONTESSORI SCHOOL</a></li><li><a href="#P1-bag-2">KEBIJAKAN PRIVASI</a></li><li><a href="#P1-bag-3">1. Dasar dan Tujuan</a></li><li><a href="#P1-bag-4">2. Data yang Kami Kumpulkan</a></li><li><a href="#P1-bag-5">3. Cara Kami Memakai Data</a></li><li><a href="#P1-bag-6">4. Foto dan Dokumentasi</a></li><li><a href="#P1-bag-7">5. Penyimpanan dan Keamanan</a></li><li><a href="#P1-bag-8">6. Jangka Waktu Penyimpanan</a></li><li><a href="#P1-bag-9">7. Hak Anda</a></li><li><a href="#P1-bag-10">8. Pembagian Data kepada Pihak Lain</a></li><li><a href="#P1-bag-11">9. Anak sebagai Subjek Data</a></li><li><a href="#P1-bag-12">10. Perubahan dan Kontak</a></li>
+        <li><a href="#angka-P1">Angka kunci</a></li>
+        <li><a href="#terkait-P1">Dokumen terkait</a></li>
+      </ol>
+      <div class="info">
+        <div><b>Berkas</b><br>dokumen/Kebijakan_Privasi_AlMultazam.docx</div>
+        <div style="margin-top:8px"><b>Ukuran</b> 39 KB · <b>Jenis</b> DOCX</div>
+        <div style="margin-top:8px"><b>Diperiksa</b> 2027-01-01</div>
+        <div style="margin-top:8px"><b>Pemilik</b> Kepala Sekolah</div>
+      </div>
+    </aside>
+
+    <main>
+      <section class="kartu" id="ringkas-P1">
+        <h2>Ringkasan &amp; siapa memakai</h2>
+        <p class="ket">Dasbor ini dibangun dari isi berkas asli — 12 bagian, 2 tabel, 621 kata.</p>
+        <p style="font-size:.86rem">Kebijakan privasi data murid, orang tua, dan pegawai sesuai UU 27/2022 (PDP).</p>
+        <div class="grid2">
+          <div class="kotak"><b>Untuk siapa</b><br><span class="chip">Kepala Sekolah</span><span class="chip">Admin Akademik</span></div>
+          <div class="kotak"><b>Cara memakai</b><ol class="petunjuk"><li>Buka berkas Word untuk membaca versi penuh dan mengedit.</li><li>Gunakan daftar bagian di samping untuk melompat ke bab tertentu.</li><li>Cetak halaman ini (Ctrl+P) sebagai lembar verifikasi saat rapat.</li></ol></div>
+        </div>
+      </section>
+
+      <section class="kartu" id="isi-P1">
+        <h2>Isi dokumen per bab</h2>
+        <p class="ket">12 bagian ·
+           teks di bawah dipotong agar ringkas; versi penuh ada di berkas asli.</p>
+        
+      <div class="bagian" id="P1-bag-1">
+        <h3><span class="n">1</span>TK AL-MULTAZAM ISLAMIC MONTESSORI SCHOOL</h3>
+        <p>Yayasan Pendidikan Islam Al-Multazam Mojokerto Jl. Raya Kepuhanyar No. 24, Mojoanyar, Mojokerto 61364 · +62 856-7300-519 · almultazammojokerto@gmail.com ______________________________________________________________________________</p>
+        
+      </div>
+      <div class="bagian" id="P1-bag-2">
+        <h3><span class="n">2</span>KEBIJAKAN PRIVASI</h3>
+        <p>Pelindungan Data Pribadi Keluarga, Murid, dan Pendaftar · berlaku 1 Januari 2027</p>
+        
+      </div>
+      <div class="bagian" id="P1-bag-3">
+        <h3><span class="n">3</span>1. Dasar dan Tujuan</h3>
+        <p>Kebijakan ini menjelaskan bagaimana TK Al-Multazam Islamic Montessori School (&quot;Sekolah&quot;) mengumpulkan, memakai, menyimpan, dan melindungi data pribadi murid, orang tua/wali, calon murid, serta pengunjung situs. Kami berpedoman pada UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi dan prinsip minimalisasi data: hanya mengumpulkan yang benar-benar diperlukan untuk layanan pendidikan.</p>
+        
+      </div>
+      <div class="bagian" id="P1-bag-4">
+        <h3><span class="n">4</span>2. Data yang Kami Kumpulkan</h3>
+        <p>Kami TIDAK meminta dan tidak menyimpan: nomor kartu kredit/debit, PIN/OTP, foto KTP, atau data biometrik.</p>
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Kategori</th><th>Contoh data</th><th>Sumber</th><th>Dasar pemrosesan</th></tr></thead><tbody><tr><td>Identitas anak</td><td>nama, tempat/tanggal lahir, jenis kelamin, foto kegiatan</td><td>formulir PPDB, observasi</td><td>persetujuan orang tua</td></tr><tr><td>Kontak wali</td><td>nama, nomor WhatsApp, surel, alamat</td><td>formulir PPDB</td><td>persetujuan; pelaksanaan layanan</td></tr><tr><td>Kesehatan</td><td>riwayat alergi, catatan imunisasi, kebutuhan khusus, catatan tumbuh kembang</td><td>formulir kesehatan, ustadzah</td><td>persetujuan eksplisit; keselamatan anak</td></tr><tr><td>Administratif</td><td>nomor induk, kelas, kehadiran, asesmen BB/MB/BSH/BSB, rapor</td><td>kegiatan belajar</td><td>pelaksanaan layanan pendidikan</td></tr><tr><td>Keuangan</td><td>tagihan SPP, riwayat pembayaran, bukti transfer</td><td>bendahara, SIMS</td><td>kewajiban kontraktual; pembukuan</td></tr><tr><td>Teknis situs</td><td>alamat IP, jenis perangkat, halaman yang dibuka</td><td>server web</td><td>kepentingan sah: keamanan situs</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="P1-bag-5">
+        <h3><span class="n">5</span>3. Cara Kami Memakai Data</h3>
+        <p>menyelenggarakan kegiatan belajar, asesmen, dan pelaporan perkembangan anak; menghubungi wali mengenai kehadiran, kesehatan, kegiatan, dan tagihan; menyusun administrasi, pembukuan, dan laporan yayasan; memenuhi kewajiban hukum (Dapodik, Dinas Pendidikan, audit); meningkatkan mutu layanan melalui rekap statistik tanpa identitas. Kami tidak menjual, menyewakan, atau memperdagangkan data pribadi untuk tujuan iklan pihak ketiga.</p>
+        
+      </div>
+      <div class="bagian" id="P1-bag-6">
+        <h3><span class="n">6</span>4. Foto dan Dokumentasi</h3>
+        <p>Foto/video kegiatan dapat dipakai untuk laporan kepada wali dan publikasi Sekolah (situs, media sosial, brosur). Wali dapat menyatakan tidak setuju pada formulir PPDB, dan Sekolah akan mengecualikan anak dari publikasi tanpa mengurangi layanan apa pun.</p>
+        
+      </div>
+      <div class="bagian" id="P1-bag-7">
+        <h3><span class="n">7</span>5. Penyimpanan dan Keamanan</h3>
+        <p>Data digital disimpan pada basis data Sekolah (server sendiri dan/atau Supabase) dengan akses berbasis peran; Akses dibatasi per peran: kepala sekolah, bendahara, akademik, ustadzah, HRD, inventaris, wali; Kata sandi disimpan sebagai hash; sesi memakai token dan kedaluwarsa otomatis; Pengguna dengan peran sensitif wajib mengganti kata sandi awal dan dapat memakai verifikasi dua langkah; Salinan cadangan dibuat harian dan disimpan terpisah dari server utama; Dokumen cetak disimpan dalam lemari terkunci di ruang administrasi.</p>
+        
+      </div>
+      <div class="bagian" id="P1-bag-8">
+        <h3><span class="n">8</span>6. Jangka Waktu Penyimpanan</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Jenis data</th><th>Masa simpan</th><th>Setelah itu</th></tr></thead><tbody><tr><td>Data murid aktif</td><td>selama menjadi murid</td><td>disimpan 5 tahun untuk keperluan alumni/legal</td></tr><tr><td>Rapor, asesmen, catatan perkembangan</td><td>5 tahun setelah lulus</td><td>dimusnahkan</td></tr><tr><td>Data keuangan dan kuitansi</td><td>10 tahun (ketentuan pembukuan)</td><td>dimusnahkan</td></tr><tr><td>Data pendaftar yang tidak diterima</td><td>12 bulan</td><td>dimusnahkan</td></tr><tr><td>Data kesehatan dan kebutuhan khusus</td><td>selama menjadi murid</td><td>dimusnahkan lebih awal atas permintaan wali</td></tr><tr><td>Log teknis situs</td><td>90 hari</td><td>dihapus otomatis</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="P1-bag-9">
+        <h3><span class="n">9</span>7. Hak Anda</h3>
+        <p>Sebagai subjek data, wali murid berhak: (a) mengetahui data yang kami simpan; (b) meminta salinannya; (c) meminta pembetulan data yang keliru; (d) meminta penghapusan bila tidak ada kewajiban hukum yang mengikat; (e) menarik persetujuan; (f) mengajukan keberatan atas pemrosesan tertentu. Permohonan diajukan ke almultazammojokerto@gmail.com atau langsung ke kantor Sekolah. Kami menanggapi paling lambat 14 hari kerja, dengan verifikasi identitas pemohon lebih dahulu.</p>
+        
+      </div>
+      <div class="bagian" id="P1-bag-10">
+        <h3><span class="n">10</span>8. Pembagian Data kepada Pihak Lain</h3>
+        <p>Data hanya dibagikan kepada: penyedia layanan yang kami tunjuk (penyedia server, penyedia gerbang pembayaran, penyedia pesan WhatsApp), instansi pemerintah yang berwenang, dan auditor — sebatas yang diperlukan. Penyedia layanan terikat kontrak kerahasiaan dan hanya boleh memakai data untuk layanan tersebut.</p>
+        
+      </div>
+      <div class="bagian" id="P1-bag-11">
+        <h3><span class="n">11</span>9. Anak sebagai Subjek Data</h3>
+        <p>Untuk murid di bawah 18 tahun, persetujuan diberikan oleh orang tua/wali. Data anak hanya diproses untuk kepentingan terbaik anak dan pendidikan, tidak untuk pemasaran bertarget.</p>
+        
+      </div>
+      <div class="bagian" id="P1-bag-12">
+        <h3><span class="n">12</span>10. Perubahan dan Kontak</h3>
+        <p>Perubahan kebijakan diumumkan di situs Sekolah paling sedikit 7 hari sebelum berlaku. Versi terbaru selalu tersedia di halaman Kebijakan Privasi situs. Penanggung jawab data: Kepala Sekolah TK Al-Multazam Islamic Montessori School · almultazammojokerto@gmail.com · +62 856-7300-519.</p>
+        
+      </div>
+      </section>
+
+      <section class="kartu" id="angka-P1">
+        <h2>Angka kunci</h2>
+        <p class="ket">Diambil langsung dari isi berkas (angka rupiah terbesar lebih dulu).</p>
+        <p class="ket">Dokumen ini tidak memuat angka rupiah maupun persen — isinya normatif (aturan, alur, atau format).</p>
+      </section>
+
+      <section class="kartu" id="terkait-P1">
+        <h2>Dokumen terkait</h2>
+        <p class="ket">Dokumen yang paling sering dirujuk bersama dokumen ini.</p>
+        <div class="terkait"><a href="#dok-P2" data-buka="P2">P2 — Syarat dan Ketentuan</a><a href="#dok-K13" data-buka="K13">K13 — Template Laporan Keuangan Sekolah</a></div>
+      </section>
+    </main>
+  </div>
+
+  <footer><div class="wrap">
+    <b>TK Al-Multazam Islamic Montessori School</b> · Jl. Raya Kepuhanyar No. 24, Mojoanyar, Mojokerto 61364 ·
+    +62 856-7300-519 · almultazammojokerto@gmail.com<br>
+    Dasbor dibuat otomatis dari berkas asli (2027-01-01). Isi resmi tetap berkas dokumen/Kebijakan_Privasi_AlMultazam.docx.
+  </div></footer>
+</div>
+</body></html>

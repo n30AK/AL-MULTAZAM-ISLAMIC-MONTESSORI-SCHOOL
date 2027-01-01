@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K12 — Modul Pelatihan Montessori 12 Pertemuan · Al-Multazam</title>
+<style>
+:root{--hijau:#0f4d3a;--hijau2:#1a6b52;--emas:#c9a227;--krem:#f7efd6;--kertas:#fdfbf6;--tinta:#22312b;--abu:#5f7168;--garis:#e2ded4}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:var(--kertas);color:var(--tinta);line-height:1.62}
+a{color:var(--hijau2)}
+.wrap{width:min(1220px,95vw);margin:0 auto}
+.top{background:linear-gradient(160deg,var(--hijau),var(--hijau2));color:#fff;padding:16px 0 20px}
+.crumb{font-size:.78rem;color:#cfe3da;margin-bottom:8px}
+.crumb a{color:#fff;text-decoration:none;border-bottom:1px dotted rgba(255,255,255,.5)}
+.judulbaris{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.kode{background:var(--emas);color:#2a2205;font-weight:800;border-radius:10px;padding:8px 12px;font-size:1rem;letter-spacing:.5px}
+.top h1{margin:0;font-size:clamp(1.15rem,2.6vw,1.5rem);line-height:1.25}
+.top .sub{color:#cfe3da;font-size:.85rem;margin-top:4px}
+.aksi{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:9px;padding:8px 13px;font:inherit;font-size:.8rem;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{background:rgba(255,255,255,.22)}
+.btn.emas{background:var(--emas);border-color:var(--emas);color:#2a2205;font-weight:600}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.kpi div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:11px;padding:9px 13px}
+.kpi b{display:block;font-size:1.15rem;color:#fff}
+.kpi span{font-size:.7rem;letter-spacing:.5px;text-transform:uppercase;color:#cfe3da}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;padding:20px 0 46px;align-items:start}
+.layout>*{min-width:0}
+aside{position:sticky;top:14px;background:#fff;border:1px solid var(--garis);border-radius:13px;padding:14px;max-height:calc(100vh - 28px);overflow:auto}
+aside h4{margin:0 0 8px;font-size:.74rem;text-transform:uppercase;letter-spacing:.7px;color:var(--abu)}
+aside ol{margin:0 0 14px;padding-left:20px;font-size:.78rem;max-height:46vh;overflow:auto;overflow-wrap:anywhere}
+aside ol li{margin-bottom:5px}
+aside ol a{text-decoration:none;color:var(--tinta)}
+aside ol a:hover{color:var(--hijau2);text-decoration:underline}
+.info{font-size:.75rem;border-top:1px solid var(--garis);padding-top:10px;color:var(--abu);word-break:break-word;overflow-wrap:anywhere}
+.info b{color:var(--tinta);font-weight:600}
+section.kartu{background:#fff;border:1px solid var(--garis);border-radius:14px;padding:16px 18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(15,77,58,.05)}
+section.kartu>h2{margin:0 0 4px;font-size:1rem;color:var(--hijau)}
+section.kartu>.ket{font-size:.78rem;color:var(--abu);margin:0 0 12px}
+.bagian{border-top:1px solid #eef0ec;padding:12px 0 4px}
+.bagian:first-of-type{border-top:none}
+.bagian h3{margin:0 0 6px;font-size:.88rem;color:var(--jijau,#0f4d3a);display:flex;gap:8px;align-items:baseline}
+.bagian h3 .n{background:#eef3f1;color:var(--hijau2);border-radius:6px;padding:1px 7px;font-size:.72rem}
+.bagian p{margin:0 0 8px;font-size:.83rem;color:#33463d}
+.tabelwrap{overflow:auto;max-height:340px;border:1px solid var(--garis);border-radius:10px;margin:8px 0 12px}
+.tabjudul{position:sticky;top:0;background:var(--krem);border-bottom:1px solid #e6dcbd;font-size:.72rem;color:#6b5c1f;padding:5px 9px}
+table{border-collapse:collapse;width:100%;font-size:.76rem}
+th,td{border-bottom:1px solid #eef0ec;padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#f4f7f5;color:var(--hijau);font-size:.72rem;position:sticky;top:0}
+tbody tr:nth-child(even){background:#fbfdfc}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.kotak{background:#f7faf8;border:1px solid #dfeae4;border-radius:10px;padding:11px 13px;font-size:.8rem}
+.kotak b{color:var(--hijau)}
+.angka{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.angka div{background:var(--krem);border:1px solid #e6dcbd;border-radius:10px;padding:10px 12px;font-size:.78rem}
+.angka b{display:block;font-size:1rem;color:#6b5c1f}
+.angka span{color:#7a6a2a}
+.chip{display:inline-block;background:#eef3f1;border:1px solid #d8e6df;border-radius:999px;padding:2px 9px;font-size:.72rem;margin:0 5px 4px 0;color:var(--hijau2)}
+.terkait a{display:inline-block;margin:0 8px 8px 0;padding:6px 11px;border:1px solid var(--garis);border-radius:9px;text-decoration:none;font-size:.78rem;background:#fff}
+.terkait a:hover{border-color:var(--hijau2);background:#f4faf7}
+footer{background:var(--hijau);color:#cfe3da;padding:18px 0;font-size:.78rem}
+footer b{color:#fff}
+.petunjuk{font-size:.78rem;color:var(--abu);margin:0;padding-left:18px}
+.petunjuk li{margin-bottom:4px}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}aside{position:static;order:-1;max-height:none}
+  aside ol{max-height:none}.kpi{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}}
+@media print{
+  .top .aksi,aside,footer .cetak{display:none}
+  body{background:#fff}
+  .layout{display:block}
+  section.kartu{break-inside:avoid;box-shadow:none}
+  .tabelwrap{max-height:none;overflow:visible}
+  th{position:static}
+}
+</style></head><body>
+
+<div class="dokhalaman" data-kode="K12">
+  <div class="top">
+    <div class="wrap">
+      <div class="crumb"><a href="../Dashboard_Dokumen_Kurikulum.html">← Semua dokumen</a> · Dasbor dokumen</div>
+      <div class="judulbaris">
+        <span class="kode">K12</span>
+        <div>
+          <h1>Modul Pelatihan Montessori 12 Pertemuan</h1>
+          <div class="sub">Kurikulum · penanggung jawab: Kepala Sekolah · versi 1.0 · status: berlaku · tinjau ulang: 30 Juni 2027</div>
+        </div>
+        <div class="aksi">
+          <button class="btn" onclick="window.print()">Cetak / PDF</button>
+          <a class="btn emas" href="" download>Buka berkas asli</a>
+        </div>
+      </div>
+      <div class="kpi"><div><b>11</b><span>Bagian/bab</span></div><div><b>6</b><span>Tabel</span></div><div><b>1.036</b><span>Kata</span></div><div><b>41</b><span>KB berkas</span></div></div>
+    </div>
+  </div>
+
+  <div class="wrap layout">
+    <aside>
+      <h4>Daftar isi dasbor</h4>
+      <ol>
+        <li><a href="#ringkas-K12">Ringkasan &amp; siapa memakai</a></li>
+        <li><a href="#K12-bag-1">MODUL PELATIHAN MONTESSORI</a></li><li><a href="#K12-bag-2">12 PERTEMUAN UNTUK USTADZAH BARU</a></li><li><a href="#K12-bag-3">A. KERANGKA PELATIHAN</a></li><li><a href="#K12-bag-4">A.1 Peta Kompetensi</a></li><li><a href="#K12-bag-5">B. RINCIAN 12 PERTEMUAN</a></li><li><a href="#K12-bag-6">C. INSTRUMEN PENILAIAN PELATIHAN</a></li><li><a href="#K12-bag-7">C.1 Rubrik Micro Teaching (Pertemuan 12)</a></li><li><a href="#K12-bag-8">C.2 Portofolio Wajib</a></li><li><a href="#K12-bag-9">5 RPPH lengkap satu pekan.</a></li><li><a href="#K12-bag-10">C.3 Tindak Lanjut Setelah Pelatihan</a></li><li><a href="#K12-bag-11">D. ANGGARAN PELATIHAN</a></li>
+        <li><a href="#angka-K12">Angka kunci</a></li>
+        <li><a href="#terkait-K12">Dokumen terkait</a></li>
+      </ol>
+      <div class="info">
+        <div><b>Berkas</b><br>dokumen/Modul_Pelatihan_Montessori_12_Pertemuan.docx</div>
+        <div style="margin-top:8px"><b>Ukuran</b> 41 KB · <b>Jenis</b> DOCX</div>
+        <div style="margin-top:8px"><b>Diperiksa</b> 2027-01-01</div>
+        <div style="margin-top:8px"><b>Pemilik</b> Kepala Sekolah</div>
+      </div>
+    </aside>
+
+    <main>
+      <section class="kartu" id="ringkas-K12">
+        <h2>Ringkasan &amp; siapa memakai</h2>
+        <p class="ket">Dasbor ini dibangun dari isi berkas asli — 11 bagian, 6 tabel, 1036 kata.</p>
+        <p style="font-size:.86rem">Kurikulum pelatihan ustadzah baru: 12 sesi, peta kompetensi, rincian sesi, rubrik micro teaching, portofolio, anggaran.</p>
+        <div class="grid2">
+          <div class="kotak"><b>Untuk siapa</b><br><span class="chip">Kepala Sekolah</span><span class="chip">HRD &amp; Umum</span></div>
+          <div class="kotak"><b>Cara memakai</b><ol class="petunjuk"><li>Buka berkas Word untuk membaca versi penuh dan mengedit.</li><li>Gunakan daftar bagian di samping untuk melompat ke bab tertentu.</li><li>Cetak halaman ini (Ctrl+P) sebagai lembar verifikasi saat rapat.</li></ol></div>
+        </div>
+      </section>
+
+      <section class="kartu" id="isi-K12">
+        <h2>Isi dokumen per bab</h2>
+        <p class="ket">11 bagian ·
+           teks di bawah dipotong agar ringkas; versi penuh ada di berkas asli.</p>
+        
+      <div class="bagian" id="K12-bag-1">
+        <h3><span class="n">1</span>MODUL PELATIHAN MONTESSORI</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K12-bag-2">
+        <h3><span class="n">2</span>12 PERTEMUAN UNTUK USTADZAH BARU</h3>
+        <p>TK Al-Multazam Islamic Montessori School “Bukan sekadar teknik mengajar, melainkan cara memandang anak.” Divisi Kurikulum · YPI Al-Multazam Mojokerto · Draf 1.0 · 2026</p>
+        
+      </div>
+      <div class="bagian" id="K12-bag-3">
+        <h3><span class="n">3</span>A. KERANGKA PELATIHAN</h3>
+        <p>Pelatihan dirancang untuk ustadzah baru yang belum memiliki sertifikasi Montessori, maupun yang sudah memilikinya namun perlu menyelaraskan praktik dengan kurikulum 8 Stars sekolah. Seluruh materi disampaikan dengan pendekatan yang sama seperti anak belajar: praktik langsung, bukan ceramah.</p>
+        <div class="tabelwrap"><div class=tabjudul>Pelatihan dirancang untuk ustadzah baru yang belum memiliki sertifikasi Montessori, maupun yang sudah memilikinya namun perlu menyelaraskan praktik dengan kurikulum 8 Stars sekolah. Seluruh materi disampaikan dengan pendekatan yang sama seperti anak belajar: praktik langsung, bukan ceramah.</div><table><thead><tr><th>Aspek</th><th>Keterangan</th></tr></thead><tbody><tr><td>Total pertemuan</td><td>12 pertemuan × 90 menit</td></tr><tr><td>Jadwal</td><td>Dua pertemuan per pekan selama 6 pekan, dilaksanakan sebelum tahun ajaran dimulai</td></tr><tr><td>Peserta</td><td>Ustadzah baru, dan ustadzah lama sebagai penyegaran (wajib mengikuti minimal 4 pertemuan)</td></tr><tr><td>Fasilitator</td><td>Kepala Sekolah, ustadzah senior, dan pengasuh pesantren untuk materi keislaman</td></tr><tr><td>Metode</td><td>20% teori, 60% praktik dengan apparatus, 20% refleksi dan diskusi kasus</td></tr><tr><td>Syarat lulus</td><td>Kehadiran minimal 11 dari 12 pertemuan, praktik micro teaching dinilai minimal BSH, dan portofolio tugas lengkap</td></tr><tr><td>Sertifikat</td><td>Diterbitkan sekolah; dicatat sebagai bagian pengembangan profesional di berkas SDM</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K12-bag-4">
+        <h3><span class="n">4</span>A.1 Peta Kompetensi</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Kompetensi</th><th>Pertemuan</th><th>Bukti</th></tr></thead><tbody><tr><td>Memahami filosofi dan sikap dasar pendidik Montessori</td><td>1, 2</td><td>Refleksi tertulis</td></tr><tr><td>Menyiapkan dan merawat lingkungan belajar</td><td>3</td><td>Checklist ruang kelas</td></tr><tr><td>Menguasai presentasi apparatus lima area</td><td>4, 5, 6, 7</td><td>Praktik terbimbing</td></tr><tr><td>Mengintegrasikan 8 Stars ke dalam kegiatan</td><td>8</td><td>RPPH yang dibuat sendiri</td></tr><tr><td>Mengamati, mencatat, dan menilai perkembangan anak</td><td>9</td><td>Lembar observasi terisi</td></tr><tr><td>Mengelola kelas dan perilaku tanpa kekerasan</td><td>10, 11</td><td>Simulasi kasus</td></tr><tr><td>Mengajar secara utuh dan berkelanjutan</td><td>12</td><td>Micro teaching dinilai</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K12-bag-5">
+        <h3><span class="n">5</span>B. RINCIAN 12 PERTEMUAN</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>No</th><th>Tema</th><th>Tujuan Pembelajaran</th><th>Materi Inti</th><th>Metode</th><th>Tugas</th></tr></thead><tbody><tr><td>1</td><td>Siapa Montessori, dan mengapa metode ini ada</td><td>Mengenali akar metode dan perbedaannya dengan pendidikan klasikal</td><td>Kisah Maria Montessori menangani anak-anak di Roma; prinsip dasar: anak membangun dirinya sendiri; hubungan metode dengan pandangan Islam tentang fitrah</td><td>Diskusi, video pendek, refleksi</td><td>Menulis 1 halaman: “Sekolah seperti apa yang saya ingat, dan sekolah seperti apa yang ingin saya bangun”</td></tr><tr><td>2</td><td>Peran ustadzah: pendamping, bukan pemberi perintah</td><td>Memahami tiga peran ustadzah dan sikap dasar yang harus dimiliki</td><td>Pengamat, fasilitator, teladan; konsep “bantuan minimal”; kapan mendekat dan kapan mundur; bahasa yang menumbuhkan vs mematahkan</td><td>Latihan berpasangan: mengubah 10 kalimat larangan menjadi kalimat arahan</td><td>Merekam diri sendiri memberi satu instruksi, lalu menilai nada suara</td></tr><tr><td>3</td><td>Lingkungan yang disiapkan (prepared environment)</td><td>Mampu menata dan merawat ruang kelas Montessori</td><td>Rak per area, tinggi jangkauan anak, satu set per alat, estetika dan keteraturan, alur gerak anak, sudut tenang, keselamatan</td><td>Praktik menata satu area kelas bersama-sama</td><td>Menyusun denah kelas sendiri beserta alasan penataannya</td></tr><tr><td>4</td><td>Area Practical Life</td><td>Menguasai presentasi minimal 8 aktivitas practical life</td><td>Transferring, pouring, folding, dressing frame, washing, polishing; urutan kerja kiri ke kanan; kontrol kesalahan; tujuan tidak langsung (konsentrasi, kemandirian)</td><td>Praktik apparatus berpasangan, saling menilai</td><td>Video praktik 2 menit untuk satu aktivitas</td></tr><tr><td>5</td><td>Area Sensorial</td><td>Menguasai presentasi pink tower, brown stair, knob cylinder, color box</td><td>Isolasi kualitas; tiga tahap presentasi (penamaan, pengenalan, pengingatan); kontrol kesalahan bawaan alat; hubungan sensorial ke matematika</td><td>Praktik apparatus dan latihan tiga tahap</td><td>Mempresentasikan satu apparatus kepada fasilitator</td></tr><tr><td>6</td><td>Area Language &amp; Trilingual</td><td>Menguasai jalur literasi Montessori dan integrasi tiga bahasa</td><td>Sandpaper letters, movable alphabet, metal insets; urutan bunyi–huruf–kata–kalimat; cara memasukkan kosakata Inggris dan Arab tanpa membebani anak</td><td>Latihan bunyi huruf dan penyusunan kata</td><td>Membuat 20 kartu kosakata tiga bahasa untuk satu tema</td></tr><tr><td>7</td><td>Area Math &amp; Culture</td><td>Menguasai konsep bilangan konkret hingga abstrak</td><td>Number rods, spindle box, golden beads, teen board; nilai tempat; peta, globe, siklus hidup, garis waktu; menghubungkan Culture dengan tema pekan</td><td>Praktik golden beads berpasangan</td><td>Menyusun urutan pengenalan bilangan untuk satu semester</td></tr><tr><td>8</td><td>Menyatukan 8 Stars ke dalam kegiatan</td><td>Mampu memetakan muatan keislaman ke aktivitas harian</td><td>Tauhid, adab, fiqih, sirah, tahsin, tahfidz, trilingual, Montessori; membaca KOSP dan ATP; cara membaca kode TP pada RPPH</td><td>Bedah RPPH nyata pekan 1–4</td><td>Menyusun 5 RPPH lengkap untuk satu pekan dengan kode TP benar</td></tr><tr><td>9</td><td>Observasi, pencatatan, dan asesmen</td><td>Mampu mengisi instrumen dengan jujur dan bermakna</td><td>Skala BB/MB/BSH/BSB; catatan anekdot; portofolio; kartu setoran tahfidz dan tahsin; rapor naratif; kesalahan umum dalam menilai</td><td>Latihan menilai 3 rekaman video anak</td><td>Mengisi 5 lembar observasi harian dari rekaman yang disediakan</td></tr><tr><td>10</td><td>Mengelola kelas sehari-hari</td><td>Mampu menjalankan alur harian tanpa kebingungan</td><td>Alur 07.30–11.00; transisi dengan lagu dan penanda; aturan kelas positif; mengelola anak baru dan anak yang menangis; menjaga waktu tanpa terburu-buru</td><td>Simulasi satu hari penuh tanpa anak</td><td>Menyusun skrip transisi untuk 5 momen perpindahan kegiatan</td></tr><tr><td>11</td><td>Menangani perilaku tanpa kekerasan</td><td>Memiliki respons yang tepat untuk 8 situasi sulit</td><td>Berebut, memukul, menolak, menangis, tantrum, bosan, mengganggu, dan melukai diri; batas tegas antara disiplin dan kekerasan; kapan memanggil Kepala Sekolah</td><td>Role play berpasangan dengan skenario kasus nyata</td><td>Menulis rencana respons pribadi untuk 5 situasi tersulit</td></tr><tr><td>12</td><td>Micro teaching dan evaluasi</td><td>Mendemonstrasikan kemampuan mengajar secara utuh</td><td>Mengajar 20 menit dengan 3–4 teman sebagai “anak”; dinilai dengan instrumen 12 butir; umpan balik langsung; rencana pengembangan diri 3 bulan</td><td>Praktik dan penilaian</td><td>Portofolio lengkap + rencana 90 hari pertama</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K12-bag-6">
+        <h3><span class="n">6</span>C. INSTRUMEN PENILAIAN PELATIHAN</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K12-bag-7">
+        <h3><span class="n">7</span>C.1 Rubrik Micro Teaching (Pertemuan 12)</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>No</th><th>Aspek yang Dinilai</th><th>Bobot</th><th>BSB (4)</th><th>BSH (3)</th><th>MB (2)</th><th>BB (1)</th></tr></thead><tbody><tr><td>1</td><td>Pembukaan: salam, doa, kesiapan anak</td><td>10%</td><td></td><td></td><td></td><td></td></tr><tr><td>2</td><td>Kejelasan dan kesabaran instruksi</td><td>15%</td><td></td><td></td><td></td><td></td></tr><tr><td>3</td><td>Presentasi apparatus sesuai prosedur</td><td>20%</td><td></td><td></td><td></td><td></td></tr><tr><td>4</td><td>Memberi ruang anak mencoba, tidak mengambil alih</td><td>20%</td><td></td><td></td><td></td><td></td></tr><tr><td>5</td><td>Bahasa lembut, adab terjaga</td><td>15%</td><td></td><td></td><td></td><td></td></tr><tr><td>6</td><td>Integrasi 8 Stars dalam kegiatan</td><td>10%</td><td></td><td></td><td></td><td></td></tr><tr><td>7</td><td>Penutupan dan refleksi bersama anak</td><td>10%</td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K12-bag-8">
+        <h3><span class="n">8</span>C.2 Portofolio Wajib</h3>
+        <p>Refleksi tertulis pertemuan 1. Denah kelas beserta alasannya. Video praktik 2 menit untuk satu aktivitas Practical Life. 20 kartu kosakata tiga bahasa.</p>
+        
+      </div>
+      <div class="bagian" id="K12-bag-9">
+        <h3><span class="n">9</span>5 RPPH lengkap satu pekan.</h3>
+        <p>5 lembar observasi harian terisi. Skrip transisi 5 momen. Rencana pengembangan diri 90 hari pertama.</p>
+        
+      </div>
+      <div class="bagian" id="K12-bag-10">
+        <h3><span class="n">10</span>C.3 Tindak Lanjut Setelah Pelatihan</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Waktu</th><th>Kegiatan</th><th>Pelaku</th></tr></thead><tbody><tr><td>Pekan 1–2</td><td>Pendampingan harian oleh ustadzah senior di kelas</td><td>Ustadzah senior</td></tr><tr><td>Pekan 3</td><td>Observasi kelas pertama dan umpan balik</td><td>Kepala Sekolah</td></tr><tr><td>Pekan 4</td><td>Mengajar penuh satu pekan dengan supervisi</td><td>Kepala Sekolah</td></tr><tr><td>Bulan 2</td><td>Pelatihan lanjutan: kasus nyata dari kelas sendiri</td><td>Seluruh tim</td></tr><tr><td>Bulan 6</td><td>Evaluasi sertifikasi Montessori eksternal</td><td>Kepala Sekolah</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K12-bag-11">
+        <h3><span class="n">11</span>D. ANGGARAN PELATIHAN</h3>
+        <p>Bila apparatus praktik menggunakan inventaris sekolah yang sudah ada, anggaran turun menjadi ± Rp4,3 juta. Biaya ini sepadan dengan satu ustadzah yang percaya diri sejak hari pertama.</p>
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Komponen</th><th>Estimasi</th></tr></thead><tbody><tr><td>Konsumsi 12 pertemuan × 6 peserta</td><td>Rp1.800.000</td></tr><tr><td>Modul cetak dan alat tulis peserta</td><td>Rp600.000</td></tr><tr><td>Honor fasilitator eksternal (2 sesi)</td><td>Rp1.500.000</td></tr><tr><td>Pengadaan 1 set apparatus praktik tambahan</td><td>Rp2.000.000</td></tr><tr><td>Sertifikat dan dokumentasi</td><td>Rp400.000</td></tr><tr><td>TOTAL</td><td>Rp6.300.000</td></tr></tbody></table></div>
+      </div>
+      </section>
+
+      <section class="kartu" id="angka-K12">
+        <h2>Angka kunci</h2>
+        <p class="ket">Diambil langsung dari isi berkas (angka rupiah terbesar lebih dulu).</p>
+        <div class="angka"><div><b>Rp1.800.000.000.000.000</b><span>Rp1.800.000.000.000.000<br>NGGARAN PELATIHAN Komponen Estimasi Konsumsi 12 pertemuan × 6 peserta Rp1.800.000 Modul cetak dan alat tulis peserta Rp600.000 Honor fasilitator eksterna</span></div><div><b>Rp6.300.000</b><span>Rp6.300.000<br>aktik tambahan Rp2.000.000 Sertifikat dan dokumentasi Rp400.000 TOTAL Rp6.300.000 Bila apparatus praktik menggunakan inventaris sekolah yang sudah ada,</span></div><div><b>Rp2.000.000</b><span>Rp2.000.000<br>ernal (2 sesi) Rp1.500.000 Pengadaan 1 set apparatus praktik tambahan Rp2.000.000 Sertifikat dan dokumentasi Rp400.000 TOTAL Rp6.300.000 Bila apparatus</span></div><div><b>Rp1.500.000</b><span>Rp1.500.000<br>dan alat tulis peserta Rp600.000 Honor fasilitator eksternal (2 sesi) Rp1.500.000 Pengadaan 1 set apparatus praktik tambahan Rp2.000.000 Sertifikat dan</span></div><div><b>Rp600.000</b><span>Rp600.000<br>pertemuan × 6 peserta Rp1.800.000 Modul cetak dan alat tulis peserta Rp600.000 Honor fasilitator eksternal (2 sesi) Rp1.500.000 Pengadaan 1 set appar</span></div><div><b>Rp400.000</b><span>Rp400.000<br>set apparatus praktik tambahan Rp2.000.000 Sertifikat dan dokumentasi Rp400.000 TOTAL Rp6.300.000 Bila apparatus praktik menggunakan inventaris sekola</span></div></div>
+      </section>
+
+      <section class="kartu" id="terkait-K12">
+        <h2>Dokumen terkait</h2>
+        <p class="ket">Dokumen yang paling sering dirujuk bersama dokumen ini.</p>
+        <div class="terkait"><a href="#dok-K5" data-buka="K5">K5 — Buku Panduan Ustadzah</a><a href="#dok-K1" data-buka="K1">K1 — KOSP — Kurikulum Operasional Satuan Pendidikan</a><a href="#dok-K11" data-buka="K11">K11 — Panduan Anak Berkebutuhan Khusus (ABK)</a></div>
+      </section>
+    </main>
+  </div>
+
+  <footer><div class="wrap">
+    <b>TK Al-Multazam Islamic Montessori School</b> · Jl. Raya Kepuhanyar No. 24, Mojoanyar, Mojokerto 61364 ·
+    +62 856-7300-519 · almultazammojokerto@gmail.com<br>
+    Dasbor dibuat otomatis dari berkas asli (2027-01-01). Isi resmi tetap berkas dokumen/Modul_Pelatihan_Montessori_12_Pertemuan.docx.
+  </div></footer>
+</div>
+</body></html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K14 — Rencana Bisnis 5 Tahun · Al-Multazam</title>
+<style>
+:root{--hijau:#0f4d3a;--hijau2:#1a6b52;--emas:#c9a227;--krem:#f7efd6;--kertas:#fdfbf6;--tinta:#22312b;--abu:#5f7168;--garis:#e2ded4}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:var(--kertas);color:var(--tinta);line-height:1.62}
+a{color:var(--hijau2)}
+.wrap{width:min(1220px,95vw);margin:0 auto}
+.top{background:linear-gradient(160deg,var(--hijau),var(--hijau2));color:#fff;padding:16px 0 20px}
+.crumb{font-size:.78rem;color:#cfe3da;margin-bottom:8px}
+.crumb a{color:#fff;text-decoration:none;border-bottom:1px dotted rgba(255,255,255,.5)}
+.judulbaris{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.kode{background:var(--emas);color:#2a2205;font-weight:800;border-radius:10px;padding:8px 12px;font-size:1rem;letter-spacing:.5px}
+.top h1{margin:0;font-size:clamp(1.15rem,2.6vw,1.5rem);line-height:1.25}
+.top .sub{color:#cfe3da;font-size:.85rem;margin-top:4px}
+.aksi{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:9px;padding:8px 13px;font:inherit;font-size:.8rem;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{background:rgba(255,255,255,.22)}
+.btn.emas{background:var(--emas);border-color:var(--emas);color:#2a2205;font-weight:600}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.kpi div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:11px;padding:9px 13px}
+.kpi b{display:block;font-size:1.15rem;color:#fff}
+.kpi span{font-size:.7rem;letter-spacing:.5px;text-transform:uppercase;color:#cfe3da}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;padding:20px 0 46px;align-items:start}
+.layout>*{min-width:0}
+aside{position:sticky;top:14px;background:#fff;border:1px solid var(--garis);border-radius:13px;padding:14px;max-height:calc(100vh - 28px);overflow:auto}
+aside h4{margin:0 0 8px;font-size:.74rem;text-transform:uppercase;letter-spacing:.7px;color:var(--abu)}
+aside ol{margin:0 0 14px;padding-left:20px;font-size:.78rem;max-height:46vh;overflow:auto;overflow-wrap:anywhere}
+aside ol li{margin-bottom:5px}
+aside ol a{text-decoration:none;color:var(--tinta)}
+aside ol a:hover{color:var(--hijau2);text-decoration:underline}
+.info{font-size:.75rem;border-top:1px solid var(--garis);padding-top:10px;color:var(--abu);word-break:break-word;overflow-wrap:anywhere}
+.info b{color:var(--tinta);font-weight:600}
+section.kartu{background:#fff;border:1px solid var(--garis);border-radius:14px;padding:16px 18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(15,77,58,.05)}
+section.kartu>h2{margin:0 0 4px;font-size:1rem;color:var(--hijau)}
+section.kartu>.ket{font-size:.78rem;color:var(--abu);margin:0 0 12px}
+.bagian{border-top:1px solid #eef0ec;padding:12px 0 4px}
+.bagian:first-of-type{border-top:none}
+.bagian h3{margin:0 0 6px;font-size:.88rem;color:var(--jijau,#0f4d3a);display:flex;gap:8px;align-items:baseline}
+.bagian h3 .n{background:#eef3f1;color:var(--hijau2);border-radius:6px;padding:1px 7px;font-size:.72rem}
+.bagian p{margin:0 0 8px;font-size:.83rem;color:#33463d}
+.tabelwrap{overflow:auto;max-height:340px;border:1px solid var(--garis);border-radius:10px;margin:8px 0 12px}
+.tabjudul{position:sticky;top:0;background:var(--krem);border-bottom:1px solid #e6dcbd;font-size:.72rem;color:#6b5c1f;padding:5px 9px}
+table{border-collapse:collapse;width:100%;font-size:.76rem}
+th,td{border-bottom:1px solid #eef0ec;padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#f4f7f5;color:var(--hijau);font-size:.72rem;position:sticky;top:0}
+tbody tr:nth-child(even){background:#fbfdfc}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.kotak{background:#f7faf8;border:1px solid #dfeae4;border-radius:10px;padding:11px 13px;font-size:.8rem}
+.kotak b{color:var(--hijau)}
+.angka{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.angka div{background:var(--krem);border:1px solid #e6dcbd;border-radius:10px;padding:10px 12px;font-size:.78rem}
+.angka b{display:block;font-size:1rem;color:#6b5c1f}
+.angka span{color:#7a6a2a}
+.chip{display:inline-block;background:#eef3f1;border:1px solid #d8e6df;border-radius:999px;padding:2px 9px;font-size:.72rem;margin:0 5px 4px 0;color:var(--hijau2)}
+.terkait a{display:inline-block;margin:0 8px 8px 0;padding:6px 11px;border:1px solid var(--garis);border-radius:9px;text-decoration:none;font-size:.78rem;background:#fff}
+.terkait a:hover{border-color:var(--hijau2);background:#f4faf7}
+footer{background:var(--hijau);color:#cfe3da;padding:18px 0;font-size:.78rem}
+footer b{color:#fff}
+.petunjuk{font-size:.78rem;color:var(--abu);margin:0;padding-left:18px}
+.petunjuk li{margin-bottom:4px}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}aside{position:static;order:-1;max-height:none}
+  aside ol{max-height:none}.kpi{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}}
+@media print{
+  .top .aksi,aside,footer .cetak{display:none}
+  body{background:#fff}
+  .layout{display:block}
+  section.kartu{break-inside:avoid;box-shadow:none}
+  .tabelwrap{max-height:none;overflow:visible}
+  th{position:static}
+}
+</style></head><body>
+
+<div class="dokhalaman" data-kode="K14">
+  <div class="top">
+    <div class="wrap">
+      <div class="crumb"><a href="../Dashboard_Dokumen_Kurikulum.html">← Semua dokumen</a> · Dasbor dokumen</div>
+      <div class="judulbaris">
+        <span class="kode">K14</span>
+        <div>
+          <h1>Rencana Bisnis 5 Tahun</h1>
+          <div class="sub">Pendirian · penanggung jawab: Kepala Sekolah · versi 1.0 · status: berlaku · tinjau ulang: 30 Juni 2027</div>
+        </div>
+        <div class="aksi">
+          <button class="btn" onclick="window.print()">Cetak / PDF</button>
+          <a class="btn emas" href="" download>Buka berkas asli</a>
+        </div>
+      </div>
+      <div class="kpi"><div><b>27</b><span>Bagian/bab</span></div><div><b>14</b><span>Tabel</span></div><div><b>1.660</b><span>Kata</span></div><div><b>186</b><span>KB berkas</span></div></div>
+    </div>
+  </div>
+
+  <div class="wrap layout">
+    <aside>
+      <h4>Daftar isi dasbor</h4>
+      <ol>
+        <li><a href="#ringkas-K14">Ringkasan &amp; siapa memakai</a></li>
+        <li><a href="#K14-bag-1">TK AL-MULTAZAM ISLAMIC MONTESSORI SCHOOL</a></li><li><a href="#K14-bag-2">1. RINGKASAN EKSEKUTIF</a></li><li><a href="#K14-bag-3">2. MASALAH DAN PELUANG PASAR</a></li><li><a href="#K14-bag-4">2.1 Masalah yang Diselesaikan</a></li><li><a href="#K14-bag-5">2.2 Ukuran Pasar</a></li><li><a href="#K14-bag-6">2.3 Keunggulan Bersaing</a></li><li><a href="#K14-bag-7">3. MODEL BISNIS</a></li><li><a href="#K14-bag-8">3.1 Sumber Pendapatan</a></li><li><a href="#K14-bag-9">3.2 Struktur Biaya</a></li><li><a href="#K14-bag-10">3.3 Ekonomi Unit</a></li><li><a href="#K14-bag-11">4. PROYEKSI KEUANGAN 5 TAHUN</a></li><li><a href="#K14-bag-12">4.1 Jumlah Murid</a></li><li><a href="#K14-bag-13">4.2 Laba Rugi (Rp juta)</a></li><li><a href="#K14-bag-14">4.3 Komposisi Pendapatan</a></li><li><a href="#K14-bag-15">4.4 Arus Kas dan Titik Balik Modal</a></li><li><a href="#K14-bag-16">5. KEBUTUHAN PENDANAAN</a></li><li><a href="#K14-bag-17">5.1 Penggunaan Dana</a></li><li><a href="#K14-bag-18">5.2 Skema Pendanaan yang Mungkin</a></li><li><a href="#K14-bag-19">6. ANALISIS KELAYAKAN</a></li><li><a href="#K14-bag-20">6.1 Analisis Sensitivitas</a></li><li><a href="#K14-bag-21">6.2 Asumsi Utama</a></li><li><a href="#K14-bag-22">7. RISIKO DAN MITIGASI</a></li><li><a href="#K14-bag-23">8. DAMPAK SOSIAL DAN TATA KELOLA</a></li><li><a href="#K14-bag-24">8.1 Dampak Sosial</a></li><li><a href="#K14-bag-25">8.2 Tata Kelola dan Pengawasan</a></li><li><a href="#K14-bag-26">9. PETA JALAN 5 TAHUN</a></li><li><a href="#K14-bag-27">10. PENUTUP</a></li>
+        <li><a href="#angka-K14">Angka kunci</a></li>
+        <li><a href="#terkait-K14">Dokumen terkait</a></li>
+      </ol>
+      <div class="info">
+        <div><b>Berkas</b><br>dokumen/Rencana_Bisnis_5_Tahun.docx</div>
+        <div style="margin-top:8px"><b>Ukuran</b> 186 KB · <b>Jenis</b> DOCX</div>
+        <div style="margin-top:8px"><b>Diperiksa</b> 2027-01-01</div>
+        <div style="margin-top:8px"><b>Pemilik</b> Kepala Sekolah</div>
+      </div>
+    </aside>
+
+    <main>
+      <section class="kartu" id="ringkas-K14">
+        <h2>Ringkasan &amp; siapa memakai</h2>
+        <p class="ket">Dasbor ini dibangun dari isi berkas asli — 27 bagian, 14 tabel, 1660 kata.</p>
+        <p style="font-size:.86rem">Rencana bisnis 2027/28–2031/32: proyeksi, grafik, kebutuhan dana, NPV/IRR/payback, sensitivitas, risiko, peta jalan.</p>
+        <div class="grid2">
+          <div class="kotak"><b>Untuk siapa</b><br><span class="chip">Kepala Sekolah</span></div>
+          <div class="kotak"><b>Cara memakai</b><ol class="petunjuk"><li>Buka berkas Word untuk membaca versi penuh dan mengedit.</li><li>Gunakan daftar bagian di samping untuk melompat ke bab tertentu.</li><li>Cetak halaman ini (Ctrl+P) sebagai lembar verifikasi saat rapat.</li></ol></div>
+        </div>
+      </section>
+
+      <section class="kartu" id="isi-K14">
+        <h2>Isi dokumen per bab</h2>
+        <p class="ket">27 bagian ·
+           teks di bawah dipotong agar ringkas; versi penuh ada di berkas asli.</p>
+        
+      <div class="bagian" id="K14-bag-1">
+        <h3><span class="n">1</span>TK AL-MULTAZAM ISLAMIC MONTESSORI SCHOOL</h3>
+        <p>2027/2028 — 2031/2032 Dokumen pengajuan pembiayaan Disusun untuk: Pengurus Yayasan Pendidikan Islam Al-Multazam Mojokerto serta lembaga pembiayaan / mitra pendanaan Draf 1.0 · Desember 2026</p>
+        
+      </div>
+      <div class="bagian" id="K14-bag-2">
+        <h3><span class="n">2</span>1. RINGKASAN EKSEKUTIF</h3>
+        <p>TK Al-Multazam Islamic Montessori School adalah satuan pendidikan anak usia dini berbasis Montessori dan kurikulum Islam, didirikan di bawah Yayasan Pendidikan Islam Al-Multazam Mojokerto yang telah beroperasi sejak 25 September 1994. Sekolah menargetkan segmen keluarga muda Muslim di Mojokerto dan sekitarnya yang mencari pendidikan anak usia dini berkualitas, dengan tiga program: Toddler Class (usia 1–3), TPQ Class (3–13), dan Kindergarten (3–6). Angka Kunci Catatan penting: sebagai lembaga nirlaba di bawah yayasan, surplus tidak dibagikan kepada pemilik. Surplus digunakan untuk peningkatan kesejahteraan ustadzah, beasiswa murid, dan pengembangan sarana.</p>
+        <div class="tabelwrap"><div class=tabjudul>Angka Kunci</div><table><thead><tr><th>Indikator</th><th>Nilai</th></tr></thead><tbody><tr><td>Total kebutuhan pendanaan</td><td>Rp 180.000.000</td></tr><tr><td>Rincian</td><td>Aset awal Rp 72.500.000 + modal kerja &amp; cadangan Rp 107.500.000</td></tr><tr><td>Proyeksi pendapatan Tahun 1</td><td>Rp 606.000.000</td></tr><tr><td>Proyeksi pendapatan Tahun 5</td><td>Rp 1.732.800.000</td></tr><tr><td>Surplus operasional Tahun 1</td><td>Rp 182.000.000 (30%)</td></tr><tr><td>Surplus operasional Tahun 5</td><td>Rp 582.800.000 (34%)</td></tr><tr><td>Titik balik modal (payback)</td><td>± 1 tahun (16 bulan)</td></tr><tr><td>NPV (diskonto 12%)</td><td>Rp 855.238.217</td></tr><tr><td>IRR</td><td>103%</td></tr><tr><td>Jumlah murid Tahun 1 → Tahun 5</td><td>100 → 334 murid</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K14-bag-3">
+        <h3><span class="n">3</span>2. MASALAH DAN PELUANG PASAR</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K14-bag-4">
+        <h3><span class="n">4</span>2.1 Masalah yang Diselesaikan</h3>
+        <p>Orang tua muda Muslim di kota kabupaten kesulitan menemukan TK dengan pendekatan modern (Montessori) yang tetap kuat muatan keislamannya. Pilihan yang ada umumnya terpisah: sekolah Islam yang kuat agama namun klasikal, atau sekolah modern yang kuat metode namun tipis muatan agama. Layanan pendidikan anak usia dini di bawah 3 tahun masih sangat sedikit, padahal kebutuhan orang tua bekerja tinggi. Belum ada TK Montessori Islam ber-NPSN dan terakreditasi di Mojokerto.</p>
+        
+      </div>
+      <div class="bagian" id="K14-bag-5">
+        <h3><span class="n">5</span>2.2 Ukuran Pasar</h3>
+        <p>Angka di atas adalah perkiraan manajemen berdasarkan observasi lapangan, bukan hasil riset pasar independen. Validasi lanjutan diperlukan sebelum komitmen pembiayaan.</p>
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Lapisan pasar</th><th>Perkiraan</th><th>Dasar</th></tr></thead><tbody><tr><td>Pasar potensial</td><td>Seluruh keluarga dengan anak usia 1–6 tahun di Kota &amp; Kabupaten Mojokerto</td><td>Struktur penduduk usia muda di Jawa Timur</td></tr><tr><td>Pasar tersedia</td><td>Keluarga kelas menengah Muslim di radius 7 km dari sekolah (Mojoanyar, Sooko, Kota Mojokerto)</td><td>Jarak tempuh orang tua bekerja</td></tr><tr><td>Pasar sasaran Tahun 1</td><td>100 murid gabungan tiga program</td><td>Kapasitas 2 rombel TK + kelas Toddler + TPQ</td></tr><tr><td>Pasar sasaran Tahun 5</td><td>334 murid gabungan</td><td>6 rombel TK + Toddler + TPQ daring lintas provinsi</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K14-bag-6">
+        <h3><span class="n">6</span>2.3 Keunggulan Bersaing</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Keunggulan</th><th>Penjelasan</th><th>Sulit ditiru karena</th></tr></thead><tbody><tr><td>Kredibilitas pesantren</td><td>Naungan YPI Al-Multazam sejak 1994</td><td>Butuh 30 tahun membangun kepercayaan</td></tr><tr><td>Metode Montessori sungguhan</td><td>Aparatus lengkap lima area, ustadzah terlatih</td><td>Investasi alat &amp; pelatihan, bukan sekadar label</td></tr><tr><td>Program berjenjang 1–13 tahun</td><td>Toddler → Kindergarten → TPQ</td><td>Satu keluarga bisa bertahan 12 tahun</td></tr><tr><td>Jangkauan daring</td><td>TPQ online lintas kota dan negara</td><td>Tidak dibatasi radius lokal</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K14-bag-7">
+        <h3><span class="n">7</span>3. MODEL BISNIS</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K14-bag-8">
+        <h3><span class="n">8</span>3.1 Sumber Pendapatan</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Sumber</th><th>Unit</th><th>Harga</th><th>Sifat</th></tr></thead><tbody><tr><td>SPP Kindergarten</td><td>per murid / bulan</td><td>Rp700.000 – 800.000</td><td>Berulang</td></tr><tr><td>Uang pangkal &amp; pendaftaran TK</td><td>per murid baru</td><td>Rp1.800.000</td><td>Sekali</td></tr><tr><td>SPP Toddler</td><td>per murid / bulan</td><td>Rp450.000 – 600.000</td><td>Berulang</td></tr><tr><td>SPP TPQ</td><td>per murid / bulan</td><td>Rp250.000 – 400.000</td><td>Berulang</td></tr><tr><td>Fieldtrip (17 kegiatan)</td><td>per murid / tahun</td><td>± Rp425.000</td><td>Berulang, ditagih per kegiatan</td></tr><tr><td>Ekstrakurikuler berenang &amp; berkuda</td><td>per anak / tahun</td><td>Rp2.000.000 – 2.500.000</td><td>Opsional</td></tr><tr><td>Donasi &amp; program sedekah</td><td>tidak tetap</td><td>—</td><td>Tambahan</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K14-bag-9">
+        <h3><span class="n">9</span>3.2 Struktur Biaya</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Komponen</th><th>Porsi Tahun 1</th><th>Sifat</th></tr></thead><tbody><tr><td>Honor SDM (8 orang)</td><td>± 57%</td><td>Semi tetap, naik bertahap</td></tr><tr><td>Sewa / operasional gedung</td><td>± 14%</td><td>Tetap</td></tr><tr><td>Bahan habis pakai &amp; snack</td><td>± 9%</td><td>Variabel mengikuti jumlah murid</td></tr><tr><td>Pengadaan &amp; perawatan aset</td><td>± 8%</td><td>Bertahap</td></tr><tr><td>Kegiatan, marketing, lain-lain</td><td>± 12%</td><td>Diskresioner</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K14-bag-10">
+        <h3><span class="n">10</span>3.3 Ekonomi Unit</h3>
+        <p>Kindergarten adalah program dengan kontribusi tertinggi, sementara TPQ berfungsi sebagai pintu masuk (entry point) dan sumber murid berulang dengan biaya operasional rendah karena banyak berjalan daring.</p>
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Metrik</th><th>Kindergarten</th><th>Toddler</th><th>TPQ</th></tr></thead><tbody><tr><td>Pendapatan per murid / tahun</td><td>Rp 8.400.000</td><td>Rp 6.000.000</td><td>Rp 3.600.000</td></tr><tr><td>Rasio murid : ustadzah</td><td>15 : 1</td><td>10 : 2</td><td>5 : 1</td></tr><tr><td>Biaya langsung per murid / tahun (estimasi)</td><td>Rp 3.400.000</td><td>Rp 3.800.000</td><td>Rp 1.900.000</td></tr><tr><td>Marjin kotor per murid</td><td>Rp 5.000.000</td><td>Rp 2.200.000</td><td>Rp 1.700.000</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K14-bag-11">
+        <h3><span class="n">11</span>4. PROYEKSI KEUANGAN 5 TAHUN</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K14-bag-12">
+        <h3><span class="n">12</span>4.1 Jumlah Murid</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Program</th><th>Tahun 1</th><th>Tahun 2</th><th>Tahun 3</th><th>Tahun 4</th><th>Tahun 5</th></tr></thead><tbody><tr><td>Kindergarten</td><td>30</td><td>42</td><td>54</td><td>66</td><td>78</td></tr><tr><td>Toddler</td><td>20</td><td>28</td><td>36</td><td>46</td><td>56</td></tr><tr><td>TPQ</td><td>50</td><td>80</td><td>115</td><td>155</td><td>200</td></tr><tr><td>TOTAL</td><td>100</td><td>150</td><td>205</td><td>267</td><td>334</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K14-bag-13">
+        <h3><span class="n">13</span>4.2 Laba Rugi (Rp juta)</h3>
+        <p>Rekonsiliasi dengan baseline proposal: pendapatan berulang Tahun 1 sebesar Rp552 juta (TK Rp252 juta + Toddler Rp120 juta + TPQ Rp180 juta) ditambah penerimaan sekali sebesar Rp54 juta menghasilkan Rp606 juta, atau setara Rp46 juta per bulan — angka yang sama dengan yang dipakai pada dokumen Proposal Pendirian.</p>
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Komponen</th><th>Tahun 1</th><th>Tahun 2</th><th>Tahun 3</th><th>Tahun 4</th><th>Tahun 5</th></tr></thead><tbody><tr><td>Pendapatan</td><td>606</td><td>830</td><td>1.105</td><td>1.410</td><td>1.733</td></tr><tr><td>Biaya operasional</td><td>(424)</td><td>(580)</td><td>(745)</td><td>(950)</td><td>(1.150)</td></tr><tr><td>Surplus operasional</td><td>182</td><td>250</td><td>360</td><td>460</td><td>583</td></tr><tr><td>Marjin (%)</td><td>30%</td><td>30%</td><td>33%</td><td>33%</td><td>34%</td></tr><tr><td>Belanja modal</td><td>(72)</td><td>(45)</td><td>(60)</td><td>(50)</td><td>(55)</td></tr><tr><td>Arus kas bebas</td><td>110</td><td>205</td><td>300</td><td>410</td><td>528</td></tr><tr><td>Kas kumulatif</td><td>110</td><td>315</td><td>615</td><td>1.025</td><td>1.553</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K14-bag-14">
+        <h3><span class="n">14</span>4.3 Komposisi Pendapatan</h3>
+        <p>Kindergarten tetap menjadi penopang utama, namun porsinya turun dari 50% ke 35% seiring pertumbuhan TPQ daring yang berbiaya operasional rendah. Diversifikasi ini mengurangi risiko ketergantungan pada satu program.</p>
+        
+      </div>
+      <div class="bagian" id="K14-bag-15">
+        <h3><span class="n">15</span>4.4 Arus Kas dan Titik Balik Modal</h3>
+        <p>Investasi awal sebesar Rp 180.000.000 diperkirakan kembali pada tahun ke-1 (± bulan ke-16). Setelah itu seluruh arus kas bebas dapat dialokasikan untuk pengembangan program dan kesejahteraan ustadzah.</p>
+        
+      </div>
+      <div class="bagian" id="K14-bag-16">
+        <h3><span class="n">16</span>5. KEBUTUHAN PENDANAAN</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K14-bag-17">
+        <h3><span class="n">17</span>5.1 Penggunaan Dana</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Pos</th><th>Jumlah</th><th>Keterangan</th></tr></thead><tbody><tr><td>Aparatus Montessori lima area</td><td>Rp 20.040.000</td><td>41 item, dapat diproduksi lokal</td></tr><tr><td>Media pembelajaran &amp; buku</td><td>Rp 9.800.000</td><td>Termasuk Tilawati dan panduan</td></tr><tr><td>Furnitur, elektronik, sarpras</td><td>Rp 42.670.000</td><td>Rak, meja, AC, CCTV, keamanan</td></tr><tr><td>Subtotal aset awal</td><td>Rp 72.510.000</td><td>Sesuai inventaris rinci</td></tr><tr><td>Renovasi ringan &amp; penataan ruang</td><td>Rp 35.000.000</td><td>Lantai, cat, area wudhu, playground</td></tr><tr><td>Legalitas (SK, NPSN, akreditasi)</td><td>Rp 10.000.000</td><td>Pengurusan perizinan</td></tr><tr><td>Pelatihan ustadzah (12 pertemuan)</td><td>Rp 6.300.000</td><td>Modul pelatihan Montessori</td></tr><tr><td>Modal kerja 3 bulan operasional</td><td>Rp 47.000.000</td><td>Cadangan sebelum arus kas stabil</td></tr><tr><td>Cadangan tak terduga (5%)</td><td>Rp 9.190.000</td><td>Buffer</td></tr><tr><td>TOTAL</td><td>Rp 180.000.000</td><td></td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K14-bag-18">
+        <h3><span class="n">18</span>5.2 Skema Pendanaan yang Mungkin</h3>
+        <p>Rekomendasi: kombinasi modal internal yayasan untuk aset awal (Rp72,5 juta) dan pendapatan program nonformal untuk modal kerja, sehingga pinjaman hanya diperlukan bila ingin mempercepat pembukaan Kindergarten ber-NPSN pada tahun pertama.</p>
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Opsi</th><th>Kelebihan</th><th>Konsekuensi</th></tr></thead><tbody><tr><td>Modal internal yayasan</td><td>Tidak ada beban bunga; keputusan cepat</td><td>Menyerap kas yayasan untuk program lain</td></tr><tr><td>Pinjaman bank / KUR</td><td>Plafon memadai, tenor panjang</td><td>Beban bunga dan jaminan</td></tr><tr><td>Investor / mitra filantropi</td><td>Dana segar tanpa jaminan</td><td>Perlu kesepakatan tata kelola</td></tr><tr><td>Bertahap dari pendapatan nonformal</td><td>Risiko paling kecil</td><td>Pertumbuhan lebih lambat, 18–24 bulan</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K14-bag-19">
+        <h3><span class="n">19</span>6. ANALISIS KELAYAKAN</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Metrik</th><th>Nilai</th><th>Tafsiran</th></tr></thead><tbody><tr><td>Investasi awal</td><td>Rp 180.000.000</td><td>Dana yang perlu disiapkan</td></tr><tr><td>NPV @ diskonto 12%</td><td>Rp 855.238.217</td><td>Positif: proyek layak secara finansial</td></tr><tr><td>IRR</td><td>103%</td><td>Jauh di atas biaya modal wajar</td></tr><tr><td>Payback period</td><td>± 1 tahun</td><td>Modal kembali sebelum tahun ketiga</td></tr><tr><td>Surplus kumulatif 5 tahun</td><td>Rp 1.552.900.000</td><td>Dapat membiayai ekspansi lanjutan</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K14-bag-20">
+        <h3><span class="n">20</span>6.1 Analisis Sensitivitas</h3>
+        <p>Bagaimana bila jumlah murid lebih rendah dari proyeksi? Titik kritis (break-even biaya) tercapai pada sekitar 70% dari proyeksi murid Tahun 1. Di bawah itu, biaya SDM perlu disesuaikan atau pembukaan Kindergarten ditunda.</p>
+        <div class="tabelwrap"><div class=tabjudul>Bagaimana bila jumlah murid lebih rendah dari proyeksi?</div><table><thead><tr><th>Skenario Tahun 1</th><th>Pendapatan</th><th>Surplus</th><th>Status</th></tr></thead><tbody><tr><td>Murid 100% dari proyeksi</td><td>Rp 606.000.000</td><td>Rp 182.000.000</td><td>Layak</td></tr><tr><td>Murid 90% dari proyeksi</td><td>Rp 545.400.000</td><td>Rp 121.400.000</td><td>Layak</td></tr><tr><td>Murid 80% dari proyeksi</td><td>Rp 484.800.000</td><td>Rp 60.800.000</td><td>Layak</td></tr><tr><td>Murid 70% dari proyeksi</td><td>Rp 424.200.000</td><td>Rp 200.000</td><td>Layak</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K14-bag-21">
+        <h3><span class="n">21</span>6.2 Asumsi Utama</h3>
+        <p>Jumlah murid adalah rata-rata sepanjang tahun, sudah memperhitungkan masa pendaftaran bertahap. Harga SPP tidak naik selama 5 tahun pada perhitungan ini; kenaikan wajar 5–10% per tahun justru memperbaiki hasil. Biaya SDM naik mengikuti penambahan murid dan kelas. Yayasan berstatus nirlaba sehingga tidak ada pajak penghasilan badan; surplus dikembalikan ke program. Biaya operasional Tahun 1 sebesar Rp424 juta terdiri atas 12 pos anggaran pada Template Laporan Keuangan (Rp366 juta) ditambah penyusutan aset, honor tambahan, dan cadangan pemeliharaan Rp58 juta. Belanja modal tahunan mencakup penambahan aparatus dan perbaikan sarana. Tidak termasuk pendapatan dari sumber lain seperti pelatihan guru eksternal atau sewa ruang.</p>
+        
+      </div>
+      <div class="bagian" id="K14-bag-22">
+        <h3><span class="n">22</span>7. RISIKO DAN MITIGASI</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Risiko</th><th>Dampak</th><th>Kemungkinan</th><th>Mitigasi</th></tr></thead><tbody><tr><td>Murid tidak mencapai target</td><td>Tinggi</td><td>Sedang</td><td>Diversifikasi ke TPQ daring; harga berjenjang; program referral</td></tr><tr><td>Ustadzah bersertifikat sulit didapat</td><td>Sedang</td><td>Tinggi</td><td>Pelatihan internal 12 pertemuan; kerja sama alumni Al-Multazam</td></tr><tr><td>Keterlambatan NPSN / akreditasi</td><td>Sedang</td><td>Sedang</td><td>Mulai dari program nonformal; konsultasi awal Dinas Pendidikan</td></tr><tr><td>Persaingan sekolah baru sejenis</td><td>Sedang</td><td>Rendah</td><td>Keunggulan kredibilitas pesantren dan apparatus lengkap</td></tr><tr><td>Biaya sewa naik</td><td>Rendah</td><td>Sedang</td><td>Prioritaskan penggunaan aset yayasan</td></tr><tr><td>Kehilangan kepercayaan orang tua</td><td>Tinggi</td><td>Rendah</td><td>Transparansi biaya, SOP, dan penanganan keluhan tertulis</td></tr><tr><td>Ketergantungan pada satu pengelola</td><td>Tinggi</td><td>Sedang</td><td>SOP tertulis lengkap; regenerasi dan kaderisasi</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K14-bag-23">
+        <h3><span class="n">23</span>8. DAMPAK SOSIAL DAN TATA KELOLA</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K14-bag-24">
+        <h3><span class="n">24</span>8.1 Dampak Sosial</h3>
+        <p>Menyediakan pendidikan anak usia dini bermutu dengan biaya terjangkau untuk keluarga Mojokerto. Membuka lapangan kerja bagi 8 orang pada tahun pertama, dan sekitar 17 orang pada tahun kelima. Menjadi tempat pelatihan bagi ustadzah muda dan alumni pesantren. Menyediakan kuota beasiswa dhuafa dan yatim setiap tahun.</p>
+        
+      </div>
+      <div class="bagian" id="K14-bag-25">
+        <h3><span class="n">25</span>8.2 Tata Kelola dan Pengawasan</h3>
+        <p>Laporan keuangan bulanan kepada Ketua Yayasan (SOP Keuangan Bab 5). Audit internal oleh pengurus yayasan minimal satu kali per tahun. Rapat evaluasi kinerja per semester bersama seluruh pemangku kepentingan. Pemisahan tugas penerimaan, pencatatan, dan persetujuan pengeluaran. Seluruh pengelola keuangan menandatangani pakta integritas tahunan.</p>
+        
+      </div>
+      <div class="bagian" id="K14-bag-26">
+        <h3><span class="n">26</span>9. PETA JALAN 5 TAHUN</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Tahun</th><th>Fokus</th><th>Target Utama</th></tr></thead><tbody><tr><td>1</td><td>Fondasi &amp; perizinan</td><td>Tiga program berjalan, NPSN terbit, 100 murid, surplus operasional positif</td></tr><tr><td>2</td><td>Mutu &amp; akreditasi</td><td>Akreditasi A, 150 murid, penambahan 1 rombel, TPQ daring lintas provinsi</td></tr><tr><td>3</td><td>Konsolidasi</td><td>205 murid, kurikulum 8 Stars terdokumentasi penuh, ekspansi ketiga</td></tr><tr><td>4</td><td>Skala &amp; kemitraan</td><td>267 murid, kemitraan sekolah lain untuk pelatihan guru</td></tr><tr><td>5</td><td>Rujukan regional</td><td>334 murid, menjadi rujukan PAUD Montessori Islam di Jawa Timur</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K14-bag-27">
+        <h3><span class="n">27</span>10. PENUTUP</h3>
+        <p>Proyek ini berdiri di atas tiga hal yang sudah ada: lembaga yang dipercaya selama tiga dekade, metode yang terbukti, dan kebutuhan pasar yang nyata di Mojokerto. Yang diminta dalam dokumen ini bukan penanaman modal pada usaha baru, melainkan pembiayaan perluasan layanan dari lembaga yang sudah berjalan. Dengan asumsi konservatif, proyek menghasilkan surplus operasional positif sejak tahun pertama, mengembalikan investasi dalam waktu kurang dari tiga tahun, dan menghasilkan surplus kumulatif Rp 1.552.900.000 dalam lima tahun — yang seluruhnya akan dikembalikan untuk kepentingan pendidikan. Mojokerto, ................................ 2026 Ketua Yayasan Kepala Sekolah (………………………………) (………………………………)</p>
+        
+      </div>
+      </section>
+
+      <section class="kartu" id="angka-K14">
+        <h2>Angka kunci</h2>
+        <p class="ket">Diambil langsung dari isi berkas (angka rupiah terbesar lebih dulu).</p>
+        <div class="angka"><div><b>Rp6.300.000.000.000.000</b><span>Rp6.300.000.000.000.000<br>Rp 10.000.000 Pengurusan perizinan Pelatihan ustadzah (12 pertemuan) Rp 6.300.000 Modul pelatihan Montessori Modal kerja 3 bulan operasional Rp 47.000.00</span></div><div><b>Rp1.900.000.000.000.000</b><span>Rp1.900.000.000.000.000<br>Biaya langsung per murid / tahun (estimasi) Rp 3.400.000 Rp 3.800.000 Rp 1.900.000 Marjin kotor per murid Rp 5.000.000 Rp 2.200.000 Rp 1.700.000 Kindergar</span></div><div><b>Rp1.732.800.000</b><span>Rp1.732.800.000<br>royeksi pendapatan Tahun 1 Rp 606.000.000 Proyeksi pendapatan Tahun 5 Rp 1.732.800.000 Surplus operasional Tahun 1 Rp 182.000.000 (30%) Surplus operasional T</span></div><div><b>Rp1.552.900.000</b><span>Rp1.552.900.000<br>1 tahun Modal kembali sebelum tahun ketiga Surplus kumulatif 5 tahun Rp 1.552.900.000 Dapat membiayai ekspansi lanjutan 6.1 Analisis Sensitivitas Bagaimana</span></div><div><b>Rp855.238.217</b><span>Rp855.238.217<br>) Titik balik modal (payback) ± 1 tahun (16 bulan) NPV (diskonto 12%) Rp 855.238.217 IRR 103% Jumlah murid Tahun 1 → Tahun 5 100 → 334 murid Catatan pentin</span></div><div><b>Rp606.000.000</b><span>Rp606.000.000<br>0 + modal kerja &amp; cadangan Rp 107.500.000 Proyeksi pendapatan Tahun 1 Rp 606.000.000 Proyeksi pendapatan Tahun 5 Rp 1.732.800.000 Surplus operasional Tahun</span></div><div><b>Rp582.800.000</b><span>Rp582.800.000<br>operasional Tahun 1 Rp 182.000.000 (30%) Surplus operasional Tahun 5 Rp 582.800.000 (34%) Titik balik modal (payback) ± 1 tahun (16 bulan) NPV (diskonto 1</span></div><div><b>Rp552.000.000</b><span>Rp552.000.000<br>siliasi dengan baseline proposal: pendapatan berulang Tahun 1 sebesar Rp552 juta (TK Rp252 juta + Toddler Rp120 juta + TPQ Rp180 juta) ditambah peneri</span></div><div><b>Rp545.400.000</b><span>Rp545.400.000<br>proyeksi Rp 606.000.000 Rp 182.000.000 Layak Murid 90% dari proyeksi Rp 545.400.000 Rp 121.400.000 Layak Murid 80% dari proyeksi Rp 484.800.000 Rp 60.800.</span></div><div><b>Rp484.800.000</b><span>Rp484.800.000<br>proyeksi Rp 545.400.000 Rp 121.400.000 Layak Murid 80% dari proyeksi Rp 484.800.000 Rp 60.800.000 Layak Murid 70% dari proyeksi Rp 424.200.000 Rp 200.000</span></div><div><b>Rp424.200.000</b><span>Rp424.200.000<br>i proyeksi Rp 484.800.000 Rp 60.800.000 Layak Murid 70% dari proyeksi Rp 424.200.000 Rp 200.000 Layak Titik kritis (break-even biaya) tercapai pada sekitar</span></div><div><b>Rp424.000.000</b><span>Rp424.000.000<br>n; surplus dikembalikan ke program. Biaya operasional Tahun 1 sebesar Rp424 juta terdiri atas 12 pos anggaran pada Template Laporan Keuangan (Rp366 ju</span></div></div>
+      </section>
+
+      <section class="kartu" id="terkait-K14">
+        <h2>Dokumen terkait</h2>
+        <p class="ket">Dokumen yang paling sering dirujuk bersama dokumen ini.</p>
+        <div class="terkait"><a href="#dok-P3" data-buka="P3">P3 — Daftar Biaya &amp; Simulasi 2027/2028</a><a href="#dok-K13" data-buka="K13">K13 — Template Laporan Keuangan Sekolah</a><a href="#dok-K7" data-buka="K7">K7 — Inventaris Aparatus &amp; Anggaran</a></div>
+      </section>
+    </main>
+  </div>
+
+  <footer><div class="wrap">
+    <b>TK Al-Multazam Islamic Montessori School</b> · Jl. Raya Kepuhanyar No. 24, Mojoanyar, Mojokerto 61364 ·
+    +62 856-7300-519 · almultazammojokerto@gmail.com<br>
+    Dasbor dibuat otomatis dari berkas asli (2027-01-01). Isi resmi tetap berkas dokumen/Rencana_Bisnis_5_Tahun.docx.
+  </div></footer>
+</div>
+</body></html>

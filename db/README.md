@@ -9,12 +9,18 @@ Aplikasi ini dapat berjalan dengan **dua basis data**:
 
 Keduanya memakai **model data yang sama**: 60 tabel, 7 view, nama kolom identik.
 
-> **Catatan jujur (v1.5.2):** `server.py` **hanya** memakai `sqlite3` — belum ada adaptor
-> PostgreSQL di dalam repo. Jadi saat ini: SIMS berjalan di SQLite, sedangkan proyek Supabase
-> adalah **cermin** untuk pelaporan, pemeriksaan silang, dan persiapan pindah. Skema yang identik
-> membuat pemindahan itu mungkin tanpa menulis ulang logika, tetapi pekerjaan adaptornya
-> (driver `psycopg`, penyesuaian `?` → `%s`, `GROUP_CONCAT` → `string_agg`, `INSERT OR IGNORE`)
-> **belum dikerjakan**.
+> **Sejak v1.6.0 adaptornya ada:** `dbdriver.py` memilih backend dari `SIMS_DB_URL`. Bawaannya
+> tetap SQLite (tanpa dependensi), sedangkan PostgreSQL/Supabase diaktifkan dengan
+> `pip install "psycopg[binary]"` + `export SIMS_DB_URL='postgresql://…'`. Penerjemahan dialek
+> (`?` → `%s`, `GROUP_CONCAT` → `string_agg`, `LIKE` → `ILIKE`, `IFNULL` → `coalesce`,
+> `INSERT OR IGNORE` → `ON CONFLICT DO NOTHING`) ada di `dbdriver.translate()` dan diuji di
+> `tests/test_dbdriver.py`. Periksa kesiapan sebuah basis data dengan `python3 tools/cek_db.py`.
+
+> **Batasnya (jujur):** jalur PostgreSQL sudah diuji pada tingkat penerjemah SQL + kueri nyata
+> yang dijalankan langsung di Supabase (lihat `STATUS_LIVE_KOMERSIAL.md` §8.13), tetapi **belum**
+> diuji sebagai aplikasi penuh yang melayani pengguna dari PostgreSQL — server PostgreSQL tidak
+> tersedia di lingkungan pengembangan ini. Uji beban dan uji alur penuh tetap perlu dilakukan
+> di VPS/Supabase sebelum dipakai produksi.
 
 ---
 

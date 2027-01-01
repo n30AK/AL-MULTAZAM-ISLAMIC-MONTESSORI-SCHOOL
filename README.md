@@ -49,6 +49,17 @@ Akun `ustadzah` sengaja bertanda *wajib ganti sandi* agar alurnya bisa dicoba.
 - **CRM & PPDB** — lead, funnel, aktivitas, kampanye, konversi
 - **CMS & Komunikasi** — artikel, halaman, pengumuman berjadwal, agenda, antrean WhatsApp
 
+## Yang baru di v1.6
+
+- **Bisa jalan di PostgreSQL/Supabase** — `dbdriver.py` memilih backend dari `SIMS_DB_URL`
+  (`postgresql://…` + `pip install "psycopg[binary]"`), menerjemahkan dialek SQLite yang dipakai
+  aplikasi (`?`→`%s`, `GROUP_CONCAT`→`string_agg`, `LIKE`→`ILIKE`, `IFNULL`→`coalesce`,
+  `INSERT OR IGNORE`→`ON CONFLICT DO NOTHING`). Tanpa `SIMS_DB_URL`, semuanya tetap SQLite.
+- **`tools/cek_db.py`** — periksa backend, tabel, 7 kueri aplikasi, dan 6 indeks unik sebelum
+  dipakai; `/api/health` menyebut backend aktif dengan sandi disamarkan.
+- **Pemeriksa dokumen K1–K14 bersih: 19 temuan → 0** — data contoh kini memuat 24 bukti baca dan
+  2 riwayat tinjau ulang (K3, P3 versi 1.1).
+
 ## Yang baru di v1.5.2
 
 - **Neraca di `#akuntansi` lebih jujur** — KPI "Kewajiban + Ekuitas" menyebut laba berjalan,
@@ -128,6 +139,7 @@ navigasi ponsel.
 ```
 sims/
 ├── server.py            API + penyaji halaman (stdlib, satu berkas)
+├── dbdriver.py          lapisan basis data: SQLite (bawaan) atau PostgreSQL/Supabase
 ├── resources.py         manifest 37 resource: kolom, formulir, hak akses
 ├── jobs.py              penjadwal 5 tugas + CLI  (python3 jobs.py <nama>)
 ├── integrations.py      driver WhatsApp & payment gateway
@@ -137,7 +149,7 @@ sims/
 ├── openapi.yaml         kontrak API (OpenAPI 3.0)
 ├── static/              index.html · styles.css · app.js · bayar.html · kiosk.html · ustadzah.html · rencana.html
 ├── vendor/segno/        pustaka kode QR (BSD, disertakan)
-├── tests/               run_all.py + 4 rangkaian uji (190 asersi)
+├── tests/               run_all.py + 5 rangkaian uji (224 asersi)
 ├── deploy/              nginx.conf · sims.service · deploy.sh · backup.sh
 ├── docs/                ARCHITECTURE · DEPLOY · SECURITY · OPERATIONS
 ├── Dockerfile · docker-compose.yml · Makefile · .env.example
@@ -149,7 +161,7 @@ sims/
 ```bash
 make run       # jalankan server
 make seed      # bangun ulang basis data + data contoh
-make test      # 190 asersi pada basis data sementara
+make test      # 224 asersi pada basis data sementara
 make backup    # cadangkan basis data ke backups/
 make lint      # periksa sintaks
 make docker    # bangun image

@@ -2,6 +2,48 @@
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [1.6.0] — 2027-01-01
+
+Rilis "dua arah yang selama ini menggantung": SIMS bisa dijalankan di atas PostgreSQL/Supabase,
+dan pemeriksa dokumen K1–K14 **bersih tanpa temuan**.
+
+### Ditambahkan
+- **`dbdriver.py` — lapisan basis data SQLite *atau* PostgreSQL.** Selama ini `server.py` memanggil
+  `sqlite3` langsung, jadi pernyataan di `db/README.md` ("cukup mengganti lapisan koneksi") belum
+  ada wujudnya. Kini `q()`/`x()`/`conn()` menuju satu modul:
+  * bawaan tetap **SQLite**, tanpa dependensi baru — perilaku tidak berubah sama sekali;
+  * bila `SIMS_DB_URL` (atau `DATABASE_URL`) berisi URL `postgresql://…` **dan** `psycopg`
+    terpasang, SIMS memakai PostgreSQL/Supabase;
+  * `translate()` menerjemahkan dialek SQLite yang dipakai aplikasi: `?` → `%s`,
+    `GROUP_CONCAT(x, ', ')` → `string_agg(x, ', ')`, `LIKE` → `ILIKE` (menjaga sifat tidak peka
+    huruf besar/kecil milik SQLite), `IFNULL` → `coalesce`, `datetime('now')`/`date('now')` →
+    `now()`/`current_date`, `INSERT OR IGNORE` → `ON CONFLICT DO NOTHING`; `INSERT OR REPLACE`
+    ditolak dengan pesan jelas, bukan diterjemahkan diam-diam salah;
+  * `last_id()` menyamakan `lastrowid` (SQLite) dengan `lastval()` (PostgreSQL) sehingga jurnal
+    dan penyisipan berantai tetap dapat id-nya.
+- **`tools/cek_db.py`** — pemeriksa backend sebelum dipakai sungguhan: versi PostgreSQL,
+  20 tabel/view penting, 7 kueri aplikasi yang sudah diterjemahkan, dan 6 indeks unik yang
+  dibutuhkan `ON CONFLICT` (termasuk `report_cards(student_id, term_id)`).
+- **`GET /api/health`** kini menyebut `db.backend` (`sqlite`/`postgres`) dan menyamarkan sandi
+  pada URL (`//***@`) — berguna untuk healthcheck nginx/VPS.
+- **Rangkaian uji baru `db`** (`tests/test_dbdriver.py`, 26 asersi) yang berjalan tanpa server
+  maupun PostgreSQL.
+
+### Diperbaiki
+- **Pemeriksa dokumen: 19 temuan → 0.** `seed.py` kini mengisi **bukti sosialisasi** yang nyata:
+  24 `document_reads` (tiap dokumen punya ≥1 pembaca, cakupan 60% sehingga halaman sosialisasi
+  tetap menunjukkan sisa kewajiban), dan **2 `document_reviews`** untuk K3 serta P3 yang jadwal
+  tinjau ulangnya sudah lewat — versi naik `1.0 → 1.1`, jadwal berikutnya +12 bulan. Sebelumnya
+  halaman pemeriksa selalu melaporkan "17 dokumen belum pernah dibaca" dan 2 tinjauan lewat
+  karena basis data contoh tidak punya catatan apa pun.
+- Kartu "Bersih — tidak ada temuan" tidak lagi memakan tinggi berlebih; label versi sidebar
+  menjadi `SIMS v1.6`.
+
+### Pengujian
+- 8 asersi baru di `test_ops.py` (pemeriksa dokumen 0 temuan, setiap dokumen punya rincian &
+  pernah dibaca, sisa kewajiban baca masuk akal, riwayat tinjauan ≥ 2, `/health` menyebut backend
+  tanpa membocorkan sandi) + 26 asersi `test_dbdriver.py` → total **224 asersi** pada 5 rangkaian.
+
 ## [1.5.2] — 2027-01-01
 
 Perbaikan keterbacaan neraca di halaman `#akuntansi` + koreksi keterangan tentang Supabase.

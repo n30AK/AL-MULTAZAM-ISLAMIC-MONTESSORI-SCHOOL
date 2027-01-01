@@ -11,6 +11,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import xml.etree.ElementTree as ET
 import integrations
 import jobs
+import dbdriver
 from resources import RES, MODULES, ROLE_LABEL, ROLE_MODULES
 
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -29,31 +30,24 @@ LOGIN_ATTEMPTS = {}       # ip -> [timestamp percobaan gagal]
 
 
 # ============================================================ db helpers
+# Sejak v1.6.0 lapisan basis data ada di dbdriver.py:
+#   * bawaan  : SQLite (perilaku tidak berubah, tetap tanpa dependensi)
+#   * opsional: PostgreSQL/Supabase bila SIMS_DB_URL diisi + `pip install psycopg[binary]`
 def conn():
-    c = sqlite3.connect(DB, timeout=15)
-    c.row_factory = sqlite3.Row
-    c.execute('PRAGMA foreign_keys = ON')
-    return c
+    return dbdriver.connect(DB)
+
+
+def _sql(sql):
+    """Terjemahkan dialek SQLite bila backend-nya PostgreSQL (lihat dbdriver)."""
+    return dbdriver.translate(sql) if dbdriver.is_pg() else sql
 
 
 def q(sql, args=(), one=False):
-    c = conn()
-    try:
-        cur = c.execute(sql, args)
-        rows = [dict(r) for r in cur.fetchall()]
-        return (rows[0] if rows else None) if one else rows
-    finally:
-        c.close()
+    return dbdriver.query(sql, tuple(args), one=one, db_path=DB)
 
 
 def x(sql, args=()):
-    c = conn()
-    try:
-        cur = c.execute(sql, args)
-        c.commit()
-        return cur.lastrowid, cur.rowcount
-    finally:
-        c.close()
+    return dbdriver.execute(sql, tuple(args), db_path=DB)
 
 
 def _now_ts():
@@ -444,20 +438,20 @@ def post_journal(date, desc, source, lines, ref_table=None, ref_id=None, user=No
     c = conn()
     try:
         no = f"JU-{date[:7]}-{secrets.randbelow(9000) + 1000}"
-        while c.execute('SELECT 1 FROM journals WHERE journal_no=?', (no,)).fetchone():
+        while c.execute(_sql('SELECT 1 FROM journals WHERE journal_no=?'), (no,)).fetchone():
             no = f"JU-{date[:7]}-{secrets.randbelow(9000) + 1000}"
-        cur = c.execute('''INSERT INTO journals (journal_no,date,description,source,total_debit,
+        cur = c.execute(_sql('''INSERT INTO journals (journal_no,date,description,source,total_debit,
                            total_credit,posted,ref_table,ref_id,created_by,created_at)
-                           VALUES (?,?,?,?,?,?,1,?,?,?,?)''',
+                           VALUES (?,?,?,?,?,?,1,?,?,?,?)'''),
                         (no, date, desc, source, dr, cr, ref_table, ref_id,
                          (user or {}).get('id'), now()))
-        jid = cur.lastrowid
+        jid = dbdriver.last_id(c, cur)
         for code, d_, c_ in lines:
-            acc = c.execute('SELECT id FROM accounts WHERE code=?', (code,)).fetchone()
+            acc = c.execute(_sql('SELECT id FROM accounts WHERE code=?'), (code,)).fetchone()
             if not acc:
                 continue
-            c.execute('INSERT INTO journal_lines (journal_id,account_id,debit,credit) VALUES (?,?,?,?)',
-                      (jid, acc['id'], d_, c_))
+            c.execute(_sql('INSERT INTO journal_lines (journal_id,account_id,debit,credit) '
+                           'VALUES (?,?,?,?)'), (jid, acc['id'], d_, c_))
         c.commit()
         return jid
     finally:
@@ -2604,7 +2598,8 @@ class Handler(BaseHTTPRequestHandler):
         if sub.startswith('public/'):
             return self.public_get(sub[7:], params)
         if sub == 'health':
-            return self._json(200, {'ok': True, 'version': '1.3.7', 'time': now()})
+            return self._json(200, {'ok': True, 'version': '1.6.0', 'time': now(),
+                                    'db': dbdriver.info()})
         u = self._ctx()
         if not u:
             return

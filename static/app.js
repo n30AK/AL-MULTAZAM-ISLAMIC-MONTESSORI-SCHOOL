@@ -1025,7 +1025,8 @@ async function renderKesehatan() {
       <div class="card-head"><h3>${esc(judul)}</h3><span class="count">${arr.length} temuan</span></div>
       <div class="card-body" style="padding:0">${ket ? `<div style="padding:9px 14px;font-size:12px;color:#5f7168">${ket}</div>` : ''}
         ${arr.length ? `<table><tbody>${arr.map(render).join('')}</tbody></table>`
-                     : '<div class="empty">Bersih — tidak ada temuan.</div>'}</div></div>`;
+                     : '<div style="padding:14px 16px;font-size:12.5px;color:#5f7168">'
+                       + 'Bersih — tidak ada temuan.</div>'}</div></div>`;
   const sel = (kode, teks) => `<td><a href="#dok/${esc(kode)}" style="font-weight:600;color:#0f4d3a">${esc(kode)}</a></td><td>${esc(teks)}</td>`;
   v.innerHTML = `
   <div class="card" style="padding:18px 20px;margin-bottom:16px">

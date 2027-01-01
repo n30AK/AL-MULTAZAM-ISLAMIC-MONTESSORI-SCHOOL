@@ -281,5 +281,27 @@ if s==200 and s2==200:
     ck('akun kontra (Prive) tidak dibalik jadi positif', True,
        f"{len(kontra)} akun kontra saat ini")
 
+print('== pemeriksa dokumen bersih (v1.6.0) ==')
+s,sehat=call('dokumen/kesehatan',t=A)
+ck('pemeriksa dokumen tanpa temuan', s==200 and sehat['temuan']==0,
+   f"{sehat.get('temuan')} temuan · {sehat['jumlah']['dokumen']} dokumen")
+ck('setiap dokumen punya rincian bagian', s==200 and not sehat['tanpa_bagian'])
+ck('setiap dokumen pernah dibaca', s==200 and not sehat['tanpa_pembaca'],
+   f"{sehat['jumlah']['pembaca']} catatan baca")
+ck('tidak ada dokumen lewat jadwal tinjau ulang', s==200 and not sehat['lewat_tinjau'])
+s,so=call('dokumen/sosialisasi',t=A)
+ck('peta sosialisasi menunjukkan sisa kewajiban baca',
+   s==200 and so['ringkas']['belum']>0 and 0 < so['ringkas']['cakupan'] < 100,
+   f"cakupan {so['ringkas']['cakupan']}% · {so['ringkas']['belum']} belum")
+s,tj=call('dokumen/tinjauan',t=A)
+ck('riwayat tinjau ulang tercatat', s==200 and len(tj['riwayat'])>=2,
+   f"{len(tj.get('riwayat',[]))} tinjauan")
+
+print('== backend basis data (v1.6.0) ==')
+s,h=call('health')
+ck('health menyebut backend basis data', s==200 and h['db']['backend'] in ('sqlite','postgres'),
+   str(h.get('db',{}).get('backend')))
+ck('health tidak membocorkan sandi', s==200 and 'rahasia' not in json.dumps(h))
+
 print('\nHASIL', ok, 'lulus,', fail, 'gagal')
 sys.exit(1 if fail else 0)

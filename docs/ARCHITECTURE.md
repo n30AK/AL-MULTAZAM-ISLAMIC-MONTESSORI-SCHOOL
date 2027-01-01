@@ -92,6 +92,31 @@ diambil dari `parent_overview()` lalu **disterilkan**: hanya `siswa` (tanpa `par
 `wa`, `name`, `address`, `nik`), kehadiran, tagihan, pembayaran, tahfidz, asesmen, rapor,
 tunggakan, dan wali berupa nama + hubungan.
 
+## Lapisan basis data (v1.6.0)
+Aplikasi berbicara ke basis data hanya lewat `dbdriver` (`conn()`, `q()`, `x()`, `last_id()`).
+Backend dipilih saat proses dimulai:
+
+| Kondisi | Backend |
+|---|---|
+| `SIMS_DB_URL` / `DATABASE_URL` berawalan `postgresql://` dan `psycopg` terpasang | PostgreSQL / Supabase |
+| selain itu (bawaan) | SQLite pada `SIMS_DB` |
+
+SQL aplikasi ditulis dalam dialek SQLite. Untuk PostgreSQL, `translate()` mengubah:
+`?` → `%s` (di luar tanda kutip dan komentar), `GROUP_CONCAT(x, '…')` → `string_agg(x, '…')`
+(pemindai kurung seimbang), `LIKE` → `ILIKE` agar pencarian tetap tidak peka huruf besar/kecil
+seperti SQLite, `IFNULL` → `coalesce`, `datetime('now')`/`date('now')` → `now()`/`current_date`,
+dan `INSERT OR IGNORE` → `ON CONFLICT DO NOTHING`. `INSERT OR REPLACE` **ditolak** dengan pesan
+jelas karena PostgreSQL menuntut kunci konflik eksplisit — lebih baik gagal terang-terangan
+daripada menimpa baris yang salah.
+
+Karena PostgreSQL tidak mengenal `cursor.lastrowid`, `last_id()` memakai `lastval()` setelah
+penyisipan. `post_journal()` — satu-satunya tempat yang memakai koneksi langsung — memanggil
+`_sql()` agar perintahnya ikut diterjemahkan.
+
+Pemeriksa kesiapan: `python3 tools/cek_db.py` (versi PostgreSQL, 20 tabel/view, 7 kueri nyata,
+6 indeks unik untuk `ON CONFLICT`). `GET /api/health` menyebut backend aktif dengan sandi
+pada URL disamarkan menjadi `//***@`.
+
 ## Integrasi
 Driver dipilih lewat tabel `settings`; kunci dapat ditimpa variabel lingkungan
 (`SIMS_WA_TOKEN`, `SIMS_PG_SERVER_KEY`, …) agar tidak tersimpan di basis data.

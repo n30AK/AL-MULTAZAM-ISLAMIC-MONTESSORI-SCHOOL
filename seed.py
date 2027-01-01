@@ -1080,6 +1080,70 @@ if os.path.exists(_ACUAN):
                                    'reg_fee': b['reg_fee'], 'sumber': _acuan['sumber'],
                                    'diperiksa': _acuan['diperiksa']})
 
+# --- bukti sosialisasi dokumen: catatan baca + riwayat tinjau ulang (v1.6.0) ---
+# Tanpa contoh ini, pemeriksa dokumen selalu melaporkan "17 dokumen belum pernah
+# dibaca" dan dua tinjauan yang lewat — padahal fiturnya sudah ada.
+PERAN_NAMA = {r[2]: r[1] for r in USERS}
+_peran_ke_id = {}
+for uname, nama, role, eid, sid, phone in USERS:
+    _peran_ke_id.setdefault(role, []).append(
+        cur.execute('SELECT id FROM users WHERE username = ?', (uname,)).fetchone()[0])
+
+DOK_BACA = {  # kode -> (hari setelah 1 Juli 2027, keterangan opsional)
+    'K1': [2, 5, 9], 'K2': [3, 6], 'K3': [4, 7, 12, 20], 'K4': [5, 8, 15],
+    'K5': [6, 9, 14, 21], 'K6': [7, 10], 'K7': [8, 16], 'K8': [9, 13, 22],
+    'K9': [10, 17], 'K10': [11], 'K11': [12, 19], 'K12': [13, 24],
+    'K13': [14, 18], 'K14': [15], 'P1': [16, 23], 'P2': [17, 25], 'P3': [18, 26],
+}
+CATATAN = ['Sudah dibaca, dipahami.', 'Perlu sosialisasi ke tim.', 'Catatan: poin biaya dicek ulang.',
+           'Siap dijalankan semester ini.', None, None, None]
+_acuan_tgl = d('2027-07-01')
+for kode, hari in DOK_BACA.items():
+    baris = cur.execute('SELECT id, audience, owner_role FROM documents WHERE code = ?',
+                        (kode,)).fetchone()
+    if not baris:
+        continue
+    did, audiens, pemilik = baris
+    aud = [x.strip() for x in (audiens or '').split(',') if x.strip()]
+    wajib = []
+    for role in [pemilik] + aud:
+        for uid in _peran_ke_id.get(role, []):
+            if uid not in wajib:
+                wajib.append(uid)
+    if not wajib:
+        wajib = [_peran_ke_id['kepala_sekolah'][0]]
+    # tidak semua kewajiban dibaca (supaya halaman sosialisasi punya sisa nyata)
+    jumlah = max(1, min(len(hari), round(len(wajib) * 0.55)))
+    for i, uid in enumerate(wajib[:jumlah]):
+        insert('document_reads', {
+            'document_id': did, 'user_id': uid,
+            'read_at': (_acuan_tgl + dt.timedelta(days=hari[i % len(hari)])).isoformat()
+                       + ' 09:%02d:00' % (7 + i),
+            'note': CATATAN[(hari[i % len(hari)] + i) % len(CATATAN)]})
+
+# dua dokumen yang jadwal tinjau ulangnya sudah lewat: dicatat sudah ditinjau
+# (versi naik 1.0 -> 1.1, jadwal berikutnya +12 bulan)
+TINJAU = [
+    ('K3', '2027-09-22', 'Rubrik BB/MB/BSH/BSB diselaraskan dengan asesmen 4 skala.'),
+    ('P3', '2027-09-24', 'Angka SPP Kindergarten disamakan dengan P3 revisi YPI.'),
+]
+for kode, tgl_tinjau, catatan in TINJAU:
+    baris = cur.execute('SELECT id, version, review_on FROM documents WHERE code = ?',
+                        (kode,)).fetchone()
+    if not baris:
+        continue
+    did, versi, jadwal = baris
+    baru = '1.1'
+    berikut = (d(jadwal) + dt.timedelta(days=365)).isoformat()
+    insert('document_reviews', {
+        'document_id': did, 'reviewed_at': tgl_tinjau + ' 10:30:00',
+        'reviewer_id': _peran_ke_id['kepala_sekolah'][0],
+        'reviewer_name': PERAN_NAMA['kepala_sekolah'],
+        'version_from': versi, 'version_to': baru,
+        'next_review_on': berikut, 'note': catatan})
+    cur.execute('UPDATE documents SET version = ?, review_on = ? WHERE id = ?',
+                (baru, berikut, did))
+
 # wajib ganti sandi untuk satu akun contoh
 cur.execute("UPDATE users SET must_change_pw = 1 WHERE username = 'ustadzah'")
 

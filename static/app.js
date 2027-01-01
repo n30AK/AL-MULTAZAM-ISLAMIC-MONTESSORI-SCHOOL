@@ -241,6 +241,10 @@ function route() {
     $('#crumbMod').textContent = (S.meta.modules.find(m => m.res.includes(rk)) || {}).label || 'Data';
     $('#crumbView').textContent = r ? r.label : rk;
     renderResource(rk);
+  } else if (parts[0] === 'dok') {
+    $('#crumbMod').textContent = 'Dokumen & Kurikulum';
+    $('#crumbView').textContent = 'Dasbor Dokumen';
+    renderDokumen(parts[1] || '');
   } else if (parts[0] === 'student') {
     $('#crumbMod').textContent = 'Master Data';
     $('#crumbView').textContent = 'Profil Murid';
@@ -367,6 +371,90 @@ function donut(data, labelKey, valKey, colors, centerLabel = '') {
 }
 
 /* ---------------------------------------------------------------- dashboard */
+
+/* ---------- Dasbor per dokumen (K1…P3) ---------- */
+async function renderDokumen(kode) {
+  const v = $('#view');
+  v.innerHTML = '<div class="spinner"></div>';
+  let d;
+  try { d = await api('dokumen/' + encodeURIComponent(kode)); } catch (e) {
+    v.innerHTML = `<div class="empty">${esc(e.message)}</div>`; return;
+  }
+  const dok = d.dokumen, r = d.ringkas;
+  const kpi = (lbl, val, sub, cls = '') => `<div class="card kpi ${cls}"><div class="bar"></div>
+      <div class="lbl">${esc(lbl)}</div><div class="val">${val}</div><div class="sub">${sub}</div></div>`;
+  const chip = (t) => `<span style="display:inline-block;background:#eef3f1;border:1px solid #d8e6df;
+      border-radius:999px;padding:2px 9px;margin:0 5px 4px 0;font-size:11.5px;color:#1a6b52">${esc(t)}</span>`;
+  const peranLabel = (x) => (x || '').replace(/_/g, ' ');
+  const bagian = d.bagian.length
+    ? d.bagian.map(b => `<div style="padding:10px 0;border-bottom:1px solid #eef0ec">
+        <div style="display:flex;gap:8px;align-items:baseline">
+          <span style="background:#eef3f1;color:#1a6b52;border-radius:6px;padding:1px 7px;font-size:11px">${b.seq}</span>
+          <b style="font-size:13px">${esc(b.title)}</b></div>
+        ${b.detail ? `<div style="font-size:12px;color:#5f7168;margin-top:3px">${esc(b.detail)}</div>` : ''}
+      </div>`).join('')
+    : '<div class="empty">Rincian bab belum dimuat ke basis data ini.</div>';
+  const belum = d.belum_baca.length
+    ? d.belum_baca.map(u => `<tr><td>${esc(u.full_name)}</td><td>${esc(peranLabel(u.role))}</td></tr>`).join('')
+    : '<tr><td colspan="2" style="color:#5f7168">Semua peran terkait sudah membaca.</td></tr>';
+  const riwayat = d.dibaca.length
+    ? d.dibaca.map(rw => `<tr><td>${esc(rw.full_name)}</td><td>${esc(peranLabel(rw.role))}</td>
+        <td>${esc(tgl((rw.read_at || '').slice(0, 10)))}</td></tr>`).join('')
+    : '<tr><td colspan="3" style="color:#5f7168">Belum ada catatan baca.</td></tr>';
+  const terkait = d.terkait.map(t => `<a href="#dok/${esc(t.code)}" style="display:inline-block;margin:0 8px 8px 0;
+      padding:6px 11px;border:1px solid #e2ded4;border-radius:9px;text-decoration:none;font-size:12px;color:#0f4d3a">
+      ${esc(t.code)} — ${esc(t.title)}</a>`).join('');
+
+  v.innerHTML = `
+  <div class="card" style="padding:18px 20px;margin-bottom:16px">
+    <div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap">
+      <span style="background:#c9a227;color:#2a2205;font-weight:800;border-radius:10px;padding:8px 12px">${esc(dok.code)}</span>
+      <div style="flex:1;min-width:240px">
+        <h2 style="margin:0;font-size:18px;color:#0f4d3a">${esc(dok.title)}</h2>
+        <div style="font-size:12px;color:#5f7168;margin-top:4px">
+          ${esc(dok.category)} · pemilik: ${esc(peranLabel(dok.owner_role))} · versi ${esc(dok.version)} ·
+          status ${esc(dok.status)} · tinjau ulang ${esc(tgl(dok.review_on))}</div>
+        <div style="margin-top:8px">${d.audiens.map(chip).join('')}</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn btn-outline" style="width:auto;padding:8px 14px;text-decoration:none" href="#r/documents">← Daftar dokumen</a>
+        <button class="btn btn-primary" style="width:auto;padding:8px 14px" onclick="window.print()">Cetak</button>
+      </div>
+    </div>
+    ${dok.summary ? `<p style="font-size:13px;color:#33463d;margin:12px 0 0">${esc(dok.summary)}</p>` : ''}
+    <div style="font-size:11.5px;color:#5f7168;margin-top:8px">Berkas: <code>${esc(dok.file_path)}</code></div>
+  </div>
+
+  <div class="grid g4" style="margin-bottom:16px">
+    ${kpi('Bagian / bab', r.bagian, 'rincian isi dokumen')}
+    ${kpi('Sudah dibaca', r.dibaca + ' / ' + r.target, 'pengguna sasaran', 'blue')}
+    ${kpi('Belum membaca', Math.max(0, r.target - r.dibaca), 'perlu ditindaklanjuti', 'gold')}
+    ${kpi('Dokumen terkait', r.terkait, 'kategori ' + esc(dok.category))}
+  </div>
+
+  <div class="grid g23">
+    <div class="card">
+      <div class="card-head"><h3>Isi dokumen per bab</h3><span class="count">${d.bagian.length} bagian</span></div>
+      <div class="card-body" style="max-height:520px;overflow:auto">${bagian}</div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-head"><h3>Belum membaca</h3><span class="count">${d.belum_baca.length} orang</span></div>
+        <div class="card-body" style="padding:0"><table><tbody>${belum}</tbody></table></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Riwayat baca</h3><span class="count">${d.dibaca.length} catatan</span></div>
+        <div class="card-body" style="padding:0"><table><tbody>${riwayat}</tbody></table></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="card-head"><h3>Dokumen terkait</h3></div>
+    <div class="card-body">${terkait || '<span style="color:#5f7168;font-size:12px">Tidak ada dokumen lain di kategori ini.</span>'}</div>
+  </div>`;
+}
+
 async function renderDash() {
   const v = $('#view');
   v.innerHTML = '<div class="spinner"></div>';
@@ -535,6 +623,13 @@ async function loadTable(rk) {
         ? `<button class="btn-ghost" style="background:#eef2ef;color:#0f4d3a;padding:4px 8px;margin-left:4px" data-edit="${row.id}">edit</button>` : ''}</td></tr>`;
     }).join('');
     $('#tw').innerHTML = `<table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>`;
+    if (rk === 'documents') {
+      $$('#tw tbody tr').forEach(tr => {
+        const td = tr.children[0];
+        const kode = (td.textContent || '').trim();
+        if (kode) td.innerHTML = `<a href="#dok/${esc(kode)}" style="font-weight:700;color:#0f4d3a">${esc(kode)}</a>`;
+      });
+    }
     $$('#tw th[data-sort]').forEach(th => th.addEventListener('click', () => {
       const k = th.dataset.sort;
       QS.dir = (QS.sort === k && QS.dir === 'asc') ? 'desc' : 'asc';

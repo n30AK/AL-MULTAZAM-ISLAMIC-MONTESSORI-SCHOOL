@@ -2,6 +2,21 @@
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [1.3.7] — 2027-01-01
+
+### Ditambahkan
+- **Dasbor per dokumen di dalam SIMS.** Menu *Dokumen & Kurikulum → Dokumen*, klik kode dokumen
+  (K1…P3) → terbuka dasbor khusus dokumen itu: KPI (jumlah bagian, sudah/belum dibaca, dokumen
+  terkait), daftar bab/lembar yang bisa digulir, tabel **siapa belum membaca** dan **riwayat baca**,
+  serta dokumen terkait satu kategori. Alamat langsung: `#dok/K1`.
+- API `GET /api/v1/dokumen/<kode>` (dan `GET /api/v1/dokumen` untuk seluruh paket) — memakai RBAC
+  yang sama dengan resource `documents`; kode tak dikenal → 404.
+- Uji baru: K1 60 bagian terbaca, audiens & dokumen terkait terisi, hitungan belum-baca, K13 oleh
+  bendahara, ustadzah boleh membuka, kode salah → 404. **Total 113 asersi lulus.**
+
+### Catatan
+- Dasbor di SIMS memuat data internal (siapa sudah membaca); berkas HTML mandiri di repo dokumen
+  tidak memuat data pribadi sehingga aman dibagikan ke luar.
 ## [1.3.6] — 2027-01-01
 
 ### Ditambahkan

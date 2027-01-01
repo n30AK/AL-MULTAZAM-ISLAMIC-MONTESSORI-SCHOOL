@@ -7,7 +7,7 @@ Berjalan tanpa dependensi wajib: **Python 3 + SQLite**. Satu-satunya pustaka pih
 (`vendor/segno`, pembuat kode QR, lisensi BSD) disertakan di dalam repo sehingga tidak ada
 `pip install`, tidak ada `node_modules`, dan tidak ada CDN.
 
-**Versi 1.3.0** — lihat [`CHANGELOG.md`](CHANGELOG.md).
+**Versi 1.7.2** — lihat [`CHANGELOG.md`](CHANGELOG.md).
 
 ---
 
@@ -50,6 +50,34 @@ Akun `ustadzah` sengaja bertanda *wajib ganti sandi* agar alurnya bisa dicoba.
 - **CMS & Komunikasi** — artikel, halaman, pengumuman berjadwal, agenda, antrean WhatsApp
 - **Laporan** — 20 laporan siap cetak (akademik, keuangan, SDM, operasional, dokumen) dengan
   tombol **Cetak / PDF** dan **Ekspor CSV**
+
+## Yang baru di v1.7.2
+
+- **Menu Kiosk, Halaman Ustadzah, dan Halaman Rencana Sekolah kini berfungsi di demo satu
+  berkas.** Sebelumnya ketiganya bertanda ↗ dan menuju `/kiosk`, `/ustadzah`, `/rencana` —
+  alamat server yang tidak ada di berkas tunggal, sehingga tab baru kosong. Sekarang ketiga
+  halaman **disematkan di dalam demo** (dibuka pada lapisan penuh + tombol Tutup) lengkap
+  dengan datanya: papan pengumuman & jam kiosk, profil 14 ustadzah, dan rencana sekolah
+  2027/2028.
+- **Pencarian anak di kiosk ikut bekerja tanpa server** — contoh NIS `AM24001` dengan
+  tanggal lahir `2021-03-13` menampilkan kehadiran bulan ini, tunggakan, dan tagihan.
+  Kode wali (6 angka) tetap butuh server, dan demo menjelaskannya.
+- Data halaman publik disimpan **base64** agar `</script>` di dalam HTML tidak merusak berkas.
+- `tools/cek_demo.py` menambah pemeriksaan: halaman publik tersemat + masuk otomatis
+  aman-sandbox (total **35 pemeriksaan**).
+
+## Yang baru di v1.7.1
+
+- **Demo satu berkas bisa dibuka di dalam iframe ber-sandbox** — sebelumnya masuk-otomatis
+  memakai `form.requestSubmit()`, yang **diblokir peramban** pada iframe
+  `sandbox="allow-scripts"` (`Blocked form submission … allow-forms`), sehingga demo tampak
+  kosong/terkunci di halaman login. Sekarang event `submit` dipicu langsung
+  (`dispatchEvent`), jadi demo berjalan di panel pratinjau, Google Sites, atau mana pun.
+- **`tools/ringkas_demo.py`** — versi ringkas demo (2,88 MB → 1,33 MB) untuk pratinjau yang
+  membatasi ukuran berkas; 20 laporan tetap utuh, hanya riwayat panjang dipangkas.
+- **`tools/cek_pages.py`** — menguji situs sekolah di jalur proyek GitHub Pages
+  (`/NAMA-REPO/`) supaya tidak ada aset 404; situs kini memakai path relatif.
+- Berkas `.nojekyll` + halaman situs siap unggah di akar repo (paket `unggah_pages_*.zip`).
 
 ## Yang baru di v1.7.0
 

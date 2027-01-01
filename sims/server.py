@@ -8,6 +8,9 @@ import json, os, re, sqlite3, hashlib, secrets, datetime as dt, urllib.parse, mi
 import csv, io, hmac, base64, struct, zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+# Versi tunggal — dipakai health check, OpenAPI, dan demo statis.
+VERSI_SIMS = '1.7.2'
+
 import xml.etree.ElementTree as ET
 import integrations
 import jobs
@@ -2598,7 +2601,7 @@ class Handler(BaseHTTPRequestHandler):
         if sub.startswith('public/'):
             return self.public_get(sub[7:], params)
         if sub == 'health':
-            return self._json(200, {'ok': True, 'version': '1.7.0', 'time': now(),
+            return self._json(200, {'ok': True, 'version': VERSI_SIMS, 'time': now(),
                                     'db': dbdriver.info()})
         u = self._ctx()
         if not u:

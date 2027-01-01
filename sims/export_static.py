@@ -4,7 +4,7 @@ Mengekspor SIMS menjadi SATU berkas HTML mandiri (tanpa server, tanpa internet).
 Seluruh data dan laporan dibekukan ke dalam berkas; antarmuka tetap interaktif,
 termasuk tambah/ubah/hapus (tersimpan di memori, hilang saat halaman dimuat ulang).
 """
-import json, os, sqlite3, re
+import base64, json, os, sqlite3, re
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.join(BASE, 'sims.db')
@@ -29,6 +29,9 @@ meta = S.meta_payload(admin)
 meta['user'] = {'id': admin['id'], 'username': admin['username'],
                 'full_name': admin['full_name'], 'role': admin['role']}
 meta['role_label'] = ROLE_LABEL['super_admin']
+
+VERSI = getattr(S, 'VERSI_SIMS', '1.7.2')
+meta['versi'] = VERSI
 
 # ---------- seluruh data per resource
 data_res = {}
@@ -186,7 +189,7 @@ payload['dok_kesehatan'] = {
 # ---------- halaman publik (kiosk/ustadzah/rencana) hanya untuk tautan ----------
 payload['publik'] = {'ustadzah': S.situs_ustadzah(), 'rencana': S.situs_rencana()}
 
-data_js = json.dumps(payload, ensure_ascii=False, default=str, separators=(',', ':'))
+
 
 # ---------- aset antarmuka
 css = open(os.path.join(BASE, 'static', 'styles.css'), encoding='utf-8').read()
@@ -244,7 +247,7 @@ window.__STATIC__ = true;
 
     if (path === 'auth/login') return reply({ token: 'demo-token', user: D.user });
     if (path === 'auth/logout') return reply({ ok: true });
-    if (path === 'health') return reply({ ok: true, version: '1.7.0-demo',
+    if (path === 'health') return reply({ ok: true, version: (D.meta && D.meta.versi) || '',
       db: { backend: 'sqlite', catatan: 'demo statis — data dibekukan di dalam berkas' } });
     if (path === 'me') return reply(D.meta);
     if (path === 'dashboard') return reply(D.dashboard);
@@ -352,9 +355,57 @@ window.__STATIC__ = true;
     return reply({ error: 'Endpoint tidak tersedia pada demo statis: ' + path }, 404);
   };
 
+  /* ---- halaman publik (kiosk / ustadzah / rencana) dibuka DI DALAM demo ----
+     Di berkas tunggal, tautan "/kiosk" tidak ada tujuannya; halaman aslinya
+     disematkan sebagai srcdoc dan data API-nya disuntik lewat shim di dalamnya. */
+  const PUB = D.publik_html || {};
+  const PUB_JUDUL = { kiosk: 'Kiosk — layar lobi', ustadzah: 'Halaman Ustadzah',
+                      rencana: 'Halaman Rencana Sekolah' };
+  function bukaPublik(k) {
+    let ov = document.getElementById('demoPubOv');
+    if (!ov) {
+      ov = document.createElement('div');
+      ov.id = 'demoPubOv';
+      ov.style.cssText = 'position:fixed;inset:0;z-index:1200;background:#0b3a2c;' +
+        'display:flex;flex-direction:column';
+      ov.innerHTML = '<div style="display:flex;align-items:center;gap:12px;padding:10px 16px;' +
+        'background:#0f4d3a;color:#eaf4ee;font:600 13.5px Inter,Segoe UI,system-ui,sans-serif">' +
+        '<span id="demoPubJudul">Halaman publik</span>' +
+        '<span style="font-weight:400;color:#9fc0b0;font-size:12px">pratinjau di dalam demo statis</span>' +
+        '<button id="demoPubTutup" style="margin-left:auto;background:#c9a227;border:0;color:#22312b;' +
+        'font:700 12.5px inherit;padding:7px 14px;border-radius:8px;cursor:pointer">Tutup &times;</button>' +
+        '</div><iframe id="demoPubFrame" style="flex:1;width:100%;border:0;background:#fff" ' +
+        'sandbox="allow-scripts allow-forms allow-popups"></iframe>';
+      document.body.appendChild(ov);
+      document.getElementById('demoPubTutup').onclick = () => ov.remove();
+    }
+    document.getElementById('demoPubJudul').textContent = PUB_JUDUL[k] || ('Halaman ' + k);
+    let html = '';
+    try {
+      const bin = atob(PUB[k] || '');
+      html = new TextDecoder('utf-8').decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
+    } catch (e) { html = ''; }
+    document.getElementById('demoPubFrame').srcdoc = html ||
+      '<p style="font:14px system-ui;padding:24px">Halaman ini belum tersedia di demo statis.</p>';
+  }
+  window.addEventListener('message', (e) => {
+    const k = e.data && e.data.demoPub;
+    if (!k) return;
+    if (k === 'tutup') { const ov = document.getElementById('demoPubOv'); if (ov) ov.remove(); }
+    else bukaPublik(k);
+  });
+  document.addEventListener('click', (e) => {
+    const a = e.target && e.target.closest &&
+      e.target.closest('a[href="/kiosk"], a[href="/ustadzah"], a[href="/rencana"]');
+    if (!a) return;
+    e.preventDefault(); e.stopPropagation();
+    bukaPublik(a.getAttribute('href').slice(1));
+  }, true);
+
   document.addEventListener('DOMContentLoaded', () => {
     const bar = document.createElement('div');
-    bar.innerHTML = '<b>Mode demo statis</b> — data contoh dibekukan di dalam berkas ini. ' +
+    bar.innerHTML = '<b>Mode demo statis v' + (D.meta && D.meta.versi ? D.meta.versi : '') + '</b>' +
+      ' — data contoh dibekukan di dalam berkas ini. ' +
       'Menu, pencarian, urutan, dan formulir berfungsi; perubahan tidak tersimpan setelah halaman dimuat ulang. ' +
       'Untuk versi penuh, jalankan <b style="color:#ffe9a8">sims/server.py</b>.';
     bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:900;background:#0f4d3a;color:#e8f2ed;' +
@@ -362,10 +413,94 @@ window.__STATIC__ = true;
       'box-shadow:0 -6px 20px rgba(0,0,0,.18)';
     document.body.appendChild(bar);
     document.body.style.paddingBottom = '42px';
-    setTimeout(() => { const f = document.getElementById('loginForm'); if (f) f.requestSubmit(); }, 120);
+    // Masuk otomatis TANPA submit formulir: di iframe ber-sandbox ("allow-scripts" saja)
+    // submit formulir diblokir peramban ("Blocked form submission ... allow-forms"), sehingga
+    // aplikasi akan tetap terkunci di halaman login. Jadi picu event submit-nya langsung.
+    setTimeout(() => {
+      const f = document.getElementById('loginForm');
+      if (f) f.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+    }, 120);
   });
 })();
 """
+
+# ---------- v1.7.2: halaman publik (kiosk, ustadzah, rencana) ikut hidup di demo ----------
+PUB_SHIM = r"""<script>
+(function () {
+  var DATA = __DATA__;
+  var ANAK = __ANAK__;
+  var asli = (window.fetch || function () {}).bind ? window.fetch.bind(window) : window.fetch;
+  function balas(obj, status) {
+    return Promise.resolve(new Response(JSON.stringify(obj), {
+      status: status || 200, headers: { 'Content-Type': 'application/json' } }));
+  }
+  window.fetch = function (u, o) {
+    var p = String(u && u.url ? u.url : u);
+    var i = p.indexOf('/api/');
+    if (i >= 0) p = p.slice(i);
+    p = p.split('?')[0];
+    var m = ((o && o.method) || 'GET').toUpperCase();
+    if (m === 'GET' && DATA[p]) return balas(DATA[p], 200);
+    if (p === '/api/public/kiosk/anak') {
+      var b = {};
+      try { b = JSON.parse((o && o.body) || '{}'); } catch (e) {}
+      var kunci = ((b.nis || '').trim()) + '|' + ((b.tgl_lahir || '').trim());
+      if (ANAK[kunci]) return balas(ANAK[kunci], 200);
+      var contoh = Object.keys(ANAK)[0] || '';
+      return balas({ error: 'Mode demo statis — coba contoh NIS ' + (contoh.split('|')[0] || '') +
+        ' dengan tanggal lahir ' + (contoh.split('|')[1] || '') + '.' }, 404);
+    }
+    if (p === '/api/public/kiosk/kode')
+      return balas({ error: 'Mode demo statis: kode wali hanya berlaku di server SIMS.' }, 400);
+    return asli ? asli(u, o) : Promise.reject(new Error('demo statis: ' + p));
+  };
+  document.addEventListener('click', function (ev) {
+    var a = ev.target && ev.target.closest && ev.target.closest('a');
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h === '/' || h === '/kiosk' || h === '/ustadzah' || h === '/rencana') {
+      ev.preventDefault();
+      try { parent.postMessage({ demoPub: h === '/' ? 'tutup' : h.slice(1) }, '*'); } catch (e) {}
+    }
+  }, true);
+})();
+</script>"""
+
+_ANAK_CONTOH = {}
+for _s in rows("""SELECT nis, birth_date FROM students WHERE status = 'aktif'
+                   AND birth_date IS NOT NULL AND birth_date <> ''
+                   ORDER BY nis LIMIT 3"""):
+    _nis, _tgl = _s['nis'], (_s['birth_date'] or '')[:10]
+    _st, _isi = S.kiosk_cari_anak(_nis, _tgl, 'demo-export')
+    if _st == 200:
+        _ANAK_CONTOH[_nis + '|' + _tgl] = _isi
+
+_PUB_DATA = {'/api/public/situs': S.situs_publik(),
+             '/api/public/ustadzah': S.situs_ustadzah(),
+             '/api/public/rencana': S.situs_rencana()}
+
+
+def _halaman_publik(nama):
+    """Halaman publik asli + shim data, siap disematkan sebagai srcdoc."""
+    html = open(os.path.join(BASE, 'static', nama), encoding='utf-8').read()
+    shim = (PUB_SHIM
+            .replace('__DATA__', json.dumps(_PUB_DATA, ensure_ascii=False))
+            .replace('__ANAK__', json.dumps(_ANAK_CONTOH, ensure_ascii=False)))
+    # sisipkan di <head> agar shim aktif SEBELUM skrip halaman memanggil fetch
+    m = re.search(r'<head[^>]*>', html, re.I)
+    if m:
+        return html[:m.end()] + '\n' + shim + html[m.end():]
+    return shim + html
+
+
+# disimpan base64: HTML memuat </script> dan kutip, jadi tidak aman disisipkan mentah
+payload['publik_html'] = {k: base64.b64encode(_halaman_publik(v).encode('utf-8')).decode('ascii')
+                          for k, v in (('kiosk', 'kiosk.html'), ('ustadzah', 'ustadzah.html'),
+                                       ('rencana', 'rencana.html'))}
+payload['publik_anak_contoh'] = [{'nis': k.split('|')[0], 'tgl_lahir': k.split('|')[1]}
+                                 for k in _ANAK_CONTOH]
+
+data_js = json.dumps(payload, ensure_ascii=False, default=str, separators=(',', ':'))
 
 html = f"""<!DOCTYPE html>
 <html lang="id">
@@ -446,5 +581,7 @@ print(f'  resource     : {len(data_res)}')
 print(f'  jurnal       : {len(payload["journals"])} · dokumen {len(_dok_semua)}'
       f' · pengumuman sebaran {len(payload["sebaran"]["pengumuman"])}')
 print(f'  temuan pemeriksa dokumen: {payload["dok_kesehatan"]["temuan"]}')
+print(f'  halaman publik tersemat  : {len(payload["publik_html"])} '
+      f'(kiosk, ustadzah, rencana) · contoh kiosk {len(payload["publik_anak_contoh"])} murid')
 for k, v in sorted(sizes.items(), key=lambda x: -x[1])[:8]:
     print(f'    {k:<22}{v:>6} baris')

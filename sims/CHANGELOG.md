@@ -2,6 +2,59 @@
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [1.7.2] — 2027-01-01
+
+### Diperbaiki
+- **Empat tautan menu tidak berfungsi** — dilaporkan pengguna. Di aplikasi server keempatnya
+  memang hidup (`/kiosk`, `/ustadzah`, `/rencana` mengembalikan 200; `#sebaran` 1.655 huruf),
+  tetapi di **demo satu berkas** tiga tautan bertanda ↗ itu menuju alamat yang tidak ada,
+  sehingga tab baru berakhir di halaman galat peramban. Sekarang ketiga halaman **disematkan
+  di dalam demo**:
+  - klik → lapisan penuh dengan judul + tombol **Tutup ×**, isinya iframe `srcdoc` dari
+    halaman asli;
+  - data API-nya disuntik: `/api/public/situs`, `/api/public/ustadzah`,
+    `/api/public/rencana`, ditambah **3 contoh** `POST /api/public/kiosk/anak`
+    (mis. `AM24001` + `2021-03-13` → Hamzah Hidayat, kehadiran 95%, tunggakan Rp 700.000);
+  - `POST /api/public/kiosk/kode` menjawab jujur bahwa kode wali butuh server;
+  - tautan antarhalaman di dalamnya (`/`, `/kiosk`, `/ustadzah`, `/rencana`) dialihkan lewat
+    `postMessage`, jadi tidak ada tab kosong lagi.
+- **Data halaman publik disimpan base64.** Sebelumnya HTML halaman disisipkan langsung ke
+  `window.__DEMO__`; `</script>` di dalamnya menutup blok skrip lebih awal dan membuat seluruh
+  demo gagal dimuat ("Invalid or unexpected token"). Base64 menghilangkan kelas masalah ini.
+- **Shim data disisipkan di `<head>`**, bukan sebelum `</body>`, agar `fetch` halaman sudah
+  tertambal sebelum skrip halaman berjalan (penyebab "Gagal memuat data" pada halaman
+  Ustadzah).
+
+### Ditambahkan
+- `tools/cek_demo.py`: pemeriksaan **halaman publik tersemat** (3 halaman), penjaga
+  `requestSubmit`, dan penjaga base64 — total **35 pemeriksaan**.
+
+## [1.7.1] — 2027-01-01
+
+### Diperbaiki
+- **Demo satu berkas tidak bisa dipakai di iframe ber-sandbox.** Lapisan tiruan API memanggil
+  `loginForm.requestSubmit()` untuk masuk otomatis. Di iframe dengan `sandbox="allow-scripts"`
+  (panel pratinjau aplikasi, Google Sites, embed pada LMS) peramban memblokir submit formulir —
+  `Blocked form submission to '' because the form's frame is sandboxed and the 'allow-forms'
+  permission is not set` — sehingga aplikasi tetap terkunci di halaman login dan tampak kosong.
+  Sekarang event `submit` dipicu langsung (`dispatchEvent(new Event('submit'))`); handler
+  aplikasi sendiri yang memproses masuk, tanpa submit formulir asli.
+- **`README.md` menyebut versi 1.7.1** (sebelumnya masih tertulis 1.3.0).
+
+### Ditambahkan
+- **`tools/ringkas_demo.py`** — membuat demo versi ringkas: JSON ditulis tanpa spasi dan riwayat
+  panjang dipangkas (absensi 6.144→768, asesmen 1.824→384, dsb). Hasil 2,88 MB → **1,33 MB**;
+  20 laporan, akuntansi, dokumen, dan portal tetap berfungsi. Berguna untuk pratinjau yang
+  menolak berkas besar.
+- **`tools/cek_pages.py`** — mensimulasikan GitHub Pages proyek (`/NAMA-REPO/`) dan memastikan
+  16 halaman situs sekolah bebas aset 404, serta demo tetap menampilkan 20 kartu laporan.
+- **`unggah_pages_*.zip`** — paket siap unggah: situs sekolah di akar repo + `.nojekyll`
+  (agar README tidak lagi menjadi halaman depan) + `demo-sims.html` + contoh PDF cetak.
+
+### Catatan situs GitHub Pages
+- Ikon situs memakai path **absolut** (`/favicon-16.png`) sehingga 404 di proyek Pages
+  (`n30ak.github.io/NAMA-REPO/`); paket di atas sudah mengubahnya menjadi relatif.
+
 ## [1.7.0] — 2027-01-01
 
 **Pusat Laporan + tombol Cetak yang benar-benar mencetak.** Sebelumnya menu "Laporan"

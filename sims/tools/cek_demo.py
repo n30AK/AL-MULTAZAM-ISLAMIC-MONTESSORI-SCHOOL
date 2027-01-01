@@ -30,10 +30,14 @@ WAJIB_RUTE = [
     ("pusat laporan", "function renderLaporanIndex"),
     ("tombol Cetak/PDF", "id=\"lapCetak\""),
     ("ekspor CSV laporan", "function eksporLaporanCsv"),
+    ("masuk otomatis aman-sandbox", "dispatchEvent(new Event('submit'"),
+    ("lapisan halaman publik", "function bukaPublik"),
+    ("halaman publik tersemat", "publik_html"),
+    ("penerjemah tautan antarhalaman", "demoPub"),
 ]
 
 WAJIB_DATA = ['"dok_kesehatan"', '"dok_sosialisasi"', '"journal"', '"situs"', '"sebaran"',
-              '"laporan"', '"laporan_daftar"']
+              '"laporan"', '"laporan_daftar"', '"publik_html"', '"publik_anak_contoh"']
 
 
 def main():
@@ -105,7 +109,40 @@ def main():
             gagal += 1
             print('  GAGAL laporan galat:', kosong)
 
+    print('\n== halaman publik tersemat ==')
+    if m:
+        pub = D.get('publik_html') or {}
+        if set(pub) == {'kiosk', 'ustadzah', 'rencana'}:
+            ok += 1
+            print('  OK   3 halaman (kiosk, ustadzah, rencana)')
+        else:
+            gagal += 1
+            print('  GAGAL halaman publik tidak lengkap:', list(pub))
+        import base64 as _b64
+        try:
+            for k, v in pub.items():
+                h = _b64.b64decode(v).decode('utf-8')
+                assert '<html' in h.lower() and '/api/public/' in h
+            ok += 1
+            print('  OK   isi halaman valid (base64 -> HTML + shim API)')
+        except Exception as e:
+            gagal += 1
+            print('  GAGAL isi halaman publik tidak valid:', e)
+        anak = D.get('publik_anak_contoh') or []
+        if len(anak) >= 3:
+            ok += 1
+            print(f'  OK   {len(anak)} contoh pencarian kiosk:', ', '.join(a['nis'] for a in anak))
+        else:
+            gagal += 1
+            print('  GAGAL contoh pencarian kiosk kurang:', len(anak))
+
     print('\n== versi & larangan ==')
+    if 'requestSubmit' in isi:
+        gagal += 1
+        print('  GAGAL shim masih memakai form.requestSubmit() — diblokir di iframe sandbox')
+    else:
+        ok += 1
+        print('  OK   tanpa form.requestSubmit() (aman di iframe sandbox)')
     if 'SIMS v1.7' in isi:
         ok += 1
         print('  OK   label versi v1.7')

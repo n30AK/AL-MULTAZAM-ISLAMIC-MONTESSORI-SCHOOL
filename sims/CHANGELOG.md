@@ -2,6 +2,45 @@
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [1.4.0] — 2027-01-01
+
+Rilis "akuntansi terlihat, website bisa diatur, dan kiosk untuk wali murid".
+
+### Ditambahkan
+- **Halaman Akuntansi (`#akuntansi`)** — sebelumnya jurnal & neraca hanya ada di API. Kini satu
+  halaman berisi: KPI (total aset, kewajiban+ekuitas, pendapatan YTD, laba bersih), **Neraca Saldo**
+  lengkap dengan penanda “D = K seimbang”, **Laba Rugi** (pendapatan vs beban), dan **Jurnal Umum**
+  dengan tombol *Rincian* per jurnal (baris debit/kredit per akun). Menu baru di modul
+  *Keuangan & Akuntansi* + kartu **Pintasan** di dasbor (Akuntansi, Laporan Keuangan, Konsistensi
+  Biaya, Rapor Kelas, Pengingat Tinjauan, Sosialisasi Dokumen, Pengaturan, Sistem & Backup).
+  API yang dipakai: `GET /api/v1/finance/trial-balance`, `/finance/journals`, `/finance/journal?id=`,
+  `/finance/pl`.
+- **CMS Pengaturan Website (`#situs`)** — 23 kolom siap sunting: identitas sekolah (7), beranda &
+  PPDB, sambutan kepala sekolah, teks berjalan, pengaturan kiosk, dan media sosial, lengkap dengan
+  **pratinjau beranda** langsung. API: `GET/PUT /api/v1/situs/pengaturan` (super_admin,
+  kepala_sekolah, akademik; dicatat di audit log sebagai `ubah_website`).
+- **`GET /api/public/situs`** — data siap pakai untuk situs sekolah & kiosk tanpa login: identitas,
+  beranda (hero, CTA, PPDB, jam layanan, teks berjalan, sambutan), pengumuman terbit, agenda
+  mendatang, program aktif, daftar ustadzah, dan statistik sekolah.
+- **Kiosk layar lobi (`/kiosk`)** — halaman mandiri (tanpa login, `noindex`) untuk TV/tablet lobi:
+  jam & tanggal berjalan, teks berjalan (marquee), 5 slide bergilir (Pengumuman, Agenda, Program &
+  Biaya, Ustadzah & Tim, Sekolah dalam Angka + sambutan), navigasi tombol ← → / spasi, dan panel
+  **Cek Perkembangan Anak**.
+- **`POST /api/public/kiosk/anak`** — wali memasukkan **NIS + tanggal lahir** lalu melihat:
+  kehadiran bulan berjalan (H/S/I/A), tunggakan beserta rincian tagihan, rapor terakhir (narasi &
+  rekap kehadiran), 5 setoran tahfidz terakhir, 3 pembayaran terakhir, dan sebaran asesmen.
+  Data sensitif (alamat, NIK, data wali) **tidak** dikirim; hasil menutup sendiri setelah 60 detik.
+  Dibatasi **5 percobaan / 10 menit / IP** (percobaan yang berhasil tidak dihitung).
+- Uji: **12 asersi baru** (neraca saldo, jurnal + rincian, laba rugi, situs publik tanpa login,
+  isi kiosk, pengaturan website GET/PUT, perubahan langsung tayang, NIS keliru 404, data anak,
+  tanpa alamat/NIK) → **total 165 asersi lulus** (57+17+31+60).
+
+### Catatan
+- 18 setting baru berawalan `web_` (hero, PPDB, sambutan, teks berjalan, kiosk, media sosial) —
+  dapat diubah dari `#situs` tanpa menyentuh kode.
+- Halaman kiosk memuat ulang data tiap 5 menit; bila `web_kiosk_aktif` = 0, teks berjalan
+  menampilkan “Kiosk dinonaktifkan sementara dari SIMS”.
+
 ## [1.3.14] — 2027-01-01
 
 ### Ditambahkan

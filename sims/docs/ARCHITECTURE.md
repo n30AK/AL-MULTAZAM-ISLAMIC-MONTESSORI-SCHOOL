@@ -57,6 +57,18 @@ Tindak lanjut: `POST /api/v1/dokumen/{kode}/tinjau` mencatat baris `document_rev
 `documents.version` (digit minor), menggeser `documents.review_on`, dan membatalkan baris
 `wa_outbox` berstatus `siap` milik dokumen itu — jadi pengingat hanya hidup sampai tinjauan dicatat.
 
+## Kiosk & situs publik
+`GET /api/public/situs` mengembalikan identitas sekolah, isi beranda (dari `settings` berawalan
+`web_`), pengumuman terbit (`announcements`), agenda mendatang (`events`), program aktif, daftar
+ustadzah (`employees`), dan statistik. Halaman `/kiosk` (`static/kiosk.html`) memuatnya tiap 5 menit
+dan berganti slide sesuai `web_kiosk_detik`.
+
+`POST /api/public/kiosk/anak` memverifikasi **NIS + tanggal lahir** (`students.nis`, `birth_date`),
+lalu mengembalikan ringkasan terbatas: kehadiran bulan berjalan, tagihan belum lunas, rapor terakhir,
+tahfidz, pembayaran, dan sebaran asesmen. Tidak ada alamat/NIK/data wali yang dikirim. Pembatas:
+5 percobaan per IP per 10 menit (percobaan sukses tidak dihitung), hasil di layar ditutup otomatis
+setelah 60 detik.
+
 ## Integrasi
 Driver dipilih lewat tabel `settings`; kunci dapat ditimpa variabel lingkungan
 (`SIMS_WA_TOKEN`, `SIMS_PG_SERVER_KEY`, …) agar tidak tersimpan di basis data.

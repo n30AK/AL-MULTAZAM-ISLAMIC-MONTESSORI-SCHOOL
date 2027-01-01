@@ -182,12 +182,17 @@ function renderNav() {
     });
     if (m.key === 'akademik')
       html += `<div class="nav-sub"><button class="nav-item" data-nav="rapor-kelas">${icon('award', 14)} Rapor Kelas</button></div>`;
-    if (m.key === 'cms')
+    if (m.key === 'cms') {
+      html += `<div class="nav-sub"><button class="nav-item" data-nav="situs">${icon('layout', 14)} Pengaturan Website</button></div>`;
+      html += `<div class="nav-sub"><a class="nav-item" href="/kiosk" target="_blank" style="text-decoration:none">${icon('megaphone', 14)} Kiosk (layar lobi) ↗</a></div>`;
       html += `<div class="nav-sub"><button class="nav-item" data-nav="wa/antrean">${icon('megaphone', 14)} Antrean WhatsApp</button></div>`;
+    }
     if (m.key === 'perpustakaan')
       html += `<div class="nav-sub"><button class="nav-item" data-nav="rekap/perpustakaan">${icon('chart', 14)} Ringkasan Pustaka</button></div>`;
     if (m.key === 'kantin')
       html += `<div class="nav-sub"><button class="nav-item" data-nav="rekap/kantin">${icon('chart', 14)} Ringkasan Kantin</button></div>`;
+    if (m.key === 'keuangan')
+      html += `<div class="nav-sub"><button class="nav-item" data-nav="akuntansi">${icon('list', 14)} Akuntansi (Jurnal & Neraca)</button></div>`;
     if (['keuangan', 'hrd'].includes(m.key)) {
       html += `<div class="nav-sub"><button class="nav-item" data-nav="laporan/${m.key}">${icon('chart', 14)} Laporan ${m.key === 'keuangan' ? 'Keuangan' : 'SDM'}</button></div>`;
     }
@@ -245,6 +250,14 @@ function route() {
     $('#crumbMod').textContent = 'Keuangan & Akuntansi';
     $('#crumbView').textContent = 'Konsistensi Biaya';
     renderBiaya();
+  } else if (h === 'situs') {
+    $('#crumbMod').textContent = 'CMS & Komunikasi';
+    $('#crumbView').textContent = 'Pengaturan Website';
+    renderSitus();
+  } else if (h === 'akuntansi') {
+    $('#crumbMod').textContent = 'Keuangan & Akuntansi';
+    $('#crumbView').textContent = 'Akuntansi';
+    renderAkuntansi();
   } else if (h === 'sosialisasi') {
     $('#crumbMod').textContent = 'Dokumen & Kurikulum';
     $('#crumbView').textContent = 'Sosialisasi Dokumen';
@@ -680,6 +693,230 @@ async function renderSosialisasi() {
   });
 }
 
+/* ---------- Akuntansi: neraca saldo, jurnal umum, laba rugi ---------- */
+async function renderAkuntansi() {
+  const v = $('#view');
+  v.innerHTML = '<div class="spinner"></div>';
+  let tb, jr, pl, det;
+  try {
+    [tb, jr, pl] = await Promise.all([
+      api('finance/trial-balance'), api('finance/journals'),
+      api('finance/pl?from=2027-01-01&to=2027-12-31')]);
+  } catch (e) { v.innerHTML = `<div class="empty">${esc(e.message)}</div>`; return; }
+  const rows = tb.rows || [];
+  const jumlah = (arr, k) => arr.reduce((a, x) => a + (x[k] || 0), 0);
+  const tipe = t => (t || '').toLowerCase();
+  const aset = rows.filter(r => tipe(r.type) === 'aset');
+  const pasiva = rows.filter(r => tipe(r.type) === 'kewajiban' || tipe(r.type) === 'ekuitas');
+  const totalDebit = jumlah(rows, 'total_debit'), totalKredit = jumlah(rows, 'total_credit');
+  const totalAset = aset.reduce((a, r) => a + (r.balance || 0), 0);
+  const totalPasiva = pasiva.reduce((a, r) => a + Math.abs(r.balance || 0), 0);
+  const pendapatan = jumlah(pl.revenue || [], 'amount');
+  const beban = jumlah(pl.expense || [], 'amount');
+  const laba = pendapatan - beban;
+  const seimbang = Math.abs(totalDebit - totalKredit) < 1;
+  const kpi = (lbl, val, sub, cls = '') => `<div class="card kpi ${cls}"><div class="bar"></div>
+      <div class="lbl">${esc(lbl)}</div><div class="val">${val}</div><div class="sub">${sub}</div></div>`;
+  const barisNeraca = (r) => `<tr>
+      <td style="font-variant-numeric:tabular-nums;color:#5f7168">${esc(r.code)}</td>
+      <td>${esc(r.name)}</td>
+      <td style="text-transform:capitalize;color:#5f7168;font-size:11.5px">${esc(r.type)}</td>
+      <td class="num" style="text-align:right">${nf.format(r.total_debit || 0)}</td>
+      <td class="num" style="text-align:right">${nf.format(r.total_credit || 0)}</td>
+      <td class="num" style="text-align:right;font-weight:650">${nf.format(Math.abs(r.balance || 0))}
+        <span style="font-size:10.5px;color:#5f7168">${(r.balance || 0) < 0 ? 'K' : (r.normal_balance === 'K' ? 'K' : 'D')}</span></td></tr>`;
+  const barisLR = (arr, warna) => arr.length ? arr.map(x => `<tr>
+      <td style="color:#5f7168;font-variant-numeric:tabular-nums">${esc(x.code)}</td>
+      <td>${esc(x.name)}</td>
+      <td class="num" style="text-align:right">${nf.format(x.amount || 0)}</td></tr>`).join('')
+    : `<tr><td colspan="3" style="color:#5f7168">Belum ada data.</td></tr>`;
+  v.innerHTML = `
+  <div class="card" style="padding:18px 20px;margin-bottom:16px">
+    <div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap">
+      <div style="flex:1;min-width:240px">
+        <h2 style="margin:0;font-size:18px;color:#0f4d3a">Akuntansi</h2>
+        <div style="font-size:12px;color:#5f7168;margin-top:4px">Neraca saldo, jurnal umum, dan laba rugi
+          dari bagan akun (COA) · ${rows.length} akun · ${(jr || []).length} jurnal</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn btn-outline" style="width:auto;padding:8px 14px;text-decoration:none" href="#laporan/keuangan">Laporan Keuangan</a>
+        <a class="btn btn-outline" style="width:auto;padding:8px 14px;text-decoration:none" href="#biaya">Konsistensi Biaya</a>
+        <a class="btn btn-outline" style="width:auto;padding:8px 14px;text-decoration:none" href="#r/accounts">Bagan Akun</a>
+        <a class="btn btn-outline" style="width:auto;padding:8px 14px;text-decoration:none" href="#r/expenses">Pengeluaran</a>
+        <button class="btn btn-primary" style="width:auto;padding:8px 14px" onclick="window.print()">Cetak</button>
+      </div>
+    </div>
+  </div>
+  <div class="grid g4" style="margin-bottom:16px">
+    ${kpi('Total Aset', rpShort(totalAset), `${aset.length} akun aset`)}
+    ${kpi('Kewajiban + Ekuitas', rpShort(totalPasiva), `${pasiva.length} akun`, 'blue')}
+    ${kpi('Pendapatan (YTD)', rpShort(pendapatan), '2027-01-01 s.d. 2027-12-31')}
+    ${kpi('Laba Bersih', rpShort(laba), `Beban ${rpShort(beban)}`, laba >= 0 ? 'gold' : 'red')}
+  </div>
+  <div class="card" style="margin-bottom:16px">
+    <div class="card-head"><h3>Neraca Saldo</h3>
+      <span class="count">${seimbang ? 'D = K seimbang' : 'tidak seimbang: selisih ' + nf.format(totalDebit - totalKredit)}</span></div>
+    <div class="card-body" style="padding:0"><table><thead><tr><th>Kode</th><th>Nama Akun</th><th>Tipe</th>
+      <th style="text-align:right">Debit</th><th style="text-align:right">Kredit</th><th style="text-align:right">Saldo</th></tr></thead>
+      <tbody>${rows.map(barisNeraca).join('')}</tbody>
+      <tfoot><tr style="font-weight:700;background:#faf9f4">
+        <td colspan="3">TOTAL</td>
+        <td class="num" style="text-align:right">${nf.format(totalDebit)}</td>
+        <td class="num" style="text-align:right">${nf.format(totalKredit)}</td>
+        <td class="num" style="text-align:right">${seimbang ? '✓' : nf.format(totalDebit - totalKredit)}</td></tr></tfoot>
+    </table></div>
+  </div>
+  <div class="grid g2" style="margin-bottom:16px">
+    <div class="card"><div class="card-head"><h3>Pendapatan</h3><span class="count">${rpShort(pendapatan)}</span></div>
+      <div class="card-body" style="padding:0"><table><thead><tr><th>Kode</th><th>Akun</th>
+        <th style="text-align:right">Jumlah</th></tr></thead><tbody>${barisLR(pl.revenue || [])}</tbody></table></div></div>
+    <div class="card"><div class="card-head"><h3>Beban</h3><span class="count">${rpShort(beban)}</span></div>
+      <div class="card-body" style="padding:0"><table><thead><tr><th>Kode</th><th>Akun</th>
+        <th style="text-align:right">Jumlah</th></tr></thead><tbody>${barisLR(pl.expense || [])}</tbody>
+        <tfoot><tr style="font-weight:700;background:#faf9f4"><td colspan="2">Laba bersih</td>
+          <td class="num" style="text-align:right">${nf.format(laba)}</td></tr></tfoot></table></div></div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>Jurnal Umum</h3><span class="count">${(jr || []).length} jurnal terakhir</span></div>
+    <div class="card-body" style="padding:0"><table><thead><tr><th>No. Jurnal</th><th>Tanggal</th>
+      <th>Keterangan</th><th>Sumber</th><th style="text-align:right">Debit</th>
+      <th style="text-align:right">Kredit</th><th></th></tr></thead><tbody>
+      ${(jr || []).map(j => `<tr>
+        <td style="font-variant-numeric:tabular-nums;font-size:11.5px">${esc(j.journal_no)}</td>
+        <td>${esc(tgl(j.date))}</td>
+        <td>${esc(j.description || '')} <span style="color:#5f7168;font-size:11px">· ${j.lines} baris</span></td>
+        <td><span class="badge" style="background:#eef3f1;color:#1a6b52">${esc(j.source || '—')}</span></td>
+        <td class="num" style="text-align:right">${nf.format(j.total_debit || 0)}</td>
+        <td class="num" style="text-align:right">${nf.format(j.total_credit || 0)}</td>
+        <td><button class="btn btn-outline" style="padding:3px 9px;font-size:11px" data-jurnal="${j.id}">Rincian</button></td>
+      </tr>`).join('') || '<tr><td colspan="7" class="empty">Belum ada jurnal.</td></tr>'}
+    </tbody></table><div id="jurnalDet" style="padding:0"></div></div>
+  </div>`;
+  $$('[data-jurnal]').forEach(el => el.addEventListener('click', async () => {
+    const box = $('#jurnalDet');
+    box.innerHTML = '<div class="spinner" style="padding:16px"></div>';
+    try {
+      const dj = await api('finance/journal?id=' + el.dataset.jurnal);
+      const h = dj.header || {};
+      box.innerHTML = `<div style="padding:12px 14px;border-top:2px solid #e2ded4;background:#fbfaf6">
+        <div style="font-weight:700;font-size:13px;color:#0f4d3a;margin-bottom:6px">
+          ${esc(h.journal_no || '')} · ${esc(tgl(h.date))} — ${esc(h.description || '')}</div>
+        <table><thead><tr><th>Kode</th><th>Akun</th><th>Keterangan</th>
+          <th style="text-align:right">Debit</th><th style="text-align:right">Kredit</th></tr></thead><tbody>
+          ${(dj.lines || []).map(l => `<tr><td style="color:#5f7168">${esc(l.code)}</td><td>${esc(l.name)}</td>
+            <td style="color:#5f7168;font-size:11.5px">${esc(l.description || l.note || '')}</td>
+            <td class="num" style="text-align:right">${l.debit ? nf.format(l.debit) : ''}</td>
+            <td class="num" style="text-align:right">${l.credit ? nf.format(l.credit) : ''}</td></tr>`).join('')}
+        </tbody></table></div>`;
+    } catch (e) { box.innerHTML = `<div class="empty" style="padding:14px">${esc(e.message)}</div>`; }
+  }));
+}
+
+/* ---------- CMS: pengaturan website sekolah ---------- */
+async function renderSitus() {
+  const v = $('#view');
+  v.innerHTML = '<div class="spinner"></div>';
+  let d;
+  try { d = await api('situs/pengaturan'); } catch (e) {
+    v.innerHTML = `<div class="empty">${esc(e.message)}</div>`; return;
+  }
+  const boleh = ['super_admin', 'kepala_sekolah', 'akademik'].includes((S.meta.user || {}).role);
+  const input = (f) => f.maks <= 3
+    ? `<input data-key="${esc(f.key)}" value="${esc(f.value)}" style="max-width:90px">
+       <span style="font-size:11px;color:#5f7168">${esc(f.maks === 1 ? 'isi 1 (aktif) atau 0' : 'detik')}</span>`
+    : f.maks <= 80
+      ? `<input data-key="${esc(f.key)}" value="${esc(f.value)}">`
+      : `<textarea data-key="${esc(f.key)}" rows="${f.maks > 300 ? 4 : 2}">${esc(f.value)}</textarea>`;
+  const grup = (judul, ket, arr) => `<div class="card" style="margin-bottom:16px">
+      <div class="card-head"><h3>${esc(judul)}</h3><span class="count">${arr.length} kolom</span></div>
+      <div class="card-body">
+        <div style="font-size:11.5px;color:#5f7168;margin-bottom:10px">${esc(ket)}</div>
+        ${arr.map(f => `<label style="display:block;margin-bottom:10px">
+          <span style="font-size:11.5px;color:#5f7168;display:block;margin-bottom:3px">${esc(f.label)}</span>
+          ${input(f)}</label>`).join('')}
+      </div></div>`;
+  const web = d.web, ambil = k => (web.find(x => x.key === k) || {}).value || '';
+  v.innerHTML = `
+  <div class="card" style="padding:18px 20px;margin-bottom:16px">
+    <div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap">
+      <div style="flex:1;min-width:240px">
+        <h2 style="margin:0;font-size:18px;color:#0f4d3a">Pengaturan Website & Kiosk</h2>
+        <div style="font-size:12px;color:#5f7168;margin-top:4px">Isi halaman situs sekolah dan layar
+          kiosk · acuan ${esc(tgl(d.acuan))}</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn btn-outline" style="width:auto;padding:8px 14px;text-decoration:none" href="#r/pages">Halaman Website</a>
+        <a class="btn btn-outline" style="width:auto;padding:8px 14px;text-decoration:none" href="#r/announcements">Pengumuman</a>
+        <a class="btn btn-outline" style="width:auto;padding:8px 14px;text-decoration:none" href="#r/events">Agenda</a>
+        <a class="btn btn-outline" style="width:auto;padding:8px 14px;text-decoration:none" href="/kiosk" target="_blank">Buka Kiosk ↗</a>
+        ${boleh ? '<button class="btn btn-primary" id="simpanSitus" style="width:auto;padding:8px 14px">Simpan</button>' : ''}
+      </div>
+    </div>
+  </div>
+  <div class="grid g2" style="margin-bottom:16px;align-items:start">
+    <div>
+      ${grup('Identitas sekolah', 'Dipakai di kop dokumen, kuitansi, dan situs publik.',
+        d.identitas.map(f => ({ key: f.key, label: f.label, value: f.value,
+          maks: f.key === 'school_name' ? 80 : 200 })))}
+      ${grup('Beranda & PPDB', 'Teks utama halaman depan situs.',
+        web.filter(f => ['web_hero_judul', 'web_hero_sub', 'web_cta_teks', 'web_ppdb_status',
+                         'web_ppdb_info', 'web_jam'].includes(f.key)))}
+      ${grup('Sambutan kepala sekolah', 'Tampil di beranda situs.',
+        web.filter(f => ['web_kepsek_nama', 'web_kepsek_sambutan'].includes(f.key)))}
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-head"><h3>Pratinjau beranda</h3><span class="count">situs publik</span></div>
+        <div class="card-body" style="background:#0f4d3a;color:#fdfbf6;border-radius:12px;padding:18px">
+          <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#c9a227">
+            ${esc((d.identitas.find(x => x.key === 'school_short') || {}).value || '')}</div>
+          <div style="font-size:20px;font-weight:800;line-height:1.2;margin:6px 0 8px">
+            ${esc(ambil('web_hero_judul'))}</div>
+          <div style="font-size:12.5px;color:#e8f2ed;line-height:1.6">${esc(ambil('web_hero_sub'))}</div>
+          <div style="margin-top:12px"><span style="background:#c9a227;color:#2a2205;font-weight:700;
+            border-radius:999px;padding:7px 14px;font-size:12px">${esc(ambil('web_cta_teks'))}</span></div>
+          <div style="margin-top:12px;font-size:11.5px;color:#cfe3da">
+            PPDB: <b>${esc(ambil('web_ppdb_status'))}</b> · ${esc(ambil('web_ppdb_info'))}</div>
+        </div>
+        <div class="card-body" style="border-top:1px solid #eef0ec">
+          <div style="font-size:11.5px;color:#5f7168;margin-bottom:6px">Teks berjalan (kiosk):</div>
+          <div style="background:#f7efd6;border-radius:8px;padding:8px 12px;font-size:12px;color:#7a5f10">
+            ${esc(ambil('web_running_text'))}</div>
+          <div style="font-size:11.5px;color:#5f7168;margin-top:10px">Sambutan:</div>
+          <div style="font-size:12.5px;line-height:1.6;color:#33463d">${esc(ambil('web_kepsek_sambutan'))}
+            <div style="margin-top:6px;font-size:11.5px;color:#5f7168">— ${esc(ambil('web_kepsek_nama'))}</div></div>
+        </div>
+      </div>
+      ${grup('Teks berjalan & kiosk', 'Tampil pada layar kiosk di lobi sekolah.',
+        web.filter(f => ['web_running_text', 'web_kiosk_judul', 'web_kiosk_aktif',
+                         'web_kiosk_detik'].includes(f.key)))}
+      ${grup('Media sosial', 'Tautan kanan bawah situs.', web.filter(f =>
+        ['web_wa', 'web_instagram', 'web_facebook', 'web_youtube'].includes(f.key)))}
+      <div class="card"><div class="card-head"><h3>Isi yang tayang</h3></div>
+        <div class="card-body"><div class="list">
+          <div class="li"><div class="t">Pengumuman terbit</div><div class="r"><b>${d.isi.jumlah.pengumuman}</b></div></div>
+          <div class="li"><div class="t">Agenda mendatang</div><div class="r"><b>${d.isi.jumlah.agenda}</b></div></div>
+          <div class="li"><div class="t">Artikel blog</div><div class="r"><b>${d.isi.jumlah.artikel}</b></div></div>
+          <div class="li"><div class="t">Halaman website</div><div class="r"><b>${d.isi.jumlah.halaman}</b></div></div>
+        </div>
+        <div style="font-size:11.5px;color:#5f7168;margin-top:10px">API publik:
+          <code>/api/public/situs</code> — dipakai situs & kiosk (tanpa login).</div>
+        </div></div>
+    </div>
+  </div>`;
+  const btn = $('#simpanSitus');
+  if (btn) btn.addEventListener('click', async () => {
+    const isi = {};
+    $$('[data-key]', v).forEach(el => { isi[el.dataset.key] = el.value; });
+    btn.disabled = true; btn.textContent = 'Menyimpan…';
+    try {
+      const r = await api('situs/pengaturan', { method: 'PUT', body: JSON.stringify(isi) });
+      alert(`${r.diubah} kolom diperbarui${r.field.length ? ': ' + r.field.join(', ') : ''}.`);
+      renderSitus();
+    } catch (e) { alert(e.message); btn.disabled = false; btn.textContent = 'Simpan'; }
+  });
+}
+
 /* ---------- Pemeriksa kesehatan dokumen ---------- */
 async function renderKesehatan() {
   const v = $('#view');
@@ -952,6 +1189,22 @@ async function renderDash() {
       <div class="list">${d.scale_dist.map(s => `<div class="li"><div class="t">${esc(s.scale)}</div>
         <div class="r">${nf.format(s.n)}</div></div>`).join('')}</div>
     </div></div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="card-head"><h3>Pintasan</h3><span class="count">menu cepat</span></div>
+    <div class="card-body" style="display:flex;flex-wrap:wrap;gap:8px">
+      ${[['akuntansi', 'Akuntansi (jurnal & neraca)', 'list'],
+         ['laporan/keuangan', 'Laporan Keuangan', 'chart'],
+         ['biaya', 'Konsistensi Biaya (P3)', 'check-square'],
+         ['rapor-kelas', 'Rapor Kelas', 'award'],
+         ['tinjauan', 'Pengingat Tinjauan Dokumen', 'calendar'],
+         ['sosialisasi', 'Sosialisasi Dokumen', 'book'],
+         ['pengaturan', 'Pengaturan Sistem', 'layout'],
+         ['sistem', 'Sistem & Backup', 'database']]
+        .filter(x => x[0] !== 'pengaturan' && x[0] !== 'sistem' || ['super_admin', 'kepala_sekolah'].includes(S.meta.user.role))
+        .map(x => `<a class="btn btn-outline" style="width:auto;padding:8px 13px;text-decoration:none" href="#${x[0]}">${icon(x[2], 13)} ${esc(x[1])}</a>`).join('')}
+    </div>
   </div>`;
 }
 

@@ -1506,6 +1506,185 @@ def permintaan_baca(kirim=True, user=None):
             'dilewati': dilewati, 'rincian': baris, 'template': tpl}
 
 
+WEB_FIELDS = [
+    ('web_hero_judul', 'Judul beranda', 80),
+    ('web_hero_sub', 'Subjudul beranda', 200),
+    ('web_cta_teks', 'Teks tombol utama', 40),
+    ('web_ppdb_status', 'Status PPDB', 20),
+    ('web_ppdb_info', 'Info gelombang PPDB', 160),
+    ('web_jam', 'Jam layanan', 60),
+    ('web_wa', 'WhatsApp website (62…)', 20),
+    ('web_instagram', 'Instagram', 120),
+    ('web_facebook', 'Facebook', 120),
+    ('web_youtube', 'YouTube', 120),
+    ('web_kepsek_nama', 'Nama kepala sekolah', 60),
+    ('web_kepsek_sambutan', 'Sambutan kepala sekolah', 600),
+    ('web_running_text', 'Teks berjalan (kiosk & web)', 200),
+    ('web_kiosk_judul', 'Judul layar kiosk', 80),
+    ('web_kiosk_detik', 'Detik per slide kiosk', 3),
+    ('web_kiosk_aktif', 'Kiosk aktif (1/0)', 1),
+]
+IDENTITAS = [('school_name', 'Nama sekolah'), ('school_short', 'Nama pendek'),
+             ('tagline', 'Tagline'), ('address', 'Alamat'), ('phone', 'Telepon'),
+             ('email', 'Email'), ('foundation', 'Yayasan')]
+
+
+def situs_pengaturan():
+    """Isi pengaturan website/kiosk + isi yang akan tampil di situs publik."""
+    st = {r['key']: r['value'] for r in q('SELECT key, value FROM settings')}
+    ref = ref_date()
+    return {
+        'acuan': ref,
+        'identitas': [{'key': k, 'label': lbl, 'value': st.get(k, '')} for k, lbl in IDENTITAS],
+        'web': [{'key': k, 'label': lbl, 'value': st.get(k, ''), 'maks': m}
+                for k, lbl, m in WEB_FIELDS],
+        'isi': {
+            'pengumuman': q("""SELECT id, title, body, publish_at FROM announcements
+                                WHERE status = 'terbit' AND publish_at <= ?
+                                ORDER BY publish_at DESC LIMIT 10""", (ref,)),
+            'agenda': q("""SELECT id, title, type, date_start, location FROM events
+                            WHERE date_start >= ? ORDER BY date_start LIMIT 10""", (ref,)),
+            'artikel': q("""SELECT id, title, slug FROM posts WHERE status = 'terbit'
+                             ORDER BY 1 DESC LIMIT 10"""),
+            'halaman': q('SELECT id, slug, title FROM pages ORDER BY slug'),
+            'jumlah': {k: q('SELECT COUNT(*) AS n FROM ' + t, one=True)['n']
+                       for k, t in (('pengumuman', 'announcements'), ('agenda', 'events'),
+                                    ('artikel', 'posts'), ('halaman', 'pages'))},
+        }}
+
+
+def simpan_situs(isi, user):
+    """Simpan pengaturan website (settings web_* + identitas sekolah)."""
+    if user['role'] not in ('super_admin', 'kepala_sekolah', 'akademik'):
+        return 403, {'error': 'Hanya super admin, kepala sekolah, atau akademik yang mengubah website'}
+    diizinkan = {k: m for k, _l, m in WEB_FIELDS}
+    diizinkan.update({k: 200 for k, _l in IDENTITAS})
+    diubah = []
+    for k, nilai in (isi or {}).items():
+        if k not in diizinkan:
+            continue
+        v = ('' if nilai is None else str(nilai)).strip()[:diizinkan[k]]
+        lama = q('SELECT value FROM settings WHERE key = ?', (k,), one=True)
+        if lama is None:
+            x('INSERT INTO settings (key, value) VALUES (?,?)', (k, v))
+        elif (lama['value'] or '') == v:
+            continue
+        else:
+            x('UPDATE settings SET value = ? WHERE key = ?', (v, k))
+        diubah.append(k)
+    if diubah:
+        audit(user, 'ubah_website', 'settings', None, ', '.join(diubah)[:400])
+    return 200, {'diubah': len(diubah), 'field': diubah}
+
+
+_KIOSK_COBA = {}          # pembatas percobaan pencarian data anak per IP
+
+
+def kiosk_cari_anak(nis, tgl_lahir, ip=''):
+    """Data ringkas perkembangan anak untuk layar kiosk (tanpa login).
+
+    Kunci: NIS + tanggal lahir (YYYY-MM-DD). Dibatasi 5 percobaan / 10 menit / IP.
+    Tidak mengembalikan alamat, NIK, atau data wali selain nama panggilan murid.
+    """
+    sekarang = dt.datetime.now()
+    jejak = [t for t in _KIOSK_COBA.get(ip, []) if (sekarang - t).total_seconds() < 600]
+    if len(jejak) >= 5:
+        return 429, {'error': 'Terlalu banyak percobaan. Coba lagi 10 menit lagi.'}
+    jejak.append(sekarang)
+    _KIOSK_COBA[ip] = jejak
+    nis = (nis or '').strip()
+    tgl = (tgl_lahir or '').strip()
+    if len(nis) < 3 or not tgl:
+        return 400, {'error': 'NIS dan tanggal lahir wajib diisi.'}
+    sw = q("""SELECT s.*, c.name AS kelas, p.name AS program FROM students s
+               LEFT JOIN classes c ON c.id = s.class_id
+               LEFT JOIN programs p ON p.id = s.program_id
+              WHERE s.nis = ?""", (nis,), one=True)
+    if not sw or (sw['birth_date'] or '')[:10] != tgl:
+        return 404, {'error': 'NIS dan tanggal lahir tidak cocok. Hubungi kantor sekolah.'}
+    _KIOSK_COBA[ip] = jejak[:-1]        # percobaan yang berhasil tidak dihitung
+    ref = dt.date.fromisoformat(ref_date())
+    awal_bulan = ref.replace(day=1).isoformat()
+    hadir = q("""SELECT status, COUNT(*) AS n FROM attendance
+                  WHERE student_id = ? AND date >= ? GROUP BY status""",
+              (sw['id'], awal_bulan))
+    tagihan = q("""SELECT invoice_no, period, due_date, total,
+                            (total - COALESCE(paid_amount,0)) AS outstanding
+                     FROM invoices WHERE student_id = ? AND status <> 'lunas'
+                    ORDER BY due_date LIMIT 5""", (sw['id'],))
+    rapor = q("""SELECT term_id, narrative, strengths, growth_areas, final_note,
+                        attendance_h, attendance_s, attendance_i, attendance_a, status
+                   FROM report_cards WHERE student_id = ?
+                  ORDER BY term_id DESC LIMIT 1""", (sw['id'],), one=True)
+    setoran = q("""SELECT date, kind, surah, ayah_from, ayah_to, score, fluency, tajwid
+                     FROM tahfidz_records WHERE student_id = ?
+                    ORDER BY date DESC LIMIT 5""", (sw['id'],))
+    bayar = q("""SELECT date, amount, method, reference FROM payments
+                  WHERE student_id = ? ORDER BY date DESC LIMIT 3""", (sw['id'],))
+    skala = q("""SELECT scale, COUNT(*) AS n FROM assessments
+                  WHERE student_id = ? GROUP BY scale""", (sw['id'],))
+    return 200, {
+        'murid': {'nis': sw['nis'], 'nama': sw['full_name'], 'panggilan': sw['nickname'],
+                  'kelas': sw['kelas'], 'program': sw['program'], 'status': sw['status'],
+                  'tahun_masuk': sw['entry_date']},
+        'kehadiran': {r['status']: r['n'] for r in hadir},
+        'tagihan': {'jumlah': len(tagihan),
+                    'total': sum(int(t['outstanding'] or 0) for t in tagihan),
+                    'rincian': tagihan},
+        'rapor': rapor,
+        'tahfidz': setoran,
+        'pembayaran': bayar,
+        'asesmen': skala,
+        'acuan': ref.isoformat(),
+        'pesan': 'Tampilkan layar ini kepada petugas bila perlu bantuan.',
+    }
+
+
+def situs_publik():
+    """Data yang dipakai situs sekolah dan layar kiosk (tanpa login)."""
+    st = {r['key']: r['value'] for r in q('SELECT key, value FROM settings')}
+    ref = ref_date()
+    web = {k: st.get(k, '') for k, _l, _m in WEB_FIELDS}
+    return {
+        'identitas': {
+            'nama': st.get('school_name', ''), 'pendek': st.get('school_short', ''),
+            'tagline': st.get('tagline', ''), 'alamat': st.get('address', ''),
+            'telepon': st.get('phone', ''), 'email': st.get('email', ''),
+            'yayasan': st.get('foundation', ''), 'wa': web.get('web_wa', ''),
+            'instagram': web.get('web_instagram', ''), 'facebook': web.get('web_facebook', ''),
+            'youtube': web.get('web_youtube', ''),
+        },
+        'beranda': {'judul': web.get('web_hero_judul', ''), 'sub': web.get('web_hero_sub', ''),
+                    'cta': web.get('web_cta_teks', ''),
+                    'ppdb_status': web.get('web_ppdb_status', ''),
+                    'ppdb_info': web.get('web_ppdb_info', ''),
+                    'jam': web.get('web_jam', ''),
+                    'running_text': web.get('web_running_text', ''),
+                    'kepsek': {'nama': web.get('web_kepsek_nama', ''),
+                               'sambutan': web.get('web_kepsek_sambutan', '')}},
+        'kiosk': {'judul': web.get('web_kiosk_judul', ''), 'aktif': web.get('web_kiosk_aktif') == '1',
+                  'detik': int(web.get('web_kiosk_detik') or 12)},
+        'pengumuman': q("""SELECT title, body, publish_at FROM announcements
+                            WHERE status = 'terbit' AND publish_at <= ?
+                            ORDER BY publish_at DESC LIMIT 12""", (ref,)),
+        'agenda': q("""SELECT title, type, date_start, date_end, location FROM events
+                        WHERE date_start >= ? ORDER BY date_start LIMIT 12""", (ref,)),
+        'program': q('SELECT code, name, age_min, age_max, monthly_fee, entry_fee FROM programs'
+                     ' WHERE is_active = 1 ORDER BY id LIMIT 10'),
+        'ustadzah': q("""SELECT full_name, nickname, position, department, education
+                            FROM employees WHERE status = 'aktif'
+                            ORDER BY department, full_name LIMIT 40"""),
+        'statistik': {
+            'murid': q("SELECT COUNT(*) AS n FROM students WHERE status = 'aktif'", one=True)['n'],
+            'kelas': q('SELECT COUNT(*) AS n FROM classes', one=True)['n'],
+            'ustadzah': q("SELECT COUNT(*) AS n FROM employees WHERE status = 'aktif'",
+                          one=True)['n'],
+            'program': q('SELECT COUNT(*) AS n FROM programs WHERE is_active = 1', one=True)['n'],
+        },
+        'acuan': ref,
+    }
+
+
 def pengingat_dokumen(kirim=True, ambang_hari=None, user=None):
     """Siapkan pengingat WhatsApp untuk dokumen yang jadwal tinjau ulangnya dekat/lewat.
 
@@ -2063,6 +2242,8 @@ class Handler(BaseHTTPRequestHandler):
             path = '/index.html'
         if path.startswith('/bayar'):
             path = '/bayar.html'
+        if path.startswith('/kiosk'):
+            path = '/kiosk.html'
         if path.startswith('/uploads/'):
             name = os.path.basename(path)
             full = os.path.join(UPLOADS, name)
@@ -2097,6 +2278,8 @@ class Handler(BaseHTTPRequestHandler):
 
     # ---------- endpoint publik (tanpa login)
     def public_get(self, kind, params):
+        if kind == 'situs':
+            return self._json(200, situs_publik())
         if kind == 'invoice':
             data = public_invoice(params.get('inv') or '', params.get('k') or '')
             if not data:
@@ -2105,6 +2288,10 @@ class Handler(BaseHTTPRequestHandler):
         return self._err(404, 'Endpoint tidak ditemukan')
 
     def public_post(self, kind, body):
+        if kind == 'kiosk/anak':
+            status, isi = kiosk_cari_anak(body.get('nis'), body.get('tgl_lahir'),
+                                          self.client_address[0])
+            return self._json(status, isi)
         if kind == 'pg/callback':
             raw = json.dumps(body).encode()
             ok, msg, code = pg_callback(self.headers, raw)
@@ -2295,6 +2482,10 @@ class Handler(BaseHTTPRequestHandler):
             if u['role'] != 'super_admin':
                 return self._err(403, 'Hanya administrator sistem')
             return self._json(200, q('SELECT * FROM audit_log ORDER BY id DESC LIMIT 100'))
+        if sub == 'situs/pengaturan':
+            if u['role'] not in ('super_admin', 'kepala_sekolah', 'akademik', 'bendahara'):
+                return self._err(403, 'Hanya pengelola website yang melihat pengaturan ini')
+            return self._json(200, situs_pengaturan())
         if sub == 'dokumen/sosialisasi':
             if not can_view(u, 'documents'):
                 return self._err(403, 'Anda tidak berhak melihat dokumen')
@@ -2661,6 +2852,9 @@ class Handler(BaseHTTPRequestHandler):
     # ---------- API PUT / DELETE
     def api_put(self, sub, body):
         u = self.user
+        if sub == 'situs/pengaturan':
+            status, isi = simpan_situs(body, u)
+            return self._json(status, isi)
         if sub == 'settings':
             if u['role'] not in ('super_admin', 'kepala_sekolah'):
                 return self._err(403, 'Anda tidak berhak mengubah pengaturan')

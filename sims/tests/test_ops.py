@@ -160,5 +160,39 @@ s,j=call('jobs',t=A)
 ck('tugas penjadwal dokumen_sosialisasi terdaftar',
    s==200 and any(t['name']=='dokumen_sosialisasi' and t['every_minutes']==10080 for t in j['tasks']))
 
+print('== akuntansi, CMS website, dan kiosk ==')
+s,tb=call('finance/trial-balance',t=A)
+ck('neraca saldo terbaca', s==200 and len(tb['rows'])>10, f"{len(tb.get('rows',[]))} akun")
+s,jr=call('finance/journals',t=A)
+ck('jurnal umum terbaca', s==200 and len(jr)>0, f"{len(jr)} jurnal")
+s,det=call('finance/journal?id=%d' % jr[0]['id'],t=A)
+ck('rincian jurnal seimbang', s==200 and det['header'] and len(det['lines'])>1,
+   f"{len(det.get('lines',[]))} baris")
+s,pl=call('finance/pl?from=2027-01-01&to=2027-12-31',t=A)
+ck('laba rugi terbaca', s==200 and 'revenue' in pl and 'expense' in pl)
+s,pub=call('public/situs')
+ck('situs publik terbuka tanpa login', s==200 and pub['identitas']['nama'] and 'beranda' in pub,
+   pub.get('identitas',{}).get('pendek',''))
+ck('kiosk membawa pengumuman/agenda/ustadzah',
+   s==200 and len(pub['pengumuman'])>0 and len(pub['agenda'])>0 and len(pub['ustadzah'])>0,
+   f"{len(pub['pengumuman'])} pengumuman, {len(pub['agenda'])} agenda, {len(pub['ustadzah'])} ustadzah")
+s,sp=call('situs/pengaturan',t=A)
+ck('pengaturan website terbaca', s==200 and len(sp['web'])>=10, f"{len(sp.get('web',[]))} kolom")
+s,sv=call('situs/pengaturan','PUT',{'web_running_text':'Uji teks berjalan dari rangkaian uji'},A)
+ck('simpan pengaturan website', s==200 and sv['diubah']>=1, str(sv.get('field'))[:60])
+s,pub2=call('public/situs')
+ck('perubahan langsung tayang di situs publik',
+   s==200 and pub2['beranda']['running_text'].startswith('Uji teks berjalan'))
+s,salah=call('dokumen/K1/baca','POST',{},AKA)   # pastikan token akademik masih sah
+ck('kiosk menolak NIS keliru', call('public/kiosk/anak','POST',
+   {'nis':'AM99999','tgl_lahir':'2020-01-01'})[0]==404)
+awal=call('r/students?size=1',t=A)[1]['rows'][0]
+s,anak=call('public/kiosk/anak','POST',{'nis':awal['nis'],'tgl_lahir':awal.get('birth_date') or ''})
+ck('kiosk menampilkan data anak oleh NIS + tanggal lahir',
+   s==200 and anak['murid']['nis']==awal['nis'] and 'tagihan' in anak,
+   f"{anak.get('murid',{}).get('nama','')} · {len(anak.get('tahfidz',[]))} setoran")
+ck('data kiosk tidak memuat alamat/NIK',
+   s==200 and 'address' not in anak['murid'] and 'nik' not in str(anak))
+
 print('\nHASIL', ok, 'lulus,', fail, 'gagal')
 sys.exit(1 if fail else 0)

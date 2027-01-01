@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: SIMS Al-Multazam Montessori
-  version: 1.3.14
+  version: 1.4.0
   description: >
     API Sistem Informasi Manajemen Sekolah. Seluruh endpoint mengembalikan JSON.
     Autentikasi memakai Bearer token hasil `/api/auth/login`; endpoint bertanda
@@ -255,6 +255,46 @@ paths:
       responses:
         '200': {description: Ringkasan jumlah pengingat disiapkan/dilewati}
         '403': {description: Peran tidak berhak}
+  /situs/pengaturan:
+    get:
+      tags: [cms]
+      summary: Pengaturan website sekolah & kiosk
+      responses:
+        '200': {description: Kolom identitas/web beserta isi yang sedang tayang}
+        '403': {description: Peran tidak berhak}
+    put:
+      tags: [cms]
+      summary: Simpan pengaturan website sekolah & kiosk
+      description: Hanya super_admin, kepala_sekolah, dan akademik. Dicatat sebagai `ubah_website`.
+      responses:
+        '200': {description: Jumlah kolom yang berubah}
+        '403': {description: Peran tidak berhak}
+  /public/situs:
+    get:
+      summary: Data situs sekolah & kiosk (publik)
+      security: []
+      tags: [publik]
+      responses:
+        '200': {description: Identitas, beranda, pengumuman, agenda, program, ustadzah, statistik}
+  /public/kiosk/anak:
+    post:
+      summary: Cek perkembangan anak di kiosk (publik, NIS + tanggal lahir)
+      tags: [publik]
+      security: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [nis, tgl_lahir]
+              properties:
+                nis: {type: string, example: AM24001}
+                tgl_lahir: {type: string, format: date, example: '2021-03-13'}
+      responses:
+        '200': {description: Kehadiran, tagihan, rapor, tahfidz, pembayaran, asesmen}
+        '400': {description: Kolom belum diisi}
+        '404': {description: NIS dan tanggal lahir tidak cocok}
+        '429': {description: Terlalu banyak percobaan (5 per 10 menit per IP)}
   /dokumen/sosialisasi:
     get:
       tags: [dokumen]

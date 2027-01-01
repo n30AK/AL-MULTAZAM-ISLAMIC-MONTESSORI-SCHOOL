@@ -81,6 +81,28 @@ many('settings', [
     {'key': 'reminder_days_before', 'value': '3'},
     {'key': 'reminder_after_due', 'value': '1'},
     {'key': 'dokumen_review_days', 'value': '30'},
+    # --- CMS pengaturan website sekolah & kiosk
+    {'key': 'web_hero_judul', 'value': 'TK Islam Montessori pertama di Mojokerto'},
+    {'key': 'web_hero_sub', 'value': "Kurikulum Qur'an & Sunnah dengan metode Montessori, "
+                                     "naungan Pondok Pesantren Al-Multazam sejak 1994."},
+    {'key': 'web_cta_teks', 'value': 'Daftar PPDB 2027/2028'},
+    {'key': 'web_ppdb_status', 'value': 'dibuka'},
+    {'key': 'web_ppdb_info', 'value': 'Gelombang 1: 1 Nov - 31 Des 2026 · Gelombang 2: 1 Feb - 30 Apr 2027'},
+    {'key': 'web_jam', 'value': 'Senin-Jumat 07.30-15.00 WIB'},
+    {'key': 'web_wa', 'value': '628567300519'},
+    {'key': 'web_instagram', 'value': 'https://instagram.com/almultazam.mojokerto'},
+    {'key': 'web_facebook', 'value': ''},
+    {'key': 'web_youtube', 'value': ''},
+    {'key': 'web_kepsek_nama', 'value': 'Ustadzah Siti Nurhalizah'},
+    {'key': 'web_kepsek_sambutan', 'value': "Bismillah. Al-Multazam Montessori tumbuh dari satu "
+                                            "keyakinan sederhana: anak sholih lahir dari lingkungan "
+                                            "yang sholih. Kami menemani setiap anak dengan adab, "
+                                            "bahasa cinta, dan kemandirian Montessori."},
+    {'key': 'web_running_text', 'value': 'PPDB 2027/2028 dibuka · Fieldtrip Trowulan 18 Agustus 2027 '
+                                         '· Parenting Day setiap Sabtu pekan ke-2'},
+    {'key': 'web_kiosk_judul', 'value': 'Papan Informasi Digital Al-Multazam'},
+    {'key': 'web_kiosk_detik', 'value': '12'},
+    {'key': 'web_kiosk_aktif', 'value': '1'},
 ])
 
 # ---------- academic ----------

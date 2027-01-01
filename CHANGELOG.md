@@ -2,6 +2,24 @@
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [1.3.6] — 2027-01-01
+
+### Ditambahkan
+- **Rincian isi tiap dokumen** — tabel `document_sections` (261 bagian) memecah 17 dokumen menjadi
+  bab/lembar/sesi nyata: K1 KOSP 60 bagian (BAB I–VII + lampiran), K11 Panduan ABK 33, K14 Rencana
+  Bisnis 27, K4 Modul Toddler/TPQ 20, K5 Buku Panduan Ustadzah 14, K6 & K8 & P1 & P2 12,
+  K12 & K13 11, K10 9, K9 8, K2 & K3 6, K7 & P3 4. Sumber: `scripts/extract_doc_structure.py`
+  yang membaca berkas asli (docx/xlsx/pdf/md), bukan daftar karangan.
+- Resource baru `document_sections` — menu **Dokumen & Kurikulum → Rincian Isi Dokumen**;
+  hak baca seluruh peran internal, hak tulis super_admin/kepala_sekolah/akademik.
+- `db/postgres/10_dokumen_rincian.sql` (idempoten) untuk memuat 261 bagian ke Supabase.
+- Di repo dokumen: `Dashboard_Dokumen_Kurikulum.html` (pusat dokumen interaktif, bisa dicetak)
+  dan `Breakdown_Dokumen_K1-K14.md` (breakdown per dokumen untuk dibagikan/di-print).
+
+### Catatan
+- Keputusan arsitektur: **tidak** membuat aplikasi dashboard terpisah — rincian dokumen hidup di
+  dalam modul `dokumen` agar satu login, satu RBAC, satu sumber data. Lihat STATUS_LIVE_KOMERSIAL.md §8.
+
 ## [1.3.1] — 2026-12-31
 
 ### Ditambahkan

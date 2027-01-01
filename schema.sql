@@ -821,7 +821,18 @@ CREATE TABLE document_reads (
     note        TEXT
 );
 
+CREATE TABLE document_sections (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    document_id INTEGER NOT NULL REFERENCES documents(id) ON DELETE CASCADE,
+    seq         INTEGER NOT NULL,              -- urutan bagian dalam dokumen
+    title       TEXT NOT NULL,                 -- nama bab / lembar / sesi
+    detail      TEXT,                          -- isi ringkas bagian itu
+    ref         TEXT,                          -- rujukan halaman / pekan / lembar
+    UNIQUE (document_id, seq)
+);
+
 CREATE UNIQUE INDEX ix_document_reads_unique ON document_reads (document_id, user_id);
+CREATE INDEX ix_document_sections_doc ON document_sections (document_id, seq);
 CREATE INDEX ix_documents_category ON documents (category);
 
 CREATE UNIQUE INDEX ix_assess_unique ON assessments (student_id, term_id, tp_code);

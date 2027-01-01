@@ -2,6 +2,43 @@
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [1.5.1] — 2027-01-01
+
+Perbaikan migrasi Supabase. Ditemukan saat menjalankan `14_kiosk_kode.sql` di SQL Editor:
+`ERROR: 42P10: there is no unique or exclusion constraint matching the ON CONFLICT specification`.
+
+### Diperbaiki
+- **`14_kiosk_kode.sql` tidak lagi memakai `ON CONFLICT`** — penyisipan templat `WA_PENGUMUMAN`
+  kini "insert … where not exists + update", lalu indeks unik dibuat eksplisit. Penyebabnya:
+  `message_templates.code` **tidak unik** di cermin PostgreSQL (lihat di bawah).
+  Sekalian: `kiosk_codes.id`/`user_id` menjadi `bigint` (sepadan `users.id`), duplikat kode
+  dibersihkan sebelum indeks unik, dan berkas aman dijalankan berulang.
+- **`15_indeks_unik.sql` (baru)** — menambahkan **29 indeks unik** yang hilang: `students.nis`,
+  `users.username`, `employees.nip`, `accounts.code`, `invoices.invoice_no`,
+  `payments.receipt_no`, `journal_no`, `voucher_no`, `programs.code`, `subjects.code`,
+  `documents.code`, `message_templates.code`, `books.code`, `items.sku`, `assets.asset_no`,
+  `leads.reg_no`, `posts.slug`, `pages.slug`, `canteen_*`, `payrolls`, `budgets`,
+  `attendance(student_id, date)`, `employee_attendance(employee_id, date)`,
+  `document_sections(document_id, seq)`, dan **`report_cards(student_id, term_id)`**.
+  Setiap indeks dibuat dalam blok penjaga: bila ada data ganda, indeks itu dilewati (bukan
+  menggagalkan seluruh skrip) dan sebabnya dicatat di tabel laporan `_laporan_indeks_unik`.
+- **Rapor massal di Supabase** — `INSERT … ON CONFLICT (student_id, term_id)` pada `report_cards`
+  sebelumnya pasti gagal (`42P10`) karena kunci uniknya tidak pernah terbawa ke PostgreSQL.
+  Dengan `15_indeks_unik.sql`, penyusunan narasi satu kelas dan penyusunan ulang berjalan normal.
+
+### Diubah
+- **`gen_pg.py`** — pembangkit SQL PostgreSQL kini juga membaca `pragma index_list` (origin `u`)
+  dan menulis `create unique index` untuk setiap CONSTRAINT UNIQUE, jadi instalasi baru tidak
+  lagi kehilangan kunci unik. `01_tables.sql`, `02_constraints.sql`, `03_indexes.sql`, dan
+  `07_seed_00_reset.sql` dibangkitkan ulang (kini memuat `kiosk_codes`, `documents`,
+  `document_sections`, `document_reads`, `document_reviews`, `biaya_referensi`).
+- `db/README.md` — bagian **"Proyek Supabase yang sudah berjalan — tambalan v1.5.1"** dengan
+  urutan menjalankan `15` lalu `14`, plus cara membaca laporan indeks.
+
+### Pengujian
+- 1 asersi baru (total **187**): menyusun narasi rapor dua kali tidak menggandakan baris
+  `report_cards` — penjaga bahwa kunci unik tetap ada.
+
 ## [1.5.0] — 2027-01-01
 
 Rilis "sekolah terbuka untuk wali": profil ustadzah, rencana sekolah, pengumuman tersegmentasi

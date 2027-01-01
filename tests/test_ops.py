@@ -63,6 +63,12 @@ ck('susun narasi satu kelas', s==200 and d['generated']>0, f"{d.get('generated')
 s,d=call('reports/rapor?student_id=1&term_id=1',t=A)
 nar=(d.get('report') or {}).get('narrative') or ''
 ck('narasi terisi', len(nar)>80, nar[:80]+'…')
+s,d=call('reports/rapor/generate','POST',{'class_id':cid,'term_id':1},A)   # susun ulang
+s,rc=call('r/report_cards?size=500',t=A)
+if s==200 and rc.get('rows'):
+    ganda=[x for x in rc['rows'] if x['term_id']==1 and x['student_id']==2]
+    ck('rapor tidak berganda saat disusun dua kali (kunci unik report_cards aktif)',
+       len(ganda)<=1, f"{len(ganda)} baris untuk murid 2")
 s,d=call('reports/rapor-kelas?class_id=%d&term_id=1'%cid,t=A)
 ck('matriks capaian kelas', s==200 and len(d['students'])>0 and sum(d['summary'].values())>0,
    f"{len(d['students'])} murid, {d['summary']}")

@@ -49,6 +49,13 @@ Akun `ustadzah` sengaja bertanda *wajib ganti sandi* agar alurnya bisa dicoba.
 - **CRM & PPDB** — lead, funnel, aktivitas, kampanye, konversi
 - **CMS & Komunikasi** — artikel, halaman, pengumuman berjadwal, agenda, antrean WhatsApp
 
+## Yang baru di v1.5.1
+
+- **Migrasi Supabase diperbaiki** — `14_kiosk_kode.sql` tidak lagi memakai `ON CONFLICT`
+  (penyebab `42P10`), dan `15_indeks_unik.sql` menambahkan 29 indeks unik yang hilang
+  (termasuk `report_cards(student_id, term_id)` yang membuat rapor massal gagal di Supabase).
+- **`gen_pg.py`** sekarang ikut menulis indeks unik, jadi instalasi baru tidak kehilangan kunci.
+
 ## Yang baru di v1.5
 
 - **Halaman publik `/ustadzah`** — profil 14 ustadzah & tim per unit, pencarian langsung,
@@ -122,7 +129,7 @@ sims/
 ├── openapi.yaml         kontrak API (OpenAPI 3.0)
 ├── static/              index.html · styles.css · app.js · bayar.html · kiosk.html · ustadzah.html · rencana.html
 ├── vendor/segno/        pustaka kode QR (BSD, disertakan)
-├── tests/               run_all.py + 4 rangkaian uji (186 asersi)
+├── tests/               run_all.py + 4 rangkaian uji (187 asersi)
 ├── deploy/              nginx.conf · sims.service · deploy.sh · backup.sh
 ├── docs/                ARCHITECTURE · DEPLOY · SECURITY · OPERATIONS
 ├── Dockerfile · docker-compose.yml · Makefile · .env.example
@@ -134,7 +141,7 @@ sims/
 ```bash
 make run       # jalankan server
 make seed      # bangun ulang basis data + data contoh
-make test      # 186 asersi pada basis data sementara
+make test      # 187 asersi pada basis data sementara
 make backup    # cadangkan basis data ke backups/
 make lint      # periksa sintaks
 make docker    # bangun image

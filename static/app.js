@@ -241,6 +241,10 @@ function route() {
     $('#crumbMod').textContent = (S.meta.modules.find(m => m.res.includes(rk)) || {}).label || 'Data';
     $('#crumbView').textContent = r ? r.label : rk;
     renderResource(rk);
+  } else if (h === 'kesehatan') {
+    $('#crumbMod').textContent = 'Dokumen & Kurikulum';
+    $('#crumbView').textContent = 'Pemeriksa Dokumen';
+    renderKesehatan();
   } else if (parts[0] === 'dok') {
     $('#crumbMod').textContent = 'Dokumen & Kurikulum';
     $('#crumbView').textContent = 'Dasbor Dokumen';
@@ -373,6 +377,58 @@ function donut(data, labelKey, valKey, colors, centerLabel = '') {
 /* ---------------------------------------------------------------- dashboard */
 
 /* ---------- Dasbor per dokumen (K1…P3) ---------- */
+
+/* ---------- Pemeriksa kesehatan dokumen ---------- */
+async function renderKesehatan() {
+  const v = $('#view');
+  v.innerHTML = '<div class="spinner"></div>';
+  let d;
+  try { d = await api('dokumen/kesehatan'); } catch (e) {
+    v.innerHTML = `<div class="empty">${esc(e.message)}</div>`; return;
+  }
+  const kpi = (lbl, val, sub, cls = '') => `<div class="card kpi ${cls}"><div class="bar"></div>
+      <div class="lbl">${esc(lbl)}</div><div class="val">${val}</div><div class="sub">${sub}</div></div>`;
+  const daftar = (judul, arr, render, ket) => `<div class="card" style="margin-bottom:16px">
+      <div class="card-head"><h3>${esc(judul)}</h3><span class="count">${arr.length} temuan</span></div>
+      <div class="card-body" style="padding:0">${ket ? `<div style="padding:9px 14px;font-size:12px;color:#5f7168">${ket}</div>` : ''}
+        ${arr.length ? `<table><tbody>${arr.map(render).join('')}</tbody></table>`
+                     : '<div class="empty">Bersih — tidak ada temuan.</div>'}</div></div>`;
+  const sel = (kode, teks) => `<td><a href="#dok/${esc(kode)}" style="font-weight:600;color:#0f4d3a">${esc(kode)}</a></td><td>${esc(teks)}</td>`;
+  v.innerHTML = `
+  <div class="card" style="padding:18px 20px;margin-bottom:16px">
+    <div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap">
+      <div style="flex:1;min-width:240px">
+        <h2 style="margin:0;font-size:18px;color:#0f4d3a">Pemeriksa dokumen</h2>
+        <div style="font-size:12px;color:#5f7168;margin-top:4px">Pemeriksaan otomatis atas perpustakaan
+          dokumen · acuan tanggal sistem: ${esc(tgl(d.acuan))}</div>
+      </div>
+      <div style="display:flex;gap:8px"><a class="btn btn-outline" style="width:auto;padding:8px 14px;text-decoration:none" href="#r/documents">← Daftar dokumen</a>
+      <button class="btn btn-primary" style="width:auto;padding:8px 14px" onclick="window.print()">Cetak</button></div>
+    </div>
+  </div>
+  <div class="grid g4" style="margin-bottom:16px">
+    ${kpi('Dokumen', d.jumlah.dokumen, 'terdaftar')}
+    ${kpi('Bagian rincian', d.jumlah.bagian, 'bab/lembar/sesi')}
+    ${kpi('Catatan baca', d.jumlah.pembaca, 'bukti sosialisasi', 'blue')}
+    ${kpi('Total temuan', d.temuan, 'perlu ditindaklanjuti', d.temuan ? 'gold' : '')}
+  </div>
+  ${daftar('Dokumen lewat jadwal tinjau ulang', d.lewat_tinjau,
+      x => `<tr>${sel(x.code, x.title)}<td>${esc(tgl(x.review_on))}</td></tr>`,
+      'Tanggal tinjau ulang sudah lewat dibandingkan acuan tanggal sistem.')}
+  ${daftar('Dokumen belum punya rincian bagian', d.tanpa_bagian,
+      x => `<tr>${sel(x.code, x.title)}</tr>`, 'Jalankan db/postgres/10_dokumen_rincian.sql.')}
+  ${daftar('Dokumen belum pernah dibaca', d.tanpa_pembaca,
+      x => `<tr>${sel(x.code, x.title)}</tr>`, 'Belum ada satu pun catatan baca (document_reads).')}
+  ${daftar('Pemilik dokumen tidak termasuk audiens', d.pemilik_luar_audiens,
+      x => `<tr>${sel(x.code, x.pemilik)}<td>${esc(x.audiens)}</td></tr>`) }
+  ${daftar('Peran pada audiens tidak dikenal', d.peran_tak_dikenal,
+      x => `<tr>${sel(x.code, x.peran.join(', '))}</tr>`)}
+  <div class="card"><div class="card-head"><h3>Sebaran kategori</h3></div>
+    <div class="card-body" style="padding:0"><table><tbody>
+      ${d.kategori.map(k => `<tr><td>${esc(k.category)}</td><td class="num">${k.n} dokumen</td></tr>`).join('')}
+    </tbody></table></div></div>`;
+}
+
 async function renderDokumen(kode) {
   const v = $('#view');
   v.innerHTML = '<div class="spinner"></div>';
@@ -585,6 +641,7 @@ async function renderResource(rk) {
       <div class="search">${icon('funnel', 14)}<input id="q" placeholder="Cari ${esc(r.label.toLowerCase())}…"></div>
       <span class="count" id="cnt"></span>
       <button class="btn btn-outline" id="expBtn" style="padding:9px 14px">Ekspor CSV</button>
+      ${rk === 'documents' ? `<a class="btn btn-outline" href="#kesehatan" style="padding:9px 14px;text-decoration:none">Pemeriksa dokumen</a>` : ''}
       ${r.can_write ? `<button class="btn btn-outline" id="impBtn" style="padding:9px 14px">Impor</button>` : ''}
       ${r.can_write ? `<button class="btn btn-primary" id="addBtn" style="width:auto;padding:9px 16px">+ Tambah</button>` : ''}
     </div>

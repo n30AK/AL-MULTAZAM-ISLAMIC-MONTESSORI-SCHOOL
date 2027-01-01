@@ -153,6 +153,18 @@ check('ustadzah boleh lihat dasbor K1', s==200)
 s,r=call('dokumen/ZZ',token=roles['kepsek'])
 check('kode dokumen tak dikenal -> 404', s==404, str(s))
 
+s,r=call('dokumen/kesehatan',token=roles['kepsek'])
+check('pemeriksa dokumen terbuka', s==200 and r.get('jumlah',{}).get('dokumen',0)>=17, str(s))
+# dokumen uji X99 (dibuat rangkaian uji ini) memang belum punya rincian bagian
+check('pemeriksa: rincian lengkap',
+      s==200 and all(x['code']=='X99' for x in r.get('tanpa_bagian',[])),
+      str([x['code'] for x in r.get('tanpa_bagian',[])]))
+check('pemeriksa: pemilik ada di audiens', s==200 and not r.get('pemilik_luar_audiens'),
+      str([x['code'] for x in r.get('pemilik_luar_audiens',[])]))
+check('pemeriksa: peran audiens dikenal', s==200 and not r.get('peran_tak_dikenal'))
+s,r=call('dokumen/kesehatan',token=roles['ustadzah'])
+check('ustadzah boleh pemeriksa dokumen', s==200)
+
 print('\nHASIL', ok, 'lulus,', fail, 'gagal')
 sys.exit(1 if fail else 0)
 

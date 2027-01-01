@@ -73,3 +73,18 @@ Modul ini memakai login SIMS yang sama — **tidak ada aplikasi/dashboard kedua*
 akses diatur di `resources.py` (`ROLE_MODULES` + `roles`/`write_roles` per sumber daya), dan
 tabelnya dilindungi RLS di Supabase (aktif di semua tabel, tanpa policy → hanya service role
 backend yang dapat membaca/menulis).
+
+---
+
+## Melihat dokumen tanpa login SIMS
+
+Untuk rapat yayasan, akreditasi, atau pengawasan, gunakan
+**`dokumen/Dashboard_Dokumen_Kurikulum.html`** — buka dengan peramban (Chrome/Edge/Firefox), lalu:
+
+1. Pilih peran di menu **Semua peran** untuk melihat dokumen yang menjadi hak peran itu.
+2. Ketik kata kunci (mis. "tahfidz", "BAB IV", "tunggakan") untuk mencari sampai ke judul bab.
+3. Klik **Lihat rincian isi** untuk membuka daftar bab/lembar dokumen tersebut.
+4. Tekan **Ctrl+P** untuk mencetak/menyimpan PDF sebagai bukti fisik.
+
+Berkas ini memuat ringkasan isi dokumen (judul bab, nama lembar, jumlah rumus), bukan salinan
+penuh dokumen — salinan penuh tetap di berkas aslinya agar tidak ada versi ganda yang beredar.

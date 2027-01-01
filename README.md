@@ -14,6 +14,20 @@
 ---
 
 # PAKET DOKUMEN PENDIRIAN & OPERASIONAL
+
+### Pusat Dokumen (baru, v1.3.6)
+
+| Berkas | Untuk apa |
+|---|---|
+| `dokumen/Dashboard_Dokumen_Kurikulum.html` | Satu halaman: 17 dokumen, filter per peran, pencarian isi, rincian bab per dokumen, siap dicetak (Ctrl+P) |
+| `dokumen/Breakdown_Dokumen_K1-K14.md` | Breakdown tiap dokumen (K1–K14, P1–P3) dalam bentuk teks — untuk rapat/akreditasi |
+| `dokumen/_struktur_dokumen.json` | Data mentah 261 bagian, dipakai dashboard + SIMS |
+| SIMS → Dokumen & Kurikulum → **Rincian Isi Dokumen** | Versi CRUD di dalam aplikasi (satu login, satu RBAC) |
+
+Cara memperbarui: kalau ada dokumen yang direvisi, jalankan
+`python3 scripts/extract_doc_structure.py` lalu `python3 scripts/build_dashboard_dokumen.py`
+dan `python3 scripts/build_breakdown_md.py`.
+
 ## TK Al-Multazam Islamic Montessori School — Mojokerto
 **Yayasan Pendidikan Islam (YPI) Al-Multazam Mojokerto · Draf 1.0 · Desember 2026**  
 **Pembaruan SIMS: Versi 1.3.2 · 31 Desember 2026**

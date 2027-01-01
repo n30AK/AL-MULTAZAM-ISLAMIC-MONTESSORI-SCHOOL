@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pusat Dokumen Kurikulum & Operasional — Al-Multazam Montessori</title>
+<style>
+  :root{--hijau:#0f4d3a;--hijau2:#1a6b52;--emas:#c9a227;--krem:#f7efd6;--kertas:#fdfbf6;--tinta:#22312b;--abu:#5f7168;--garis:#e2ded4}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:var(--kertas);color:var(--tinta);line-height:1.6}
+  header.top{background:linear-gradient(160deg,var(--hijau),var(--hijau2));color:#fff;padding:26px 0 22px}
+  .wrap{width:min(1180px,94vw);margin:0 auto}
+  .brand{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+  .brand h1{margin:0;font-size:clamp(1.25rem,3vw,1.7rem)}
+  .brand p{margin:6px 0 0;color:#cfe3da;font-size:.88rem;max-width:70ch}
+  .stat{display:flex;gap:22px;margin-top:16px;flex-wrap:wrap}
+  .stat div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 16px;min-width:118px}
+  .stat b{display:block;font-size:1.35rem;color:#fff}
+  .stat span{font-size:.76rem;color:#cfe3da;letter-spacing:.4px;text-transform:uppercase}
+  .alat{position:sticky;top:0;z-index:20;background:var(--kertas);border-bottom:1px solid var(--garis);padding:12px 0}
+  .alat .baris{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  input[type=search],select{padding:9px 12px;border:1px solid #cfd8d3;border-radius:9px;font:inherit;font-size:.9rem;background:#fff;min-width:200px}
+  .filter{border:1px solid var(--garis);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:.84rem;cursor:pointer;color:var(--tinta)}
+  .filter b{color:var(--hijau);margin-left:4px}
+  .filter.aktif{background:var(--hijau);color:#fff;border-color:var(--hijau)}
+  .filter.aktif b{color:var(--emas)}
+  main{padding:22px 0 50px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+  .kartu{background:#fff;border:1px solid var(--garis);border-radius:14px;padding:16px 16px 12px;box-shadow:0 1px 3px rgba(15,77,58,.06);display:flex;flex-direction:column}
+  .kartu header{display:flex;gap:10px;align-items:flex-start}
+  .kode{flex:0 0 auto;background:var(--hijau);color:#fff;font-weight:700;font-size:.78rem;border-radius:8px;padding:5px 9px;letter-spacing:.5px}
+  .judulwrap h3{margin:0;font-size:.98rem;line-height:1.3;color:var(--hijau)}
+  .ringkas{margin:6px 0 0;font-size:.82rem;color:var(--abu)}
+  .jenis{margin-left:auto;font-size:1.1rem}
+  .meta{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 6px}
+  .tag{font-size:.7rem;background:var(--krem);border:1px solid #e6dcbd;border-radius:6px;padding:2px 7px;color:#6b5c1f}
+  .tag.kat{background:#e8f2ed;border-color:#c9e2d6;color:var(--hijau)}
+  .audiens{font-size:.75rem;color:var(--abu);margin-bottom:8px}
+  .chip{display:inline-block;background:#eef3f1;border:1px solid #d8e6df;border-radius:999px;padding:1px 8px;margin:0 4px 3px 0;font-size:.7rem;color:var(--hijau2)}
+  details{margin-top:auto;border-top:1px dashed var(--garis);padding-top:10px}
+  summary{cursor:pointer;font-size:.82rem;font-weight:600;color:var(--hijau2)}
+  .rincian{margin:10px 0 0;padding-left:20px;font-size:.8rem;color:#33463d;max-height:260px;overflow:auto}
+  .rincian li{margin-bottom:6px}
+  .rincian .det{display:block;color:var(--abu);font-size:.74rem}
+  .berkas{font-size:.7rem;color:var(--abu);margin:10px 0 0;word-break:break-all}
+  code{background:#f4f1e6;padding:1px 4px;border-radius:4px}
+  .kosong{padding:40px;text-align:center;color:var(--abu)}
+  footer{background:var(--hijau);color:#cfe3da;padding:22px 0;font-size:.82rem}
+  footer b{color:#fff}
+  @media print{
+    .alat,footer{display:none}
+    body{background:#fff}
+    .kartu{break-inside:avoid;box-shadow:none}
+    details{display:block}
+    details>summary{list-style:none}
+    .grid{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div>
+        <h1>Pusat Dokumen Kurikulum &amp; Operasional</h1>
+        <p>TK Al-Multazam Islamic Montessori School · YPI Al-Multazam Mojokerto — satu pintu untuk seluruh
+           dokumen kurikulum, pendirian, legal, dan komersial. Rincian isi diekstrak langsung dari berkas aslinya.</p>
+      </div>
+      <div style="text-align:right;font-size:.8rem;color:#cfe3da">
+        <div>Diperbarui 01 January 2027</div>
+        <div>SIMS v1.3.6 · modul Dokumen &amp; Kurikulum</div>
+      </div>
+    </div>
+    <div class="stat">
+      <div><b>17</b><span>Dokumen</span></div>
+      <div><b>261</b><span>Bagian terdaftar</span></div>
+      <div><b>13</b><span>Dokumen kurikulum</span></div>
+      <div><b>6</b><span>Peran pengguna</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="alat">
+  <div class="wrap baris">
+    <input type="search" id="cari" placeholder="Cari dokumen, bab, atau kata kunci…" aria-label="Cari dokumen">
+    <select id="peran" aria-label="Filter peran">
+      <option value="">Semua peran</option>
+      <option value="kepala_sekolah">Kepala Sekolah</option><option value="akademik">Admin Akademik</option><option value="ustadzah">Ustadzah</option><option value="bendahara">Bendahara</option><option value="hrd">HRD & Umum</option><option value="inventaris">Petugas Inventaris</option>
+    </select>
+    <button class="filter aktif" data-kat="">Semua <b>17</b></button>
+    <button class="filter" data-kat="Komersial">Komersial <b>1</b></button><button class="filter" data-kat="Kurikulum">Kurikulum <b>13</b></button><button class="filter" data-kat="Legal">Legal <b>2</b></button><button class="filter" data-kat="Pendirian">Pendirian <b>1</b></button>
+    <button class="filter" id="buka" title="Buka/tutup semua rincian">Buka semua</button>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <div class="grid" id="grid">
+    <article class="kartu" data-kode="K1" data-kat="Kurikulum" data-peran="kepala_sekolah,akademik,ustadzah"
+             data-cari="k1 kosp — kurikulum operasional dokumen kurikulum resmi: dasar hukum, struktur, cp–tp, program tahunan, modul ajar, asesmen, sdm, kemitraan, evaluasi. kurikulum">
+      <header>
+        <span class="kode">K1</span>
+        <div class="judulwrap"><h3>KOSP — Kurikulum Operasional</h3><p class="ringkas">Dokumen kurikulum resmi: dasar hukum, struktur, CP–TP, program tahunan, modul ajar, asesmen, SDM, kemitraan, evaluasi.</p></div>
+        <span class="jenis" title="docx">📄</span>
+      </header>
+      <div class="meta">
+        <span class="tag kat">Kurikulum</span>
+        <span class="tag">60 bagian</span>
+        <span class="tag">211 paragraf · 26 tabel</span>
+        <span class="tag">pemilik: kepala sekolah</span>
+      </div>
+      <div class="audiens">Untuk: <span class="chip peran-kepala_sekolah">kepala sekolah</span><span class="chip peran-akademik">akademik</span><span class="chip peran-ustadzah">ustadzah</span></div>
+      <details>
+        <summary>Lihat rincian isi (60 bagian)</summary>
+        <ol class="rincian" start="1"><li>DOKUMEN KURIKULUM OPERASIONAL SATUAN PENDIDIKAN (KOSP)</li><li>TK AL-MULTAZAM ISLAMIC MONTESSORI SCHOOL<span class="det">Tahun Ajaran 2027/2028 Kurikulum Merdeka PAUD · 8 Stars Program · Montessori Lima Area Disahkan oleh: Kepala Sekolah Ketua Yayasan (………………………………) (………………………………) Yayasan Pendid</span></li><li>DAFTAR ISI</li><li>BAB I PENDAHULUAN — latar belakang, dasar hukum, karakteristik satuan</li><li>BAB II VISI, MISI, TUJUAN, DAN PROFIL LULUSAN</li><li>BAB III STRUKTUR KURIKULUM — muatan, alokasi waktu, kokurikuler, ekstrakurikuler</li><li>BAB IV CAPAIAN PEMBELAJARAN, TUJUAN PEMBELAJARAN, DAN ALUR (CP–TP–ATP)</li><li>BAB V PROGRAM TAHUNAN DAN PROGRAM SEMESTER</li><li>BAB VI MODUL AJAR DAN RENCANA HARIAN (RPPH)</li><li>BAB VII ASESMEN PERKEMBANGAN ANAK</li><li>BAB VIII PENGELOLAAN KELAS DAN LINGKUNGAN BELAJAR</li><li>BAB IX SUMBER DAYA MANUSIA DAN PENGEMBANGAN PROFESIONAL</li><li>BAB X KEMITRAAN ORANG TUA DAN MASYARAKAT</li><li>BAB XI SUPERVISI, EVALUASI, DAN PENGEMBANGAN KURIKULUM</li><li>LAMPIRAN 1 Daftar Aparatus Montessori dan Media Pembelajaran</li><li>LAMPIRAN 2 Daftar Buku dan Sumber Belajar</li><li>LAMPIRAN 3 Kalender Akademik</li><li>LAMPIRAN 4 Format Rapor Naratif</li><li>BAB I — PENDAHULUAN</li><li>1.1 Latar Belakang<span class="det">TK Al-Multazam Islamic Montessori School didirikan sebagai perluasan layanan pendidikan Yayasan Pendidikan Islam Al-Multazam Mojokerto, yang sejak 25 September 1994 telah meny</span></li><li>1.2 Dasar Hukum<span class="det">Undang-Undang Nomor 20 Tahun 2003 tentang Sistem Pendidikan Nasional. Peraturan Pemerintah Nomor 57 Tahun 2021 tentang Standar Nasional Pendidikan beserta perubahannya. Peratu</span></li><li>1.3 Karakteristik Satuan Pendidikan</li><li>BAB II — VISI, MISI, TUJUAN, DAN PROFIL LULUSAN</li><li>2.1 Visi<span class="det">“Mencetak generasi bertauhid kuat, berakhlak rabbani, mandiri, dan cerdas sejak usia dini melalui pendidikan Islam berbasis Montessori yang menyenangkan.”</span></li><li>2.2 Misi<span class="det">Menanamkan tauhid, adab, fiqih, sirah, tahsin, dan tahfidz sejak usia satu tahun. Mengembangkan aspek fisik, sosial-emosional, dan intelektual melalui lima area Montessori.</span></li><li>2.3 Tujuan Satuan Pendidikan<span class="det">Jangka pendek (1 tahun): seluruh murid menunjukkan pembiasaan ibadah harian, mampu membaca huruf hijaiyah, dan menguasai aktivitas dasar lima area Montessori sesuai tahapnya.</span></li><li>2.4 Profil Lulusan<span class="det">Enam dimensi profil lulusan yang menjadi arah seluruh kegiatan pembelajaran:</span></li><li>BAB III — STRUKTUR KURIKULUM</li><li>3.1 Kerangka Integrasi Tiga Kurikulum<span class="det">Struktur kurikulum dibangun dari tiga lapis yang dipetakan secara eksplisit:</span></li><li>3.2 Peta Keterkaitan 8 Stars dengan Elemen CP</li><li>3.3 Muatan Pembelajaran<span class="det">Intrakurikuler — seluruh kegiatan terjadwal dalam alur jam harian (lihat tabel 3.4): circle time, my morning habit, dua blok Montessori time, snack time, class project, dan cl</span></li><li>3.4 Alokasi Waktu Pembelajaran</li><li>3.5 Minggu Efektif</li><li>BAB IV — CAPAIAN PEMBELAJARAN, TUJUAN PEMBELAJARAN, DAN ALUR</li><li>4.1 Capaian Pembelajaran Fase Fondasi (Rujukan Resmi)<span class="det">Tiga elemen CP digunakan sebagai acuan. Rumusan lengkap mengikuti dokumen CP yang diterbitkan kementerian; berikut ringkasan pokok yang menjadi pegangan ustadzah.</span></li><li>4.2 Kode Tujuan Pembelajaran (TP)<span class="det">Setiap tujuan pembelajaran diberi kode agar dapat dirujuk dalam RPPH, program semester, dan instrumen asesmen. Kode terdiri atas singkatan elemen dan nomor urut. NABP — Nilai </span></li><li>4.3 Alur Tujuan Pembelajaran (ATP)<span class="det">ATP disusun per semester dan dijabarkan pekan demi pekan. Setiap pekan menargetkan dua sampai empat kode TP sekaligus, sehingga dalam satu tahun seluruh 19 butir TP tercapai. </span></li><li>BAB V — PROGRAM TAHUNAN DAN PROGRAM SEMESTER</li><li>5.1 Program Tahunan (Prota)<span class="det">Program tahunan memuat 32 pekan tema untuk TK A dan TK B, dengan fokus 8 Stars serta projek atau fieldtrip pendamping. Tema TK A dan TK B berjalan paralel agar dapat dilakukan</span></li><li>5.2 Program Semester (Prosem)<span class="det">Program semester diturunkan dari prota dengan menambahkan pekan asesmen dan pekan libur, serta menyelaraskan dengan kalender hijriah untuk tema Ramadhan dan Idul Fitri.</span></li><li>5.3 Asesmen Semester<span class="det">Pekan asesmen tidak berisi tema baru. Kegiatan diisi dengan observasi menyeluruh, portofolio, dan konferensi orang tua. Hasilnya menjadi dasar penyusunan rapor naratif dan per</span></li><li>BAB VI — MODUL AJAR DAN RENCANA HARIAN</li><li>6.1 Komponen Modul Ajar<span class="det">Setiap modul ajar (RPPH) memuat komponen minimal berikut: Identitas: hari, tanggal, kelas, pekan ke-, nama ustadzah. Tema dan sub-tema pekan. Kode TP yang dituju (misalnya NAB</span></li><li>6.2 Prinsip Penyusunan RPPH<span class="det">Satu tema pekan dipecah menjadi lima hari dengan aktivitas berbeda, bukan diulang sama. Setiap hari minimal ada satu aktivitas Practical Life dan satu aktivitas Sensorial.</span></li><li>6.3 Alur Penyusunan dan Reviu</li><li>6.4 Dokumen Pendamping<span class="det">KOSP ini disertai tiga dokumen turunan yang wajib digunakan bersamaan: (a) “RPPH 32 Pekan TK A dan TK B”; (b) “ATP 32 Pekan” berisi pemetaan kode TP per pekan; (c) “Formulir C</span></li><li>BAB VII — ASESMEN PERKEMBANGAN ANAK</li><li>7.1 Prinsip Asesmen<span class="det">Autentik: dinilai dari kegiatan nyata anak, bukan dari ujian khusus. Berkelanjutan: dilakukan setiap hari melalui pengamatan, bukan hanya di akhir semester. Menyeluruh: mencak</span></li><li>7.2 Bentuk dan Instrumen Asesmen</li><li>7.3 Skala Capaian</li><li>7.4 Pelaporan kepada Orang Tua</li><li>7.5 Tindak Lanjut Hasil Asesmen<span class="det">Anak dengan capaian MB pada suatu TP diberi pengulangan aktivitas dengan tingkat kesulitan yang sama pada pekan berikutnya, bukan dinaikkan tingkatnya. Anak dengan capaian BSB</span></li><li>7.6 Layanan Inklusi<span class="det">Sejak tahun kedua, sekolah menerima murid berkebutuhan khusus dengan ketentuan yang disepakati bersama orang tua, meliputi: hasil asesmen awal oleh psikolog, rencana pembelaja</span></li><li>BAB VIII — PENGELOLAAN KELAS DAN LINGKUNGAN BELAJAR</li><li>8.1 Lingkungan yang Disiapkan (Prepared Environment)<span class="det">Aparatus tersusun di rak terbuka sesuai tinggi anak dan dikelompokkan per area. Setiap aparatus hanya ada satu set, untuk melatih kesabaran menunggu giliran. Aparatus selalu d</span></li><li>8.2 Pengelompokan dan Rasio</li><li>8.3 Aturan Kelas (Ground Rules)<span class="det">Aturan dibuat singkat, positif, dan dapat dipahami anak. Rumusan yang digunakan sekolah: Berjalan pelan di dalam kelas. Berbicara dengan suara lembut. Mengembalikan alat ke te</span></li><li>8.4 Rutinitas dan Transisi<span class="det">Anak usia dini membutuhkan kepastian urutan kegiatan. Seluruh transisi antar kegiatan diberi penanda: lagu, tepuk, atau bunyi bel lembut. Ustadzah mengumumkan kegiatan berikut</span></li><li>8.5 Penanganan Perilaku</li><li>BAB IX — SUMBER DAYA MANUSIA DAN PENGEMBANGAN PROFESIONAL</li></ol>
+        <p class="berkas">Berkas: <code>dokumen/KOSP_Kurikulum_Operasional_AlMultazam.docx</code></p>
+      </details>
+    </article>
+    <article class="kartu" data-kode="K2" data-kat="Kurikulum" data-peran="kepala_sekolah,akademik,ustadzah"
+             data-cari="k2 atp 32 pekan tk a & tk b alur tujuan pembelajaran per pekan: 6 lembar, 19 butir kode tp, rekap ketercapaian. kurikulum">
+      <header>
+        <span class="kode">K2</span>
+        <div class="judulwrap"><h3>ATP 32 Pekan TK A & TK B</h3><p class="ringkas">Alur Tujuan Pembelajaran per pekan: 6 lembar, 19 butir kode TP, rekap ketercapaian.</p></div>
+        <span class="jenis" title="xlsx">📊</span>
+      </header>
+      <div class="meta">
+        <span class="tag kat">Kurikulum</span>
+        <span class="tag">6 bagian</span>
+        <span class="tag">6 lembar</span>
+        <span class="tag">pemilik: akademik</span>
+      </div>
+      <div class="audiens">Untuk: <span class="chip peran-kepala_sekolah">kepala sekolah</span><span class="chip peran-akademik">akademik</span><span class="chip peran-ustadzah">ustadzah</span></div>
+      <details>
+        <summary>Lihat rincian isi (6 bagian)</summary>
+        <ol class="rincian" start="1"><li>Kode TP<span class="det">23 baris × 4 kolom</span></li><li>TK A S1<span class="det">12 baris × 7 kolom</span></li><li>TK A S2<span class="det">12 baris × 7 kolom</span></li><li>TK B S1<span class="det">12 baris × 7 kolom</span></li><li>TK B S2<span class="det">12 baris × 7 kolom</span></li><li>Rekap Ketercapaian<span class="det">23 baris × 6 kolom</span></li></ol>
+        <p class="berkas">Berkas: <code>dokumen/ATP_32_Pekan_TKA_TKB.xlsx</code></p>
+      </details>
+    </article>
+    <article class="kartu" data-kode="K3" data-kat="Kurikulum" data-peran="akademik,ustadzah"
+             data-cari="k3 rpph 32 pekan tk a & tk b rencana harian 32 pekan, template rpph, rubrik bb/mb/bsh/bsb. kurikulum">
+      <header>
+        <span class="kode">K3</span>
+        <div class="judulwrap"><h3>RPPH 32 Pekan TK A & TK B</h3><p class="ringkas">Rencana harian 32 pekan, template RPPH, rubrik BB/MB/BSH/BSB.</p></div>
+        <span class="jenis" title="docx">📄</span>
+      </header>
+      <div class="meta">
+        <span class="tag kat">Kurikulum</span>
+        <span class="tag">6 bagian</span>
+        <span class="tag">36 paragraf · 7 tabel</span>
+        <span class="tag">pemilik: akademik</span>
+      </div>
+      <div class="audiens">Untuk: <span class="chip peran-akademik">akademik</span><span class="chip peran-ustadzah">ustadzah</span></div>
+      <details>
+        <summary>Lihat rincian isi (6 bagian)</summary>
+        <ol class="rincian" start="1"><li>RENCANA PELAKSANAAN PEMBELAJARAN HARIAN (RPPH)</li><li>TK AL-MULTAZAM ISLAMIC MONTESSORI SCHOOL<span class="det">Pekan 1 – 32 · Semester 1 & 2 · TK A dan TK B Buku Kerja Ustadzah — Draf 1.0 Divisi Kurikulum & Litbang · YPI Al-Multazam Mojokerto · 2026</span></li><li>CARA MENGGUNAKAN BUKU INI<span class="det">Setiap baris tabel mewakili satu pekan pembelajaran. Satu pekan terdiri atas lima hari kerja, dengan tema dan sub-tema yang sama namun aktivitas Montessori yang berbeda setiap</span></li><li>STRUKTUR JAM PEMBELAJARAN (BERLAKU UNTUK SEMUA PEKAN)<span class="det">TK A — SEMESTER 1 (PEKAN 1–16) TK A — SEMESTER 2 (PEKAN 17–32) TK B — SEMESTER 1 (PEKAN 1–16) TK B — SEMESTER 2 (PEKAN 17–32)</span></li><li>TEMPLATE RPPH HARIAN<span class="det">Salin format ini untuk setiap hari. Kolom kosong diisi ustadzah sesuai baris pekan yang berlaku.</span></li><li>INSTRUMEN ASESMEN DAN PELAPORAN<span class="det">TK Al-Multazam tidak menggunakan nilai angka untuk anak usia dini. Penilaian dilakukan melalui observasi dan pendokumentasian karya anak, dengan empat tingkatan capaian. Aspek</span></li></ol>
+        <p class="berkas">Berkas: <code>dokumen/RPPH_32_Pekan_TKA_TKB_AlMultazam.docx</code></p>
+      </details>
+    </article>
+    <article class="kartu" data-kode="K4" data-kat="Kurikulum" data-peran="akademik,ustadzah"
+             data-cari="k4 modul toddler, tpq & kindergarten toddler 3 tema × 12 pertemuan, tpq tilawati 6 level + tahfidz 24 bulan, kindergarten. kurikulum">
+      <header>
+        <span class="kode">K4</span>
+        <div class="judulwrap"><h3>Modul Toddler, TPQ & Kindergarten</h3><p class="ringkas">Toddler 3 tema × 12 pertemuan, TPQ Tilawati 6 level + Tahfidz 24 bulan, Kindergarten.</p></div>
+        <span class="jenis" title="md">📝</span>
+      </header>
+      <div class="meta">
+        <span class="tag kat">Kurikulum</span>
+        <span class="tag">20 bagian</span>
+        <span class="tag">20 bagian</span>
+        <span class="tag">pemilik: akademik</span>
+      </div>
+      <div class="audiens">Untuk: <span class="chip peran-akademik">akademik</span><span class="chip peran-ustadzah">ustadzah</span></div>
+      <details>
+        <summary>Lihat rincian isi (20 bagian)</summary>
+        <ol class="rincian" start="1"><li>MODUL AJAR & RENCANA PROGRAM PEMBELAJARAN</li><li>AL-MULTAZAM MONTESSORI SCHOOL — MOJOKERTO<span class="det">**Berlaku untuk:** Toddler Class (1–3 tahun) & TPQ Class (3–13 tahun) **Acuan:** 8 Stars Program + Kurikulum Merdeka PAUD (Capaian Pembelajaran Fase Fondasi) + Tilawati **Peny</span></li><li>BAGIAN A — KERANGKA KURIKULUM</li><li>A.1 Elemen Capaian Pembelajaran Fase Fondasi (Kurikulum Merdeka PAUD)<span class="det">1. **Nilai Agama dan Budi Pekerti** — diisi oleh 8 Stars (Tauhid, Adab, Fiqih, Sirah, Tahsin, Tahfidz) 2. **Jati Diri** — identitas diri, sosial-emosional, motorik (diisi Mont</span></li><li>A.2 Pemetaan 8 Stars ke Level Usia<span class="det">| Bintang | Toddler (1–3) | TPQ Kids (3–7) | TPQ Teens (7–13) | |---|---|---|---| | 1. Tauhid | Asmaul Husna dasar, "Allah menciptakan…" | Rukun Iman, 20 sifat dasar, Asmaul H</span></li><li>BAGIAN B — MODUL TODDLER CLASS (USIA 1–3 TAHUN)<span class="det">**Format:** 60 menit × 4 pertemuan/bulan, 1 fieldtrip/bulan **Rasio:** maksimal 10 anak : 2 ustadzah **Ciri khas:** pendampingan orang tua/pengasuh boleh hadir pada 2 pertemua</span></li><li>B.1 Alur Baku 60 Menit (semua tema sama)<span class="det">| Menit | Kegiatan | Tujuan | |---|---|---| | 0–5 | Pembukaan: salam, doa sebelum belajar, menyanyi | Transisi & rasa aman | | 5–15 | Circle Time: hafalan surat pendek, hijaiy</span></li><li>B.2 Rencana Tema 3 Bulan (12 Pertemuan)<span class="det">#### Bulan 1 — TEMA: "Allah Menciptakanku" (Tauhid & Jati Diri) | Pertemuan | Fokus Tauhid/Adab | Aktivitas Montessori | Output Observasi | |---|---|---|---| | 1 | "Aku ciptaa</span></li><li>BAGIAN C — MODUL TPQ CLASS</li><li>C.1 Struktur Program<span class="det">| Program | Usia | Durasi | Frekuensi | Format | |---|---|---|---|---| | TPQ Kids | 3–7 tahun | 60 menit | 8x/bulan | Offline di sekolah, online group | | TPQ Teens | 7–13 tah</span></li><li>C.2 Alur Baku Kelas TPQ (75 menit, Teens)<span class="det">| Menit | Kegiatan | |---|---| | 0–7 | Pembukaan: doa talaqqi, adab mejelis ilmu | | 7–15 | Talaqqi: ustadzah membaca, murid menyimak & mengikuti (1 ayat/baris) | | 15–35 | Ta</span></li><li>C.3 Peta Tilawati 6 Level (Tahsin)<span class="det">| Level | Kompetensi Akhir | Estimasi | |---|---|---| | 1 | Makhraj huruf hijaiyah tunggal, harakat dasar | 2–3 bulan | | 2 | Huruf bersambung, mad thabi'i | 3 bulan | | 3 | S</span></li><li>C.4 Peta Tahfidz Juz 30 (24 Bulan)<span class="det">| Fase | Bulan | Surah | Jumlah Ayat | |---|---|---|---| | Fondasi | 1–3 | An-Nas, Al-Falaq, Al-Ikhlas, Al-Lahab, An-Nasr, Al-Kafirun, Al-Kautsar, Al-Ma'un, Quraisy, Al-Fil | </span></li><li>C.5 Modul 8 Stars — Rincian Materi Per Level TPQ (Contoh TPQ Teens Semester 1)<span class="det">| Pekan | Tauhid | Fiqih | Sirah | Adab | |---|---|---|---|---| | 1–2 | Rukun Iman 1–6 | Thaharah: wudhu & bacaan | Kelahiran Nabi & aniaya Quraisy | Adab menuntut ilmu |</span></li><li>C.6 Asesmen TPQ<span class="det">- **Checklist level Tilawati** (lulus per level, dengan sertifikat) - **Kartu setoran tahfidz** ditandatangani ustadzah - **Asesmen adab** (observasi: kedisiplinan, adab, akhl</span></li><li>BAGIAN D — MODUL KINDERGARTEN (RINGKAS, USIA 3–6 TAHUN)<span class="det">**Untuk detail lengkap perlu disusun RPPH per pekan** — berikut kerangkanya.</span></li><li>D.1 Pembagian 5 Area Montessori per Semester<span class="det">| Area | TK A (3–4 th) | TK B (4–6 th) | |---|---|---| | Practical Life | Transfer, pouring, folding, dressing frame | Menyapu, mencuci, menyiapkan meja, menjahit | | Sensoria</span></li><li>D.2 Tema Semester 1 (16 Pekan)<span class="det">| Pekan | Tema | Proyek Kelas | Fieldtrip | |---|---|---|---| | 1–2 | Diriku & Keluargaku | Buku "Foto Keluarga" | — | | 3–4 | Masjid & Adab Ibadah | Miniatur masjid kayu | Ma</span></li><li>D.3 Rapor Naratif (bukan angka) — Format<span class="det">``` Nama: ........................ Kelas: ..... Semester: ..... [1] Perkembangan Nilai Agama & Budi Pekerti: (narasi 2–3 kalimat + bukti foto) [2] Jati Diri: (narasi ...)</span></li><li>BAGIAN E — SOP PENJAMINAN MUTU PEMBELAJARAN<span class="det">1. **Supervisi kelas** — Kepala Sekolah mengobservasi tiap ustadzah 1x/bulan (instrumen 12 butir: pengelolaan kelas, penggunaan aparatus, interaksi bahasa, adab, koneksi 8 Sta</span></li></ol>
+        <p class="berkas">Berkas: <code>dokumen/Modul_Toddler_TPQ_Kindy_AlMultazam.md</code></p>
+      </details>
+    </article>
+    <article class="kartu" data-kode="K5" data-kat="Kurikulum" data-peran="akademik,ustadzah"
+             data-cari="k5 buku panduan ustadzah rutinitas pagi, presentasi 3 tahap, bahasa yang menumbuhkan, penanganan perilaku, 30 hari pertama. kurikulum">
+      <header>
+        <span class="kode">K5</span>
+        <div class="judulwrap"><h3>Buku Panduan Ustadzah</h3><p class="ringkas">Rutinitas pagi, presentasi 3 tahap, bahasa yang menumbuhkan, penanganan perilaku, 30 hari pertama.</p></div>
+        <span class="jenis" title="docx">📄</span>
+      </header>
+      <div class="meta">
+        <span class="tag kat">Kurikulum</span>
+        <span class="tag">14 bagian</span>
+        <span class="tag">76 paragraf · 8 tabel</span>
+        <span class="tag">pemilik: kepala sekolah</span>
+      </div>
+      <div class="audiens">Untuk: <span class="chip peran-akademik">akademik</span><span class="chip peran-ustadzah">ustadzah</span></div>
+      <details>
+        <summary>Lihat rincian isi (14 bagian)</summary>
+        <ol class="rincian" start="1"><li>BUKU PANDUAN USTADZAH</li><li>TK AL-MULTAZAM ISLAMIC MONTESSORI SCHOOL<span class="det">Pegangan harian dalam mendampingi anak “Ustadzah bukan pengajar yang menuangkan ilmu ke dalam kepala anak, melainkan pendamping yang menyiapkan lingkungan agar anak tumbuh sen</span></li><li>1. SELAMAT BERGABUNG<span class="det">Anda tidak hanya mengajar. Anda adalah orang dewasa pertama di luar keluarga yang dipercaya menemani anak belajar mengenal Allah, mengenal dirinya, dan mengenal dunia. Tugas i</span></li><li>2. TIGA PERAN USTADZAH</li><li>3. RUTINITAS PAGI SEBELUM ANAK DATANG<span class="det">Lima belas menit sebelum bel menentukan kualitas sepanjang hari. Lakukan berurutan:</span></li><li>4. CARA MEMBERI CONTOH (PRESENTASI TIGA TAHAP)<span class="det">Montessori menggunakan tiga tahap saat memperkenalkan sesuatu kepada anak. Jangan melompat ke tahap tiga sebelum anak siap. Bila anak salah pada tahap dua, jangan katakan “sal</span></li><li>5. BAHASA YANG MENUMBUHKAN<span class="det">Kalimat yang kita pilih membentuk cara anak memandang dirinya. Berlatihlah mengganti kalimat larangan dengan kalimat arahan. Perhatikan juga pujian. Pujilah usaha dan proses, </span></li><li>6. MENGELOLA PERILAKU TANPA KEKERASAN<span class="det">Tidak ada satu pun situasi yang membenarkan bentakan, cubitan, atau mempermalukan anak di depan temannya. Bila Anda merasa kehabisan cara, minta bantuan — itu tanda profesiona</span></li><li>7. MENGISI INSTRUMEN DENGAN JUJUR<span class="det">Instrumen bukan formalitas. Isian Anda adalah satu-satunya cara orang tua mengetahui perkembangan anak, dan cara sekolah memperbaiki program. Isi lembar observasi pada hari ya</span></li><li>8. BERKOMUNIKASI DENGAN ORANG TUA<span class="det">Orang tua menitipkan hal paling berharga dalam hidupnya. Nada pesan Anda menentukan rasa aman mereka. Prinsip Mulai dengan kabar baik. Selalu ada satu hal baik pada setiap ana</span></li><li>9. ADAB DAN ETIKA USTADZAH</li><li>10. KESELAMATAN DAN P3K DASAR<span class="det">Keselamatan anak adalah tanggung jawab pertama, di atas target kurikulum. Menghitung jumlah anak setiap kali berpindah tempat: masuk kelas, keluar kelas, kembali dari fieldtri</span></li><li>12. EVALUASI DIRI MINGGUAN<span class="det">Isi setiap Jumat sebelum pulang. Cukup lima menit, tetapi dampaknya besar.</span></li><li>13. DOA DAN PEGANGAN<span class="det">“Ya Allah, jadikanlah kami pendidik yang sabar, lisan yang lembut, dan teladan yang baik bagi anak-anak yang Engkau titipkan kepada kami.” Doa sebelum mengajar: رَبِّ زِدْنِي </span></li></ol>
+        <p class="berkas">Berkas: <code>dokumen/Buku_Panduan_Ustadzah.docx</code></p>
+      </details>
+    </article>
+    <article class="kartu" data-kode="K6" data-kat="Kurikulum" data-peran="kepala_sekolah,akademik,ustadzah"
+             data-cari="k6 formulir cetak (5 formulir) kartu tahfidz, kartu tahsin, observasi harian, pembiasaan ibadah, rekap kelas. kurikulum">
+      <header>
+        <span class="kode">K6</span>
+        <div class="judulwrap"><h3>Formulir Cetak (5 formulir)</h3><p class="ringkas">Kartu tahfidz, kartu tahsin, observasi harian, pembiasaan ibadah, rekap kelas.</p></div>
+        <span class="jenis" title="pdf">📕</span>
+      </header>
+      <div class="meta">
+        <span class="tag kat">Kurikulum</span>
+        <span class="tag">12 bagian</span>
+        <span class="tag">5 halaman</span>
+        <span class="tag">pemilik: akademik</span>
+      </div>
+      <div class="audiens">Untuk: <span class="chip peran-kepala_sekolah">kepala sekolah</span><span class="chip peran-akademik">akademik</span><span class="chip peran-ustadzah">ustadzah</span></div>
+      <details>
+        <summary>Lihat rincian isi (12 bagian)</summary>
+        <ol class="rincian" start="1"><li>AL-MULTAZAM MONTESSORI</li><li>MOJOKERTO · ISLAMIC SCHOOL</li><li>YPI AL-MULTAZAM</li><li>PROGRAM TAHFIDZ · TARGET JUZ 'AMMA</li><li>NAMA MURID KELAS USTADZAH PEMBIMBING SEMESTER / TAHUN</li><li>LEVEL TILAWATI SURAH TERAKHIR TARGET BULAN INI JUMLAH SETORAN</li><li>NO TANGGAL SURAH / AYAT MUROJAAH PENILAIAN CATATAN PARAF</li><li>REKAP CAPAIAN BULAN INI</li><li>SURAH YANG DIHAFAL JUMLAH AYAT SURAH YANG DIULANG JUMLAH AYAT CATATAN USTADZAH</li><li>PROGRAM TAHSIN · LEVEL 1–6</li><li>NAMA MURID KELAS USTADZAH PEMBIMBING LEVEL SAAT INI</li><li>CAPAIAN PER LEVEL</li></ol>
+        <p class="berkas">Berkas: <code>dokumen/Formulir_Cetak_AlMultazam_Montessori.pdf</code></p>
+      </details>
+    </article>
+    <article class="kartu" data-kode="K7" data-kat="Kurikulum" data-peran="kepala_sekolah,inventaris"
+             data-cari="k7 inventaris aparatus & anggaran 41 apparatus montessori + media + sarpras dengan harga dan rekap anggaran rp72,5 juta. kurikulum">
+      <header>
+        <span class="kode">K7</span>
+        <div class="judulwrap"><h3>Inventaris Aparatus & Anggaran</h3><p class="ringkas">41 apparatus Montessori + media + sarpras dengan harga dan rekap anggaran Rp72,5 juta.</p></div>
+        <span class="jenis" title="xlsx">📊</span>
+      </header>
+      <div class="meta">
+        <span class="tag kat">Kurikulum</span>
+        <span class="tag">4 bagian</span>
+        <span class="tag">4 lembar</span>
+        <span class="tag">pemilik: inventaris</span>
+      </div>
+      <div class="audiens">Untuk: <span class="chip peran-kepala_sekolah">kepala sekolah</span><span class="chip peran-inventaris">inventaris</span></div>
+      <details>
+        <summary>Lihat rincian isi (4 bagian)</summary>
+        <ol class="rincian" start="1"><li>Rekap Anggaran<span class="det">16 baris × 4 kolom · 4 rumus</span></li><li>Aparatus Montessori<span class="det">44 baris × 6 kolom · 41 rumus</span></li><li>Media & Buku<span class="det">15 baris × 6 kolom · 12 rumus</span></li><li>Furnitur & Sarpras<span class="det">19 baris × 6 kolom · 16 rumus</span></li></ol>
+        <p class="berkas">Berkas: <code>dokumen/Inventaris_Aparatus_dan_Anggaran.xlsx</code></p>
+      </details>
+    </article>
+    <article class="kartu" data-kode="K8" data-kat="Kurikulum" data-peran="kepala_sekolah,akademik,ustadzah"
+             data-cari="k8 poster kalender akademik 2027/2028 poster a3: 32 pekan tema, tanggal penting, alur harian, agenda orang tua. kurikulum">
+      <header>
+        <span class="kode">K8</span>
+        <div class="judulwrap"><h3>Poster Kalender Akademik 2027/2028</h3><p class="ringkas">Poster A3: 32 pekan tema, tanggal penting, alur harian, agenda orang tua.</p></div>
+        <span class="jenis" title="pdf">📕</span>
+      </header>
+      <div class="meta">
+        <span class="tag kat">Kurikulum</span>
+        <span class="tag">12 bagian</span>
+        <span class="tag">1 halaman</span>
+        <span class="tag">pemilik: akademik</span>
+      </div>
+      <div class="audiens">Untuk: <span class="chip peran-kepala_sekolah">kepala sekolah</span><span class="chip peran-akademik">akademik</span><span class="chip peran-ustadzah">ustadzah</span></div>
+      <details>
+        <summary>Lihat rincian isi (12 bagian)</summary>
+        <ol class="rincian" start="1"><li>SEMESTER 1 JULI — DESEMBER 2027</li><li>JULI AGUSTUS SEPTEMBER OKTOBER — DESEMBER</li><li>SEMESTER 2 JANUARI — JUNI 2028</li><li>JANUARI FEBRUARI MARET — APRIL MEI — JUNI</li><li>ALUR HARIAN SETIAP HARI BELAJAR</li><li>07.30</li><li>07.45</li><li>08.30</li><li>09.15</li><li>10.00</li><li>10.50</li><li>KETERANGAN WARNA</li></ol>
+        <p class="berkas">Berkas: <code>dokumen/Poster_Kalender_Akademik_2027_2028.pdf</code></p>
+      </details>
+    </article>
+    <article class="kartu" data-kode="K9" data-kat="Kurikulum" data-peran="kepala_sekolah,akademik"
+             data-cari="k9 silabus ekstrakurikuler berenang & berkuda 10 sesi berenang + 10 sesi berkuda: adab-fiqih, standar keselamatan, rubrik, anggaran. kurikulum">
+      <header>
+        <span class="kode">K9</span>
+        <div class="judulwrap"><h3>Silabus Ekstrakurikuler Berenang & Berkuda</h3><p class="ringkas">10 sesi berenang + 10 sesi berkuda: adab-fiqih, standar keselamatan, rubrik, anggaran.</p></div>
+        <span class="jenis" title="docx">📄</span>
+      </header>
+      <div class="meta">
+        <span class="tag kat">Kurikulum</span>
+        <span class="tag">8 bagian</span>
+        <span class="tag">50 paragraf · 7 tabel</span>
+        <span class="tag">pemilik: akademik</span>
+      </div>
+      <div class="audiens">Untuk: <span class="chip peran-kepala_sekolah">kepala sekolah</span><span class="chip peran-akademik">akademik</span></div>
+      <details>
+        <summary>Lihat rincian isi (8 bagian)</summary>
+        <ol class="rincian" start="1"><li>SILABUS EKSTRAKURIKULER</li><li>BERENANG & BERKUDA<span class="det">TK Al-Multazam Islamic Montessori School — Tahun Ajaran 2027/2028 “Badan yang kuat menopang jiwa yang semangat beribadah.” Divisi Kurikulum & Kesiswaan · YPI Al-Multazam Mojok</span></li><li>A. KETENTUAN UMUM EKSTRAKURIKULER<span class="det">Prinsip Penyelenggaraan Keselamatan lebih utama daripada target capaian. Satu anak yang berisiko berarti sesi dihentikan. Tidak ada paksaan. Anak yang menolak masuk air atau m</span></li><li>B. SILABUS BERENANG — 10 SESI<span class="det">Adab dan Fiqih dalam Berenang Menutup aurat: pakaian renang syar’i, tidak transparan, tidak memperlihatkan bentuk tubuh. Memisahkan sesi anak laki-laki dan perempuan bila memu</span></li><li>C. SILABUS BERKUDA — 10 SESI<span class="det">Adab dan Fiqih dalam Berkuda Berkuda adalah sunnah: disebutkan dalam hadits tentang memanah, berenang, dan berkuda. Menjaga hewan dari kelelahan, cambuk berlebihan, dan suara </span></li><li>D. RUBRIK PENILAIAN EKSTRAKURIKULER<span class="det">Penilaian menggunakan empat skala yang sama dengan asesmen intrakurikuler, agar konsisten dengan rapor.</span></li><li>E. LAPORAN DAN PELAPORAN<span class="det">Setiap sesi: ustadzah pendamping mengisi lembar kehadiran dan catatan singkat (1–2 kalimat per anak). Setiap 3 sesi: foto kegiatan dikirim ke orang tua melalui grup kelas.</span></li><li>F. ANGGARAN EKSTRAKURIKULER PER TAHUN<span class="det">Catatan: harga di atas adalah estimasi dan perlu dikonfirmasi ulang kepada mitra kolam dan stable saat penjajakan. Biaya per anak dapat turun bila jumlah peserta lebih dari 10</span></li></ol>
+        <p class="berkas">Berkas: <code>dokumen/Silabus_Ekstrakurikuler_Berenang_Berkuda.docx</code></p>
+      </details>
+    </article>
+    <article class="kartu" data-kode="K10" data-kat="Kurikulum" data-peran="kepala_sekolah,akademik"
+             data-cari="k10 panduan 17 fieldtrip 17 lokasi: rute, jarak, biaya, perizinan, risiko, lembar kerja anak, template lk. kurikulum">
+      <header>
+        <span class="kode">K10</span>
+        <div class="judulwrap"><h3>Panduan 17 Fieldtrip</h3><p class="ringkas">17 lokasi: rute, jarak, biaya, perizinan, risiko, lembar kerja anak, template LK.</p></div>
+        <span class="jenis" title="docx">📄</span>
+      </header>
+      <div class="meta">
+        <span class="tag kat">Kurikulum</span>
+        <span class="tag">9 bagian</span>
+        <span class="tag">49 paragraf · 21 tabel</span>
+        <span class="tag">pemilik: akademik</span>
+      </div>
+      <div class="audiens">Untuk: <span class="chip peran-kepala_sekolah">kepala sekolah</span><span class="chip peran-akademik">akademik</span></div>
+      <details>
+        <summary>Lihat rincian isi (9 bagian)</summary>
+        <ol class="rincian" start="1"><li>TK AL-MULTAZAM ISLAMIC MONTESSORI SCHOOL<span class="det">Rute · Biaya · Lembar Kerja Anak · Prosedur Keselamatan “Dunia adalah ruang kelas yang Allah bentangkan.” Divisi Kurikulum · YPI Al-Multazam Mojokerto · 2026</span></li><li>A. PROSEDUR UMUM SETIAP FIELDTRIP</li><li>A.1 Sebelum Berangkat</li><li>A.2 Saat Kegiatan<span class="det">Rasio pendamping minimal 1 orang dewasa : 5 anak. Ustadzah menghitung jumlah anak setiap kali berpindah titik. Setiap anak memakai tanda pengenal nama sekolah dan nomor kontak</span></li><li>A.3 Setelah Kembali<span class="det">Daftar hadir ditutup dan diarsipkan; laporan singkat ditulis ustadzah pada hari yang sama. Foto dikirim ke grup orang tua maksimal H+1. Lembar kerja anak disimpan sebagai bukt</span></li><li>B. DAFTAR 17 LOKASI FIELDTRIP<span class="det">Tabel berikut adalah rencana tahunan. Setiap lokasi terhubung dengan pekan tema pada RPPH 32 pekan.</span></li><li>C. RINCIAN PER LOKASI<span class="det">Setiap lokasi dilengkapi catatan risiko dan lembar kerja yang berbeda. Kartu di bawah dibawa ustadzah pendamping saat kunjungan.</span></li><li>D. TEMPLATE LEMBAR KERJA ANAK (LK)<span class="det">Satu lembar kerja per lokasi, dicetak A5 dan dijepit pada papan jalan anak. Format umum berikut dapat disesuaikan dengan tema lokasi.</span></li><li>E. REKAP ANGGARAN FIELDTRIP PER TAHUN<span class="det">Perkiraan ini sudah termasuk transportasi bersama dan tiket masuk, belum termasuk uang saku anak. Biaya ditagih per kegiatan, bukan di muka untuk setahun, agar orang tua lebih</span></li></ol>
+        <p class="berkas">Berkas: <code>dokumen/Panduan_17_Fieldtrip.docx</code></p>
+      </details>
+    </article>
+    <article class="kartu" data-kode="K11" data-kat="Kurikulum" data-peran="kepala_sekolah,akademik,ustadzah"
+             data-cari="k11 panduan anak berkebutuhan khusus 7 bab + 3 lampiran: non-labeling, alur 7 tahap, akomodasi, rpi 9 komponen, kapasitas inklusi. kurikulum">
+      <header>
+        <span class="kode">K11</span>
+        <div class="judulwrap"><h3>Panduan Anak Berkebutuhan Khusus</h3><p class="ringkas">7 bab + 3 lampiran: non-labeling, alur 7 tahap, akomodasi, RPI 9 komponen, kapasitas inklusi.</p></div>
+        <span class="jenis" title="docx">📄</span>
+      </header>
+      <div class="meta">
+        <span class="tag kat">Kurikulum</span>
+        <span class="tag">33 bagian</span>
+        <span class="tag">93 paragraf · 20 tabel</span>
+        <span class="tag">pemilik: kepala sekolah</span>
+      </div>
+      <div class="audiens">Untuk: <span class="chip peran-kepala_sekolah">kepala sekolah</span><span class="chip peran-akademik">akademik</span><span class="chip peran-ustadzah">ustadzah</span></div>
+      <details>
+        <summary>Lihat rincian isi (33 bagian)</summary>
+        <ol class="rincian" start="1"><li>PANDUAN PENANGANAN</li><li>ANAK BERKEBUTUHAN KHUSUS<span class="det">Layanan Inklusi TK Al-Multazam Islamic Montessori School Lanjutan Bab VII KOSP — Asesmen Perkembangan Anak “Setiap anak adalah amanah. Perbedaan bukan kekurangan, melainkan ca</span></li><li>BAB 1 — PRINSIP DAN BATAS PERAN SEKOLAH</li><li>1.1 Tiga Prinsip Dasar</li><li>1.2 Batas Peran yang Harus Dipahami Seluruh Staf<span class="det">Ustadzah mengamati dan melaporkan. Ustadzah tidak mendiagnosis. Kalimat “sepertinya anak ini autis” tidak boleh diucapkan kepada siapa pun selain dalam rapat internal bersama </span></li><li>1.3 Alur Layanan Inklusi</li><li>BAB 2 — DETEKSI DINI: TANDA YANG PERLU DICATAT<span class="det">Daftar berikut bukan alat diagnosis. Ini adalah pengingat bagi ustadzah tentang perilaku yang perlu dicatat lebih teliti dan dibahas dengan Kepala Sekolah. Satu tanda tidak be</span></li><li>2.1 Usia 3–4 Tahun</li><li>2.2 Usia 5–6 Tahun</li><li>2.3 Format Catatan Perilaku</li><li>BAB 3 — AKOMODASI DI KELAS MONTESSORI<span class="det">Keunggulan pendekatan Montessori untuk anak berkebutuhan khusus terletak pada tiga hal: pembelajaran individual, alat konkret, dan lingkungan yang dapat disesuaikan. Berikut a</span></li><li>3.1 Keterlambatan Bicara / Bahasa</li><li>3.2 Autism Spectrum Disorder (ASD)</li><li>3.3 ADHD / Kesulitan Fokus</li><li>3.4 Down Syndrome / Keterlambatan Perkembangan</li><li>3.5 Gangguan Sensori</li><li>BAB 4 — RENCANA PEMBELAJARAN INDIVIDUAL (RPI)</li><li>4.1 Kapan RPI Dibuat<span class="det">Anak telah memiliki hasil asesmen dari psikolog atau dokter. Orang tua telah menandatangani persetujuan tertulis untuk dibuatkannya RPI. Kepala Sekolah telah membahas kebutuha</span></li><li>4.2 Komponen RPI</li><li>4.3 Contoh Rumusan Tujuan</li><li>4.4 Reviu dan Dokumentasi<span class="det">RPI disimpan dalam berkas terpisah dan bersifat rahasia; hanya diakses tim yang terlibat. Reviu dilakukan bersama orang tua, bukan sepihak oleh sekolah. Bila target tidak terc</span></li><li>BAB 5 — KOMUNIKASI DENGAN ORANG TUA</li><li>5.1 Pertemuan Pertama<span class="det">Pertemuan ini menentukan apakah orang tua akan bekerja sama atau justru menutup diri. Urutan yang dianjurkan: Mulai dari kekuatan anak. Sebutkan dua hal konkret yang anak suda</span></li><li>5.2 Kalimat yang Perlu Dihindari</li><li>5.3 Bila Orang Tua Menolak<span class="det">Sebagian orang tua belum siap menerima. Itu hak mereka dan harus dihormati. Jangan memaksa, jangan mengulang pembahasan di setiap pertemuan. Tetap berikan akomodasi kelas yang</span></li><li>BAB 6 — SUMBER DAYA DAN KEBERLANJUTAN</li><li>6.1 Shadow Teacher (Pendamping Khusus)</li><li>6.2 Kapasitas Sekolah<span class="det">Sekolah menetapkan batas jumlah anak berkebutuhan khusus per kelas agar layanan tetap berkualitas.</span></li><li>6.3 Pengembangan Kapasitas Ustadzah<span class="det">Pelatihan dasar deteksi dini dan penanganan perilaku, minimal 1 kali per semester. Kunjungan belajar ke sekolah inklusi yang sudah berjalan. Kolaborasi dengan psikolog atau te</span></li><li>BAB 7 — INDIKATOR KEBERHASILAN</li><li>LAMPIRAN 1 — FORMULIR CATATAN PERILAKU HARIAN</li><li>LAMPIRAN 2 — FORMULIR RPI (RINGKAS)</li><li>LAMPIRAN 3 — DAFTAR RUJUKAN PROFESIONAL<span class="det">Sekolah menyimpan daftar kontak mitra terkini, namun tidak menerima imbalan apa pun dari pihak mana pun dan tidak mewajibkan orang tua memakai layanan tertentu.</span></li></ol>
+        <p class="berkas">Berkas: <code>dokumen/Panduan_Anak_Berkebutuhan_Khusus.docx</code></p>
+      </details>
+    </article>
+    <article class="kartu" data-kode="K12" data-kat="Kurikulum" data-peran="kepala_sekolah,hrd"
+             data-cari="k12 modul pelatihan montessori 12 pertemuan 12 sesi × 90 menit selama 6 pekan, rubrik micro teaching 7 aspek, anggaran rp6,3 juta. kurikulum">
+      <header>
+        <span class="kode">K12</span>
+        <div class="judulwrap"><h3>Modul Pelatihan Montessori 12 Pertemuan</h3><p class="ringkas">12 sesi × 90 menit selama 6 pekan, rubrik micro teaching 7 aspek, anggaran Rp6,3 juta.</p></div>
+        <span class="jenis" title="docx">📄</span>
+      </header>
+      <div class="meta">
+        <span class="tag kat">Kurikulum</span>
+        <span class="tag">11 bagian</span>
+        <span class="tag">32 paragraf · 6 tabel</span>
+        <span class="tag">pemilik: kepala sekolah</span>
+      </div>
+      <div class="audiens">Untuk: <span class="chip peran-kepala_sekolah">kepala sekolah</span><span class="chip peran-hrd">hrd</span></div>
+      <details>
+        <summary>Lihat rincian isi (11 bagian)</summary>
+        <ol class="rincian" start="1"><li>MODUL PELATIHAN MONTESSORI</li><li>12 PERTEMUAN UNTUK USTADZAH BARU<span class="det">TK Al-Multazam Islamic Montessori School “Bukan sekadar teknik mengajar, melainkan cara memandang anak.” Divisi Kurikulum · YPI Al-Multazam Mojokerto · Draf 1.0 · 2026</span></li><li>A. KERANGKA PELATIHAN<span class="det">Pelatihan dirancang untuk ustadzah baru yang belum memiliki sertifikasi Montessori, maupun yang sudah memilikinya namun perlu menyelaraskan praktik dengan kurikulum 8 Stars se</span></li><li>A.1 Peta Kompetensi</li><li>B. RINCIAN 12 PERTEMUAN</li><li>C. INSTRUMEN PENILAIAN PELATIHAN</li><li>C.1 Rubrik Micro Teaching (Pertemuan 12)</li><li>C.2 Portofolio Wajib<span class="det">Refleksi tertulis pertemuan 1. Denah kelas beserta alasannya. Video praktik 2 menit untuk satu aktivitas Practical Life. 20 kartu kosakata tiga bahasa.</span></li><li>5 RPPH lengkap satu pekan.<span class="det">5 lembar observasi harian terisi. Skrip transisi 5 momen. Rencana pengembangan diri 90 hari pertama.</span></li><li>C.3 Tindak Lanjut Setelah Pelatihan</li><li>D. ANGGARAN PELATIHAN<span class="det">Bila apparatus praktik menggunakan inventaris sekolah yang sudah ada, anggaran turun menjadi ± Rp4,3 juta. Biaya ini sepadan dengan satu ustadzah yang percaya diri sejak hari </span></li></ol>
+        <p class="berkas">Berkas: <code>dokumen/Modul_Pelatihan_Montessori_12_Pertemuan.docx</code></p>
+      </details>
+    </article>
+    <article class="kartu" data-kode="K13" data-kat="Kurikulum" data-peran="kepala_sekolah,bendahara"
+             data-cari="k13 template laporan keuangan sekolah 11 lembar berformula: spp, penerimaan, pengeluaran, kas, rekap, anggaran vs realisasi, tunggakan. kurikulum">
+      <header>
+        <span class="kode">K13</span>
+        <div class="judulwrap"><h3>Template Laporan Keuangan Sekolah</h3><p class="ringkas">11 lembar berformula: SPP, penerimaan, pengeluaran, kas, rekap, anggaran vs realisasi, tunggakan.</p></div>
+        <span class="jenis" title="xlsx">📊</span>
+      </header>
+      <div class="meta">
+        <span class="tag kat">Kurikulum</span>
+        <span class="tag">11 bagian</span>
+        <span class="tag">11 lembar</span>
+        <span class="tag">pemilik: bendahara</span>
+      </div>
+      <div class="audiens">Untuk: <span class="chip peran-kepala_sekolah">kepala sekolah</span><span class="chip peran-bendahara">bendahara</span></div>
+      <details>
+        <summary>Lihat rincian isi (11 bagian)</summary>
+        <ol class="rincian" start="1"><li>Petunjuk<span class="det">33 baris × 6 kolom</span></li><li>Daftar_Siswa<span class="det">59 baris × 9 kolom</span></li><li>SPP_Tahunan<span class="det">44 baris × 19 kolom · 240 rumus</span></li><li>Penerimaan<span class="det">204 baris × 9 kolom</span></li><li>Pengeluaran<span class="det">204 baris × 9 kolom</span></li><li>Kas_Harian<span class="det">206 baris × 6 kolom · 200 rumus</span></li><li>Rekap_Bulanan<span class="det">17 baris × 7 kolom · 63 rumus</span></li><li>Laporan_Bulanan<span class="det">34 baris × 5 kolom · 22 rumus</span></li><li>Anggaran_vs_Realisasi<span class="det">17 baris × 6 kolom · 52 rumus</span></li><li>Tunggakan<span class="det">44 baris × 6 kolom · 240 rumus</span></li><li>Referensi<span class="det">16 baris × 4 kolom</span></li></ol>
+        <p class="berkas">Berkas: <code>dokumen/Template_Laporan_Keuangan_Sekolah.xlsx</code></p>
+      </details>
+    </article>
+    <article class="kartu" data-kode="K14" data-kat="Pendirian" data-peran="kepala_sekolah"
+             data-cari="k14 rencana bisnis 5 tahun proyeksi 2027/28–2031/32, 3 grafik, kebutuhan dana rp180 juta, npv/irr/payback, peta jalan. pendirian">
+      <header>
+        <span class="kode">K14</span>
+        <div class="judulwrap"><h3>Rencana Bisnis 5 Tahun</h3><p class="ringkas">Proyeksi 2027/28–2031/32, 3 grafik, kebutuhan dana Rp180 juta, NPV/IRR/payback, peta jalan.</p></div>
+        <span class="jenis" title="docx">📄</span>
+      </header>
+      <div class="meta">
+        <span class="tag kat">Pendirian</span>
+        <span class="tag">27 bagian</span>
+        <span class="tag">95 paragraf · 14 tabel</span>
+        <span class="tag">pemilik: kepala sekolah</span>
+      </div>
+      <div class="audiens">Untuk: <span class="chip peran-kepala_sekolah">kepala sekolah</span></div>
+      <details>
+        <summary>Lihat rincian isi (27 bagian)</summary>
+        <ol class="rincian" start="1"><li>TK AL-MULTAZAM ISLAMIC MONTESSORI SCHOOL<span class="det">2027/2028 — 2031/2032 Dokumen pengajuan pembiayaan Disusun untuk: Pengurus Yayasan Pendidikan Islam Al-Multazam Mojokerto serta lembaga pembiayaan / mitra pendanaan Draf 1.0 ·</span></li><li>1. RINGKASAN EKSEKUTIF<span class="det">TK Al-Multazam Islamic Montessori School adalah satuan pendidikan anak usia dini berbasis Montessori dan kurikulum Islam, didirikan di bawah Yayasan Pendidikan Islam Al-Multaz</span></li><li>2. MASALAH DAN PELUANG PASAR</li><li>2.1 Masalah yang Diselesaikan<span class="det">Orang tua muda Muslim di kota kabupaten kesulitan menemukan TK dengan pendekatan modern (Montessori) yang tetap kuat muatan keislamannya. Pilihan yang ada umumnya terpisah: se</span></li><li>2.2 Ukuran Pasar<span class="det">Angka di atas adalah perkiraan manajemen berdasarkan observasi lapangan, bukan hasil riset pasar independen. Validasi lanjutan diperlukan sebelum komitmen pembiayaan.</span></li><li>2.3 Keunggulan Bersaing</li><li>3. MODEL BISNIS</li><li>3.1 Sumber Pendapatan</li><li>3.2 Struktur Biaya</li><li>3.3 Ekonomi Unit<span class="det">Kindergarten adalah program dengan kontribusi tertinggi, sementara TPQ berfungsi sebagai pintu masuk (entry point) dan sumber murid berulang dengan biaya operasional rendah ka</span></li><li>4. PROYEKSI KEUANGAN 5 TAHUN</li><li>4.1 Jumlah Murid</li><li>4.2 Laba Rugi (Rp juta)<span class="det">Rekonsiliasi dengan baseline proposal: pendapatan berulang Tahun 1 sebesar Rp552 juta (TK Rp252 juta + Toddler Rp120 juta + TPQ Rp180 juta) ditambah penerimaan sekali sebesar </span></li><li>4.3 Komposisi Pendapatan<span class="det">Kindergarten tetap menjadi penopang utama, namun porsinya turun dari 50% ke 35% seiring pertumbuhan TPQ daring yang berbiaya operasional rendah. Diversifikasi ini mengurangi r</span></li><li>4.4 Arus Kas dan Titik Balik Modal<span class="det">Investasi awal sebesar Rp 180.000.000 diperkirakan kembali pada tahun ke-1 (± bulan ke-16). Setelah itu seluruh arus kas bebas dapat dialokasikan untuk pengembangan program da</span></li><li>5. KEBUTUHAN PENDANAAN</li><li>5.1 Penggunaan Dana</li><li>5.2 Skema Pendanaan yang Mungkin<span class="det">Rekomendasi: kombinasi modal internal yayasan untuk aset awal (Rp72,5 juta) dan pendapatan program nonformal untuk modal kerja, sehingga pinjaman hanya diperlukan bila ingin m</span></li><li>6. ANALISIS KELAYAKAN</li><li>6.1 Analisis Sensitivitas<span class="det">Bagaimana bila jumlah murid lebih rendah dari proyeksi? Titik kritis (break-even biaya) tercapai pada sekitar 70% dari proyeksi murid Tahun 1. Di bawah itu, biaya SDM perlu di</span></li><li>6.2 Asumsi Utama<span class="det">Jumlah murid adalah rata-rata sepanjang tahun, sudah memperhitungkan masa pendaftaran bertahap. Harga SPP tidak naik selama 5 tahun pada perhitungan ini; kenaikan wajar 5–10% </span></li><li>7. RISIKO DAN MITIGASI</li><li>8. DAMPAK SOSIAL DAN TATA KELOLA</li><li>8.1 Dampak Sosial<span class="det">Menyediakan pendidikan anak usia dini bermutu dengan biaya terjangkau untuk keluarga Mojokerto. Membuka lapangan kerja bagi 8 orang pada tahun pertama, dan sekitar 17 orang pa</span></li><li>8.2 Tata Kelola dan Pengawasan<span class="det">Laporan keuangan bulanan kepada Ketua Yayasan (SOP Keuangan Bab 5). Audit internal oleh pengurus yayasan minimal satu kali per tahun. Rapat evaluasi kinerja per semester bersa</span></li><li>9. PETA JALAN 5 TAHUN</li><li>10. PENUTUP<span class="det">Proyek ini berdiri di atas tiga hal yang sudah ada: lembaga yang dipercaya selama tiga dekade, metode yang terbukti, dan kebutuhan pasar yang nyata di Mojokerto. Yang diminta </span></li></ol>
+        <p class="berkas">Berkas: <code>dokumen/Rencana_Bisnis_5_Tahun.docx</code></p>
+      </details>
+    </article>
+    <article class="kartu" data-kode="P1" data-kat="Legal" data-peran="kepala_sekolah,akademik"
+             data-cari="p1 kebijakan privasi 9 bagian: kategori data, dasar pemrosesan, masa simpan, hak subjek data (uu 27/2022). legal">
+      <header>
+        <span class="kode">P1</span>
+        <div class="judulwrap"><h3>Kebijakan Privasi</h3><p class="ringkas">9 bagian: kategori data, dasar pemrosesan, masa simpan, hak subjek data (UU 27/2022).</p></div>
+        <span class="jenis" title="docx">📄</span>
+      </header>
+      <div class="meta">
+        <span class="tag kat">Legal</span>
+        <span class="tag">12 bagian</span>
+        <span class="tag">40 paragraf · 2 tabel</span>
+        <span class="tag">pemilik: kepala sekolah</span>
+      </div>
+      <div class="audiens">Untuk: <span class="chip peran-kepala_sekolah">kepala sekolah</span><span class="chip peran-akademik">akademik</span></div>
+      <details>
+        <summary>Lihat rincian isi (12 bagian)</summary>
+        <ol class="rincian" start="1"><li>TK AL-MULTAZAM ISLAMIC MONTESSORI SCHOOL<span class="det">Yayasan Pendidikan Islam Al-Multazam Mojokerto Jl. Raya Kepuhanyar No. 24, Mojoanyar, Mojokerto 61364 · +62 856-7300-519 · almultazammojokerto@gmail.com ______________________</span></li><li>KEBIJAKAN PRIVASI<span class="det">Pelindungan Data Pribadi Keluarga, Murid, dan Pendaftar · berlaku 1 Januari 2027</span></li><li>1. Dasar dan Tujuan<span class="det">Kebijakan ini menjelaskan bagaimana TK Al-Multazam Islamic Montessori School ("Sekolah") mengumpulkan, memakai, menyimpan, dan melindungi data pribadi murid, orang tua/wali, c</span></li><li>2. Data yang Kami Kumpulkan<span class="det">Kami TIDAK meminta dan tidak menyimpan: nomor kartu kredit/debit, PIN/OTP, foto KTP, atau data biometrik.</span></li><li>3. Cara Kami Memakai Data<span class="det">menyelenggarakan kegiatan belajar, asesmen, dan pelaporan perkembangan anak; menghubungi wali mengenai kehadiran, kesehatan, kegiatan, dan tagihan; menyusun administrasi, pemb</span></li><li>4. Foto dan Dokumentasi<span class="det">Foto/video kegiatan dapat dipakai untuk laporan kepada wali dan publikasi Sekolah (situs, media sosial, brosur). Wali dapat menyatakan tidak setuju pada formulir PPDB, dan Sek</span></li><li>5. Penyimpanan dan Keamanan<span class="det">Data digital disimpan pada basis data Sekolah (server sendiri dan/atau Supabase) dengan akses berbasis peran; Akses dibatasi per peran: kepala sekolah, bendahara, akademik, us</span></li><li>6. Jangka Waktu Penyimpanan</li><li>7. Hak Anda<span class="det">Sebagai subjek data, wali murid berhak: (a) mengetahui data yang kami simpan; (b) meminta salinannya; (c) meminta pembetulan data yang keliru; (d) meminta penghapusan bila tid</span></li><li>8. Pembagian Data kepada Pihak Lain<span class="det">Data hanya dibagikan kepada: penyedia layanan yang kami tunjuk (penyedia server, penyedia gerbang pembayaran, penyedia pesan WhatsApp), instansi pemerintah yang berwenang, dan</span></li><li>9. Anak sebagai Subjek Data<span class="det">Untuk murid di bawah 18 tahun, persetujuan diberikan oleh orang tua/wali. Data anak hanya diproses untuk kepentingan terbaik anak dan pendidikan, tidak untuk pemasaran bertarg</span></li><li>10. Perubahan dan Kontak<span class="det">Perubahan kebijakan diumumkan di situs Sekolah paling sedikit 7 hari sebelum berlaku. Versi terbaru selalu tersedia di halaman Kebijakan Privasi situs. Penanggung jawab data: </span></li></ol>
+        <p class="berkas">Berkas: <code>dokumen/Kebijakan_Privasi_AlMultazam.docx</code></p>
+      </details>
+    </article>
+    <article class="kartu" data-kode="P2" data-kat="Legal" data-peran="kepala_sekolah,bendahara,akademik"
+             data-cari="p2 syarat dan ketentuan 9 bagian: ppdb, biaya, keterlambatan, pengunduran diri, keselamatan, sengketa. legal">
+      <header>
+        <span class="kode">P2</span>
+        <div class="judulwrap"><h3>Syarat dan Ketentuan</h3><p class="ringkas">9 bagian: PPDB, biaya, keterlambatan, pengunduran diri, keselamatan, sengketa.</p></div>
+        <span class="jenis" title="docx">📄</span>
+      </header>
+      <div class="meta">
+        <span class="tag kat">Legal</span>
+        <span class="tag">12 bagian</span>
+        <span class="tag">42 paragraf · 2 tabel</span>
+        <span class="tag">pemilik: kepala sekolah</span>
+      </div>
+      <div class="audiens">Untuk: <span class="chip peran-kepala_sekolah">kepala sekolah</span><span class="chip peran-bendahara">bendahara</span><span class="chip peran-akademik">akademik</span></div>
+      <details>
+        <summary>Lihat rincian isi (12 bagian)</summary>
+        <ol class="rincian" start="1"><li>TK AL-MULTAZAM ISLAMIC MONTESSORI SCHOOL<span class="det">Yayasan Pendidikan Islam Al-Multazam Mojokerto Jl. Raya Kepuhanyar No. 24, Mojoanyar, Mojokerto 61364 · +62 856-7300-519 · almultazammojokerto@gmail.com ______________________</span></li><li>SYARAT DAN KETENTUAN<span class="det">Layanan Pendidikan, PPDB, dan Pembayaran · berlaku 1 Januari 2027</span></li><li>1. Ruang Lingkup<span class="det">Syarat dan Ketentuan ini mengikat Sekolah dan orang tua/wali murid atas layanan pendidikan Toddler, TPQ, dan Kindergarten, termasuk proses penerimaan murid baru (PPDB) dan pem</span></li><li>2. Penerimaan Murid Baru<span class="det">Pendaftaran dilakukan melalui formulir resmi (daring atau cetak) dan dianggap lengkap setelah seluruh berkas serta biaya formulir diterima; Sekolah mengadakan observasi kesiap</span></li><li>3. Biaya Pendidikan<span class="det">Rincian nominal terbaru tertuang dalam Daftar Biaya Pendidikan tahun ajaran berjalan yang menjadi lampiran tidak terpisahkan dari Syarat dan Ketentuan ini.</span></li><li>4. Keterlambatan Pembayaran<span class="det">Tanggal 1–10: masa pembayaran normal; Setelah tanggal 10: pengingat melalui WhatsApp kepada wali; Setelah tanggal 20: surat pemberitahuan tertulis dan pendampingan bendahara;</span></li><li>5. Pengunduran Diri dan Pengembalian Biaya<span class="det">Pengunduran diri diajukan tertulis oleh wali. Uang pangkal tidak dikembalikan setelah kegiatan belajar berjalan. SPP bulan berjalan tidak dikembalikan, namun SPP bulan berikut</span></li><li>6. Kehadiran, Kesehatan, dan Keselamatan<span class="det">Jam layanan mengikuti kalender akademik resmi yang diumumkan setiap awal tahun ajaran; Anak yang sakit sebaiknya tidak diantar; wali wajib memberi kabar melalui WhatsApp kelas</span></li><li>7. Hak Kekayaan Intelektual<span class="det">Materi kurikulum, RPPH, instrumen asesmen, merek, dan identitas visual Sekolah adalah milik YPI Al-Multazam Mojokerto. Wali tidak diperkenankan memperbanyak materi untuk kepen</span></li><li>8. Batasan Tanggung Jawab<span class="det">Sekolah bertanggung jawab atas penyelenggaraan pendidikan sesuai standar yang dijanjikan. Sekolah tidak bertanggung jawab atas kejadian di luar kendali wajar (bencana alam, wa</span></li><li>9. Penyelesaian Sengketa<span class="det">Sengketa diselesaikan secara musyawarah dalam 30 hari. Bila tidak tercapai, para pihak dapat menempuh mediasi dan selanjutnya jalur hukum sesuai hukum Indonesia di wilayah huk</span></li><li>10. Persetujuan<span class="det">Dengan menandatangani formulir PPDB atau melakukan daftar ulang, wali menyatakan telah membaca, memahami, dan menyetujui Syarat dan Ketentuan serta Kebijakan Privasi Sekolah.</span></li></ol>
+        <p class="berkas">Berkas: <code>dokumen/Syarat_dan_Ketentuan_AlMultazam.docx</code></p>
+      </details>
+    </article>
+    <article class="kartu" data-kode="P3" data-kat="Komersial" data-peran="kepala_sekolah,bendahara"
+             data-cari="p3 daftar biaya & simulasi 2027/2028 biaya 3 program, simulasi pembayaran berformula, 6 program beasiswa, target & titik impas. komersial">
+      <header>
+        <span class="kode">P3</span>
+        <div class="judulwrap"><h3>Daftar Biaya & Simulasi 2027/2028</h3><p class="ringkas">Biaya 3 program, simulasi pembayaran berformula, 6 program beasiswa, target & titik impas.</p></div>
+        <span class="jenis" title="xlsx">📊</span>
+      </header>
+      <div class="meta">
+        <span class="tag kat">Komersial</span>
+        <span class="tag">4 bagian</span>
+        <span class="tag">4 lembar</span>
+        <span class="tag">pemilik: bendahara</span>
+      </div>
+      <div class="audiens">Untuk: <span class="chip peran-kepala_sekolah">kepala sekolah</span><span class="chip peran-bendahara">bendahara</span></div>
+      <details>
+        <summary>Lihat rincian isi (4 bagian)</summary>
+        <ol class="rincian" start="1"><li>Daftar Biaya 2027-2028<span class="det">13 baris × 6 kolom · 3 rumus</span></li><li>Simulasi Pembayaran<span class="det">19 baris × 6 kolom · 4 rumus</span></li><li>Beasiswa & Keringanan<span class="det">10 baris × 6 kolom</span></li><li>Target & Titik Impas<span class="det">15 baris × 6 kolom · 8 rumus</span></li></ol>
+        <p class="berkas">Berkas: <code>dokumen/Daftar_Biaya_dan_Simulasi_2027_2028.xlsx</code></p>
+      </details>
+    </article>
+    </div>
+    <p class="kosong" id="kosong" hidden>Tidak ada dokumen yang cocok dengan filter ini.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>TK Al-Multazam Islamic Montessori School</b> · Jl. Raya Kepuhanyar No. 24, Mojoanyar, Mojokerto 61364 ·
+    +62 856-7300-519 · almultazammojokerto@gmail.com<br>
+    Dokumen internal. Hak akses per peran diatur di SIMS; peta akses: <code>dokumen/Matriks_Akses_Dokumen.md</code>.
+  </div>
+</footer>
+
+<script>
+(function(){
+  var kartu = Array.prototype.slice.call(document.querySelectorAll('.kartu'));
+  var cari = document.getElementById('cari');
+  var peran = document.getElementById('peran');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.filter[data-kat]'));
+  var katAktif = '';
+  var terbuka = false;
+
+  function terapkan(){
+    var q = (cari.value || '').toLowerCase().trim();
+    var p = peran.value;
+    var tampil = 0;
+    kartu.forEach(function(k){
+      var okKat = !katAktif || k.dataset.kat === katAktif;
+      var okPeran = !p || (',' + k.dataset.peran + ',').indexOf(',' + p + ',') !== -1;
+      var okCari = !q || k.dataset.cari.indexOf(q) !== -1 ||
+                   k.querySelector('.rincian').textContent.toLowerCase().indexOf(q) !== -1;
+      var ok = okKat && okPeran && okCari;
+      k.hidden = !ok;
+      if (ok) tampil++;
+    });
+    document.getElementById('kosong').hidden = tampil > 0;
+  }
+
+  cari.addEventListener('input', terapkan);
+  peran.addEventListener('change', terapkan);
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.classList.remove('aktif'); });
+      c.classList.add('aktif');
+      katAktif = c.dataset.kat;
+      terapkan();
+    });
+  });
+  document.getElementById('buka').addEventListener('click', function(){
+    terbuka = !terbuka;
+    document.querySelectorAll('.kartu details').forEach(function(d){ d.open = terbuka; });
+    this.textContent = terbuka ? 'Tutup semua' : 'Buka semua';
+  });
+})();
+</script>
+</body>
+</html>

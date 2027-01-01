@@ -1,5 +1,5 @@
 # robots.txt — TK Al-Multazam Islamic Montessori School
-# https://almultazammontessori.sch.id
+# https://n30ak.github.io/AL-MULTAZAM-ISLAMIC-MONTESSORI-SCHOOL
 
 User-agent: *
 Allow: /
@@ -9,4 +9,4 @@ Disallow: /brosur.html
 # Jangan indeks berkas cetak/internal
 Disallow: /*.pdf$
 
-Sitemap: https://almultazammontessori.sch.id/sitemap.xml
+Sitemap: https://n30ak.github.io/AL-MULTAZAM-ISLAMIC-MONTESSORI-SCHOOL/sitemap.xml

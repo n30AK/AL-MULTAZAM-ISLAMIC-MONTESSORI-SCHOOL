@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pembanding &amp; Pemeriksa Konsistensi Dokumen — Al-Multazam</title>
+<style>
+:root{--hijau:#0f4d3a;--hijau2:#1a6b52;--emas:#c9a227;--krem:#f7efd6;--kertas:#fdfbf6;--tinta:#22312b;--abu:#5f7168;--garis:#e2ded4}
+*{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--kertas);color:var(--tinta);line-height:1.6}
+.wrap{width:min(1180px,95vw);margin:0 auto}
+.top{background:linear-gradient(160deg,var(--hijau),var(--hijau2));color:#fff;padding:22px 0}
+.top h1{margin:0;font-size:clamp(1.15rem,2.6vw,1.5rem)}
+.top .sub{color:#cfe3da;font-size:.85rem;margin-top:5px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
+.kpi div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:11px;padding:9px 13px}
+.kpi b{display:block;font-size:1.1rem}.kpi span{font-size:.7rem;text-transform:uppercase;letter-spacing:.5px;color:#cfe3da}
+nav{background:#fff;border-bottom:1px solid var(--garis);padding:10px 0;position:sticky;top:0;z-index:10}
+nav a{font-size:.82rem;margin-right:16px;color:var(--hijau2);text-decoration:none}
+nav a:hover{text-decoration:underline}
+section{background:#fff;border:1px solid var(--garis);border-radius:14px;padding:16px 18px;margin:16px 0;box-shadow:0 1px 3px rgba(15,77,58,.05)}
+section h2{margin:0 0 4px;font-size:1.02rem;color:var(--hijau)}
+section .ket{font-size:.79rem;color:var(--abu);margin:0 0 12px}
+h3{font-size:.86rem;color:var(--hijau2);margin:16px 0 6px}
+.tabelwrap{overflow:auto;max-height:420px;border:1px solid var(--garis);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.78rem}
+th,td{border-bottom:1px solid #eef0ec;padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#f4f7f5;color:var(--hijau);font-size:.72rem;position:sticky;top:0}
+.ok{color:#1a6b52;font-weight:600}.bad{color:#b3261e;font-weight:600}.warn{color:#8a6d00;font-weight:600}
+.temuan{border-left:4px solid var(--emas);background:#fffdf4;border-radius:8px;padding:10px 13px;margin:8px 0;font-size:.82rem}
+.temuan.bad{border-left-color:#b3261e;background:#fdf3f2}
+.temuan b{display:block;margin-bottom:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.kotak{background:#f7faf8;border:1px solid #dfeae4;border-radius:10px;padding:11px 13px;font-size:.8rem}
+footer{background:var(--hijau);color:#cfe3da;padding:18px 0;font-size:.78rem;margin-top:20px}
+footer b{color:#fff}
+@media print{nav{display:none}.tabelwrap{max-height:none;overflow:visible}section{break-inside:avoid}}
+</style></head><body>
+<div class="top"><div class="wrap">
+  <h1>Pembanding &amp; Pemeriksa Konsistensi Dokumen</h1>
+  <div class="sub">TK Al-Multazam Islamic Montessori School · pemeriksaan silang antar dokumen
+   · dibuat 01 January 2027</div>
+  <div class="kpi">
+    <div><b>19</b><span>Kode TP (K2)</span></div>
+    <div><b>64 / 64</b><span>Pekan ATP / RPPH</span></div>
+    <div><b>0</b><span>Beda pekan/tema</span></div>
+    <div><b>5</b><span>Beda angka biaya</span></div>
+  </div>
+</div></div>
+<nav><div class="wrap">
+  <a href="#pekan">1 · K2 ↔ K3 (pekan)</a>
+  <a href="#biaya">2 · P3 ↔ K13 ↔ SIMS (biaya)</a>
+  <a href="#anggaran">3 · K7 ↔ K14 (anggaran)</a>
+  <a href="#temuan">Temuan</a>
+  <a href="Dashboard_Dokumen_Kurikulum.html">← Pusat dokumen</a>
+</div></nav>
+<div class="wrap">
+  <section id="pekan">
+    <h2>1 · Kesesuaian ATP (K2) dan RPPH (K3)</h2>
+    <p class="ket">Setiap baris pekan di ATP dicocokkan dengan baris pekan di RPPH untuk kelas dan semester
+      yang sama. Status "cocok" berarti tema intinya sama; "tema beda" berarti urutannya sama tetapi
+      penamaan tema berbeda sehingga perlu diselaraskan.</p>
+    <h3>TK A · Semester 1 — 16 pekan di ATP, 16 pekan di RPPH</h3><div class="tabelwrap"><table><thead><tr><th>Pekan</th><th>Tema (ATP K2)</th><th>Kode TP</th><th>Tema (RPPH K3)</th><th>Status</th></tr></thead><tbody><tr><td>1–2</td><td>Diriku & Keluargaku</td><td>NABP.1, JD.1, DLM.1, DLM.3</td><td>Diriku & Keluargaku Identitas, nama, anggota keluarga</td><td class="ok">cocok</td></tr><tr><td>3–4</td><td>Masjid & Adab Ibadah</td><td>NABP.3, NABP.2, DLM.7, JD.3</td><td>Masjid & Adab Ibadah Bagian masjid, adab masuk</td><td class="ok">cocok</td></tr><tr><td>5–6</td><td>Hewan Ciptaan Allah</td><td>NABP.1, NABP.4, DLM.6, DLM.5</td><td>Hewan Ciptaan Allah Hewan darat, air, udara</td><td class="ok">cocok</td></tr><tr><td>7–8</td><td>Tubuhku & Kebersihan</td><td>NABP.3, JD.3, DLM.1, DLM.6</td><td>Tubuhku & Kebersihan Anggota tubuh & cara merawat</td><td class="ok">cocok</td></tr><tr><td>9–10</td><td>Buah & Makanan Halal</td><td>NABP.3, NABP.2, DLM.4, DLM.5</td><td>Buah & Makanan Halal Buah lokal, halal-thayyib</td><td class="ok">cocok</td></tr><tr><td>11–12</td><td>Kendaraan & Adab Jalan</td><td>NABP.2, DLM.3, DLM.7, JD.4, JD.5</td><td>Kendaraan & Adab Jalan Transportasi darat, laut, udara</td><td class="ok">cocok</td></tr><tr><td>13–14</td><td>Cuaca & Alam Semesta</td><td>NABP.1, DLM.6, DLM.1, DLM.8</td><td>Cuaca & Alam Semesta Panas, hujan, awan, bintang</td><td class="ok">cocok</td></tr><tr><td>15–16</td><td>Lingkungan Sekolahku</td><td>NABP.2, NABP.6, NABP.5, JD.4, DLM.2</td><td>Lingkungan Sekolahku Adab menuntut ilmu & teman</td><td class="ok">cocok</td></tr></tbody></table></div><h3>TK A · Semester 2 — 16 pekan di ATP, 16 pekan di RPPH</h3><div class="tabelwrap"><table><thead><tr><th>Pekan</th><th>Tema (ATP K2)</th><th>Kode TP</th><th>Tema (RPPH K3)</th><th>Status</th></tr></thead><tbody><tr><td>17–18</td><td>Tanaman & Berkah Alam</td><td>NABP.1, DLM.6, DLM.4, JD.3</td><td>Tanaman & Berkah Alam Bagian tanaman, menanam</td><td class="ok">cocok</td></tr><tr><td>19–20</td><td>Air & Hujan</td><td>NABP.3, NABP.2, DLM.6, DLM.5, JD.5</td><td>Air & Hujan Manfaat air, hemat air</td><td class="ok">cocok</td></tr><tr><td>21–22</td><td>Pekerjaan & Rezeki Halal</td><td>NABP.1, NABP.2, DLM.4, DLM.7</td><td>Pekerjaan & Rezeki Halal Petani, pedagang, guru, dokter</td><td class="ok">cocok</td></tr><tr><td>23–24</td><td>Rumahku & Tetanggaku</td><td>NABP.2, NABP.4, JD.4, DLM.1, JD.1</td><td>Rumahku & Tetanggaku Adab bertetangga, silaturahmi</td><td class="ok">cocok</td></tr><tr><td>25–26</td><td>Panca Indera & Nikmat Allah</td><td>NABP.1, NABP.2, DLM.6, DLM.5</td><td>Panca Indera & Nikmat Allah Lima indera & fungsinya</td><td class="ok">cocok</td></tr><tr><td>27–28</td><td>Kisah Nabi & Hewan</td><td>NABP.4, NABP.2, JD.2, DLM.8</td><td>Kisah Nabi & Hewan Nabi Nuh, Nabi Sulaiman, Nabi Yunus</td><td class="ok">cocok</td></tr><tr><td>29–30</td><td>Ramadhan & Amal</td><td>NABP.3, NABP.6, NABP.5, JD.2, DLM.8</td><td>Ramadhan & Amal Puasa, sedekah, tarawih</td><td class="ok">cocok</td></tr><tr><td>31–32</td><td>Idul Fitri & Silaturahmi</td><td>NABP.2, NABP.6, JD.4, DLM.2</td><td>Idul Fitri & Silaturahmi Maaf-memaafkan, silaturahmi</td><td class="ok">cocok</td></tr></tbody></table></div><h3>TK B · Semester 1 — 16 pekan di ATP, 16 pekan di RPPH</h3><div class="tabelwrap"><table><thead><tr><th>Pekan</th><th>Tema (ATP K2)</th><th>Kode TP</th><th>Tema (RPPH K3)</th><th>Status</th></tr></thead><tbody><tr><td>1–2</td><td>Diriku & Silsilahku</td><td>NABP.1, JD.1, DLM.2, DLM.7</td><td>Diriku & Silsilahku Identitas, silsilah, cita-cita</td><td class="ok">cocok</td></tr><tr><td>3–4</td><td>Adab Menuntut Ilmu</td><td>NABP.2, NABP.3, JD.3, DLM.1, JD.2</td><td>Adab Menuntut Ilmu Masjid, majelis, adab murid</td><td class="ok">cocok</td></tr><tr><td>5–6</td><td>Hewan & Klasifikasi</td><td>NABP.1, NABP.4, DLM.5, DLM.6, JD.4</td><td>Hewan & Klasifikasi Vertebrata, makanan, habitat</td><td class="ok">cocok</td></tr><tr><td>7–8</td><td>Tubuhku & Kesehatan</td><td>NABP.3, JD.3, DLM.6, DLM.3</td><td>Tubuhku & Kesehatan Organ dalam, gizi, olahraga</td><td class="ok">cocok</td></tr><tr><td>9–10</td><td>Makanan Halal & Thayyib</td><td>NABP.3, NABP.2, DLM.4, DLM.6</td><td>Makanan Halal & Thayyib Label halal, gizi seimbang</td><td class="ok">cocok</td></tr><tr><td>11–12</td><td>Kendaraan & Peta</td><td>NABP.2, DLM.7, DLM.5, DLM.4, JD.5</td><td>Kendaraan & Peta Transportasi & rute</td><td class="ok">cocok</td></tr><tr><td>13–14</td><td>Alam Semesta & Waktu</td><td>NABP.1, NABP.3, DLM.6, DLM.4, DLM.3</td><td>Alam Semesta & Waktu Tata surya, siang-malam, kalender</td><td class="ok">cocok</td></tr><tr><td>15–16</td><td>Bumi & Benua</td><td>NABP.1, NABP.2, NABP.5, DLM.7, DLM.5</td><td>Bumi & Benua Peta dunia, laut, gunung</td><td class="ok">cocok</td></tr></tbody></table></div><h3>TK B · Semester 2 — 16 pekan di ATP, 16 pekan di RPPH</h3><div class="tabelwrap"><table><thead><tr><th>Pekan</th><th>Tema (ATP K2)</th><th>Kode TP</th><th>Tema (RPPH K3)</th><th>Status</th></tr></thead><tbody><tr><td>17–18</td><td>Tanaman & Fotosintesis</td><td>NABP.1, DLM.6, DLM.2, DLM.4, JD.5</td><td>Tanaman & Fotosintesis Bagian, fungsi, siklus</td><td class="ok">cocok</td></tr><tr><td>19–20</td><td>Air & Siklus Hidup</td><td>NABP.3, NABP.2, DLM.6, DLM.5</td><td>Air & Siklus Hidup Siklus air, ekosistem air</td><td class="ok">cocok</td></tr><tr><td>21–22</td><td>Profesi & Sedekah</td><td>NABP.3, NABP.2, DLM.4, DLM.7, JD.4</td><td>Profesi & Sedekah Ekonomi sederhana, zakat, sedekah</td><td class="ok">cocok</td></tr><tr><td>23–24</td><td>Kampungku & Sejarah</td><td>NABP.4, NABP.2, DLM.7, DLM.1, JD.1</td><td>Kampungku & Sejarah Mojokerto, Trowulan, Majapahit</td><td class="ok">cocok</td></tr><tr><td>25–26</td><td>Panca Indera & Sains</td><td>NABP.1, NABP.2, DLM.6, DLM.8</td><td>Panca Indera & Sains Pengamatan ilmiah</td><td class="ok">cocok</td></tr><tr><td>27–28</td><td>Sirah: Ulama & Sahabat</td><td>NABP.4, NABP.2, JD.2, DLM.1</td><td>Sirah: Ulama & Sahabat Abu Bakar, Umar, Utsman, Ali</td><td class="ok">cocok</td></tr><tr><td>29–30</td><td>Ramadhan & Al-Qur’an</td><td>NABP.3, NABP.6, NABP.5, DLM.8</td><td>Ramadhan & Al-Qur'an Puasa, tarawih, tadarus</td><td class="ok">cocok</td></tr><tr><td>31–32</td><td>Idul Fitri & Persiapan SD</td><td>NABP.2, NABP.6, JD.3, DLM.2</td><td>Idul Fitri & Persiapan SD Silaturahmi, kemandirian</td><td class="ok">cocok</td></tr></tbody></table></div>
+  </section>
+
+  <section id="biaya">
+    <h2>2 · Konsistensi biaya: P3 (resmi) ↔ K13 (template) ↔ SIMS (master data)</h2>
+    <p class="ket">SPP harus sama di tiga tempat: daftar biaya resmi, template laporan keuangan, dan
+      data master aplikasi. Perbedaan angka di sini akan membuat tagihan dan laporan tidak sinkron.</p>
+    <h3>SPP bulanan per program</h3>
+    <div class="tabelwrap"><table><thead><tr><th>Program</th><th>P3 (resmi)</th><th>SIMS programs</th>
+      <th>Contoh baris K13</th><th>Status</th></tr></thead><tbody><tr><td>Toddler (2–3 th)</td><td>Rp350.000</td><td>Rp500.000</td><td>—</td><td class="bad">beda</td></tr><tr><td>TPQ (4–6 th)</td><td>Rp400.000</td><td>Rp300.000</td><td>—</td><td class="bad">beda</td></tr><tr><td>Kindergarten (5–6 th)</td><td>Rp450.000</td><td>Rp700.000</td><td>Rp700.000, Rp800.000</td><td class="bad">beda</td></tr></tbody></table></div>
+    <h3>Komponen biaya pada P3</h3>
+    <div class="tabelwrap"><table><thead><tr><th>Komponen</th>
+      <th>Toddler (2–3 th)</th><th>TPQ (4–6 th)</th>
+      <th>Kindergarten (5–6 th)</th><th>Sifat</th></tr></thead>
+      <tbody><tr><td>Biaya formulir PPDB</td><td>Rp150.000</td><td>Rp150.000</td><td>Rp150.000</td><td>sekali</td></tr><tr><td>Uang pangkal / pengembangan</td><td>Rp2.500.000</td><td>Rp3.000.000</td><td>Rp3.500.000</td><td>sekali</td></tr><tr><td>SPP bulanan</td><td>Rp350.000</td><td>Rp400.000</td><td>Rp450.000</td><td>bulanan</td></tr><tr><td>Kegiatan & perlengkapan tahunan</td><td>Rp750.000</td><td>Rp900.000</td><td>Rp1.000.000</td><td>tahunan</td></tr><tr><td>Seragam & atribut</td><td>Rp450.000</td><td>Rp500.000</td><td>Rp550.000</td><td>sekali</td></tr><tr><td>Asuransi kecelakaan anak</td><td>Rp120.000</td><td>Rp120.000</td><td>Rp120.000</td><td>tahunan</td></tr></tbody></table></div>
+    <h3>Rekomendasi tindakan</h3>
+    <ol style="font-size:.82rem;padding-left:20px;margin:0">
+      <li>Tetapkan <b>P3 sebagai satu-satunya sumber angka biaya</b>; K13 dan SIMS mengikuti P3.</li>
+      <li>Di SIMS: menu <i>Master Data → Program</i>, ubah SPP/bulan menjadi Toddler Rp350.000,
+          TPQ Rp400.000, Kindergarten Rp450.000 (sekarang masih angka contoh).</li>
+      <li>Di K13: ganti 3 baris contoh pada lembar <i>Daftar_Siswa</i> dengan murid sungguhan
+          dan SPP sesuai P3 (contoh sekarang memakai Rp700.000/Rp800.000).</li>
+      <li>Setelah diubah, jalankan ulang pemeriksaan ini dan pastikan kolom Status menjadi "sama" semua.</li>
+    </ol>
+  </section>
+
+  <section id="anggaran">
+    <h2>3 · Anggaran pengadaan (K7) vs rencana bisnis (K14)</h2>
+    <p class="ket">K7 menjabarkan apparatus, media, dan sarpras; K14 menyebut besaran aset awal.
+      Angka K7 dihitung ulang dari Qty × harga satuan pada seluruh baris lembar kerja.</p>
+    
+    <div class="grid">
+      <div class="kotak"><b>K7 — anggaran pengadaan</b><br>Rp72.510.000
+        <div style="color:#5f7168;font-size:.75rem;margin-top:4px">dihitung ulang dari Qty × harga satuan:
+        Aparatus Montessori Rp20.040.000, Media & Buku Rp9.800.000, Furnitur & Sarpras Rp42.670.000</div></div>
+      <div class="kotak"><b>K14 — aset awal yang disebut</b><br>
+        Rp72.500.000
+        <div style="color:#5f7168;font-size:.75rem;margin-top:4px">
+        Pendanaan yang Mungkin  Rekomendasi: kombinasi modal internal yayasan untuk aset awal (Rp72,5 juta) dan pendapatan program nonformal untuk modal kerja, sehingga pinjaman hanya diperlukan b…</div></div>
+      <div class="kotak"><b>Putusan pemeriksaan</b><br>
+        <span class="ok">cocok</span> — angka K7 dan K14 merujuk besaran yang sama</div>
+    </div>
+  </section>
+
+  <section id="temuan">
+    <h2>Temuan (5)</h2>
+    <p class="ket">Diurutkan menurut dokumen. Semua temuan berasal dari isi berkas, bukan penilaian pribadi.</p>
+    <div class="temuan bad"><b>SIMS vs P3 · Toddler (2–3 th)</b>SPP di master SIMS Rp500.000 ≠ daftar biaya resmi P3 Rp350.000</div><div class="temuan bad"><b>SIMS vs P3 · TPQ (4–6 th)</b>SPP di master SIMS Rp300.000 ≠ daftar biaya resmi P3 Rp400.000</div><div class="temuan bad"><b>SIMS vs P3 · Kindergarten (5–6 th)</b>SPP di master SIMS Rp700.000 ≠ daftar biaya resmi P3 Rp450.000</div><div class="temuan bad"><b>K13 vs P3 · Kindergarten</b>Contoh baris di K13 memakai SPP Rp700.000, daftar biaya resmi P3 Rp450.000</div><div class="temuan bad"><b>K13 vs P3 · Kindergarten</b>Contoh baris di K13 memakai SPP Rp800.000, daftar biaya resmi P3 Rp450.000</div>
+  </section>
+</div>
+<footer><div class="wrap"><b>TK Al-Multazam Islamic Montessori School</b> ·
+Jl. Raya Kepuhanyar No. 24, Mojoanyar, Mojokerto 61364 · +62 856-7300-519<br>
+Halaman ini dibuat otomatis oleh <code>scripts/build_pembanding.py</code> — jalankan ulang setiap dokumen diperbarui.</div></footer>
+</body></html>

@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: SIMS Al-Multazam Montessori
-  version: 1.3.10
+  version: 1.3.11
   description: >
     API Sistem Informasi Manajemen Sekolah. Seluruh endpoint mengembalikan JSON.
     Autentikasi memakai Bearer token hasil `/api/auth/login`; endpoint bertanda
@@ -255,6 +255,44 @@ paths:
       responses:
         '200': {description: Ringkasan jumlah pengingat disiapkan/dilewati}
         '403': {description: Peran tidak berhak}
+  /dokumen/tinjauan:
+    get:
+      tags: [dokumen]
+      summary: Riwayat tinjauan seluruh dokumen
+      responses:
+        '200': {description: Daftar tinjauan terbaru beserta peninjau dan versinya}
+  /dokumen/{kode}/tinjau:
+    get:
+      tags: [dokumen]
+      summary: Riwayat tinjauan satu dokumen
+      parameters:
+        - {name: kode, in: path, required: true, schema: {type: string}, example: K1}
+      responses:
+        '200': {description: Riwayat tinjauan dokumen tersebut}
+        '404': {description: Dokumen tidak ditemukan}
+    post:
+      tags: [dokumen]
+      summary: Catat dokumen sudah ditinjau (naikkan versi, geser jadwal)
+      description: >
+        Hanya pemilik dokumen (owner_role), kepala_sekolah, dan super_admin. Versi naik pada digit
+        minor, jadwal tinjau ulang bawaan 12 bulan dari tanggal acuan, dan pengingat WhatsApp yang
+        belum terkirim untuk dokumen itu dibatalkan.
+      parameters:
+        - {name: kode, in: path, required: true, schema: {type: string}, example: K1}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                next_review_on: {type: string, format: date, example: '2028-09-30'}
+                versi: {type: string, example: '1.1'}
+                catatan: {type: string, example: 'Rapat tinjauan kurikulum 30 September 2027'}
+      responses:
+        '200': {description: Ringkasan tinjauan (versi lama/baru, jadwal berikutnya, antrean dibatalkan)}
+        '403': {description: Peran tidak berhak}
+        '404': {description: Dokumen tidak ditemukan}
+        '422': {description: Tanggal tinjau ulang tidak valid atau belum melewati acuan}
   /jobs:
     get:
       tags: [operasional]

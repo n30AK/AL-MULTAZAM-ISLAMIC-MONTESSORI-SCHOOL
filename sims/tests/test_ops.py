@@ -106,5 +106,29 @@ ck('tugas penjadwal dokumen_review terdaftar',
    s==200 and any(t['name']=='dokumen_review' and t['every_minutes']==1440 for t in j['tasks']))
 s,pv=call('dokumen/pengingat',t=A)
 ck('penanda sudah diingatkan', s==200 and any(x['sudah_diingatkan'] for x in pv['dokumen']))
+print('== tindak lanjut tinjauan dokumen ==')
+s,d=call('dokumen/K9/tinjau',t=A)
+ck('riwayat tinjauan satu dokumen', s==200 and 'riwayat' in d, f"{d.get('jumlah')} catatan")
+s,d=call('dokumen/tinjauan',t=A)
+ck('riwayat tinjauan semua dokumen', s==200 and 'riwayat' in d)
+s,d=call('dokumen/K9/tinjau','POST',{},UST)
+ck('ustadzah tidak boleh mencatat tinjauan', s==403)
+s,d=call('dokumen/K9/tinjau','POST',{'next_review_on':'2027-01-01'},AKA)
+ck('tanggal tinjau ulang lampau ditolak', s==422, str(d)[:60])
+s,pv=call('dokumen/pengingat',t=A)
+sisa=[x['kode'] for x in pv['dokumen']]
+s,d=call('dokumen/K9/tinjau','POST',{'catatan':'Tinjauan silabus: 20 sesi tetap'},AKA)
+ck('pemilik dokumen mencatat tinjauan',
+   s==200 and d['versi_baru']!=d['versi_lama'] and d['tinjau_ulang']>'2027-09-30',
+   f"versi {d.get('versi_lama')}->{d.get('versi_baru')}, ulang {d.get('tinjau_ulang')}")
+ck('pengingat WA tertunda dibatalkan', s==200 and d['antrean_wa_dibatalkan']>=1,
+   f"{d.get('antrean_wa_dibatalkan')} pesan dibatalkan")
+s,pv2=call('dokumen/pengingat',t=A)
+ck('dokumen hilang dari daftar pengingat', 'K9' in sisa and 'K9' not in [x['kode'] for x in pv2['dokumen']],
+   f"{len(sisa)} -> {pv2['jumlah']} dokumen")
+s,d=call('dokumen/K9',t=A)
+ck('riwayat tampil di dasbor dokumen', s==200 and len(d['tinjauan'])>=1 and d['ringkas']['tinjauan']>=1,
+   f"versi {d['dokumen']['version']}")
+
 print('\nHASIL', ok, 'lulus,', fail, 'gagal')
 sys.exit(1 if fail else 0)

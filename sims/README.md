@@ -62,10 +62,13 @@ Akun `ustadzah` sengaja bertanda *wajib ganti sandi* agar alurnya bisa dicoba.
 - **Pengingat tinjauan dokumen** — dokumen K1–K14 & P1–P3 yang jatuh tempo dalam 30 hari
   (`settings.dokumen_review_days`) otomatis dibuatkan pesan WhatsApp untuk pemiliknya
   (templat `WA_REVIEW`), anti-duplikat 7 hari, halaman `#tinjauan`.
+- **Tindak lanjut tinjauan** — tombol *Tandai ditinjau* pada halaman pengingat dan dasbor dokumen:
+  versi naik (1.0 → 1.1), jadwal tinjau ulang bergeser 12 bulan, riwayat tersimpan di
+  `document_reviews`, pengingat WA yang belum terkirim dibatalkan otomatis.
 - **Kode QR 2FA** dibuat lokal lewat `vendor/segno`.
 - **Paket repo & deploy** — Dockerfile, docker-compose, Nginx, systemd, skrip deploy &
   pencadangan, Makefile, CI GitHub Actions, `openapi.yaml`, dokumentasi teknis di `docs/`.
-- **Pengujian terisolasi** — `python3 tests/run_all.py` menjalankan **134 asersi** pada basis
+- **Pengujian terisolasi** — `python3 tests/run_all.py` menjalankan **142 asersi** pada basis
   data sementara; basis data asli tidak tersentuh.
 
 ## Yang baru di v1.2
@@ -96,7 +99,7 @@ sims/
 ├── openapi.yaml         kontrak API (OpenAPI 3.0)
 ├── static/              index.html · styles.css · app.js · bayar.html
 ├── vendor/segno/        pustaka kode QR (BSD, disertakan)
-├── tests/               run_all.py + 4 rangkaian uji (134 asersi)
+├── tests/               run_all.py + 4 rangkaian uji (142 asersi)
 ├── deploy/              nginx.conf · sims.service · deploy.sh · backup.sh
 ├── docs/                ARCHITECTURE · DEPLOY · SECURITY · OPERATIONS
 ├── Dockerfile · docker-compose.yml · Makefile · .env.example
@@ -108,7 +111,7 @@ sims/
 ```bash
 make run       # jalankan server
 make seed      # bangun ulang basis data + data contoh
-make test      # 134 asersi pada basis data sementara
+make test      # 142 asersi pada basis data sementara
 make backup    # cadangkan basis data ke backups/
 make lint      # periksa sintaks
 make docker    # bangun image

@@ -1290,6 +1290,94 @@ def fill_template(body, ctx):
     return body
 
 
+def _tambah_bulan(tgl, bulan=12):
+    """Tambah bulan pada tanggal ISO dengan pemotongan akhir bulan."""
+    y, m, d = (int(x) for x in tgl.split('-'))
+    m2 = m - 1 + bulan
+    y2, m2 = y + m2 // 12, m2 % 12 + 1
+    akhir = [31, 29 if (y2 % 4 == 0 and (y2 % 100 != 0 or y2 % 400 == 0)) else 28,
+             31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m2 - 1]
+    return dt.date(y2, m2, min(d, akhir)).isoformat()
+
+
+def _naik_versi(versi):
+    """1.0 -> 1.1, 1.9 -> 1.10, 2 -> 2.1."""
+    bagian = (versi or '1.0').split('.')
+    try:
+        if len(bagian) == 1:
+            return bagian[0] + '.1'
+        return bagian[0] + '.' + str(int(bagian[1]) + 1)
+    except ValueError:
+        return '1.1'
+
+
+def tindak_lanjut_tinjau(kode, isi, user):
+    """Catat bahwa sebuah dokumen sudah ditinjau: naikkan versi, geser jadwal berikutnya.
+
+    Hak: pemilik dokumen (owner_role), kepala sekolah, dan super admin.
+    """
+    d = q('SELECT * FROM documents WHERE code = ?', (kode,), one=True)
+    if not d:
+        return 404, {'error': 'Dokumen tidak ditemukan'}
+    if user['role'] not in (d['owner_role'], 'kepala_sekolah', 'super_admin'):
+        return 403, {'error': 'Hanya pemilik dokumen atau kepala sekolah yang mencatat tinjauan'}
+    ref = ref_date()
+    isi = isi or {}
+    berikut = (isi.get('next_review_on') or '').strip() or _tambah_bulan(ref, 12)
+    try:
+        tgl = dt.date.fromisoformat(berikut)
+    except ValueError:
+        return 422, {'error': 'Tanggal tinjau ulang harus berformat YYYY-MM-DD'}
+    if tgl.isoformat() <= ref:
+        return 422, {'error': 'Tanggal tinjau ulang berikutnya harus setelah %s' % ref}
+    versi_lama = d['version'] or '1.0'
+    versi_baru = (isi.get('versi') or '').strip() or _naik_versi(versi_lama)
+    catatan = (isi.get('catatan') or 'Tinjauan rutin — tidak ada perubahan isi').strip()[:300]
+    stempel = ref + 'T' + dt.datetime.now().strftime('%H:%M:%S')
+    x("INSERT INTO document_reviews (document_id, reviewed_at, reviewer_id, reviewer_name,"
+      " version_from, version_to, next_review_on, note) VALUES (?,?,?,?,?,?,?,?)",
+      (d['id'], stempel, user['id'], user['full_name'], versi_lama, versi_baru,
+       tgl.isoformat(), catatan))
+    x("UPDATE documents SET review_on = ?, version = ?, updated_at = ? WHERE id = ?",
+      (tgl.isoformat(), versi_baru, stempel.replace('T', ' '), d['id']))
+    # pengingat yang belum terkirim untuk dokumen ini tidak perlu dikirim lagi
+    sisa = q("SELECT COUNT(*) AS n FROM wa_outbox WHERE kind = 'tinjau_dokumen'"
+             " AND ref_table = 'documents' AND ref_id = ? AND status = 'siap'",
+             (d['id'],), one=True)['n']
+    if sisa:
+        x("DELETE FROM wa_outbox WHERE kind = 'tinjau_dokumen' AND ref_table = 'documents'"
+          " AND ref_id = ? AND status = 'siap'", (d['id'],))
+    audit(user, 'tinjau_dokumen', 'documents', d['id'],
+          '%s: versi %s -> %s, tinjau ulang %s, %d pengingat dibatalkan'
+          % (d['code'], versi_lama, versi_baru, tgl.isoformat(), sisa))
+    return 200, {'kode': d['code'], 'judul': d['title'], 'versi_lama': versi_lama,
+                 'versi_baru': versi_baru, 'tinjau_ulang': tgl.isoformat(),
+                 'dicatat': stempel, 'catatan': catatan,
+                 'antrean_wa_dibatalkan': sisa}
+
+
+def riwayat_tinjau(kode=None, batas=50):
+    """Riwayat tinjauan dokumen (semua dokumen atau satu dokumen)."""
+    sql = ("""SELECT r.*, d.code, d.title FROM document_reviews r
+              JOIN documents d ON d.id = r.document_id""")
+    arg = ()
+    if kode:
+        d = q('SELECT id, code, title, version, review_on FROM documents WHERE code = ?',
+              (kode,), one=True)
+        if not d:
+            return None
+        sql += ' WHERE r.document_id = ?'
+        arg = (d['id'],)
+    sql += ' ORDER BY r.reviewed_at DESC, r.id DESC LIMIT ?'
+    baris = q(sql, arg + (batas,))
+    for b in baris:
+        b.pop('id', None)
+        b.pop('document_id', None)
+    return {'dokumen': q('SELECT code, title, version, review_on FROM documents WHERE code = ?',
+                         (kode,), one=True) if kode else None,
+            'jumlah': len(baris), 'riwayat': baris}
+
+
 def pengingat_dokumen(kirim=True, ambang_hari=None, user=None):
     """Siapkan pengingat WhatsApp untuk dokumen yang jadwal tinjau ulangnya dekat/lewat.
 
@@ -1357,7 +1445,8 @@ def pengingat_dokumen(kirim=True, ambang_hari=None, user=None):
               '%d pengingat disiapkan untuk %d dokumen' % (disiapkan, len(baris)))
     return {'acuan': ref.isoformat(), 'ambang_hari': ambang, 'batas': batas.isoformat(),
             'jumlah': len(baris), 'disiapkan': disiapkan, 'dilewati': dilewati,
-            'dokumen': baris, 'template': tpl}
+            'dokumen': baris, 'template': tpl,
+            'tinjauan': riwayat_tinjau(batas=10).get('riwayat', [])}
 
 
 def prepare_wa(user, kind, ref_id):
@@ -2078,6 +2167,10 @@ class Handler(BaseHTTPRequestHandler):
             if u['role'] != 'super_admin':
                 return self._err(403, 'Hanya administrator sistem')
             return self._json(200, q('SELECT * FROM audit_log ORDER BY id DESC LIMIT 100'))
+        if sub == 'dokumen/tinjauan':
+            if not can_view(u, 'documents'):
+                return self._err(403, 'Anda tidak berhak melihat dokumen')
+            return self._json(200, riwayat_tinjau())
         if sub == 'dokumen/pengingat':
             if u['role'] not in ('super_admin', 'kepala_sekolah', 'akademik', 'bendahara'):
                 return self._err(403, 'Hanya pengelola dokumen yang melihat pengingat')
@@ -2086,6 +2179,11 @@ class Handler(BaseHTTPRequestHandler):
             if not can_view(u, 'documents'):
                 return self._err(403, 'Anda tidak berhak melihat dokumen')
             kode = urllib.parse.unquote(sub[8:]).strip().upper() if sub != 'dokumen' else ''
+            if kode.endswith('/TINJAU'):
+                hasil = riwayat_tinjau(kode[:-7].strip())
+                if hasil is None:
+                    return self._err(404, 'Dokumen tidak ditemukan')
+                return self._json(200, hasil)
             if kode == 'KESEHATAN':
                 acuan = ref_date()
                 peran_valid = {'super_admin', 'kepala_sekolah', 'bendahara', 'akademik', 'ustadzah',
@@ -2143,11 +2241,16 @@ class Handler(BaseHTTPRequestHandler):
                 terkait = q('SELECT code, title, status FROM documents '
                             'WHERE category = ? AND code <> ? ORDER BY code',
                             (d['category'], d['code']))
+                tinjauan = q('SELECT reviewed_at, reviewer_name, version_from, version_to,'
+                             ' next_review_on, note FROM document_reviews'
+                             ' WHERE document_id = ? ORDER BY reviewed_at DESC, id DESC LIMIT 10',
+                             (d['id'],))
                 return {'dokumen': d, 'bagian': bagian, 'dibaca': dibaca,
                         'audiens': aud, 'belum_baca': belum, 'terkait': terkait,
+                        'tinjauan': tinjauan,
                         'ringkas': {'bagian': len(bagian), 'dibaca': len(dibaca),
                                     'target': len([t for t in target if t['role'] in aud]),
-                                    'terkait': len(terkait)}}
+                                    'terkait': len(terkait), 'tinjauan': len(tinjauan)}}
 
             if kode:
                 paket = dok_paket(kode)
@@ -2235,6 +2338,12 @@ class Handler(BaseHTTPRequestHandler):
         u = self._ctx()
         if not u:
             return
+        if sub.upper().startswith('DOKUMEN/') and sub.upper().endswith('/TINJAU'):
+            if not can_view(u, 'documents'):
+                return self._err(403, 'Anda tidak berhak mengubah dokumen')
+            kode = urllib.parse.unquote(sub[8:])[:-7].strip().upper()
+            status, isi = tindak_lanjut_tinjau(kode, body, u)
+            return self._json(status, isi)
         if sub == 'dokumen/pengingat':
             if u['role'] not in ('super_admin', 'kepala_sekolah', 'akademik'):
                 return self._err(403, 'Hanya kepala sekolah/akademik yang menyiapkan pengingat')

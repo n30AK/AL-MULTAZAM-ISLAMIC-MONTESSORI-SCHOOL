@@ -505,7 +505,7 @@ async function renderTinjauan() {
     <div class="card-head"><h3>Dokumen yang perlu ditinjau</h3><span class="count">${d.jumlah} dokumen</span></div>
     <div class="card-body" style="padding:0">
       ${d.jumlah ? `<table><thead><tr><th>Dokumen</th><th>Jadwal tinjau</th><th>Status</th>
-        <th>Penerima pengingat</th><th>Pengingat</th></tr></thead><tbody>
+        <th>Penerima pengingat</th><th>Pengingat</th><th></th></tr></thead><tbody>
         ${d.dokumen.map(x => `<tr>
           <td><a href="#dok/${esc(x.kode)}" style="font-weight:600;color:#0f4d3a">${esc(x.kode)}</a>
             · ${esc(x.judul)}</td>
@@ -515,8 +515,26 @@ async function renderTinjauan() {
             : '<span style="color:#8c2f1f">tidak ada nomor WA</span>'}</td>
           <td>${x.sudah_diingatkan ? '<span class="badge" style="background:#e8f2ee;color:#0f4d3a">sudah</span>'
             : '<span class="badge" style="background:#f1efe7;color:#5f7168">belum</span>'}</td>
+          <td><button class="btn btn-outline" style="padding:4px 10px;font-size:11.5px"
+            data-tinjau="${esc(x.kode)}">Tandai ditinjau</button></td>
         </tr>`).join('')}
       </tbody></table>` : '<div class="empty">Tidak ada dokumen yang jatuh tempo.</div>'}
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+    <div class="card-head"><h3>Riwayat tinjauan terakhir</h3>
+      <span class="count">${(d.tinjauan || []).length} catatan</span></div>
+    <div class="card-body" style="padding:0">
+      ${(d.tinjauan || []).length ? `<table><thead><tr><th>Dokumen</th><th>Tanggal</th>
+        <th>Peninjau</th><th>Versi</th><th>Tinjau ulang berikutnya</th><th>Catatan</th></tr></thead><tbody>
+        ${d.tinjauan.map(t => `<tr>
+          <td><a href="#dok/${esc(t.code)}" style="font-weight:600;color:#0f4d3a">${esc(t.code)}</a> · ${esc(t.title)}</td>
+          <td>${esc(tgl((t.reviewed_at || '').slice(0, 10)))}</td>
+          <td>${esc(t.reviewer_name || '—')}</td>
+          <td>${esc(t.version_from)} → <b>${esc(t.version_to)}</b></td>
+          <td>${esc(tgl(t.next_review_on))}</td>
+          <td style="color:#5f7168">${esc(t.note || '')}</td></tr>`).join('')}
+      </tbody></table>` : '<div class="empty">Belum ada tinjauan yang dicatat.</div>'}
     </div>
   </div>
   <div class="card"><div class="card-head"><h3>Cara kerja</h3></div><div class="card-body">
@@ -524,8 +542,12 @@ async function renderTinjauan() {
       1. Penjadwal SIMS menjalankan tugas <b>dokumen_review</b> setiap 24 jam (dan <b>wa_dispatch</b> setiap 5 menit).<br>
       2. Setiap dokumen diingatkan paling banyak sekali per 7 hari ke pemiliknya (kolom <i>owner</i>), memakai template <b>WA_REVIEW</b>.<br>
       3. Pesan masuk antrean <b>wa_outbox</b> berstatus <i>siap</i>; pada driver <i>manual</i> pesan dikirim tangan dari menu Integrasi.<br>
-      4. Tombol <b>Siapkan pengingat WA</b> membuat antrean lebih awal tanpa menunggu penjadwal.
+      4. Tombol <b>Siapkan pengingat WA</b> membuat antrean lebih awal tanpa menunggu penjadwal.<br>
+      5. Setelah rapat tinjauan, tekan <b>Tandai ditinjau</b>: versi dokumen naik (1.0 → 1.1), jadwal
+         tinjau ulang bergeser (bawaan 12 bulan), riwayat tercatat, dan pengingat WA yang belum
+         terkirim otomatis dibatalkan.
     </div></div></div>`;
+  $$('[data-tinjau]').forEach(el => el.addEventListener('click', () => tandaiTinjau(el.dataset.tinjau, renderTinjauan)));
   const b = $('#revBtn');
   if (b) b.addEventListener('click', async () => {
     b.disabled = true; b.textContent = 'Menyiapkan…';
@@ -535,6 +557,25 @@ async function renderTinjauan() {
       renderTinjauan();
     } catch (e) { alert(e.message); b.disabled = false; b.textContent = 'Siapkan pengingat WA'; }
   });
+}
+
+/* ---------- Tandai dokumen sudah ditinjau (menutup lingkaran pengingat) ---------- */
+async function tandaiTinjau(kode, ulang) {
+  const tglBaru = prompt(`Tanggal tinjau ulang berikutnya untuk ${kode} (YYYY-MM-DD).\n` +
+    'Kosongkan untuk 1 tahun dari tanggal acuan sistem:', '');
+  if (tglBaru === null) return;
+  const catatan = prompt('Catatan tinjauan (opsional):', 'Tinjauan rutin — tidak ada perubahan isi');
+  if (catatan === null) return;
+  const isi = {};
+  if (tglBaru.trim()) isi.next_review_on = tglBaru.trim();
+  if (catatan.trim()) isi.catatan = catatan.trim();
+  try {
+    const r = await api(`dokumen/${encodeURIComponent(kode)}/tinjau`,
+      { method: 'POST', body: JSON.stringify(isi) });
+    alert(`${r.kode}: versi ${r.versi_lama} → ${r.versi_baru}, tinjau ulang ${tgl(r.tinjau_ulang)}.` +
+      (r.antrean_wa_dibatalkan ? ` ${r.antrean_wa_dibatalkan} pengingat WA dibatalkan.` : ''));
+    if (ulang) ulang();
+  } catch (e) { alert(e.message); }
 }
 
 /* ---------- Pemeriksa kesehatan dokumen ---------- */
@@ -635,6 +676,7 @@ async function renderDokumen(kode) {
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <a class="btn btn-outline" style="width:auto;padding:8px 14px;text-decoration:none" href="#r/documents">← Daftar dokumen</a>
+        <button class="btn btn-outline" id="dokTinjau" style="width:auto;padding:8px 14px">Tandai ditinjau</button>
         <button class="btn btn-primary" style="width:auto;padding:8px 14px" onclick="window.print()">Cetak</button>
       </div>
     </div>
@@ -667,9 +709,27 @@ async function renderDokumen(kode) {
   </div>
 
   <div class="card" style="margin-top:16px">
+    <div class="card-head"><h3>Riwayat tinjauan</h3>
+      <span class="count">${(d.tinjauan || []).length} catatan</span></div>
+    <div class="card-body" style="padding:0">
+      ${(d.tinjauan || []).length ? `<table><thead><tr><th>Tanggal</th><th>Peninjau</th>
+        <th>Versi</th><th>Tinjau ulang berikutnya</th><th>Catatan</th></tr></thead><tbody>
+        ${d.tinjauan.map(t => `<tr>
+          <td>${esc(tgl((t.reviewed_at || '').slice(0, 10)))}</td>
+          <td>${esc(t.reviewer_name || '—')}</td>
+          <td>${esc(t.version_from)} → <b>${esc(t.version_to)}</b></td>
+          <td>${esc(tgl(t.next_review_on))}</td>
+          <td style="color:#5f7168">${esc(t.note || '')}</td></tr>`).join('')}
+      </tbody></table>` : '<div class="empty">Belum ada tinjauan tercatat — gunakan tombol “Tandai ditinjau”.</div>'}
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
     <div class="card-head"><h3>Dokumen terkait</h3></div>
     <div class="card-body">${terkait || '<span style="color:#5f7168;font-size:12px">Tidak ada dokumen lain di kategori ini.</span>'}</div>
   </div>`;
+  const tb = $('#dokTinjau');
+  if (tb) tb.addEventListener('click', () => tandaiTinjau(dok.code, () => renderDokumen(dok.code)));
 }
 
 async function renderDash() {

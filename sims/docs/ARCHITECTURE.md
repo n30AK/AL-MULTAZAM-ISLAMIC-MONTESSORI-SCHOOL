@@ -47,6 +47,10 @@ tempo dalam `settings.dokumen_review_days` hari (bawaan 30) atau sudah lewat dib
 `WA_REVIEW` untuk pemiliknya dan dimasukkan ke `wa_outbox` berstatus `siap`. Anti-duplikat 7 hari
 diperiksa lewat `kind='tinjau_dokumen'` + `ref_table='documents'` + `ref_id`.
 
+Tindak lanjut: `POST /api/v1/dokumen/{kode}/tinjau` mencatat baris `document_reviews`, menaikkan
+`documents.version` (digit minor), menggeser `documents.review_on`, dan membatalkan baris
+`wa_outbox` berstatus `siap` milik dokumen itu — jadi pengingat hanya hidup sampai tinjauan dicatat.
+
 ## Integrasi
 Driver dipilih lewat tabel `settings`; kunci dapat ditimpa variabel lingkungan
 (`SIMS_WA_TOKEN`, `SIMS_PG_SERVER_KEY`, …) agar tidak tersimpan di basis data.

@@ -841,7 +841,21 @@ CREATE TABLE document_sections (
     UNIQUE (document_id, seq)
 );
 
+-- riwayat tindak lanjut tinjauan dokumen (menutup lingkaran pengingat WA)
+CREATE TABLE document_reviews (
+    id             INTEGER PRIMARY KEY AUTOINCREMENT,
+    document_id    INTEGER NOT NULL REFERENCES documents(id) ON DELETE CASCADE,
+    reviewed_at    TEXT NOT NULL,
+    reviewer_id    INTEGER REFERENCES users(id),
+    reviewer_name  TEXT,
+    version_from   TEXT,
+    version_to     TEXT,
+    next_review_on TEXT,
+    note           TEXT
+);
+
 CREATE UNIQUE INDEX ix_document_reads_unique ON document_reads (document_id, user_id);
+CREATE INDEX ix_document_reviews_doc ON document_reviews (document_id, reviewed_at DESC);
 CREATE INDEX ix_document_sections_doc ON document_sections (document_id, seq);
 CREATE INDEX ix_documents_category ON documents (category);
 

@@ -2,6 +2,31 @@
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [1.3.11] — 2027-01-01
+
+### Ditambahkan
+- **Tindak lanjut tinjauan dokumen** (`POST /api/v1/dokumen/{kode}/tinjau`): mencatat bahwa dokumen
+  sudah ditinjau — versi naik otomatis (1.0 → 1.1), jadwal tinjau ulang bergeser (bawaan **12 bulan**
+  dari acuan data, dapat diisi sendiri), catatan rapat tersimpan, dan **audit log** mencatat
+  `tinjau_dokumen`. Hak: pemilik dokumen (`owner_role`), kepala sekolah, super admin.
+- Tabel **`document_reviews`** (riwayat tinjauan: tanggal, peninjau, versi sebelum/sesudah, jadwal
+  berikutnya, catatan) + migrasi Postgres `db/postgres/12_dokumen_tinjauan.sql`.
+- `GET /api/v1/dokumen/{kode}/tinjau` (riwayat satu dokumen) dan `GET /api/v1/dokumen/tinjauan`
+  (riwayat semua dokumen). Riwayat juga tampil pada paket dasbor dokumen (`tinjauan`, `ringkas.tinjauan`).
+- Halaman **Pengingat Tinjauan** kini punya tombol **Tandai ditinjau** per baris dan kartu
+  **Riwayat tinjauan terakhir**; dasbor dokumen (`#dok/K1`…) mendapat kartu **Riwayat tinjauan**
+  dan tombol **Tandai ditinjau**.
+- **Pengingat WA yang belum terkirim untuk dokumen itu otomatis dibatalkan** saat tinjauan dicatat,
+  sehingga tidak ada pesan basi setelah rapat tinjauan.
+- Uji: **8 asersi baru** (riwayat satu/semua dokumen, 403 ustadzah, 422 tanggal lampau, pemilik
+  mencatat tinjauan, pembatalan antrean WA, dokumen hilang dari daftar pengingat, riwayat pada
+  dasbor) → **total 142 asersi lulus** (57+17+31+37).
+
+### Catatan
+- Versi dokumen naik pada digit minor (`1.0 → 1.1`, `1.9 → 1.10`); versi dapat diisi manual lewat
+  `versi` bila rilisnya berbeda (mis. 2.0).
+- Tanggal tinjau ulang berikutnya wajib **setelah** tanggal acuan sistem (ditolak 422 bila lampau).
+
 ## [1.3.10] — 2027-01-01
 
 ### Ditambahkan

@@ -3,14 +3,14 @@
 | Folder | Isi |
 |---|---|
 | `website/` | 16 halaman situs sekolah (beranda, Toddler, TPQ, Kindergarten, biaya, blog, 3 artikel, formulir PPDB, brosur, kalender, 404). Mandiri: tanpa CDN, gambar tertanam, bisa dibuka langsung dari berkas. |
-| `sims/` | **Aplikasi SIMS v1.7.0** — 8 modul (termasuk Dokumen & Kurikulum + Rincian Isi Dokumen), 58 tabel + `sims_meta`, RBAC 8 peran, integrasi WhatsApp & payment gateway, rapor massal, penjadwal, paket deploy (Docker/Nginx/systemd), **250 asersi uji** lulus (6 rangkaian), `db/postgres/` untuk Supabase. |
+| `sims/` | **Aplikasi SIMS v1.7.1** — 8 modul (termasuk Dokumen & Kurikulum + Rincian Isi Dokumen), 58 tabel + `sims_meta`, RBAC 8 peran, integrasi WhatsApp & payment gateway, rapor massal, penjadwal, paket deploy (Docker/Nginx/systemd), **250 asersi uji** lulus (6 rangkaian), `db/postgres/` untuk Supabase. |
 | `dokumen/` | 17 dokumen resmi (K1–K14 + P1–P3), matriks akses, **dashboard pusat dokumen**, breakdown per dokumen, plus SOP keuangan, panduan go-live, blueprint SIMS, demo SIMS satu berkas. |
 | `logo/` | Logo, mark, dan favicon. |
 | `scripts/` | Skrip pembangun dokumen (python-docx / openpyxl / reportlab) agar setiap dokumen dapat dibangun ulang. |
 
 **Situs sekolah versi GitHub Pages:** berkas situs ada di akar repo (lihat `.nojekyll`) —
-`index.html` adalah beranda, `demo-sims.html` adalah demo SIMS satu berkas yang bisa dicoba
-tanpa server, dan `contoh-cetak-laporan.pdf` berisi contoh hasil cetak 20 laporan.
+`index.html` adalah beranda, `demo-sims.html` demo SIMS satu berkas yang bisa dicoba tanpa
+server, dan `contoh-cetak-laporan.pdf` contoh hasil cetak 20 laporan.
 Aplikasi SIMS penuh tetap butuh Python + SQLite, jadi tidak bisa dijalankan di GitHub Pages
 (lihat `sims/deploy/GO_LIVE_VPS.md`).
 
@@ -44,7 +44,7 @@ python3 scripts/gen_biaya_referensi.py      # acuan biaya P3 → sims/db/biaya_r
 
 ## TK Al-Multazam Islamic Montessori School — Mojokerto
 **Yayasan Pendidikan Islam (YPI) Al-Multazam Mojokerto · Draf 1.0 · Desember 2026**  
-**Pembaruan SIMS: Versi 1.7.0 · 1 Januari 2027 (Pusat Laporan — 20 laporan siap cetak)**
+**Pembaruan SIMS: Versi 1.7.1 · 1 Januari 2027 (Pusat Laporan — 20 laporan siap cetak)**
 
 ---
 

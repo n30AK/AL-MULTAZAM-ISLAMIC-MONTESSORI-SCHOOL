@@ -663,6 +663,20 @@ R('document_reads', label='Catatan Dokumen Dibaca', module='dokumen', table='doc
   roles=['super_admin', 'kepala_sekolah', 'akademik', 'ustadzah', 'bendahara', 'hrd', 'inventaris'],
   write_roles=['super_admin', 'kepala_sekolah', 'akademik', 'ustadzah', 'bendahara', 'hrd', 'inventaris'])
 
+
+R('document_sections', label='Rincian Isi Dokumen', module='dokumen', table='document_sections',
+  icon='list', sql="""SELECT s.id, s.document_id, d.code AS doc_code, d.title AS doc_title,
+                             s.seq, s.title, s.detail, s.ref
+                      FROM document_sections s JOIN documents d ON d.id = s.document_id""",
+  search=['d.code', 'd.title', 's.title', 's.detail'], order='d.code, s.seq',
+  cols=[('doc_code', 'Kode'), ('doc_title', 'Dokumen'), ('seq', 'No'),
+        ('title', 'Bab / Lembar / Sesi'), ('detail', 'Isi Ringkas'), ('ref', 'Rujukan')],
+  fields=[F('document_id', 'Dokumen', 'lookup', lookup='documents', req=True),
+          F('seq', 'Urutan', 'number', req=True), F('title', 'Judul Bagian', req=True),
+          F('detail', 'Isi Ringkas', 'textarea'), F('ref', 'Rujukan')],
+  roles=['super_admin', 'kepala_sekolah', 'akademik', 'ustadzah', 'bendahara', 'hrd', 'inventaris'],
+  write_roles=['super_admin', 'kepala_sekolah', 'akademik'])
+
 # ---------------------------------------------------------------- modules
 MODULES = [
     {'key': 'dashboard', 'label': 'Dashboard', 'icon': 'grid'},
@@ -686,7 +700,7 @@ MODULES = [
     {'key': 'kantin', 'label': 'Kantin & Saldo', 'icon': 'wallet',
      'res': ['canteen_products', 'canteen_sales', 'wallet_txns']},
     {'key': 'dokumen', 'label': 'Dokumen & Kurikulum', 'icon': 'file',
-     'res': ['documents', 'document_reads']},
+     'res': ['documents', 'document_sections', 'document_reads']},
 ]
 
 ROLE_LABEL = {

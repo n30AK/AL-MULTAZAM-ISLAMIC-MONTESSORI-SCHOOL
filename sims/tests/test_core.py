@@ -140,6 +140,19 @@ s,r=call('r/document_sections','POST',{'document_id':k1[0]['document_id'],'seq':
          token=roles['ustadzah'])
 check('ustadzah tidak boleh ubah rincian', s==403, str(s))
 
+s,r=call('dokumen/K1',token=roles['kepsek'])
+check('dasbor dokumen K1 terisi', s==200 and len(r.get('bagian',[]))>=50,
+      f"{len(r.get('bagian',[]))} bagian")
+check('dasbor dokumen punya audiens & terkait', s==200 and r.get('audiens') and r.get('terkait') is not None)
+check('dasbor dokumen hitung belum baca', s==200 and isinstance(r.get('belum_baca'), list),
+      f"{len(r.get('belum_baca',[]))} orang")
+s,r=call('dokumen/K13',token=roles['bendahara'])
+check('dasbor K13 terbaca bendahara', s==200 and r['dokumen']['code']=='K13')
+s,r=call('dokumen/K1',token=roles['ustadzah'])
+check('ustadzah boleh lihat dasbor K1', s==200)
+s,r=call('dokumen/ZZ',token=roles['kepsek'])
+check('kode dokumen tak dikenal -> 404', s==404, str(s))
+
 print('\nHASIL', ok, 'lulus,', fail, 'gagal')
 sys.exit(1 if fail else 0)
 

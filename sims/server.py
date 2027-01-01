@@ -1832,7 +1832,7 @@ class Handler(BaseHTTPRequestHandler):
         if sub.startswith('public/'):
             return self.public_get(sub[7:], params)
         if sub == 'health':
-            return self._json(200, {'ok': True, 'version': '1.3.0', 'time': now()})
+            return self._json(200, {'ok': True, 'version': '1.3.7', 'time': now()})
         u = self._ctx()
         if not u:
             return
@@ -1955,6 +1955,42 @@ class Handler(BaseHTTPRequestHandler):
             if u['role'] != 'super_admin':
                 return self._err(403, 'Hanya administrator sistem')
             return self._json(200, q('SELECT * FROM audit_log ORDER BY id DESC LIMIT 100'))
+        if sub.startswith('dokumen/') or sub == 'dokumen':
+            if not can_view(u, 'documents'):
+                return self._err(403, 'Anda tidak berhak melihat dokumen')
+            kode = urllib.parse.unquote(sub[8:]).strip().upper() if sub != 'dokumen' else ''
+
+            def dok_paket(code):
+                d = q('SELECT * FROM documents WHERE code = ?', (code,), one=True)
+                if not d:
+                    return None
+                bagian = q('SELECT seq, title, detail, ref FROM document_sections '
+                           'WHERE document_id = ? ORDER BY seq', (d['id'],))
+                dibaca = q("""SELECT r.read_at, r.note, u.full_name, u.role
+                                FROM document_reads r JOIN users u ON u.id = r.user_id
+                               WHERE r.document_id = ? ORDER BY r.read_at DESC""", (d['id'],))
+                aud = [a.strip() for a in (d['audience'] or '').split(',') if a.strip()]
+                target = q('SELECT id, full_name, role FROM users WHERE is_active = 1 ORDER BY role, full_name')
+                sudah = {x['full_name'] for x in dibaca}
+                belum = [{'full_name': t['full_name'], 'role': t['role']}
+                         for t in target if t['role'] in aud and t['full_name'] not in sudah]
+                terkait = q('SELECT code, title, status FROM documents '
+                            'WHERE category = ? AND code <> ? ORDER BY code',
+                            (d['category'], d['code']))
+                return {'dokumen': d, 'bagian': bagian, 'dibaca': dibaca,
+                        'audiens': aud, 'belum_baca': belum, 'terkait': terkait,
+                        'ringkas': {'bagian': len(bagian), 'dibaca': len(dibaca),
+                                    'target': len([t for t in target if t['role'] in aud]),
+                                    'terkait': len(terkait)}}
+
+            if kode:
+                paket = dok_paket(kode)
+                if not paket:
+                    return self._err(404, 'Dokumen tidak ditemukan')
+                return self._json(200, paket)
+            daftar = [r for r in q('SELECT code FROM documents ORDER BY code')]
+            return self._json(200, {'dokumen': [dok_paket(r['code']) for r in daftar]})
+
         if sub.startswith('r/'):
             part = sub[2:].split('/')
             rk = part[0]

@@ -2,6 +2,27 @@
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [1.3.12] — 2027-01-01
+
+### Diperbaiki
+- **`db/postgres/12_dokumen_tinjauan.sql` gagal di Supabase/PostgreSQL** dengan
+  `ERROR 42883: operator does not exist: text < date`. Kolom `documents.review_on` bertipe **text**
+  (sama seperti skema SQLite), sehingga perbandingan `review_on < date '2027-09-30'` tidak sah.
+  Kini memakai pola yang sudah dipakai `04_views.sql`: saring dengan regex `^[0-9]{4}-[0-9]{2}-[0-9]{2}$`
+  di subquery (`offset 0` sebagai penghalang pengoptimal) lalu bandingkan `review_on::date` dengan
+  `settings.data_reference_date`.
+- **Kunci asing pada migrasi itu bertipe `integer`**, sedangkan `documents.id`/`users.id` bertipe
+  **bigint** — Postgres akan menolak (`incompatible key types`). Semua id kini `bigint`, kolom tanggal
+  disimpan sebagai `text` mengikuti konvensi berkas 09/10, dan tabel diberi `enable row level security`.
+- Ditambahkan blok `DO` yang **membuang tabel `document_reviews` versi keliru** (bila sempat terbuat
+  dengan id `integer`) sebelum membuat ulang, plus komentar tipe di kepala berkas dan blok opsional
+  untuk menyelaraskan `documents.review_on` di Postgres dengan jadwal data contoh SIMS.
+- Sintaks berkas migrasi diverifikasi dengan parser PostgreSQL (`pglast`): 6 pernyataan, semua lolos.
+
+### Catatan
+- Aplikasi SIMS sendiri berjalan di SQLite (`schema.sql`), jadi perbaikan ini hanya menyangkut
+  jalur Supabase/PostgreSQL. Tidak ada perubahan perilaku API atau tampilan.
+
 ## [1.3.11] — 2027-01-01
 
 ### Ditambahkan

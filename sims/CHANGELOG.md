@@ -2,6 +2,22 @@
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [1.3.13] — 2027-01-01
+
+### Ditambahkan
+- **`db/postgres/13_dokumen_jadwal_tinjau.sql`** — menyelaraskan `documents.review_on` di
+  Supabase/PostgreSQL dengan jadwal data contoh SIMS v1.3.10+ (berkas `09` masih mengisi semua
+  dokumen dengan `2027-06-30`, sehingga halaman Pengingat Tinjauan menandai **17 dokumen lewat**).
+  Setelah berkas ini dijalankan: **17 dokumen, 7 jatuh tempo** dalam 30 hari (P3, K3, P1, K7, K1, K9,
+  K4), **2 sudah lewat** (P3, K3), sisanya 30-06-2028. Idempoten (`is distinct from`), plus kueri
+  pemeriksaan yang menampilkan status “lewat N hari / hari ini / N hari lagi”.
+- Berkas `12_dokumen_tinjauan.sql` kini merujuk ke berkas `13` dan tidak lagi memuat blok
+  penyelarasan yang dikomentari.
+
+### Catatan
+- Hasil uji kecocokan: peta 17 baris di berkas `13` dijalankan pada basis data contoh → 7 dokumen
+  jatuh tempo, 2 lewat, sama dengan daftar `GET /api/v1/dokumen/pengingat` di aplikasi.
+
 ## [1.3.12] — 2027-01-01
 
 ### Diperbaiki

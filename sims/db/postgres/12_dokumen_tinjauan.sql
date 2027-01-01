@@ -67,15 +67,7 @@ select code, title, review_on, review_on::date as jatuh_tempo
  order by review_on::date;
 
 -- ============================================================
--- OPSIONAL — selaraskan jadwal tinjau ulang di Postgres dengan
--- jadwal pada data contoh SIMS v1.3.10+ (acuan 30-09-2027).
--- Jalankan HANYA bila Anda ingin angka di Supabase sama dengan
--- yang tampil di aplikasi. Hapus tanda komentar dulu.
+-- Ingin jadwal tinjau ulang di Postgres sama dengan data contoh
+-- aplikasi (7 dokumen jatuh tempo, 2 sudah lewat)? Jalankan
+-- berkas 13_dokumen_jadwal_tinjau.sql setelah berkas ini.
 -- ============================================================
--- update documents d set review_on = v.tgl
---   from (values ('P3','2027-07-15'), ('K3','2027-09-20'), ('P1','2027-09-30'),
---                ('K7','2027-10-05'), ('K1','2027-10-14'), ('K9','2027-10-20'),
---                ('K4','2027-10-27'), ('K13','2027-10-31'), ('K11','2027-11-15'),
---                ('K5','2028-01-15')) as v(code, tgl)
---  where d.code = v.code
---    and d.review_on is distinct from v.tgl;

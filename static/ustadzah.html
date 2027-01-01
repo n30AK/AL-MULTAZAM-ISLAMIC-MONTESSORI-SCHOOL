@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ustadzah &amp; Tim — Al-Multazam Montessori</title>
+<style>
+  :root{--green:#0f4d3a;--green2:#1a6b52;--gold:#c9a227;--gold-soft:#f7efd6;
+        --cream:#fdfbf6;--ink:#22312b;--muted:#5f7168;--line:#e2ded4}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--cream);color:var(--ink)}
+  header{background:linear-gradient(135deg,#0f4d3a,#17705a);color:var(--cream);padding:34px 24px 28px}
+  .wrap{max-width:1180px;margin:0 auto}
+  .kepala{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .logo{width:56px;height:56px;border-radius:15px;background:var(--gold);color:#2a2205;
+    display:grid;place-items:center;font-weight:900;font-size:24px}
+  h1{font-size:clamp(20px,2.6vw,32px)}
+  .sub{color:#cfe3da;font-size:13.5px;margin-top:4px}
+  .nav{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap}
+  .nav a{background:rgba(255,255,255,.12);color:#fff;text-decoration:none;padding:8px 14px;
+    border-radius:999px;font-size:12.5px;font-weight:600}
+  .nav a:hover{background:rgba(255,255,255,.22)}
+  main{max-width:1180px;margin:0 auto;padding:26px 24px 60px}
+  .pencarian{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+  .pencarian input{flex:1;min-width:220px;padding:12px 15px;border:1px solid var(--line);
+    border-radius:12px;font-size:14px}
+  .pencarian .info{font-size:13px;color:var(--muted);align-self:center}
+  h2{font-size:16px;color:var(--green);margin:24px 0 12px;padding-bottom:6px;
+    border-bottom:2px solid var(--gold);display:inline-block}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:14px}
+  .kartu{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;
+    display:flex;gap:13px;box-shadow:0 1px 2px rgba(15,77,58,.04)}
+  .av{width:48px;height:48px;border-radius:50%;background:var(--green);color:#fff;flex:none;
+    display:grid;place-items:center;font-weight:800;font-size:18px}
+  .nm{font-size:15px;font-weight:750;line-height:1.3}
+  .nk{font-size:11.8px;color:var(--muted);font-style:italic;margin-top:1px}
+  .ps{font-size:12px;color:var(--green2);font-weight:650;margin-top:2px;text-transform:capitalize}
+  .mt{font-size:11.8px;color:var(--muted);margin-top:6px;line-height:1.55}
+  .chip{display:inline-block;background:#eef3f1;color:var(--green2);border-radius:999px;
+    padding:2px 9px;font-size:11px;margin:5px 4px 0 0;font-weight:600}
+  footer{background:#0f4d3a;color:#cfe3da;padding:22px 24px;font-size:12.5px}
+  footer b{color:#fff}
+  .kosong{padding:26px;text-align:center;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="kepala">
+    <div class="logo" id="logo">A</div>
+    <div><h1 id="nama">Ustadzah &amp; Tim</h1><div class="sub" id="tagline"></div></div>
+  </div>
+  <div class="nav">
+    <a href="/kiosk">← Kiosk sekolah</a>
+    <a href="/rencana">Rencana sekolah</a>
+    <a href="/">SIMS</a>
+  </div>
+</div></header>
+<main>
+  <div class="pencarian">
+    <input id="cari" placeholder="Cari nama, jabatan, atau bidang…">
+    <div class="info" id="info"></div>
+  </div>
+  <div id="isi"><div class="kosong">Memuat data…</div></div>
+</main>
+<footer><div class="wrap" id="kaki"></div></footer>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let DATA = null;
+const BIDANG = {guru:'Pendidik', administrasi:'Administrasi', keuangan:'Keuangan',
+  operasional:'Operasional', kesehatan:'Kesehatan', pimpinan:'Pimpinan'};
+
+function kartu(u) {
+  const inisial = (u.full_name || '?').trim().charAt(0).toUpperCase();
+  const chips = [];
+  if (u.kelas) chips.push('Wali kelas ' + u.kelas);
+  if (u.education) chips.push(u.education + (u.major ? ' · ' + u.major : ''));
+  if (u.certifications) chips.push(u.certifications.slice(0, 60));
+  return `<div class="kartu">
+    <div class="av">${esc(inisial)}</div>
+    <div style="min-width:0">
+      <div class="nm">${esc(u.full_name)}</div>
+      <div class="ps">${esc((u.position || u.department || '').replace(/_/g, ' '))}</div>
+      ${u.nickname ? `<div class="nk">dipanggil ${esc(u.nickname.replace(/^Ustadz(ah)?\s+/i, ''))}</div>` : ''}
+      <div class="mt">${u.join_date ? 'Bergabung ' + u.join_date.slice(0, 4) : ''}
+        ${u.setoran ? (u.join_date ? ' · ' : '') + u.setoran + ' catatan setoran' : ''}</div>
+      <div>${chips.map(c => `<span class="chip">${esc(c)}</span>`).join('')}</div>
+    </div></div>`;
+}
+
+function render() {
+  const q = $('#cari').value.trim().toLowerCase();
+  const orang = (DATA.ustadzah || []).filter(u => !q || [u.full_name, u.nickname, u.position,
+    u.department, u.education, u.major].filter(Boolean).join(' ').toLowerCase().includes(q));
+  $('#info').textContent = `${orang.length} dari ${(DATA.ustadzah || []).length} orang`;
+  if (!orang.length) { $('#isi').innerHTML = '<div class="kosong">Tidak ada yang cocok.</div>'; return; }
+  const grup = {};
+  orang.forEach(u => { (grup[u.department || 'Lainnya'] = grup[u.department || 'Lainnya'] || []).push(u); });
+  $('#isi').innerHTML = Object.keys(grup).sort().map(dep => `
+    <h2>${esc(BIDANG[String(dep).toLowerCase()] || dep)} <span style="color:#5f7168;font-weight:500">(${grup[dep].length})</span></h2>
+    <div class="grid">${grup[dep].map(kartu).join('')}</div>`).join('');
+}
+
+fetch('/api/public/ustadzah', {cache:'no-store'}).then(r => r.json()).then(d => {
+  DATA = d;
+  const s = d.sekolah || {};
+  document.title = 'Ustadzah & Tim — ' + (s.pendek || 'Al-Multazam');
+  $('#logo').textContent = (s.pendek || 'A').trim().charAt(0);
+  $('#nama').textContent = 'Ustadzah & Tim ' + (s.pendek || '');
+  $('#tagline').textContent = (s.tagline || '') + (d.ringkas ? ` · ${d.ringkas.orang} orang · ${d.ringkas.departemen} unit` : '');
+  $('#kaki').innerHTML = `<b>${esc(s.nama || '')}</b><br>${esc(s.alamat || '')} · ${esc(s.telepon || '')}
+    ${s.email ? ' · ' + esc(s.email) : ''}`;
+  render();
+}).catch(() => { $('#isi').innerHTML = '<div class="kosong">Gagal memuat data. Periksa koneksi.</div>'; });
+
+$('#cari').addEventListener('input', render);
+</script>
+</body>
+</html>

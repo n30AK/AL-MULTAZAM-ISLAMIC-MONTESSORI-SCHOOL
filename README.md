@@ -1,221 +1,277 @@
-## Isi repositori ini
+# SIMS Al-Multazam Montessori
 
-| Folder | Isi |
-|---|---|
-| `website/` | 16 halaman situs sekolah (beranda, Toddler, TPQ, Kindergarten, biaya, blog, 3 artikel, formulir PPDB, brosur, kalender, 404). Mandiri: tanpa CDN, gambar tertanam, bisa dibuka langsung dari berkas. |
-| `sims/` | **Aplikasi SIMS v1.3.6** — 8 modul (termasuk Dokumen & Kurikulum + Rincian Isi Dokumen), 58 tabel + `sims_meta`, RBAC 8 peran, integrasi WhatsApp & payment gateway, rapor massal, penjadwal, paket deploy (Docker/Nginx/systemd), **107 asersi uji** lulus, `db/postgres/` untuk Supabase. |
-| `dokumen/` | 17 dokumen resmi (K1–K14 + P1–P3), matriks akses, **dashboard pusat dokumen**, breakdown per dokumen, plus SOP keuangan, panduan go-live, blueprint SIMS, demo SIMS satu berkas. |
-| `logo/` | Logo, mark, dan favicon. |
-| `scripts/` | Skrip pembangun dokumen (python-docx / openpyxl / reportlab) agar setiap dokumen dapat dibangun ulang. |
+Sistem Informasi Manajemen Sekolah untuk **TK Al-Multazam Islamic Montessori School**,
+Jl. Raya Kepuhanyar No. 24, Mojoanyar, Mojokerto.
 
-**Mulai cepat:** `cd sims && python3 server.py 8090` → buka `http://localhost:8090`
-(login `admin` / `Almultazam2027!`). Basis data Supabase: lihat `sims/db/README.md`.
+Berjalan tanpa dependensi wajib: **Python 3 + SQLite**. Satu-satunya pustaka pihak ketiga
+(`vendor/segno`, pembuat kode QR, lisensi BSD) disertakan di dalam repo sehingga tidak ada
+`pip install`, tidak ada `node_modules`, dan tidak ada CDN.
 
-### Pusat Dokumen (baru, v1.3.6)
+**Versi 1.3.0** — lihat [`CHANGELOG.md`](CHANGELOG.md).
 
-| Berkas | Untuk apa |
-|---|---|
-| `dokumen/Dashboard_Dokumen_Kurikulum.html` | **Pusat dokumen**: 17 kartu. Klik kartu mana pun → **dasbor khusus dokumen itu** (isi per bab, tabel asli, lembar kerja, angka kunci, dokumen terkait). Siap dicetak (Ctrl+P) |
-| `dokumen/dasbor/K1.html` … `P3.html` | 17 dasbor terpisah — untuk dibagikan atau dicetak satu dokumen saja |
-| `dokumen/Pembanding_Dokumen.html` | **Pembanding & pemeriksa konsistensi**: K2↔K3 (pekan), P3↔K13↔SIMS (biaya), K7↔K14 (anggaran) + daftar temuan |
-| `dokumen/Breakdown_Dokumen_K1-K14.md` | Breakdown tiap dokumen (K1–K14, P1–P3) dalam bentuk teks — untuk rapat/akreditasi |
-| `dokumen/_struktur_dokumen.json` | Data mentah 261 bagian, dipakai dashboard + SIMS |
-| SIMS → Dokumen & Kurikulum → **Dokumen** → klik kode (mis. K1) | Dasbor dokumen **di dalam aplikasi**: bab, KPI, siapa sudah/belum membaca, dokumen terkait. Alamat langsung: `#dok/K1` |
-| SIMS → Dokumen & Kurikulum → **Rincian Isi Dokumen** | Versi CRUD 261 bagian (satu login, satu RBAC) |
-| SIMS → Dokumen & Kurikulum → **Pemeriksa dokumen** (`#kesehatan`) | Pemeriksaan otomatis: tinjau ulang lewat, belum dibaca, tanpa rincian, pemilik di luar audiens |
-| SIMS → Keuangan → **Konsistensi Biaya** (`#biaya`) | Tarif program dibandingkan acuan P3; tarif menyimpang ditolak saat disimpan; tombol *Selaraskan dengan P3* |
+---
 
-Cara memperbarui (setelah dokumen direvisi):
+## Jalankan dalam 30 detik
 
 ```bash
-python3 scripts/extract_doc_structure.py    # 261 bagian (judul bab/lembar)
-python3 scripts/extract_doc_detail.py       # isi nyata: teks, tabel, lembar, angka kunci
-python3 scripts/build_dasbor_dokumen.py     # pusat dokumen + 17 dasbor
-python3 scripts/build_breakdown_md.py       # breakdown Markdown
-python3 scripts/build_pembanding.py         # pembanding antar dokumen + temuan
-python3 scripts/gen_biaya_referensi.py      # acuan biaya P3 → sims/db/biaya_referensi.json
+cd sims
+python3 seed.py          # bangun basis data + data contoh (opsional)
+python3 server.py 8090   # nyalakan aplikasi
 ```
 
-## TK Al-Multazam Islamic Montessori School — Mojokerto
-**Yayasan Pendidikan Islam (YPI) Al-Multazam Mojokerto · Draf 1.0 · Desember 2026**  
-**Pembaruan SIMS: Versi 1.3.6 · 1 Januari 2027**
+Buka <http://localhost:8090>.
+
+| Username | Peran | Cakupan |
+|---|---|---|
+| `admin` | Administrator Sistem | semua modul |
+| `kepsek` | Kepala Sekolah | semua kecuali akun pengguna |
+| `bendahara` | Bendahara | keuangan, inventaris, master |
+| `akademik` | Admin Akademik | master, akademik, CRM, CMS |
+| `ustadzah` | Ustadzah | akademik, data murid |
+| `hrd` | HRD & Umum | kepegawaian, payroll, CRM, CMS |
+| `inventaris` | Petugas Inventaris | inventaris, aset, kantin |
+| `orangtua` | Orang Tua | portal wali murid |
+
+Kata sandi semua akun: `Almultazam2027!`
+Akun `ustadzah` sengaja bertanda *wajib ganti sandi* agar alurnya bisa dicoba.
 
 ---
 
-# PAKET DOKUMEN PENDIRIAN & OPERASIONAL
+## Modul
 
-## A. DOKUMEN KURIKULUM (inti pendidikan)
+- **Master Data** — murid, wali, pegawai, kelas, program, akun pengguna
+- **Akademik** — kehadiran, asesmen 19 TP, tahfidz & tahsin, RPPH, rapor naratif, rapor kelas
+- **Keuangan & Akuntansi** — COA, tagihan, penerimaan, pengeluaran, anggaran, vendor, jurnal,
+  laba rugi, neraca, umur piutang
+- **HRD & Payroll** — kehadiran pegawai, cuti, payroll (BPJS + PPh 21), KPI
+- **Inventaris & Aset** — stok, mutasi, opname, aset tetap
+- **Kantin & Perpustakaan** — penjualan, saldo murid, sirkulasi buku, denda
+- **CRM & PPDB** — lead, funnel, aktivitas, kampanye, konversi
+- **CMS & Komunikasi** — artikel, halaman, pengumuman berjadwal, agenda, antrean WhatsApp
 
-> **Semua dokumen di bawah tersimpan di folder `dokumen/`** (bukan `Kurikulum/`) dan sudah
-> terdaftar di **SIMS → modul Dokumen & Kurikulum**, sehingga setiap peran hanya melihat
-> dokumen yang relevan dengan tugasnya. Peta akses per peran: `dokumen/Matriks_Akses_Dokumen.md`.
+## Yang baru di v1.5
 
-| # | Berkas | Isi | Untuk siapa |
-|---|---|---|---|
-| **K1** | `dokumen/KOSP_Kurikulum_Operasional_AlMultazam.docx` | **Dokumen kurikulum resmi** 11 bab + 4 lampiran: dasar hukum, struktur kurikulum, CP–TP, program tahunan & semester, modul ajar, asesmen, pengelolaan kelas, SDM, kemitraan orang tua, evaluasi kurikulum | Kepala Sekolah, Yayasan, pengawas Dinas Pendidikan |
-| **K2** | `dokumen/ATP_32_Pekan_TKA_TKB.xlsx` | **Alur Tujuan Pembelajaran per pekan** — 6 lembar: Kode TP (19 butir), TK A S1/S2, TK B S1/S2, Rekap Ketercapaian | Ustadzah, Koordinator Kurikulum |
-| **K3** | `RPPH_32_Pekan_TKA_TKB_AlMultazam.docx` | **Rencana harian 32 pekan** TK A & TK B + template RPPH + rubrik BB/MB/BSH/BSB | Ustadzah kelas |
-| **K4** | `Modul_Toddler_TPQ_Kindy_AlMultazam.md` | Kerangka modul Toddler (3 tema × 12 pertemuan), TPQ (Tilawati 6 level, Tahfidz 24 bulan), Kindergarten | Ustadzah Toddler & TPQ |
-| **K5** | `dokumen/Buku_Panduan_Ustadzah.docx` | **Panduan operasional harian** — rutinitas pagi, presentasi 3 tahap, bahasa yang menumbuhkan, penanganan perilaku, contoh pesan WhatsApp, 30 hari pertama | Ustadzah baru |
-| **K6** | `Formulir_Cetak_AlMultazam_Montessori.pdf` | 5 formulir cetak: kartu tahfidz, kartu tahsin, observasi harian, pembiasaan ibadah, rekap kelas | Ustadzah & orang tua |
-| **K7** | `dokumen/Inventaris_Aparatus_dan_Anggaran.xlsx` | Daftar 41 apparatus Montessori + media + sarpras, dengan harga dan rekap anggaran **Rp72,5 juta** | Yayasan, bagian sarpras |
-| **K8** | `dokumen/Poster_Kalender_Akademik_2027_2028.pdf` | **Poster kalender akademik A3** — 32 pekan tema, tanggal penting, alur harian, agenda orang tua | Ditempel di kelas & ruang tunggu |
-| **K9** | `dokumen/Silabus_Ekstrakurikuler_Berenang_Berkuda.docx` | Silabus 10 sesi berenang & 10 sesi berkuda, adab-fiqih, standar keselamatan, rubrik, anggaran | Instruktur & Kepala Sekolah |
-| **K10** | `dokumen/Panduan_17_Fieldtrip.docx` | 17 lokasi fieldtrip: rute, jarak, biaya, perizinan, risiko, lembar kerja anak, template LK | Koordinator fieldtrip |
-| **K11** | `dokumen/Panduan_Anak_Berkebutuhan_Khusus.docx` | **Panduan ABK** — lanjutan Bab VII KOSP. 7 bab + 3 lampiran: prinsip non-labeling, alur 7 tahap, tanda per usia, akomodasi per kondisi, RPI 9 komponen, kapasitas inklusi, formulir catatan perilaku & RPI | Ustadzah, Kepala Sekolah, orang tua |
-| **K12** | `dokumen/Modul_Pelatihan_Montessori_12_Pertemuan.docx` | **Pelatihan ustadzah baru** — 12 sesi × 90 menit selama 6 pekan, peta kompetensi, rincian tiap sesi, rubrik micro teaching 7 aspek, portofolio, anggaran Rp6,3 juta | Kepala Sekolah, calon ustadzah |
-| **K13** | `dokumen/Template_Laporan_Keuangan_Sekolah.xlsx` | **Spreadsheet keuangan berformula** — 11 lembar, 817 rumus: daftar siswa, SPP tahunan, penerimaan, pengeluaran, kas harian, rekap & laporan bulanan, anggaran vs realisasi, tunggakan | Bendahara, admin |
-| **K14** | `dokumen/Rencana_Bisnis_5_Tahun.docx` | **Rencana bisnis 5 tahun** untuk pengajuan pembiayaan: proyeksi 2027/28–2031/32, 3 grafik, kebutuhan dana Rp180 juta, NPV/IRR/payback, sensitivitas, risiko, peta jalan | Yayasan, bank/mitra pendana |
+- **Halaman publik `/ustadzah`** — profil 14 ustadzah & tim per unit, pencarian langsung,
+  wali kelas, pendidikan, sertifikasi, jumlah setoran tahfidz (`GET /api/public/ustadzah`).
+- **Halaman publik `/rencana`** — program & biaya, 5 fokus tahun, agenda tahun ajaran per bulan,
+  ringkasan KOSP 11 bab + K14 10 bab (`GET /api/public/rencana`).
+- **Pengumuman tersegmentasi + sebar WhatsApp** — halaman `#sebaran` menampilkan sasaran (audiens
+  atau kelas), jumlah wali penerima, status pesan, dan tombol *Siarkan WA*
+  (`POST /api/v1/announcements/<id>/siarkan`, anti-duplikat 7 hari).
+- **Portal wali di kiosk tanpa mengetik NIS** — wali membuat **kode 6 angka** di Portal Wali,
+  memasukkannya di tab *Kode wali* pada kiosk (berlaku 5 menit, sekali pakai).
+- **Kiosk 6 slide** — tambah slide *Rencana Sekolah*, pengumuman *PENTING* dinaikkan ke atas.
 
-### Alur kerja dokumen kurikulum
+## Yang baru di v1.3
+
+- **Rapor massal** — impor nilai bentuk *pivot* (NIS + kolom TP), matriks capaian per kelas,
+  narasi otomatis (14 rapor/perintah), rapor naratif siap cetak per murid.
+- **Antrean WhatsApp** — halaman antrean dengan status, galat, dan tombol kirim ulang.
+- **Adapter WhatsApp** — `manual` (wa.me), `fonnte`, `wablas`, `meta` (Cloud API).
+- **Payment gateway** — `manual`, `midtrans`, `xendit`; pembuatan VA/QRIS dan webhook
+  `POST /api/public/pg/callback` dengan verifikasi tanda tangan (sha512 / header token).
+- **Penjadwal tugas** — pengumuman terjadwal, pengiriman antrean WA, pengingat tagihan,
+  pengingat tinjauan dokumen, pencadangan harian berotasi, pembersihan sesi. Riwayat di tabel `job_runs`.
+- **Pengingat tinjauan dokumen** — dokumen K1–K14 & P1–P3 yang jatuh tempo dalam 30 hari
+  (`settings.dokumen_review_days`) otomatis dibuatkan pesan WhatsApp untuk pemiliknya
+  (templat `WA_REVIEW`), anti-duplikat 7 hari, halaman `#tinjauan`.
+- **Tindak lanjut tinjauan** — tombol *Tandai ditinjau* pada halaman pengingat dan dasbor dokumen:
+  versi naik (1.0 → 1.1), jadwal tinjau ulang bergeser 12 bulan, riwayat tersimpan di
+  `document_reviews`, pengingat WA yang belum terkirim dibatalkan otomatis.
+- **Sosialisasi dokumen** — halaman `#sosialisasi` dengan cakupan bukti baca per dokumen dan per
+  peran, tombol *Saya sudah membaca* (idempoten), dan permintaan baca via WhatsApp per pengguna
+  (templat `WA_SOSIALISASI`, anti-duplikat 7 hari, tugas `dokumen_sosialisasi` mingguan).
+- **Akuntansi** — halaman `#akuntansi`: neraca saldo (D=K), laba rugi, dan jurnal umum dengan rincian
+  baris per akun; menu di modul Keuangan + pintasan di dasbor.
+- **CMS website sekolah** — halaman `#situs` untuk mengubah identitas, hero, PPDB, sambutan kepala
+  sekolah, teks berjalan, kiosk, dan media sosial; data publik lewat `GET /api/public/situs`.
+- **Kiosk layar lobi (`/kiosk`)** — 5 slide bergilir (pengumuman, agenda, program & biaya, ustadzah,
+  statistik) + panel **Cek Perkembangan Anak** (NIS + tanggal lahir → kehadiran, tunggakan, rapor,
+  tahfidz, pembayaran, asesmen) dengan pembatas 5 percobaan / 10 menit / IP.
+- **Kode QR 2FA** dibuat lokal lewat `vendor/segno`.
+- **Paket repo & deploy** — Dockerfile, docker-compose, Nginx, systemd, skrip deploy &
+  pencadangan, Makefile, CI GitHub Actions, `openapi.yaml`, dokumentasi teknis di `docs/`.
+- **Pengujian terisolasi** — `python3 tests/run_all.py` menjalankan **165 asersi** pada basis
+  data sementara; basis data asli tidak tersentuh.
+
+## Yang baru di v1.2
+
+Impor Excel/CSV + templat `.xlsx` · WhatsApp wa.me + outbox · halaman bayar publik
+`/bayar?inv=…&k=…` dengan unggah bukti transfer · verifikasi dua langkah (TOTP) ·
+wajib ganti sandi · perpustakaan · kantin dengan saldo murid terjurnal.
+
+## Yang baru di v1.1
+
+Portal wali murid · profil murid 360° · cetak kuitansi & tagihan · ekspor CSV ·
+pengaturan identitas sekolah · audit log · unduh basis data · pembatas percobaan login ·
+navigasi ponsel.
+
+---
+
+## Struktur repo
+
 ```
-KOSP (K1)  →  ATP 32 pekan (K2)  →  RPPH harian (K3)  →  Formulir observasi (K6)
-   ↑                                                              ↓
-   └──────────────  Evaluasi & perbaikan  ←──  Asesmen & rapor ───┘
+sims/
+├── server.py            API + penyaji halaman (stdlib, satu berkas)
+├── resources.py         manifest 37 resource: kolom, formulir, hak akses
+├── jobs.py              penjadwal 5 tugas + CLI  (python3 jobs.py <nama>)
+├── integrations.py      driver WhatsApp & payment gateway
+├── schema.sql           53 tabel + 7 view + job_runs
+├── seed.py              data contoh deterministik
+├── export_static.py     ekspor demo satu berkas HTML
+├── openapi.yaml         kontrak API (OpenAPI 3.0)
+├── static/              index.html · styles.css · app.js · bayar.html · kiosk.html · ustadzah.html · rencana.html
+├── vendor/segno/        pustaka kode QR (BSD, disertakan)
+├── tests/               run_all.py + 4 rangkaian uji (186 asersi)
+├── deploy/              nginx.conf · sims.service · deploy.sh · backup.sh
+├── docs/                ARCHITECTURE · DEPLOY · SECURITY · OPERATIONS
+├── Dockerfile · docker-compose.yml · Makefile · .env.example
+└── sims.db              basis data (tidak di-commit)
 ```
 
----
+## Perintah harian
 
-## B. DOKUMEN PENDIRIAN & MANAJEMEN
+```bash
+make run       # jalankan server
+make seed      # bangun ulang basis data + data contoh
+make test      # 186 asersi pada basis data sementara
+make backup    # cadangkan basis data ke backups/
+make lint      # periksa sintaks
+make docker    # bangun image
+```
 
-| # | Berkas | Isi |
-|---|---|---|
-| **P1** | `Blueprint_AL-Multazam_Montessori_Mojokerto.md` | Cetak biru induk: visi, legalitas 8 tahap, program, kurikulum, manajemen, RAB, timeline 12 bulan, risiko |
-| **P2** | `Proposal_Pendirian_AlMultazam_Montessori.docx` | Proposal resmi 11 bab untuk diajukan ke Pengasuh & Pengurus Yayasan, lengkap dengan tanda tangan |
-| **P3** | `Kit_Rekrutmen_AlMultazam_Montessori.docx` | 3 teks lowongan, template surat lamaran, alur seleksi 5 tahap, instrumen wawancara 10 butir, supervisi 12 butir, orientasi 30 hari |
-| **P4** | `dokumen/SOP_Keuangan_dan_Administrasi.docx` | SOP keuangan & administrasi: batas kewenangan, pemisahan tugas, alur penerimaan SPP, pengadaan, kas kecil, payroll, pelaporan, 12 formulir standar |
+## API
 
----
+Kontrak lengkap ada di [`openapi.yaml`](openapi.yaml). Ringkasnya:
 
-## C. MATERI PEMASARAN
+```
+POST   /api/auth/login              {"username","password","code"} → token
+GET    /api/me                      profil + menu + manifest formulir
+GET    /api/dashboard               16 indikator + 4 grafik + daftar pantau
+GET    /api/r/{resource}            ?q=&page=&size=&sort=&dir=&filter.kolom=
+GET|POST|PUT|DELETE /api/r/{resource}[/{id}]
+POST   /api/r/leads/{id}/convert    lead → murid (NIS otomatis)
+POST   /api/hr/payroll/run          {"period":"2027-10"}
+GET    /api/finance/pl | trial-balance | aging
+GET    /api/reports/attendance      ?from=&to=
+GET    /api/reports/rapor           ?student_id=&term_id=
+GET    /api/reports/rapor-kelas     ?class_id=&term_id=
+POST   /api/reports/rapor/generate  susun narasi satu kelas
+POST   /api/reports/assess-bulk/preview | run     impor nilai pivot
+GET    /api/portal                  ringkasan wali murid
+GET    /api/paylink?invoice_id=     tautan bayar publik
+POST   /api/r/invoices/{id}/charge  buat VA/QRIS lewat gateway
+GET    /api/wa/queue | POST /api/wa/dispatch | POST /api/wa/prepare
+GET    /api/integrations            status driver (kunci disamarkan)
+GET    /api/jobs | POST /api/jobs/run
+GET    /api/import/template?resource=  templat .xlsx
+POST   /api/import/preview | run
+POST   /api/auth/2fa/setup | enable | disable
+GET    /api/settings | PUT /api/settings
+GET    /api/system | /api/audit
+GET    /api/export?resource=&q=&t=  ekspor CSV
+GET    /api/backup?t=               unduh basis data
+POST   /api/public/pay-request      konfirmasi bayar (tanpa login)
+POST   /api/public/pg/callback      webhook payment gateway
+```
 
-| # | Berkas | Isi |
-|---|---|---|
-| **M1** | `Brosur_PPDB_AlMultazam_Montessori.pdf` | Brosur 2 halaman A4 siap cetak + QR WhatsApp |
-| **M2** | `logo/` | Logo resmi 4 ukuran: `logo_mark_512.png`, `logo_mark_192.png`, `favicon_32.png`, `logo_mark_full.png` |
-| **M3** | `website/` | 12 halaman web: `index`, `toddler`, `tpq`, `kindergarten`, `biaya`, `blog`, 3 artikel SEO, `brosur`, `formulir`, `kalender` |
-| **M4** | `website/blog.html` + `artikel-1/2/3.html` | **Blog SEO** — 3 artikel panjang (memilih TK Montessori, tahfidz usia 3 tahun, anak & HP) + 3 artikel mendatang, lengkap meta & JSON-LD |
-| **M5** | `dokumen/Storyboard_Video_Profil_Sekolah.docx` | **Storyboard video profil 2:30** — 12 scene, shot list 12 item, jadwal produksi 4 hari, anggaran, formulir izin orang tua |
-| **M6** | `dokumen/Panduan_GoLive_Website_AlMultazam.docx` | **Panduan go-live** 10 bab: batas peran, checklist 12 langkah, memilih domain, hosting & SSL, unggah, 8 titik pemeriksaan, Search Console, Google Bisnisku, biaya, perawatan | Yayasan, operator situs |
-| **M7** | `website/` — paket teknis | `robots.txt`, `sitemap.xml` (12 URL), `site.webmanifest`, `404.html`, `.htaccess`, 6 ikon + favicon, canonical/Open Graph/JSON-LD di seluruh halaman | Operator hosting |
+Semua endpoint kecuali `health`, `/public/*`, dan `login` memerlukan header
+`Authorization: Bearer <token>`. Unduhan menerima token lewat `?t=` agar bisa diklik.
 
----
+## Basis data: SQLite atau PostgreSQL/Supabase
 
-## D. RISET PENDUKUNG
+Bawaan aplikasi adalah **SQLite** (nol instalasi). Untuk server produksi tersedia jalur
+**PostgreSQL/Supabase** dengan model data identik — 54 tabel, 7 view, nama kolom sama.
+SQL siap pakai ada di [`db/postgres/`](db/postgres/README.md):
 
-| # | Berkas | Isi |
-|---|---|---|
-| **R1** | `Laporan_Pendidikan_Informal_Kota_Besar.md` | Riset pendidikan informal di kota besar Indonesia + metode pendidikan karakter |
-| **R2** | `Analisis_Model_ALBATA_Islamic_Montessori.md` | Bedah model Albata Surabaya sebagai acuan replikasi |
+```
+01_tables.sql 02_constraints.sql 03_indexes.sql 04_views.sql
+05_sequences.sql 06_rls.sql 07_seed_*.sql (data contoh 11.734 baris)
+```
 
----
+Jalankan berurutan di SQL Editor Supabase, atau:
 
-## E. URUTAN MEMBACA YANG DISARANKAN
+```bash
+for f in db/postgres/0*.sql; do psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f "$f"; done
+```
 
-**Untuk Pengasuh / Pengurus Yayasan:**
-P1 Blueprint → P2 Proposal → K1 KOSP (Bab I–III) → K7 Inventaris
+RLS aktif di semua tabel tanpa policy: kunci `anon` tidak dapat membaca apa pun,
+hanya *service role key* (disimpan di server) atau koneksi Postgres langsung.
+Rincian konvensi tipe dan keamanan: [`db/README.md`](db/README.md).
 
-**Untuk Kepala Sekolah baru:**
-K1 KOSP lengkap → K2 ATP → P3 Kit Rekrutmen → K5 Panduan Ustadzah
+## Konfigurasi
 
-**Untuk Ustadzah:**
-K5 Panduan Ustadzah → K3 RPPH 32 pekan → K2 ATP (lihat kode TP pekan ini) → K6 Formulir
+Bawaan aplikasi adalah **mode manual**: WhatsApp lewat tautan wa.me, pembayaran lewat
+rekening sekolah. Artinya seluruh sistem berfungsi tanpa akun pihak ketiga.
 
----
+Untuk mengaktifkan integrasi, salin `.env.example` → `.env` dan isi:
 
-## F. STATUS KELENGKAPAN
-
-### Tahap 1–2 (selesai)
-- ✅ Kalender akademik visual 1 lembar (poster A3) — **K8**
-- ✅ Silabus ekstrakurikuler berenang & berkuda — **K9**
-- ✅ Panduan 17 fieldtrip — **K10**
-- ✅ Blog & 3 artikel parenting untuk SEO — **M4**
-- ✅ Storyboard video profil sekolah — **M5**
-- ✅ SOP keuangan & administrasi yayasan — **P4**
-
-### Tahap 3 (selesai)
-- ✅ Panduan penanganan anak berkebutuhan khusus — **K11**
-- ✅ Modul pelatihan Montessori 12 pertemuan — **K12**
-- ✅ Template laporan keuangan siap pakai — **K13**
-- ✅ Rencana bisnis 5 tahun untuk pembiayaan — **K14**
-- ✅ Paket teknis situs (siap unggah) — **M7**
-- ✅ Panduan go-live langkah demi langkah — **M6**
-
-### Tahap 4 (selesai) — SIMS
-- ✅ Blueprint SIMS 14 bab — **S1**
-- ✅ Aplikasi SIMS berjalan: 8 modul, 53 tabel, 8 peran, 94 asersi uji — **S2**
-- ✅ Dokumentasi operasional, API (OpenAPI), arsitektur, keamanan — **S3**–**S7**
-- ✅ Paket repo siap dorong (git, Docker, systemd, Nginx, CI) — **S8**
-
-### ⚠️ Menunggu tindakan yayasan (tidak bisa dikerjakan otomatis)
-Agar situs benar-benar online, enam hal berikut menuntut identitas, pembayaran, dan verifikasi pihak luar:
-
-- [ ] Membeli dan mendaftarkan domain atas nama yayasan
-- [ ] Membuka akun hosting
-- [ ] Mengunggah berkas ke server
-- [ ] Memverifikasi Google Search Console dengan akun Google resmi lembaga
-- [ ] Membuat & memverifikasi Google Bisnisku di lokasi fisik sekolah
-- [ ] Mengaktifkan SSL dan menguji 8 titik pemeriksaan
-
-Seluruh langkah tersebut diuraikan satu per satu di **M6**.
-
-### Yang masih bisa dikerjakan berikutnya
-- Surat izin digital & buku penghubung wali kelas di SIMS (rencana v1.4)
-- Panduan kemitraan orang tua (pertemuan 12 kali setahun)
-- Modul pelatihan lanjutan untuk ustadzah tahun kedua
-- Kumpulan 30 lembar kerja anak siap fotokopi
-- Panduan pendirian kelas baru (replikasi cabang kedua)
-- ~~Portal orang tua pada SIMS~~ ✅ selesai di v1.1
-- ~~Integrasi WhatsApp API untuk pengingat SPP otomatis~~ ✅ selesai di v1.3
-
-## G. SISTEM INFORMASI MANAJEMEN SEKOLAH (SIMS)
-
-> **Versi 1.3** — menutup tujuh pekerjaan yang tersisa: **impor nilai rapor massal**
-> (bentuk pivot + matriks capaian kelas + narasi otomatis), **pengumuman berjadwal**,
-> **WhatsApp API resmi** (driver manual, Fonnte, Wablas, Meta), **payment gateway**
-> (Midtrans/Xendit + webhook bertanda tangan), **kode QR 2FA** lokal, **pencadangan
-> terjadwal** berotasi, dan **paket repo/deploy** (git, Docker, systemd, Nginx, CI,
-> OpenAPI). Seluruh sistem tetap berfungsi penuh tanpa akun pihak ketiga.
-> Versi 1.2 sebelumnya: impor Excel/CSV, WhatsApp wa.me, halaman bayar publik, 2FA,
-> wajib ganti sandi, perpustakaan, kantin bersaldo. Versi 1.1: Portal Wali Murid,
-> profil 360°, cetak kuitansi/tagihan, ekspor CSV, pengaturan, audit log, backup.
-> Dokumentasi: `sims/README.md`, `sims/docs/`, dan bab 12–13 Blueprint.
-
-| # | Berkas | Isi |
-|---|---|---|
-| **S1** | `Blueprint_SIMS_AlMultazam_Montessori.docx` | **Blueprint SIMS 14 bab** — arsitektur, peta modul, model data 53 tabel, RBAC 8 peran, alur bisnis, dashboard 16 KPI, akuntansi, kesesuaian antar dokumen, penyebaran & peta jalan, integrasi & penjadwal (bab 13) |
-| **S2** | `sims/` | **Aplikasi SIMS yang berjalan** — `schema.sql`, `seed.py`, `server.py`, `resources.py`, `jobs.py`, `integrations.py`, `static/`, `vendor/segno` |
-| **S3** | `sims/README.md` | Cara menjalankan, akun demo, daftar endpoint, konfigurasi env, aturan akuntansi, pengujian |
-| **S4** | `sims/docs/ARCHITECTURE.md` | Lapisan aplikasi, efek samping otomatis, penjadwal, keputusan keamanan |
-| **S5** | `sims/docs/DEPLOY.md` | Tiga jalur penempatan: komputer sekolah, VPS + Nginx + HTTPS, Docker |
-| **S6** | `sims/docs/SECURITY.md` | Kendali keamanan yang terpasang, kewajiban pengelola, batasan |
-| **S7** | `sims/docs/OPERATIONS.md` | Rutinitas harian/bulanan, pencadangan, penanganan masalah, pemulihan |
-| **S8** | `SIMS_AlMultazam_Repo_v1.3.zip` | **Repo siap dorong** — git (2 commit + tag v1.3.0), Dockerfile & compose, systemd, Nginx, skrip deploy/backup, Makefile, CI, `openapi.yaml` (versi riwayat: `SIMS_AlMultazam_v1.3.bundle`) |
-| **S9** | `SIMS_AlMultazam_Demo.html` | Demo satu berkas tanpa server: seluruh modul, rapor, antrean WA, integrasi, penjadwal |
-| **S10** | `sims/tests/` | 4 rangkaian uji, **94 asersi**, berjalan pada basis data sementara |
-
-### Modul yang sudah berjalan
-
-| Modul | Cakupan |
+| Variabel | Nilai |
 |---|---|
-| Master Data | murid, wali, pegawai, kelas, program, akun pengguna |
-| Akademik | kehadiran, asesmen 19 TP, tahfidz & tahsin, RPPH, rapor naratif, impor nilai pivot, matriks capaian kelas |
-| Keuangan & Akuntansi | COA 36 pos, tagihan, penerimaan, pengeluaran, anggaran, vendor, jurnal, laba rugi, neraca saldo, umur piutang |
-| HRD & Payroll | kehadiran pegawai, izin & cuti, payroll (BPJS + PPh 21), KPI |
-| Inventaris & Aset | 30 jenis barang, mutasi stok, opname, aset tetap & nilai buku |
-| CRM & PPDB | lead, funnel 8 tahap, aktivitas, kampanye, konversi jadi murid |
-| CMS & Komunikasi | artikel blog, halaman, pengumuman berjadwal, agenda, antrean WhatsApp |
-| Integrasi & Otomasi | driver WhatsApp (manual/Fonnte/Wablas/Meta), payment gateway (Midtrans/Xendit), penjadwal 5 tugas, cadangan harian |
-| Dashboard | 16 indikator, 4 grafik, 6 daftar pantau |
+| `SIMS_WA_DRIVER` | `manual` `fonnte` `wablas` `meta` |
+| `SIMS_WA_TOKEN` | token perangkat / akses |
+| `SIMS_WA_SENDER` | nomor pengirim atau *phone number id* |
+| `SIMS_WA_ENDPOINT` | domain khusus Wablas |
+| `SIMS_PG_DRIVER` | `manual` `midtrans` `xendit` |
+| `SIMS_PG_MODE` | `sandbox` `production` |
+| `SIMS_PG_SERVER_KEY` / `SIMS_PG_CLIENT_KEY` | kunci gateway |
+| `SIMS_DB` | lokasi basis data alternatif |
+| `DATABASE_URL` | koneksi PostgreSQL/Supabase (opsional) |
+| `SUPABASE_URL` / `SUPABASE_ANON_KEY` / `SUPABASE_SERVICE_ROLE_KEY` | akses Supabase; service role hanya di server |
 
-### Menjalankan
+Pengaturan yang sama bisa diisi dari antarmuka **Pengaturan → Integrasi**; variabel
+lingkungan menang atas nilai di basis data.
+
+## Menempatkan di server
+
+Tiga jalur (rinciannya di [`docs/DEPLOY.md`](docs/DEPLOY.md)):
+
+1. **Komputer sekolah** — `python3 server.py 8090`.
+2. **VPS + Nginx + HTTPS** — `sudo ./deploy/deploy.sh`, lalu `certbot --nginx`.
+3. **Docker** — `docker compose up -d --build`.
+
+Pencadangan otomatis: `deploy/backup.sh` (crontab) atau penjadwal internal (harian,
+rotasi 14 berkas di `backups/`). Keamanan: [`docs/SECURITY.md`](docs/SECURITY.md).
+Operasional harian: [`docs/OPERATIONS.md`](docs/OPERATIONS.md).
+
+## Aturan akuntansi yang ditegakkan
+
+- Setiap jurnal wajib seimbang (debit = kredit); server menolak bila tidak.
+- Pembayaran tagihan otomatis: update status tagihan + jurnal kas/piutang + kuitansi.
+- Pengeluaran berstatus `dibayar` otomatis dijurnal.
+- Penjualan kantin memotong saldo murid dan dijurnal (4070 pendapatan, 2350 titipan).
+- Stok barang selalu = jumlah seluruh mutasi (tidak bisa disunting langsung).
+
+## Pengujian
+
+```bash
+python3 tests/run_all.py          # semua rangkaian, basis data sementara
+python3 tests/run_all.py core ops # pilih rangkaian
 ```
-cd sims && python3 seed.py && python3 server.py 8090
-login: admin / Almultazam2027!
-```
 
----
+| Rangkaian | Asersi | Cakupan |
+|---|---|---|
+| `test_core` | 28 | master data, akademik, keuangan, payroll, RBAC |
+| `test_portal` | 17 | portal wali, ekspor CSV, keamanan login |
+| `test_features` | 31 | impor, perpustakaan, kantin, bayar daring, 2FA |
+| `test_ops` | 18 | integrasi, penjadwal, rapor massal, webhook |
 
----
+## Sebelum dipakai sungguhan
 
-*Semua dokumen menggunakan identitas yang sama: hijau #0F4D3A, emas #C9A227, tagline "Where Sholih & Sholihah Begin", kontak +62 856-7300-519.*
+1. Ganti seluruh kata sandi demo; aktifkan 2FA untuk `admin`, `kepsek`, `bendahara`.
+2. Kosongkan data contoh bila perlu — `python3 seed.py` membangun ulang dari nol.
+3. Pasang di belakang HTTPS (lihat `deploy/nginx.conf`).
+4. Jadwalkan pencadangan otomatis dan **uji pemulihannya**.
+5. Isi rekening penerimaan di Pengaturan agar halaman bayar publik benar.
+
+## Batasan yang perlu diketahui
+
+- Sistem **tidak memindahkan uang**; pembayaran tetap lewat rekening/gateway sekolah.
+- Driver WhatsApp resmi (Meta Cloud API) memerlukan akun WhatsApp Business yang
+  didaftarkan sendiri oleh sekolah; begitu token tersedia, cukup isi pengaturan.
+- Midtrans/Xendit memerlukan akun merchant terverifikasi; tanpa kunci, mode `manual` tetap jalan.
+- Domain, DNS, sertifikat HTTPS, dan pembukaan port adalah tindakan di sisi server
+  pengguna — tidak dapat dilakukan dari dalam aplikasi.
+- SQLite cocok untuk satu sekolah (puluhan pengguna bersamaan). Bila suatu saat perlu
+  multi-sekolah atau ratusan pengguna serentak, migrasi ke PostgreSQL adalah langkah
+  berikutnya; lapisan data sudah terkumpul di `resources.py` sehingga perubahan terpusat.

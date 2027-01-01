@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rencana Sekolah — Al-Multazam Montessori</title>
+<style>
+  :root{--green:#0f4d3a;--green2:#1a6b52;--gold:#c9a227;--gold-soft:#f7efd6;
+        --cream:#fdfbf6;--ink:#22312b;--muted:#5f7168;--line:#e2ded4}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--cream);color:var(--ink)}
+  header{background:linear-gradient(135deg,#0f4d3a,#17705a);color:var(--cream);padding:34px 24px 28px}
+  h1{font-size:clamp(20px,2.6vw,32px)}
+  .sub{color:#cfe3da;font-size:13.5px;margin-top:5px}
+  .nav{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap}
+  .nav a{background:rgba(255,255,255,.12);color:#fff;text-decoration:none;padding:8px 14px;
+    border-radius:999px;font-size:12.5px;font-weight:600}
+  main{max-width:1180px;margin:0 auto;padding:26px 24px 64px}
+  .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:24px}
+  .kotak{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px 17px}
+  .kotak .l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .kotak .v{font-size:22px;font-weight:800;color:var(--green);margin-top:5px}
+  h2{font-size:17px;color:var(--green);margin:26px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--gold);display:inline-block}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  th,td{padding:10px 13px;text-align:left;border-bottom:1px solid #eef0ec;font-size:13px}
+  th{background:#faf9f4;font-size:11px;text-transform:uppercase;color:var(--muted);letter-spacing:.05em}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  .grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:start}
+  @media (max-width:900px){.grid2{grid-template-columns:1fr}}
+  .kartu{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  .kartu h3{font-size:14.5px;color:var(--green);margin-bottom:8px}
+  .kartu p{font-size:13px;color:#33463d;line-height:1.65}
+  ol,ul{margin:8px 0 0 18px;font-size:13px;line-height:1.75;color:#33463d}
+  .bab{display:flex;gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px dashed #eee9dd;font-size:12.8px}
+  .bab span{background:#eef3f1;color:var(--green2);border-radius:6px;padding:1px 7px;font-size:10.5px}
+  .fokus{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+  .fokus .kartu{border-left:4px solid var(--gold)}
+  footer{background:#0f4d3a;color:#cfe3da;padding:22px 24px;font-size:12.5px}
+</style>
+</head>
+<body>
+<header><div style="max-width:1180px;margin:0 auto">
+  <h1 id="judul">Rencana Sekolah</h1>
+  <div class="sub" id="sub"></div>
+  <div class="nav"><a href="/kiosk">← Kiosk</a><a href="/ustadzah">Ustadzah &amp; Tim</a><a href="/">SIMS</a></div>
+</div></header>
+<main>
+  <div class="kpi" id="kpi"></div>
+  <div class="grid2">
+    <div>
+      <h2>Program &amp; Biaya 2027/2028</h2>
+      <div id="biaya"></div>
+      <h2>Fokus Tahun Ini</h2>
+      <div class="fokus" id="fokus"></div>
+      <h2>Agenda Tahun Ajaran</h2>
+      <div id="agenda"></div>
+    </div>
+    <div>
+      <h2>Kurikulum (KOSP)</h2>
+      <div id="kosp"></div>
+      <h2>Rencana 5 Tahun</h2>
+      <div id="k14"></div>
+    </div>
+  </div>
+</main>
+<footer><div style="max-width:1180px;margin:0 auto" id="kaki"></div></footer>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp = n => 'Rp ' + (n || 0).toLocaleString('id-ID');
+const tglID = s => { if (!s) return '—';
+  const d = new Date(String(s).slice(0,10) + 'T00:00:00');
+  return isNaN(d) ? s : d.toLocaleDateString('id-ID', {day:'2-digit', month:'short', year:'numeric'}); };
+
+fetch('/api/public/rencana', {cache:'no-store'}).then(r => r.json()).then(d => {
+  const s = d.sekolah || {}, ta = d.tahun_ajaran || {};
+  document.title = 'Rencana Sekolah — ' + (s.pendek || 'Al-Multazam');
+  $('#judul').textContent = 'Rencana Sekolah ' + (s.pendek || '');
+  $('#sub').textContent = (ta.name ? 'Tahun ajaran ' + ta.name + ' · ' : '') +
+    (ta.start_date ? tglID(ta.start_date) + ' s.d. ' + tglID(ta.end_date) : '') + ' · acuan ' + tglID(d.acuan);
+  $('#kaki').innerHTML = `<b>${esc(s.nama || '')}</b> · ${esc(s.alamat || '')} · ${esc(s.telepon || '')}`;
+
+  const biaya = d.biaya || [];
+  const termurah = biaya.length ? Math.min(...biaya.map(b => b.monthly_fee || 0)) : 0;
+  $('#kpi').innerHTML = [
+    ['Program aktif', biaya.length],
+    ['Agenda terjadwal', (d.agenda || []).length],
+    ['SPP terendah', rp(termurah)],
+    ['Dokumen acuan', Object.keys(d.dokumen || {}).length]
+  ].map(x => `<div class="kotak"><div class="l">${esc(x[0])}</div><div class="v">${x[1]}</div></div>`).join('');
+
+  $('#biaya').innerHTML = biaya.length ? `<table><thead><tr><th>Program</th><th>Kode</th>
+    <th class="num">SPP / bulan</th><th class="num">Uang pangkal</th><th class="num">Formulir</th></tr></thead>
+    <tbody>${biaya.map(b => `<tr><td><b>${esc(b.program_name)}</b></td><td>${esc(b.code)}</td>
+    <td class="num">${rp(b.monthly_fee)}</td><td class="num">${rp(b.entry_fee)}</td>
+    <td class="num">${rp(b.reg_fee)}</td></tr>`).join('')}</tbody></table>` : '<div class="kartu">Belum ada data biaya.</div>';
+
+  $('#fokus').innerHTML = (d.fokus_tahun || []).map(f => `<div class="kartu">
+    <h3>${esc(f.judul)}</h3><p>${esc(f.isi)}</p></div>`).join('');
+
+  $('#agenda').innerHTML = (d.agenda || []).length ? `<table><thead><tr><th>Tanggal</th><th>Kegiatan</th>
+    <th>Jenis</th><th>Lokasi</th></tr></thead><tbody>${d.agenda.map(a => `<tr>
+    <td>${esc(tglID(a.date_start))}</td><td>${esc(a.title)}</td><td>${esc(a.type || '')}</td>
+    <td>${esc(a.location || '—')}</td></tr>`).join('')}</tbody></table>` : '<div class="kartu">Belum ada agenda.</div>';
+
+  const kosp = (d.dokumen || {}).K1, k14 = (d.dokumen || {}).K14;
+  $('#kosp').innerHTML = kosp ? `<div class="kartu"><h3>${esc(kosp.title)}</h3>
+    <p>${esc(kosp.summary || '')}</p>
+    <div style="margin-top:10px">${(kosp.bagian || []).map(b =>
+      `<div class="bab"><span>${b.seq}</span><div>${esc(b.title)}</div></div>`).join('')}</div>
+    <div style="font-size:11.5px;color:#5f7168;margin-top:10px">versi ${esc(kosp.version)} ·
+      tinjau ulang ${esc(tglID(kosp.review_on))}</div></div>` : '<div class="kartu">Dokumen belum tersedia.</div>';
+
+  $('#k14').innerHTML = k14 ? `<div class="kartu"><h3>${esc(k14.title)}</h3>
+    <p>${esc(k14.summary || '')}</p>
+    <div style="margin-top:10px">${(k14.bagian || []).slice(0, 10).map(b =>
+      `<div class="bab"><span>${b.seq}</span><div>${esc(b.title)}</div></div>`).join('')}</div></div>`
+    : '<div class="kartu">Dokumen belum tersedia.</div>';
+}).catch(() => { document.body.insertAdjacentHTML('beforeend',
+  '<div style="padding:24px;color:#8c2f1f">Gagal memuat rencana sekolah.</div>'); });
+</script>
+</body>
+</html>

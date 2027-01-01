@@ -106,6 +106,10 @@ Isi minimal untuk produksi:
 ```
 SIMS_PORT=8090
 DATABASE_URL=postgresql://postgres.<ref>:<password>@aws-0-ap-southeast-1.pooler.supabase.com:6543/postgres
+
+> **Basis data Supabase:** setelah kredensial diisi, muat skema + data mengikuti urutan di
+> `sims/db/README.md`. Untuk perpustakaan dokumen jalankan `09_dokumen_kurikulum.sql` lalu
+> `10_dokumen_rincian.sql` (keduanya idempoten) → 17 dokumen + 261 bagian rincian isi.
 SUPABASE_SERVICE_ROLE_KEY=<service_role key — rahasia, hanya di server>
 WA_DRIVER=manual
 PG_DRIVER=manual

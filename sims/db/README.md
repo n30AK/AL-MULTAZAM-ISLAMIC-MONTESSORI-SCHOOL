@@ -36,6 +36,8 @@ python3 server.py 8090
 | `07_seed_00_reset.sql` | mengosongkan seluruh tabel data (untuk memuat ulang dari nol) |
 | `07_seed_01..10.sql` | **data contoh lengkap 11.734 baris**, idempoten (`on conflict do nothing`) |
 | `08_verify.sql` | pemeriksaan setelah pemuatan: jumlah baris, neraca saldo, baris yatim |
+| `09_dokumen_kurikulum.sql` | 17 dokumen resmi (K1–K14 + P1–P3) untuk modul Dokumen & Kurikulum |
+| `10_dokumen_rincian.sql` | **261 bagian** rincian isi dokumen (bab/lembar/sesi), idempoten |
 | `gen_pg.py` | pembangkit berkas di atas dari `sims.db` — jalankan ulang bila skema berubah |
 
 ```bash
@@ -61,7 +63,8 @@ Urutan untuk **proyek baru yang masih kosong**:
 | 6 | `07_seed_01.sql` … `07_seed_10.sql` | **aman diulang**: idempoten (`on conflict do nothing`) |
 | 7 | `05_sequences.sql` | jalankan setelah data masuk |
 | 8 | `06_rls.sql` | aktifkan RLS paling akhir |
-| 9 | `08_verify.sql` | pemeriksaan angka |
+| 9 | `09_dokumen_kurikulum.sql` → `10_dokumen_rincian.sql` | **aman diulang** (idempoten); isi perpustakaan dokumen + rincian bab |
+| 10 | `08_verify.sql` | pemeriksaan angka |
 
 Periksa hasilnya: `08_verify.sql` menampilkan jumlah baris, neraca saldo
 (debit harus sama dengan kredit), piutang, saldo murid, dan penghitung baris yatim

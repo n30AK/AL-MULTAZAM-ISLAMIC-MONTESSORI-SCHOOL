@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K9 — Silabus Ekstrakurikuler Berenang &amp; Berkuda · Al-Multazam</title>
+<style>
+:root{--hijau:#0f4d3a;--hijau2:#1a6b52;--emas:#c9a227;--krem:#f7efd6;--kertas:#fdfbf6;--tinta:#22312b;--abu:#5f7168;--garis:#e2ded4}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:var(--kertas);color:var(--tinta);line-height:1.62}
+a{color:var(--hijau2)}
+.wrap{width:min(1220px,95vw);margin:0 auto}
+.top{background:linear-gradient(160deg,var(--hijau),var(--hijau2));color:#fff;padding:16px 0 20px}
+.crumb{font-size:.78rem;color:#cfe3da;margin-bottom:8px}
+.crumb a{color:#fff;text-decoration:none;border-bottom:1px dotted rgba(255,255,255,.5)}
+.judulbaris{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.kode{background:var(--emas);color:#2a2205;font-weight:800;border-radius:10px;padding:8px 12px;font-size:1rem;letter-spacing:.5px}
+.top h1{margin:0;font-size:clamp(1.15rem,2.6vw,1.5rem);line-height:1.25}
+.top .sub{color:#cfe3da;font-size:.85rem;margin-top:4px}
+.aksi{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:9px;padding:8px 13px;font:inherit;font-size:.8rem;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{background:rgba(255,255,255,.22)}
+.btn.emas{background:var(--emas);border-color:var(--emas);color:#2a2205;font-weight:600}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.kpi div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:11px;padding:9px 13px}
+.kpi b{display:block;font-size:1.15rem;color:#fff}
+.kpi span{font-size:.7rem;letter-spacing:.5px;text-transform:uppercase;color:#cfe3da}
+.layout{display:grid;grid-template-columns:250px 1fr;gap:22px;padding:20px 0 46px;align-items:start}
+aside{position:sticky;top:14px;background:#fff;border:1px solid var(--garis);border-radius:13px;padding:14px;max-height:calc(100vh - 28px);overflow:auto}
+aside h4{margin:0 0 8px;font-size:.74rem;text-transform:uppercase;letter-spacing:.7px;color:var(--abu)}
+aside ol{margin:0 0 14px;padding-left:20px;font-size:.78rem;max-height:46vh;overflow:auto}
+aside ol li{margin-bottom:5px}
+aside ol a{text-decoration:none;color:var(--tinta)}
+aside ol a:hover{color:var(--hijau2);text-decoration:underline}
+.info{font-size:.75rem;border-top:1px solid var(--garis);padding-top:10px;color:var(--abu);word-break:break-word;overflow-wrap:anywhere}
+.info b{color:var(--tinta);font-weight:600}
+section.kartu{background:#fff;border:1px solid var(--garis);border-radius:14px;padding:16px 18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(15,77,58,.05)}
+section.kartu>h2{margin:0 0 4px;font-size:1rem;color:var(--hijau)}
+section.kartu>.ket{font-size:.78rem;color:var(--abu);margin:0 0 12px}
+.bagian{border-top:1px solid #eef0ec;padding:12px 0 4px}
+.bagian:first-of-type{border-top:none}
+.bagian h3{margin:0 0 6px;font-size:.88rem;color:var(--jijau,#0f4d3a);display:flex;gap:8px;align-items:baseline}
+.bagian h3 .n{background:#eef3f1;color:var(--hijau2);border-radius:6px;padding:1px 7px;font-size:.72rem}
+.bagian p{margin:0 0 8px;font-size:.83rem;color:#33463d}
+.tabelwrap{overflow:auto;max-height:340px;border:1px solid var(--garis);border-radius:10px;margin:8px 0 12px}
+.tabjudul{position:sticky;top:0;background:var(--krem);border-bottom:1px solid #e6dcbd;font-size:.72rem;color:#6b5c1f;padding:5px 9px}
+table{border-collapse:collapse;width:100%;font-size:.76rem}
+th,td{border-bottom:1px solid #eef0ec;padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#f4f7f5;color:var(--hijau);font-size:.72rem;position:sticky;top:0}
+tbody tr:nth-child(even){background:#fbfdfc}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.kotak{background:#f7faf8;border:1px solid #dfeae4;border-radius:10px;padding:11px 13px;font-size:.8rem}
+.kotak b{color:var(--hijau)}
+.angka{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.angka div{background:var(--krem);border:1px solid #e6dcbd;border-radius:10px;padding:10px 12px;font-size:.78rem}
+.angka b{display:block;font-size:1rem;color:#6b5c1f}
+.angka span{color:#7a6a2a}
+.chip{display:inline-block;background:#eef3f1;border:1px solid #d8e6df;border-radius:999px;padding:2px 9px;font-size:.72rem;margin:0 5px 4px 0;color:var(--hijau2)}
+.terkait a{display:inline-block;margin:0 8px 8px 0;padding:6px 11px;border:1px solid var(--garis);border-radius:9px;text-decoration:none;font-size:.78rem;background:#fff}
+.terkait a:hover{border-color:var(--hijau2);background:#f4faf7}
+footer{background:var(--hijau);color:#cfe3da;padding:18px 0;font-size:.78rem}
+footer b{color:#fff}
+.petunjuk{font-size:.78rem;color:var(--abu);margin:0;padding-left:18px}
+.petunjuk li{margin-bottom:4px}
+@media(max-width:860px){.layout{grid-template-columns:1fr}aside{position:static;order:-1}}
+@media print{
+  .top .aksi,aside,footer .cetak{display:none}
+  body{background:#fff}
+  .layout{display:block}
+  section.kartu{break-inside:avoid;box-shadow:none}
+  .tabelwrap{max-height:none;overflow:visible}
+  th{position:static}
+}
+</style></head><body>
+
+<div class="dokhalaman" data-kode="K9">
+  <div class="top">
+    <div class="wrap">
+      <div class="crumb"><a href="../Dashboard_Dokumen_Kurikulum.html">← Semua dokumen</a> · Dasbor dokumen</div>
+      <div class="judulbaris">
+        <span class="kode">K9</span>
+        <div>
+          <h1>Silabus Ekstrakurikuler Berenang &amp; Berkuda</h1>
+          <div class="sub">Kurikulum · penanggung jawab: Admin Akademik · versi 1.0 · status: berlaku · tinjau ulang: 30 Juni 2027</div>
+        </div>
+        <div class="aksi">
+          <button class="btn" onclick="window.print()">Cetak / PDF</button>
+          <a class="btn emas" href="" download>Buka berkas asli</a>
+        </div>
+      </div>
+      <div class="kpi"><div><b>8</b><span>Bagian/bab</span></div><div><b>7</b><span>Tabel</span></div><div><b>1.240</b><span>Kata</span></div><div><b>41</b><span>KB berkas</span></div></div>
+    </div>
+  </div>
+
+  <div class="wrap layout">
+    <aside>
+      <h4>Daftar isi dasbor</h4>
+      <ol>
+        <li><a href="#ringkas-K9">Ringkasan &amp; siapa memakai</a></li>
+        <li><a href="#K9-bag-1">SILABUS EKSTRAKURIKULER</a></li><li><a href="#K9-bag-2">BERENANG &amp; BERKUDA</a></li><li><a href="#K9-bag-3">A. KETENTUAN UMUM EKSTRAKURIKULER</a></li><li><a href="#K9-bag-4">B. SILABUS BERENANG — 10 SESI</a></li><li><a href="#K9-bag-5">C. SILABUS BERKUDA — 10 SESI</a></li><li><a href="#K9-bag-6">D. RUBRIK PENILAIAN EKSTRAKURIKULER</a></li><li><a href="#K9-bag-7">E. LAPORAN DAN PELAPORAN</a></li><li><a href="#K9-bag-8">F. ANGGARAN EKSTRAKURIKULER PER TAHUN</a></li>
+        <li><a href="#angka-K9">Angka kunci</a></li>
+        <li><a href="#terkait-K9">Dokumen terkait</a></li>
+      </ol>
+      <div class="info">
+        <div><b>Berkas</b><br>dokumen/Silabus_Ekstrakurikuler_Berenang_Berkuda.docx</div>
+        <div style="margin-top:8px"><b>Ukuran</b> 41 KB · <b>Jenis</b> DOCX</div>
+        <div style="margin-top:8px"><b>Diperiksa</b> 2027-01-01</div>
+        <div style="margin-top:8px"><b>Pemilik</b> Admin Akademik</div>
+      </div>
+    </aside>
+
+    <main>
+      <section class="kartu" id="ringkas-K9">
+        <h2>Ringkasan &amp; siapa memakai</h2>
+        <p class="ket">Dasbor ini dibangun dari isi berkas asli — 8 bagian, 7 tabel, 1240 kata.</p>
+        <p style="font-size:.86rem">Silabus 10 sesi berenang dan 10 sesi berkuda: tujuan, adab-fiqih, keselamatan, rubrik, dan anggaran.</p>
+        <div class="grid2">
+          <div class="kotak"><b>Untuk siapa</b><br><span class="chip">Kepala Sekolah</span><span class="chip">Admin Akademik</span></div>
+          <div class="kotak"><b>Cara memakai</b><ol class="petunjuk"><li>Buka berkas Word untuk membaca versi penuh dan mengedit.</li><li>Gunakan daftar bagian di samping untuk melompat ke bab tertentu.</li><li>Cetak halaman ini (Ctrl+P) sebagai lembar verifikasi saat rapat.</li></ol></div>
+        </div>
+      </section>
+
+      <section class="kartu" id="isi-K9">
+        <h2>Isi dokumen per bab</h2>
+        <p class="ket">8 bagian ·
+           teks di bawah dipotong agar ringkas; versi penuh ada di berkas asli.</p>
+        
+      <div class="bagian" id="K9-bag-1">
+        <h3><span class="n">1</span>SILABUS EKSTRAKURIKULER</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K9-bag-2">
+        <h3><span class="n">2</span>BERENANG &amp; BERKUDA</h3>
+        <p>TK Al-Multazam Islamic Montessori School — Tahun Ajaran 2027/2028 “Badan yang kuat menopang jiwa yang semangat beribadah.” Divisi Kurikulum &amp; Kesiswaan · YPI Al-Multazam Mojokerto</p>
+        
+      </div>
+      <div class="bagian" id="K9-bag-3">
+        <h3><span class="n">3</span>A. KETENTUAN UMUM EKSTRAKURIKULER</h3>
+        <p>Prinsip Penyelenggaraan Keselamatan lebih utama daripada target capaian. Satu anak yang berisiko berarti sesi dihentikan. Tidak ada paksaan. Anak yang menolak masuk air atau mendekati kuda didampingi bertahap, tidak dipaksa. Adab mendahului keterampilan: anak diajarkan menjaga aurat, kebersihan, dan memperlakukan hewan dengan kasih sayang. Orang tua wajib menandatangani surat izin dan mengisi formulir kondisi kesehatan sebelum sesi pertama. Setiap sesi didokumentasikan dengan foto untuk laporan kepada orang tua (dengan izin).</p>
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Aspek</th><th>Berenang</th><th>Berkuda</th></tr></thead><tbody><tr><td>Peserta</td><td>TK B (usia 5–6 tahun), atas izin tertulis orang tua</td><td>TK B (usia 5–6 tahun), tinggi minimal 105 cm</td></tr><tr><td>Frekuensi</td><td>1 kali per bulan (Sabtu), 10 sesi per tahun</td><td>1 kali per bulan (Sabtu), 10 sesi per tahun</td></tr><tr><td>Durasi</td><td>90 menit (60 menit air + 30 menit persiapan &amp; penutup)</td><td>90 menit (45 menit berkuda + 45 menit perawatan kuda)</td></tr><tr><td>Lokasi</td><td>Kolam renang mitra di wilayah Mojokerto</td><td>Stable mitra di wilayah Mojokerto</td></tr><tr><td>Rasio</td><td>1 instruktur : 5 anak, ditambah 1 ustadzah pendamping</td><td>1 instruktur : 1 anak, ditambah 1 ustadzah pendamping</td></tr><tr><td>Biaya</td><td>Rp150.000 per anak per sesi (termasuk sewa kolam &amp; instruktur)</td><td>Rp200.000 per anak per sesi (termasuk instruktur &amp; kuda)</td></tr><tr><td>Pakaian</td><td>Swimwear syar’i: menutup aurat, lengan &amp; kaki panjang, tidak ketat</td><td>Pakaian olahraga tertutup, helm, sepatu bot</td></tr><tr><td>Penilaian</td><td>Rubrik 4 skala pada akhir semester</td><td>Rubrik 4 skala pada akhir semester</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K9-bag-4">
+        <h3><span class="n">4</span>B. SILABUS BERENANG — 10 SESI</h3>
+        <p>Adab dan Fiqih dalam Berenang Menutup aurat: pakaian renang syar’i, tidak transparan, tidak memperlihatkan bentuk tubuh. Memisahkan sesi anak laki-laki dan perempuan bila memungkinkan; bila tidak, pengawasan ustadzah diperketat. Membaca doa sebelum masuk kolam dan bersyukur setelahnya. Tidak berlebihan dalam bermain air dan tidak menyakiti teman. Berenang tidak membatalkan puasa, namun tetap diperhatikan kondisi anak saat Ramadhan. Standar Keselamatan Berenang</p>
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Sesi</th><th>Tema</th><th>Tujuan Pembelajaran</th><th>Aktivitas</th><th>Indikator Capaian</th></tr></thead><tbody><tr><td>1</td><td>Kenal air</td><td>Menghilangkan rasa takut pada air</td><td>Duduk di tepi, menciprat air, masuk bertahap, menyanyi bersama di kolam dangkal</td><td>Mau masuk kolam tanpa menangis</td></tr><tr><td>2</td><td>Bernapas</td><td>Mengatur napas di air</td><td>Menarik napas, meniup gelembung, celupkan wajah 3 detik</td><td>Meniup gelembung 5 kali berturut-turut</td></tr><tr><td>3</td><td>Mengapung</td><td>Mengapung telungkup dengan bantuan</td><td>Pegang pelampung, mengapung dengan didampingi instruktur</td><td>Mengapung 5 detik dengan bantuan</td></tr><tr><td>4</td><td>Meluncur</td><td>Meluncur dari dinding kolam</td><td>Posisi badan lurus, menolak dinding, meluncur ke instruktur</td><td>Meluncur 2 meter</td></tr><tr><td>5</td><td>Gerak kaki</td><td>Menendang dengan benar</td><td>Pegang papan pelampung, tendangan gaya bebas</td><td>Menendang 5 meter dengan papan</td></tr><tr><td>6</td><td>Gerak tangan</td><td>Mengayuh gaya bebas</td><td>Latihan ayunan tangan di tepi, lalu di air dengan papan</td><td>Gerakan tangan benar saat berpasangan</td></tr><tr><td>7</td><td>Koordinasi</td><td>Menggabungkan tangan dan kaki</td><td>Berenang gaya bebas 5 meter didampingi</td><td>Berenang 5 meter tanpa berhenti</td></tr><tr><td>8</td><td>Pernapasan gaya bebas</td><td>Mengambil napas saat berenang</td><td>Latihan menoleh mengambil napas setiap 3 kayuhan</td><td>Mengambil napas 3 kali berturut-turut</td></tr><tr><td>9</td><td>Keselamatan air</td><td>Mengenali bahaya dan cara meminta tolong</td><td>Simulasi jatuh, kembali ke tepi, berteriak minta tolong</td><td>Mencapai tepi kolam dari jarak 2 meter</td></tr><tr><td>10</td><td>Asesmen &amp; syukur</td><td>Mendemonstrasikan capaian dan doa</td><td>Demonstrasi berenang 10 meter, doa keluar kolam, refleksi</td><td>Berenang 10 meter mandiri</td></tr></tbody></table></div><div class="tabelwrap"><div class=tabjudul>Standar Keselamatan Berenang</div><table><thead><tr><th>Komponen</th><th>Standar Wajib</th></tr></thead><tbody><tr><td>Kedalaman</td><td>Maksimal 90 cm untuk kelas pemula; anak tidak berada di area lebih dalam dari tinggi dadanya</td></tr><tr><td>Pengawasan</td><td>Tidak ada anak di air tanpa pandangan langsung orang dewasa; ustadzah berdiri di tepi kolam</td></tr><tr><td>Instruktur</td><td>Minimal 1 instruktur bersertifikat renang dan 1 penjaga kolam (lifeguard) dari pihak mitra</td></tr><tr><td>Peralatan</td><td>Papan pelampung, ban, pelampung lengan; diperiksa sebelum dipakai</td></tr><tr><td>P3K</td><td>Kotak P3K di tepi kolam, nomor darurat terpasang, 1 staf terlatih P3K hadir</td></tr><tr><td>Kondisi anak</td><td>Anak dengan demam, batuk, luka terbuka, atau sakit kulit tidak diizinkan ikut</td></tr><tr><td>Cuaca</td><td>Sesi ditunda bila hujan deras atau petir</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K9-bag-5">
+        <h3><span class="n">5</span>C. SILABUS BERKUDA — 10 SESI</h3>
+        <p>Adab dan Fiqih dalam Berkuda Berkuda adalah sunnah: disebutkan dalam hadits tentang memanah, berenang, dan berkuda. Menjaga hewan dari kelelahan, cambuk berlebihan, dan suara keras. Memberi makan dan minum sebelum maupun sesudah digunakan. Menutup aurat dan mengenakan pakaian yang aman, tidak berkibar atau tersangkut. Membaca doa naik kendaraan dan bersyukur atas nikmat kesehatan. Standar Keselamatan Berkuda</p>
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Sesi</th><th>Tema</th><th>Tujuan Pembelajaran</th><th>Aktivitas</th><th>Indikator Capaian</th></tr></thead><tbody><tr><td>1</td><td>Kenal kuda</td><td>Mengenal kuda dan adab memperlakukan hewan</td><td>Melihat dari dekat, memberi makan, adab menyentuh dari sisi kiri</td><td>Mau mendekat dan menyentuh kuda tanpa takut</td></tr><tr><td>2</td><td>Merawat kuda</td><td>Memahami perawatan sebelum &amp; sesudah berkuda</td><td>Menyikat bulu, membersihkan kuku, memakaikan pelana dengan bantuan</td><td>Menyikat bulu kuda dengan benar</td></tr><tr><td>3</td><td>Menuntun</td><td>Menuntun kuda berjalan</td><td>Memegang tali, berjalan di sisi kiri kuda bersama instruktur</td><td>Menuntun 10 meter dengan pendampingan</td></tr><tr><td>4</td><td>Naik &amp; turun</td><td>Naik kuda dengan aman</td><td>Naik dari sisi kiri, kaki di sanggurdi, duduk tegak, turun mandiri</td><td>Naik dan turun dengan bantuan minimal</td></tr><tr><td>5</td><td>Posisi duduk</td><td>Menjaga keseimbangan di atas kuda</td><td>Duduk tegak, tumit turun, tangan di posisi benar, latihan lepas pegangan 3 detik</td><td>Duduk seimbang tanpa berpegangan 5 detik</td></tr><tr><td>6</td><td>Berjalan (walk)</td><td>Mengikuti gerakan kuda</td><td>Kuda berjalan dipandu, anak mengikuti irama dengan duduk rileks</td><td>Duduk rileks sepanjang putaran arena</td></tr><tr><td>7</td><td>Berhenti (halt)</td><td>Mengendalikan kuda untuk berhenti</td><td>Latihan menarik tali pelan dan memberi isyarat suara</td><td>Menghentikan kuda 2 dari 3 percobaan</td></tr><tr><td>8</td><td>Mengarahkan (steering)</td><td>Membelokkan kuda</td><td>Latihan belok kanan dan kiri mengikuti jalur kerucut</td><td>Membelok sesuai jalur 3 dari 4 percobaan</td></tr><tr><td>9</td><td>Rintangan sederhana</td><td>Melewati rintangan dasar</td><td>Melewati garis, kerucut, dan palang rendah</td><td>Melewati rintangan tanpa berhenti</td></tr><tr><td>10</td><td>Asesmen &amp; syukur</td><td>Mendemonstrasikan seluruh capaian</td><td>Rutinitas lengkap: grooming, naik, berkuda satu putaran, turun, merawat kuda, doa</td><td>Melakukan rutinitas dengan mandiri terbimbing</td></tr></tbody></table></div><div class="tabelwrap"><div class=tabjudul>Standar Keselamatan Berkuda</div><table><thead><tr><th>Komponen</th><th>Standar Wajib</th></tr></thead><tbody><tr><td>Helm</td><td>Wajib dan tidak dapat dinegosiasikan; diperiksa sebelum naik</td></tr><tr><td>Sepatu</td><td>Sepatu bersol pendek dengan tumit kecil, bukan sandal</td></tr><tr><td>Pendamping</td><td>Satu instruktur memegang tali kuda selama anak menunggang pada sesi 1–6</td></tr><tr><td>Kuda</td><td>Kuda terlatih khusus untuk anak, sudah terbiasa dengan suara dan gerak anak</td></tr><tr><td>Area</td><td>Arena berpagar dengan permukaan pasir atau tanah lunak</td></tr><tr><td>P3K</td><td>Kotak P3K dan nomor darurat tersedia; staf terlatih P3K hadir</td></tr><tr><td>Kondisi anak</td><td>Anak dengan cedera, demam, atau riwayat epilepsi tidak diizinkan berkuda tanpa izin medis</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K9-bag-6">
+        <h3><span class="n">6</span>D. RUBRIK PENILAIAN EKSTRAKURIKULER</h3>
+        <p>Penilaian menggunakan empat skala yang sama dengan asesmen intrakurikuler, agar konsisten dengan rapor.</p>
+        <div class="tabelwrap"><div class=tabjudul>Penilaian menggunakan empat skala yang sama dengan asesmen intrakurikuler, agar konsisten dengan rapor.</div><table><thead><tr><th>Skala</th><th>Arti</th><th>Berenang</th><th>Berkuda</th></tr></thead><tbody><tr><td>BB</td><td>Belum berkembang</td><td>Belum mau masuk air atau masih menangis</td><td>Belum mau mendekati kuda</td></tr><tr><td>MB</td><td>Mulai berkembang</td><td>Masuk air dan mengikuti instruksi dengan bantuan penuh</td><td>Mau dekat dan menyentuh dengan bantuan penuh</td></tr><tr><td>BSH</td><td>Berkembang sesuai harapan</td><td>Melakukan materi sesi secara mandiri</td><td>Melakukan materi sesi mandiri dengan pendampingan minimal</td></tr><tr><td>BSB</td><td>Berkembang sangat baik</td><td>Menguasai materi dan berani membantu teman yang takut</td><td>Nyaman, seimbang, dan mau mencontohkan adab kepada teman</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K9-bag-7">
+        <h3><span class="n">7</span>E. LAPORAN DAN PELAPORAN</h3>
+        <p>Setiap sesi: ustadzah pendamping mengisi lembar kehadiran dan catatan singkat (1–2 kalimat per anak). Setiap 3 sesi: foto kegiatan dikirim ke orang tua melalui grup kelas. Akhir semester: capaian rubrik dimasukkan ke rapor naratif pada bagian Jati Diri (motorik dan kemandirian). Akhir tahun: sertifikat partisipasi diberikan pada acara pentas akhir. Anak yang berhalangan 3 sesi berturut-turut akan dihubungi orang tuanya untuk konfirmasi.</p>
+        
+      </div>
+      <div class="bagian" id="K9-bag-8">
+        <h3><span class="n">8</span>F. ANGGARAN EKSTRAKURIKULER PER TAHUN</h3>
+        <p>Catatan: harga di atas adalah estimasi dan perlu dikonfirmasi ulang kepada mitra kolam dan stable saat penjajakan. Biaya per anak dapat turun bila jumlah peserta lebih dari 10.</p>
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Komponen</th><th>Berenang (10 sesi)</th><th>Berkuda (10 sesi)</th></tr></thead><tbody><tr><td>Sewa kolam / arena + instruktur</td><td>Rp1.200.000 / sesi</td><td>Rp1.600.000 / sesi</td></tr><tr><td>Ustadzah pendamping (2 orang)</td><td>Rp300.000 / sesi</td><td>Rp300.000 / sesi</td></tr><tr><td>Transportasi (bila di luar sekolah)</td><td>Rp400.000 / sesi</td><td>Rp400.000 / sesi</td></tr><tr><td>Konsumsi ringan &amp; P3K</td><td>Rp150.000 / sesi</td><td>Rp150.000 / sesi</td></tr><tr><td>Total per sesi</td><td>Rp2.050.000</td><td>Rp2.450.000</td></tr><tr><td>Biaya per anak (10 peserta)</td><td>Rp205.000</td><td>Rp245.000</td></tr><tr><td>Total per tahun (10 sesi)</td><td>Rp20.500.000</td><td>Rp24.500.000</td></tr></tbody></table></div>
+      </div>
+      </section>
+
+      <section class="kartu" id="angka-K9">
+        <h2>Angka kunci</h2>
+        <p class="ket">Diambil langsung dari isi berkas (angka rupiah terbesar lebih dulu).</p>
+        <div class="angka"><div><b>Rp24.500.000</b><span>Rp24.500.000<br>0 peserta) Rp205.000 Rp245.000 Total per tahun (10 sesi) Rp20.500.000 Rp24.500.000 Catatan: harga di atas adalah estimasi dan perlu dikonfirmasi ulang ke</span></div><div><b>Rp20.500.000</b><span>Rp20.500.000<br>a per anak (10 peserta) Rp205.000 Rp245.000 Total per tahun (10 sesi) Rp20.500.000 Rp24.500.000 Catatan: harga di atas adalah estimasi dan perlu dikonfir</span></div><div><b>Rp2.450.000</b><span>Rp2.450.000<br>an &amp; P3K Rp150.000 / sesi Rp150.000 / sesi Total per sesi Rp2.050.000 Rp2.450.000 Biaya per anak (10 peserta) Rp205.000 Rp245.000 Total per tahun (10 se</span></div><div><b>Rp2.050.000</b><span>Rp2.050.000<br>onsumsi ringan &amp; P3K Rp150.000 / sesi Rp150.000 / sesi Total per sesi Rp2.050.000 Rp2.450.000 Biaya per anak (10 peserta) Rp205.000 Rp245.000 Total per</span></div><div><b>Rp1.600.000</b><span>Rp1.600.000<br>Berkuda (10 sesi) Sewa kolam / arena + instruktur Rp1.200.000 / sesi Rp1.600.000 / sesi Ustadzah pendamping (2 orang) Rp300.000 / sesi Rp300.000 / sesi</span></div><div><b>Rp1.200.000</b><span>Rp1.200.000<br>Berenang (10 sesi) Berkuda (10 sesi) Sewa kolam / arena + instruktur Rp1.200.000 / sesi Rp1.600.000 / sesi Ustadzah pendamping (2 orang) Rp300.000 / se</span></div><div><b>Rp400.000</b><span>Rp400.000<br>Rp300.000 / sesi Rp300.000 / sesi Transportasi (bila di luar sekolah) Rp400.000 / sesi Rp400.000 / sesi Konsumsi ringan &amp; P3K Rp150.000 / sesi Rp150.0</span></div><div><b>Rp300.000</b><span>Rp300.000<br>r Rp1.200.000 / sesi Rp1.600.000 / sesi Ustadzah pendamping (2 orang) Rp300.000 / sesi Rp300.000 / sesi Transportasi (bila di luar sekolah) Rp400.000</span></div><div><b>Rp245.000</b><span>Rp245.000<br>er sesi Rp2.050.000 Rp2.450.000 Biaya per anak (10 peserta) Rp205.000 Rp245.000 Total per tahun (10 sesi) Rp20.500.000 Rp24.500.000 Catatan: harga di</span></div><div><b>Rp205.000</b><span>Rp205.000<br>si Total per sesi Rp2.050.000 Rp2.450.000 Biaya per anak (10 peserta) Rp205.000 Rp245.000 Total per tahun (10 sesi) Rp20.500.000 Rp24.500.000 Catatan:</span></div><div><b>Rp200.000</b><span>Rp200.000<br>Biaya Rp150.000 per anak per sesi (termasuk sewa kolam &amp; instruktur) Rp200.000 per anak per sesi (termasuk instruktur &amp; kuda) Pakaian Swimwear syar’i</span></div><div><b>Rp150.000</b><span>Rp150.000<br>endamping 1 instruktur : 1 anak, ditambah 1 ustadzah pendamping Biaya Rp150.000 per anak per sesi (termasuk sewa kolam &amp; instruktur) Rp200.000 per ana</span></div></div>
+      </section>
+
+      <section class="kartu" id="terkait-K9">
+        <h2>Dokumen terkait</h2>
+        <p class="ket">Dokumen yang paling sering dirujuk bersama dokumen ini.</p>
+        <div class="terkait"><a href="#dok-K10" data-buka="K10">K10 — Panduan 17 Fieldtrip</a><a href="#dok-K3" data-buka="K3">K3 — RPPH 32 Pekan TK A &amp; TK B</a><a href="#dok-K7" data-buka="K7">K7 — Inventaris Aparatus &amp; Anggaran</a></div>
+      </section>
+    </main>
+  </div>
+
+  <footer><div class="wrap">
+    <b>TK Al-Multazam Islamic Montessori School</b> · Jl. Raya Kepuhanyar No. 24, Mojoanyar, Mojokerto 61364 ·
+    +62 856-7300-519 · almultazammojokerto@gmail.com<br>
+    Dasbor dibuat otomatis dari berkas asli (2027-01-01). Isi resmi tetap berkas dokumen/Silabus_Ekstrakurikuler_Berenang_Berkuda.docx.
+  </div></footer>
+</div>
+</body></html>

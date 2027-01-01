@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K11 — Panduan Anak Berkebutuhan Khusus (ABK) · Al-Multazam</title>
+<style>
+:root{--hijau:#0f4d3a;--hijau2:#1a6b52;--emas:#c9a227;--krem:#f7efd6;--kertas:#fdfbf6;--tinta:#22312b;--abu:#5f7168;--garis:#e2ded4}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:var(--kertas);color:var(--tinta);line-height:1.62}
+a{color:var(--hijau2)}
+.wrap{width:min(1220px,95vw);margin:0 auto}
+.top{background:linear-gradient(160deg,var(--hijau),var(--hijau2));color:#fff;padding:16px 0 20px}
+.crumb{font-size:.78rem;color:#cfe3da;margin-bottom:8px}
+.crumb a{color:#fff;text-decoration:none;border-bottom:1px dotted rgba(255,255,255,.5)}
+.judulbaris{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.kode{background:var(--emas);color:#2a2205;font-weight:800;border-radius:10px;padding:8px 12px;font-size:1rem;letter-spacing:.5px}
+.top h1{margin:0;font-size:clamp(1.15rem,2.6vw,1.5rem);line-height:1.25}
+.top .sub{color:#cfe3da;font-size:.85rem;margin-top:4px}
+.aksi{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:9px;padding:8px 13px;font:inherit;font-size:.8rem;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{background:rgba(255,255,255,.22)}
+.btn.emas{background:var(--emas);border-color:var(--emas);color:#2a2205;font-weight:600}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.kpi div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:11px;padding:9px 13px}
+.kpi b{display:block;font-size:1.15rem;color:#fff}
+.kpi span{font-size:.7rem;letter-spacing:.5px;text-transform:uppercase;color:#cfe3da}
+.layout{display:grid;grid-template-columns:250px 1fr;gap:22px;padding:20px 0 46px;align-items:start}
+aside{position:sticky;top:14px;background:#fff;border:1px solid var(--garis);border-radius:13px;padding:14px;max-height:calc(100vh - 28px);overflow:auto}
+aside h4{margin:0 0 8px;font-size:.74rem;text-transform:uppercase;letter-spacing:.7px;color:var(--abu)}
+aside ol{margin:0 0 14px;padding-left:20px;font-size:.78rem;max-height:46vh;overflow:auto}
+aside ol li{margin-bottom:5px}
+aside ol a{text-decoration:none;color:var(--tinta)}
+aside ol a:hover{color:var(--hijau2);text-decoration:underline}
+.info{font-size:.75rem;border-top:1px solid var(--garis);padding-top:10px;color:var(--abu);word-break:break-word;overflow-wrap:anywhere}
+.info b{color:var(--tinta);font-weight:600}
+section.kartu{background:#fff;border:1px solid var(--garis);border-radius:14px;padding:16px 18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(15,77,58,.05)}
+section.kartu>h2{margin:0 0 4px;font-size:1rem;color:var(--hijau)}
+section.kartu>.ket{font-size:.78rem;color:var(--abu);margin:0 0 12px}
+.bagian{border-top:1px solid #eef0ec;padding:12px 0 4px}
+.bagian:first-of-type{border-top:none}
+.bagian h3{margin:0 0 6px;font-size:.88rem;color:var(--jijau,#0f4d3a);display:flex;gap:8px;align-items:baseline}
+.bagian h3 .n{background:#eef3f1;color:var(--hijau2);border-radius:6px;padding:1px 7px;font-size:.72rem}
+.bagian p{margin:0 0 8px;font-size:.83rem;color:#33463d}
+.tabelwrap{overflow:auto;max-height:340px;border:1px solid var(--garis);border-radius:10px;margin:8px 0 12px}
+.tabjudul{position:sticky;top:0;background:var(--krem);border-bottom:1px solid #e6dcbd;font-size:.72rem;color:#6b5c1f;padding:5px 9px}
+table{border-collapse:collapse;width:100%;font-size:.76rem}
+th,td{border-bottom:1px solid #eef0ec;padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#f4f7f5;color:var(--hijau);font-size:.72rem;position:sticky;top:0}
+tbody tr:nth-child(even){background:#fbfdfc}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.kotak{background:#f7faf8;border:1px solid #dfeae4;border-radius:10px;padding:11px 13px;font-size:.8rem}
+.kotak b{color:var(--hijau)}
+.angka{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.angka div{background:var(--krem);border:1px solid #e6dcbd;border-radius:10px;padding:10px 12px;font-size:.78rem}
+.angka b{display:block;font-size:1rem;color:#6b5c1f}
+.angka span{color:#7a6a2a}
+.chip{display:inline-block;background:#eef3f1;border:1px solid #d8e6df;border-radius:999px;padding:2px 9px;font-size:.72rem;margin:0 5px 4px 0;color:var(--hijau2)}
+.terkait a{display:inline-block;margin:0 8px 8px 0;padding:6px 11px;border:1px solid var(--garis);border-radius:9px;text-decoration:none;font-size:.78rem;background:#fff}
+.terkait a:hover{border-color:var(--hijau2);background:#f4faf7}
+footer{background:var(--hijau);color:#cfe3da;padding:18px 0;font-size:.78rem}
+footer b{color:#fff}
+.petunjuk{font-size:.78rem;color:var(--abu);margin:0;padding-left:18px}
+.petunjuk li{margin-bottom:4px}
+@media(max-width:860px){.layout{grid-template-columns:1fr}aside{position:static;order:-1}}
+@media print{
+  .top .aksi,aside,footer .cetak{display:none}
+  body{background:#fff}
+  .layout{display:block}
+  section.kartu{break-inside:avoid;box-shadow:none}
+  .tabelwrap{max-height:none;overflow:visible}
+  th{position:static}
+}
+</style></head><body>
+
+<div class="dokhalaman" data-kode="K11">
+  <div class="top">
+    <div class="wrap">
+      <div class="crumb"><a href="../Dashboard_Dokumen_Kurikulum.html">← Semua dokumen</a> · Dasbor dokumen</div>
+      <div class="judulbaris">
+        <span class="kode">K11</span>
+        <div>
+          <h1>Panduan Anak Berkebutuhan Khusus (ABK)</h1>
+          <div class="sub">Kurikulum · penanggung jawab: Kepala Sekolah · versi 1.0 · status: berlaku · tinjau ulang: 30 Juni 2027</div>
+        </div>
+        <div class="aksi">
+          <button class="btn" onclick="window.print()">Cetak / PDF</button>
+          <a class="btn emas" href="" download>Buka berkas asli</a>
+        </div>
+      </div>
+      <div class="kpi"><div><b>33</b><span>Bagian/bab</span></div><div><b>20</b><span>Tabel</span></div><div><b>2.031</b><span>Kata</span></div><div><b>45</b><span>KB berkas</span></div></div>
+    </div>
+  </div>
+
+  <div class="wrap layout">
+    <aside>
+      <h4>Daftar isi dasbor</h4>
+      <ol>
+        <li><a href="#ringkas-K11">Ringkasan &amp; siapa memakai</a></li>
+        <li><a href="#K11-bag-1">PANDUAN PENANGANAN</a></li><li><a href="#K11-bag-2">ANAK BERKEBUTUHAN KHUSUS</a></li><li><a href="#K11-bag-3">BAB 1 — PRINSIP DAN BATAS PERAN SEKOLAH</a></li><li><a href="#K11-bag-4">1.1 Tiga Prinsip Dasar</a></li><li><a href="#K11-bag-5">1.2 Batas Peran yang Harus Dipahami Seluruh Staf</a></li><li><a href="#K11-bag-6">1.3 Alur Layanan Inklusi</a></li><li><a href="#K11-bag-7">BAB 2 — DETEKSI DINI: TANDA YANG PERLU DICATAT</a></li><li><a href="#K11-bag-8">2.1 Usia 3–4 Tahun</a></li><li><a href="#K11-bag-9">2.2 Usia 5–6 Tahun</a></li><li><a href="#K11-bag-10">2.3 Format Catatan Perilaku</a></li><li><a href="#K11-bag-11">BAB 3 — AKOMODASI DI KELAS MONTESSORI</a></li><li><a href="#K11-bag-12">3.1 Keterlambatan Bicara / Bahasa</a></li><li><a href="#K11-bag-13">3.2 Autism Spectrum Disorder (ASD)</a></li><li><a href="#K11-bag-14">3.3 ADHD / Kesulitan Fokus</a></li><li><a href="#K11-bag-15">3.4 Down Syndrome / Keterlambatan Perkembangan</a></li><li><a href="#K11-bag-16">3.5 Gangguan Sensori</a></li><li><a href="#K11-bag-17">BAB 4 — RENCANA PEMBELAJARAN INDIVIDUAL (RPI)</a></li><li><a href="#K11-bag-18">4.1 Kapan RPI Dibuat</a></li><li><a href="#K11-bag-19">4.2 Komponen RPI</a></li><li><a href="#K11-bag-20">4.3 Contoh Rumusan Tujuan</a></li><li><a href="#K11-bag-21">4.4 Reviu dan Dokumentasi</a></li><li><a href="#K11-bag-22">BAB 5 — KOMUNIKASI DENGAN ORANG TUA</a></li><li><a href="#K11-bag-23">5.1 Pertemuan Pertama</a></li><li><a href="#K11-bag-24">5.2 Kalimat yang Perlu Dihindari</a></li><li><a href="#K11-bag-25">5.3 Bila Orang Tua Menolak</a></li><li><a href="#K11-bag-26">BAB 6 — SUMBER DAYA DAN KEBERLANJUTAN</a></li><li><a href="#K11-bag-27">6.1 Shadow Teacher (Pendamping Khusus)</a></li><li><a href="#K11-bag-28">6.2 Kapasitas Sekolah</a></li><li><a href="#K11-bag-29">6.3 Pengembangan Kapasitas Ustadzah</a></li><li><a href="#K11-bag-30">BAB 7 — INDIKATOR KEBERHASILAN</a></li><li><a href="#K11-bag-31">LAMPIRAN 1 — FORMULIR CATATAN PERILAKU HARIAN</a></li><li><a href="#K11-bag-32">LAMPIRAN 2 — FORMULIR RPI (RINGKAS)</a></li><li><a href="#K11-bag-33">LAMPIRAN 3 — DAFTAR RUJUKAN PROFESIONAL</a></li>
+        <li><a href="#angka-K11">Angka kunci</a></li>
+        <li><a href="#terkait-K11">Dokumen terkait</a></li>
+      </ol>
+      <div class="info">
+        <div><b>Berkas</b><br>dokumen/Panduan_Anak_Berkebutuhan_Khusus.docx</div>
+        <div style="margin-top:8px"><b>Ukuran</b> 45 KB · <b>Jenis</b> DOCX</div>
+        <div style="margin-top:8px"><b>Diperiksa</b> 2027-01-01</div>
+        <div style="margin-top:8px"><b>Pemilik</b> Kepala Sekolah</div>
+      </div>
+    </aside>
+
+    <main>
+      <section class="kartu" id="ringkas-K11">
+        <h2>Ringkasan &amp; siapa memakai</h2>
+        <p class="ket">Dasbor ini dibangun dari isi berkas asli — 33 bagian, 20 tabel, 2031 kata.</p>
+        <p style="font-size:.86rem">Panduan layanan ABK: prinsip non-labeling, alur 7 tahap, tanda per usia, akomodasi, RPI, dan kapasitas inklusi.</p>
+        <div class="grid2">
+          <div class="kotak"><b>Untuk siapa</b><br><span class="chip">Kepala Sekolah</span><span class="chip">Admin Akademik</span><span class="chip">Ustadzah</span></div>
+          <div class="kotak"><b>Cara memakai</b><ol class="petunjuk"><li>Buka berkas Word untuk membaca versi penuh dan mengedit.</li><li>Gunakan daftar bagian di samping untuk melompat ke bab tertentu.</li><li>Cetak halaman ini (Ctrl+P) sebagai lembar verifikasi saat rapat.</li></ol></div>
+        </div>
+      </section>
+
+      <section class="kartu" id="isi-K11">
+        <h2>Isi dokumen per bab</h2>
+        <p class="ket">33 bagian ·
+           teks di bawah dipotong agar ringkas; versi penuh ada di berkas asli.</p>
+        
+      <div class="bagian" id="K11-bag-1">
+        <h3><span class="n">1</span>PANDUAN PENANGANAN</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K11-bag-2">
+        <h3><span class="n">2</span>ANAK BERKEBUTUHAN KHUSUS</h3>
+        <p>Layanan Inklusi TK Al-Multazam Islamic Montessori School Lanjutan Bab VII KOSP — Asesmen Perkembangan Anak “Setiap anak adalah amanah. Perbedaan bukan kekurangan, melainkan cara Allah mengajarkan kita bersabar.” Divisi Kurikulum · YPI Al-Multazam Mojokerto · Draf 1.0 · 2026</p>
+        
+      </div>
+      <div class="bagian" id="K11-bag-3">
+        <h3><span class="n">3</span>BAB 1 — PRINSIP DAN BATAS PERAN SEKOLAH</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K11-bag-4">
+        <h3><span class="n">4</span>1.1 Tiga Prinsip Dasar</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Prinsip</th><th>Penjabaran</th></tr></thead><tbody><tr><td>Tidak melabeli</td><td>Sekolah tidak memberi diagnosis dan tidak menyebut anak dengan istilah medis di depan anak, orang tua lain, atau di grup kelas.</td></tr><tr><td>Tidak menolak tanpa alasan</td><td>Penolakan hanya dapat dilakukan bila kebutuhan anak melampaui kapasitas layanan sekolah, dan wajib disertai penjelasan tertulis serta alternatif rujukan.</td></tr><tr><td>Bermitra, bukan menggantikan</td><td>Sekolah bekerja bersama orang tua dan terapis. Sekolah bukan tempat terapi dan tidak menjanjikan penyembuhan.</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K11-bag-5">
+        <h3><span class="n">5</span>1.2 Batas Peran yang Harus Dipahami Seluruh Staf</h3>
+        <p>Ustadzah mengamati dan melaporkan. Ustadzah tidak mendiagnosis. Kalimat “sepertinya anak ini autis” tidak boleh diucapkan kepada siapa pun selain dalam rapat internal bersama Kepala Sekolah.</p>
+        <div class="tabelwrap"><div class=tabjudul>Ustadzah mengamati dan melaporkan. Ustadzah tidak mendiagnosis. Kalimat “sepertinya anak ini autis” tidak boleh diucapkan kepada siapa pun selain dalam rapat internal bersama Kepala Sekolah.</div><table><thead><tr><th>Boleh dilakukan</th><th>Tidak boleh dilakukan</th></tr></thead><tbody><tr><td>Mencatat perilaku spesifik dan frekuensinya</td><td>Menyebut nama gangguan atau diagnosis</td></tr><tr><td>Menyesuaikan aktivitas dan lingkungan kelas</td><td>Memaksa anak mengikuti semua kegiatan yang sama</td></tr><tr><td>Merekomendasikan orang tua berkonsultasi ke profesional</td><td>Menyarankan terapi atau obat tertentu</td></tr><tr><td>Berkoordinasi dengan terapis atas izin orang tua</td><td>Membahas kondisi anak di grup WhatsApp</td></tr><tr><td>Memberi waktu dan pengulangan tambahan</td><td>Menurunkan standar sampai anak tidak belajar apa pun</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K11-bag-6">
+        <h3><span class="n">6</span>1.3 Alur Layanan Inklusi</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Tahap</th><th>Kegiatan</th><th>Pelaku</th><th>Waktu</th></tr></thead><tbody><tr><td>1. Deteksi</td><td>Observasi awal saat PPDB dan 4 pekan pertama sekolah</td><td>Ustadzah kelas</td><td>Awal tahun</td></tr><tr><td>2. Pembahasan</td><td>Rapat kasus internal, menyusun catatan perilaku</td><td>Kepala Sekolah + ustadzah</td><td>Maks 1 pekan setelah temuan</td></tr><tr><td>3. Komunikasi</td><td>Pertemuan dengan orang tua, menyampaikan temuan tanpa label</td><td>Kepala Sekolah</td><td>Maks 1 pekan</td></tr><tr><td>4. Rujukan</td><td>Rekomendasi asesmen profesional (psikolog / dokter anak / terapis)</td><td>Orang tua</td><td>Sesuai kesiapan keluarga</td></tr><tr><td>5. RPI</td><td>Menyusun Rencana Pembelajaran Individual berdasarkan hasil asesmen</td><td>Kepala Sekolah + ustadzah + orang tua</td><td>Setelah asesmen diterima</td></tr><tr><td>6. Pelaksanaan</td><td>Akomodasi di kelas, pemantauan bulanan</td><td>Ustadzah kelas</td><td>Berkelanjutan</td></tr><tr><td>7. Evaluasi</td><td>Reviu RPI setiap semester</td><td>Seluruh tim</td><td>Per semester</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K11-bag-7">
+        <h3><span class="n">7</span>BAB 2 — DETEKSI DINI: TANDA YANG PERLU DICATAT</h3>
+        <p>Daftar berikut bukan alat diagnosis. Ini adalah pengingat bagi ustadzah tentang perilaku yang perlu dicatat lebih teliti dan dibahas dengan Kepala Sekolah. Satu tanda tidak berarti apa-apa; yang bermakna adalah pola yang menetap dan mengganggu kegiatan harian anak.</p>
+        
+      </div>
+      <div class="bagian" id="K11-bag-8">
+        <h3><span class="n">8</span>2.1 Usia 3–4 Tahun</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Area</th><th>Tanda yang perlu dicatat</th></tr></thead><tbody><tr><td>Bahasa</td><td>Belum mengucapkan kata tunggal yang jelas; tidak merespons saat dipanggil nama; tidak menunjuk benda yang diinginkan</td></tr><tr><td>Sosial</td><td>Tidak menunjukkan minat pada anak lain; tidak meniru gerakan sederhana (tepuk, lambaian); tidak melakukan kontak mata sama sekali</td></tr><tr><td>Motorik</td><td>Belum bisa berjalan stabil; kesulitan memegang benda kecil; sering jatuh tanpa sebab jelas</td></tr><tr><td>Regulasi</td><td>Menangis lebih dari 20 menit tanpa bisa ditenangkan; sangat terganggu oleh suara atau tekstur tertentu</td></tr><tr><td>Kebiasaan</td><td>Belum bisa lepas dari popok di siang hari; menolak semua jenis makanan tertentu secara ekstrem</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K11-bag-9">
+        <h3><span class="n">9</span>2.2 Usia 5–6 Tahun</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Area</th><th>Tanda yang perlu dicatat</th></tr></thead><tbody><tr><td>Bahasa</td><td>Bicara tidak dapat dipahami orang luar; tidak bisa menyusun kalimat 3 kata; tidak memahami instruksi dua langkah</td></tr><tr><td>Sosial</td><td>Bermain sendiri secara kaku berulang; tidak memahami giliran; tidak menunjukkan empati sederhana</td></tr><tr><td>Belajar</td><td>Tidak mengenal satu pun huruf setelah 6 bulan; tidak bisa menghitung sampai 5; tidak mengingat nama teman</td></tr><tr><td>Perhatian</td><td>Tidak dapat bertahan pada satu aktivitas lebih dari 2 menit; terus bergerak tanpa henti; mengganggu kegiatan kelas setiap hari</td></tr><tr><td>Emosi</td><td>Ledakan emosi hebat setiap hari; melukai diri sendiri atau teman; sangat sulit menyesuaikan diri dengan perubahan jadwal kecil</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K11-bag-10">
+        <h3><span class="n">10</span>2.3 Format Catatan Perilaku</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Yang dicatat</th><th>Contoh yang benar</th><th>Contoh yang salah</th></tr></thead><tbody><tr><td>Waktu dan frekuensi</td><td>“Selasa 12 Sep, 4 kali dalam 30 menit”</td><td>“Sering sekali”</td></tr><tr><td>Peristiwa pemicu</td><td>“Saat diminta bergabung circle time”</td><td>“Tidak mau ikut karena nakal”</td></tr><tr><td>Perilaku spesifik</td><td>“Menutup telinga dan berteriak selama 2 menit”</td><td>“Marah-marah”</td></tr><tr><td>Respons yang dicoba</td><td>“Diajak ke area tenang, diberi waktu 3 menit”</td><td>“Sudah dibujuk”</td></tr><tr><td>Hasil</td><td>“Tenang setelah 3 menit dan mau bergabung”</td><td>“Masih susah”</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K11-bag-11">
+        <h3><span class="n">11</span>BAB 3 — AKOMODASI DI KELAS MONTESSORI</h3>
+        <p>Keunggulan pendekatan Montessori untuk anak berkebutuhan khusus terletak pada tiga hal: pembelajaran individual, alat konkret, dan lingkungan yang dapat disesuaikan. Berikut akomodasi praktis per jenis kebutuhan.</p>
+        
+      </div>
+      <div class="bagian" id="K11-bag-12">
+        <h3><span class="n">12</span>3.1 Keterlambatan Bicara / Bahasa</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Akomodasi</th><th>Cara Melakukan</th></tr></thead><tbody><tr><td>Perbanyak waktu bicara berpasangan</td><td>Ustadzah duduk berhadapan, satu lawan satu, 5 menit setiap hari, membicarakan benda yang sedang dipegang anak</td></tr><tr><td>Gunakan kartu bergambar</td><td>Anak menunjuk gambar untuk menyampaikan keinginan sebelum bisa mengucapkan kata</td></tr><tr><td>Beri waktu tunggu 5–10 detik</td><td>Setelah bertanya, tunggu tanpa mengulang. Anak butuh waktu memproses</td></tr><tr><td>Jangan memaksa mengulang</td><td>Cukup perluas: anak bilang “air”, ustadzah menjawab “ya, ini air minum”</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K11-bag-13">
+        <h3><span class="n">13</span>3.2 Autism Spectrum Disorder (ASD)</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Akomodasi</th><th>Cara Melakukan</th></tr></thead><tbody><tr><td>Jadwal visual</td><td>Tempel urutan kegiatan bergambar di dinding; anak menunjuk tahap yang sedang berjalan</td></tr><tr><td>Transisi bertahap</td><td>Beri penanda 5 menit sebelum kegiatan berganti, bukan langsung memindahkan</td></tr><tr><td>Area tenang</td><td>Sediakan sudut nyaman dengan bantal dan alat sensori; anak boleh memakainya kapan pun tanpa izin</td></tr><tr><td>Instruksi singkat</td><td>Satu instruksi satu langkah, dengan bahasa konkret. Hindari kiasan dan sindiran</td></tr><tr><td>Batasi stimulasi</td><td>Kurangi suara keras, lampu menyilaukan, dan jumlah anak di sekitar saat anak belajar</td></tr><tr><td>Minat khusus sebagai pintu masuk</td><td>Bila anak menyukai kereta, gunakan kereta untuk mengajarkan berhitung dan warna pertama kali</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K11-bag-14">
+        <h3><span class="n">14</span>3.3 ADHD / Kesulitan Fokus</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Akomodasi</th><th>Cara Melakukan</th></tr></thead><tbody><tr><td>Sesi kerja pendek</td><td>Aktivitas 5–10 menit dengan penyelesaian jelas, lalu beri gerak</td></tr><tr><td>Posisi duduk</td><td>Tempatkan dekat ustadzah dan jauh dari pintu atau jendela yang ramai</td></tr><tr><td>Boleh bergerak</td><td>Izinkan berdiri sambil bekerja atau membawa alat berat ke meja sebagai “tugas gerak”</td></tr><tr><td>Tanggung jawab kecil</td><td>Beri peran: membagikan gelas, memegang pintu, memanggil teman. Anak yang bergerak punya pekerjaan</td></tr><tr><td>Cek pemahaman</td><td>Setelah instruksi, minta anak mengulang instruksi dengan bahasanya sendiri</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K11-bag-15">
+        <h3><span class="n">15</span>3.4 Down Syndrome / Keterlambatan Perkembangan</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Akomodasi</th><th>Cara Melakukan</th></tr></thead><tbody><tr><td>Langkah lebih kecil</td><td>Satu aktivitas dipecah menjadi 3–4 tahap yang ditunjukkan satu per satu</td></tr><tr><td>Alat lebih besar</td><td>Gunakan manik, penjepit, dan pegangan yang lebih besar agar sesuai kemampuan tangan</td></tr><tr><td>Pengulangan lebih banyak</td><td>Satu keterampilan dilatih selama beberapa pekan, bukan diganti setiap hari</td></tr><tr><td>Model sebaya</td><td>Duduk berpasangan dengan anak yang sabar dan mau mencontohkan</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K11-bag-16">
+        <h3><span class="n">16</span>3.5 Gangguan Sensori</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Akomodasi</th><th>Cara Melakukan</th></tr></thead><tbody><tr><td>Kenali pemicu</td><td>Catat suara, tekstur, cahaya, atau bau yang memicu reaksi negatif</td></tr><tr><td>Sediakan alat sensori</td><td>Headphone peredam, kain lembut, bola tekanan, alat kunyah bila diperlukan</td></tr><tr><td>Tawarkan pilihan tekstur</td><td>Untuk kegiatan melukis, sediakan pilihan kuas, spons, atau jari; jangan memaksa satu cara</td></tr><tr><td>Beri peringatan</td><td>Umumkan kegiatan yang akan berisik (misalnya tepuk bersama) sebelum dimulai</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K11-bag-17">
+        <h3><span class="n">17</span>BAB 4 — RENCANA PEMBELAJARAN INDIVIDUAL (RPI)</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K11-bag-18">
+        <h3><span class="n">18</span>4.1 Kapan RPI Dibuat</h3>
+        <p>Anak telah memiliki hasil asesmen dari psikolog atau dokter. Orang tua telah menandatangani persetujuan tertulis untuk dibuatkannya RPI. Kepala Sekolah telah membahas kebutuhan anak bersama ustadzah kelas. RPI tidak dibuat sebelum ada asesmen profesional, kecuali sebagai akomodasi sementara sambil menunggu asesmen.</p>
+        
+      </div>
+      <div class="bagian" id="K11-bag-19">
+        <h3><span class="n">19</span>4.2 Komponen RPI</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Komponen</th><th>Isi</th></tr></thead><tbody><tr><td>Identitas</td><td>Nama, kelas, tanggal lahir, tanggal RPI dibuat, pihak yang menyusun</td></tr><tr><td>Profil singkat</td><td>Kekuatan anak (wajib disebut lebih dulu), kebutuhan, hasil asesmen (bila ada)</td></tr><tr><td>Tujuan jangka panjang</td><td>Satu tujuan yang ingin dicapai dalam satu tahun, dirumuskan positif dan terukur</td></tr><tr><td>Tujuan jangka pendek</td><td>Dua sampai empat target per semester, spesifik dan dapat diamati</td></tr><tr><td>Akomodasi</td><td>Penyesuaian alat, waktu, tempat, cara instruksi, dan bentuk asesmen</td></tr><tr><td>Metode</td><td>Pendekatan yang akan dipakai, termasuk peran alat Montessori tertentu</td></tr><tr><td>Indikator keberhasilan</td><td>Perilaku yang dapat diamati sebagai tanda target tercapai</td></tr><tr><td>Pihak terlibat</td><td>Ustadzah kelas, shadow teacher (bila ada), orang tua, terapis luar</td></tr><tr><td>Jadwal reviu</td><td>Setiap semester, atau lebih cepat bila ada perubahan signifikan</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K11-bag-20">
+        <h3><span class="n">20</span>4.3 Contoh Rumusan Tujuan</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Rumusan yang salah</th><th>Rumusan yang benar</th></tr></thead><tbody><tr><td>“Agar anak bisa tenang”</td><td>“Anak dapat duduk mengikuti circle time selama 5 menit tanpa meninggalkan lingkaran, dalam 8 dari 10 kesempatan”</td></tr><tr><td>“Agar anak bisa bicara”</td><td>“Anak mengucapkan 10 kata benda secara mandiri untuk menyampaikan keinginan dalam satu semester”</td></tr><tr><td>“Agar anak tidak mengganggu teman”</td><td>“Anak meminta alat dengan kalimat atau isyarat yang disepakati, tanpa merampas, dalam 7 dari 10 kesempatan”</td></tr><tr><td>“Agar anak fokus”</td><td>“Anak menyelesaikan satu aktivitas Montessori sampai tuntas tanpa berpindah dalam 8 menit, tiga kali dalam sepekan”</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K11-bag-21">
+        <h3><span class="n">21</span>4.4 Reviu dan Dokumentasi</h3>
+        <p>RPI disimpan dalam berkas terpisah dan bersifat rahasia; hanya diakses tim yang terlibat. Reviu dilakukan bersama orang tua, bukan sepihak oleh sekolah. Bila target tidak tercapai, yang direvisi adalah strategi — bukan menyalahkan anak. Perkembangan anak dilaporkan dalam rapor naratif seperti anak lain, tanpa menyebut diagnosis.</p>
+        
+      </div>
+      <div class="bagian" id="K11-bag-22">
+        <h3><span class="n">22</span>BAB 5 — KOMUNIKASI DENGAN ORANG TUA</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K11-bag-23">
+        <h3><span class="n">23</span>5.1 Pertemuan Pertama</h3>
+        <p>Pertemuan ini menentukan apakah orang tua akan bekerja sama atau justru menutup diri. Urutan yang dianjurkan: Mulai dari kekuatan anak. Sebutkan dua hal konkret yang anak sudah bisa. Sampaikan pengamatan dengan bahasa perilaku, bukan label: “kami mengamati bahwa…”, bukan “anak ini…”. Tanyakan lebih dulu: “Apakah di rumah juga demikian?” Beri ruang orang tua bercerita. Baru sampaikan saran: konsultasi ke profesional, bukan vonis. Tegaskan bahwa sekolah tetap menerima anak dan akan menyesuaikan kelas sambil menunggu proses. Tutup dengan kesepakatan tertulis: apa yang dilakukan sekolah, apa yang dilakukan orang tua, kapan bertemu lagi.</p>
+        
+      </div>
+      <div class="bagian" id="K11-bag-24">
+        <h3><span class="n">24</span>5.2 Kalimat yang Perlu Dihindari</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Hindari</th><th>Gunakan</th></tr></thead><tbody><tr><td>“Anak Ibu sepertinya autis.”</td><td>“Kami melihat beberapa perilaku yang perlu diperiksa lebih lanjut oleh ahlinya, misalnya …”</td></tr><tr><td>“Ini sudah parah, harus segera terapi.”</td><td>“Semakin dini didampingi, semakin besar peluang anak berkembang. Kami siap membantu prosesnya.”</td></tr><tr><td>“Kalau tidak ditangani, dia tidak akan bisa ikut kelas.”</td><td>“Kami ingin memastikan kelas ini cocok untuknya. Mari kita cari penyesuaian yang tepat.”</td></tr><tr><td>“Anak lain jadi terganggu.”</td><td>“Kami sedang mengatur kelas agar semua anak, termasuk anak Ibu, merasa aman.”</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K11-bag-25">
+        <h3><span class="n">25</span>5.3 Bila Orang Tua Menolak</h3>
+        <p>Sebagian orang tua belum siap menerima. Itu hak mereka dan harus dihormati. Jangan memaksa, jangan mengulang pembahasan di setiap pertemuan. Tetap berikan akomodasi kelas yang memungkinkan, tanpa menunggu asesmen. Catat setiap komunikasi dan akomodasi yang sudah diberikan. Buka pintu untuk membicarakannya kembali kapan saja. Bila perilaku anak membahayakan dirinya atau anak lain, sekolah berhak membatasi kegiatan tertentu dan wajib menyampaikan alasannya secara tertulis.</p>
+        
+      </div>
+      <div class="bagian" id="K11-bag-26">
+        <h3><span class="n">26</span>BAB 6 — SUMBER DAYA DAN KEBERLANJUTAN</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K11-bag-27">
+        <h3><span class="n">27</span>6.1 Shadow Teacher (Pendamping Khusus)</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Aspek</th><th>Ketentuan</th></tr></thead><tbody><tr><td>Kapan diperlukan</td><td>Bila anak membutuhkan pendampingan hampir sepanjang hari agar aman dan dapat belajar</td></tr><tr><td>Siapa yang menyediakan</td><td>Orang tua, baik secara mandiri maupun melalui lembaga terapi. Sekolah memfasilitasi koordinasi</td></tr><tr><td>Peran di kelas</td><td>Mendampingi satu anak, bukan mengajar kelas; mengikuti arahan ustadzah kelas</td></tr><tr><td>Batas peran</td><td>Tidak menggantikan ustadzah, tidak menangani anak lain, tidak membuat kebijakan sendiri</td></tr><tr><td>Evaluasi</td><td>Setiap semester, untuk menilai apakah anak sudah bisa lebih mandiri</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K11-bag-28">
+        <h3><span class="n">28</span>6.2 Kapasitas Sekolah</h3>
+        <p>Sekolah menetapkan batas jumlah anak berkebutuhan khusus per kelas agar layanan tetap berkualitas.</p>
+        <div class="tabelwrap"><div class=tabjudul>Sekolah menetapkan batas jumlah anak berkebutuhan khusus per kelas agar layanan tetap berkualitas.</div><table><thead><tr><th>Jumlah kelas</th><th>Maksimal anak ABK per kelas</th><th>Catatan</th></tr></thead><tbody><tr><td>2 rombongan belajar</td><td>2 anak per kelas</td><td>Tahun pertama layanan inklusi</td></tr><tr><td>3–4 rombongan belajar</td><td>2–3 anak per kelas</td><td>Setelah memiliki ustadzah terlatih</td></tr><tr><td>Di atas 4 rombongan belajar</td><td>Maksimal 20% dari total murid</td><td>Perlu ustadzah pendamping khusus</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K11-bag-29">
+        <h3><span class="n">29</span>6.3 Pengembangan Kapasitas Ustadzah</h3>
+        <p>Pelatihan dasar deteksi dini dan penanganan perilaku, minimal 1 kali per semester. Kunjungan belajar ke sekolah inklusi yang sudah berjalan. Kolaborasi dengan psikolog atau terapis mitra untuk konsultasi kasus. Membaca bersama: satu buku tentang pendidikan inklusi per semester.</p>
+        
+      </div>
+      <div class="bagian" id="K11-bag-30">
+        <h3><span class="n">30</span>BAB 7 — INDIKATOR KEBERHASILAN</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Indikator</th><th>Target Tahun 1</th><th>Cara Mengukur</th></tr></thead><tbody><tr><td>Anak ABK teridentifikasi dan mendapat akomodasi</td><td>100% dari yang teridentifikasi</td><td>Berkas RPI atau catatan akomodasi</td></tr><tr><td>Orang tua merasa didengar</td><td>Minimal 80%</td><td>Survei singkat setelah pertemuan</td></tr><tr><td>Ustadzah mampu menerapkan minimal 3 akomodasi</td><td>Seluruh ustadzah</td><td>Observasi supervisi</td></tr><tr><td>Tidak ada pelabelan di depan anak atau orang lain</td><td>Nol kejadian</td><td>Laporan insiden</td></tr><tr><td>Anak ABK menunjukkan kemajuan pada minimal satu target RPI</td><td>Seluruh anak</td><td>Reviu RPI semester</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K11-bag-31">
+        <h3><span class="n">31</span>LAMPIRAN 1 — FORMULIR CATATAN PERILAKU HARIAN</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Nama anak</th><th></th></tr></thead><tbody><tr><td>Kelas</td><td></td></tr><tr><td>Tanggal</td><td></td></tr><tr><td>Ustadzah pencatat</td><td></td></tr><tr><td>Waktu kejadian</td><td></td></tr><tr><td>Frekuensi hari ini</td><td>____ kali</td></tr><tr><td>Pemicu / situasi sebelum kejadian</td><td></td></tr><tr><td>Perilaku yang diamati (uraikan spesifik)</td><td></td></tr><tr><td>Respons ustadzah</td><td></td></tr><tr><td>Hasil respons</td><td></td></tr><tr><td>Tindak lanjut besok</td><td></td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K11-bag-32">
+        <h3><span class="n">32</span>LAMPIRAN 2 — FORMULIR RPI (RINGKAS)</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Nama anak / kelas</th><th></th></tr></thead><tbody><tr><td>Tanggal lahir</td><td></td></tr><tr><td>Tanggal RPI dibuat</td><td></td></tr><tr><td>Pihak penyusun</td><td></td></tr><tr><td>Kekuatan anak</td><td></td></tr><tr><td>Kebutuhan khusus (hasil asesmen)</td><td></td></tr><tr><td>Tujuan jangka panjang (1 tahun)</td><td></td></tr><tr><td>Tujuan jangka pendek semester ini</td><td>1. 2. 3.</td></tr><tr><td>Akomodasi yang disepakati</td><td></td></tr><tr><td>Indikator keberhasilan</td><td></td></tr><tr><td>Pihak yang terlibat</td><td></td></tr><tr><td>Jadwal reviu</td><td></td></tr><tr><td>Tanda tangan orang tua</td><td></td></tr><tr><td>Tanda tangan Kepala Sekolah</td><td></td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K11-bag-33">
+        <h3><span class="n">33</span>LAMPIRAN 3 — DAFTAR RUJUKAN PROFESIONAL</h3>
+        <p>Sekolah menyimpan daftar kontak mitra terkini, namun tidak menerima imbalan apa pun dari pihak mana pun dan tidak mewajibkan orang tua memakai layanan tertentu.</p>
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Kebutuhan</th><th>Profesional yang dituju</th><th>Catatan</th></tr></thead><tbody><tr><td>Keterlambatan bicara</td><td>Dokter anak, terapis wicara</td><td>Rujukan awal melalui dokter anak</td></tr><tr><td>Kecurigaan ASD</td><td>Psikolog klinis anak atau dokter tumbuh kembang</td><td>Asesmen formal diperlukan</td></tr><tr><td>Kesulitan fokus / hiperaktif</td><td>Dokter anak atau psikolog klinis anak</td><td>Jangan menyimpulkan sendiri dari perilaku kelas</td></tr><tr><td>Sensori bermasalah</td><td>Terapis okupasi</td><td>Banyak praktik di Surabaya dan Sidoarjo</td></tr><tr><td>Gangguan penglihatan / pendengaran</td><td>Dokter mata / THT</td><td>Skrining awal di puskesmas</td></tr><tr><td>Dukungan keluarga</td><td>Psikolog keluarga atau konselor</td><td>Orang tua juga perlu didampingi</td></tr></tbody></table></div>
+      </div>
+      </section>
+
+      <section class="kartu" id="angka-K11">
+        <h2>Angka kunci</h2>
+        <p class="ket">Diambil langsung dari isi berkas (angka rupiah terbesar lebih dulu).</p>
+        <div class="angka"><div><b>20%</b><span>disebut 1× dalam dokumen</span></div><div><b>100%</b><span>disebut 1× dalam dokumen</span></div><div><b>80%</b><span>disebut 1× dalam dokumen</span></div><div><b>1 pekan</b><span>disebut 1× dalam dokumen</span></div><div><b>4 pekan</b><span>disebut 1× dalam dokumen</span></div><div><b>1 pertemuan</b><span>disebut 1× dalam dokumen</span></div><div><b>2 anak</b><span>disebut 1× dalam dokumen</span></div><div><b>3 anak</b><span>disebut 1× dalam dokumen</span></div></div><p class="ket">Dokumen ini tidak memuat angka rupiah; yang ditampilkan adalah persen dan jumlah satuan yang disebut.</p>
+      </section>
+
+      <section class="kartu" id="terkait-K11">
+        <h2>Dokumen terkait</h2>
+        <p class="ket">Dokumen yang paling sering dirujuk bersama dokumen ini.</p>
+        <div class="terkait"><a href="#dok-K5" data-buka="K5">K5 — Buku Panduan Ustadzah</a><a href="#dok-K1" data-buka="K1">K1 — KOSP — Kurikulum Operasional Satuan Pendidikan</a><a href="#dok-K3" data-buka="K3">K3 — RPPH 32 Pekan TK A &amp; TK B</a></div>
+      </section>
+    </main>
+  </div>
+
+  <footer><div class="wrap">
+    <b>TK Al-Multazam Islamic Montessori School</b> · Jl. Raya Kepuhanyar No. 24, Mojoanyar, Mojokerto 61364 ·
+    +62 856-7300-519 · almultazammojokerto@gmail.com<br>
+    Dasbor dibuat otomatis dari berkas asli (2027-01-01). Isi resmi tetap berkas dokumen/Panduan_Anak_Berkebutuhan_Khusus.docx.
+  </div></footer>
+</div>
+</body></html>

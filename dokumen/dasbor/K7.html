@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K7 — Inventaris Aparatus &amp; Anggaran · Al-Multazam</title>
+<style>
+:root{--hijau:#0f4d3a;--hijau2:#1a6b52;--emas:#c9a227;--krem:#f7efd6;--kertas:#fdfbf6;--tinta:#22312b;--abu:#5f7168;--garis:#e2ded4}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:var(--kertas);color:var(--tinta);line-height:1.62}
+a{color:var(--hijau2)}
+.wrap{width:min(1220px,95vw);margin:0 auto}
+.top{background:linear-gradient(160deg,var(--hijau),var(--hijau2));color:#fff;padding:16px 0 20px}
+.crumb{font-size:.78rem;color:#cfe3da;margin-bottom:8px}
+.crumb a{color:#fff;text-decoration:none;border-bottom:1px dotted rgba(255,255,255,.5)}
+.judulbaris{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.kode{background:var(--emas);color:#2a2205;font-weight:800;border-radius:10px;padding:8px 12px;font-size:1rem;letter-spacing:.5px}
+.top h1{margin:0;font-size:clamp(1.15rem,2.6vw,1.5rem);line-height:1.25}
+.top .sub{color:#cfe3da;font-size:.85rem;margin-top:4px}
+.aksi{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:9px;padding:8px 13px;font:inherit;font-size:.8rem;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{background:rgba(255,255,255,.22)}
+.btn.emas{background:var(--emas);border-color:var(--emas);color:#2a2205;font-weight:600}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.kpi div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:11px;padding:9px 13px}
+.kpi b{display:block;font-size:1.15rem;color:#fff}
+.kpi span{font-size:.7rem;letter-spacing:.5px;text-transform:uppercase;color:#cfe3da}
+.layout{display:grid;grid-template-columns:250px 1fr;gap:22px;padding:20px 0 46px;align-items:start}
+aside{position:sticky;top:14px;background:#fff;border:1px solid var(--garis);border-radius:13px;padding:14px;max-height:calc(100vh - 28px);overflow:auto}
+aside h4{margin:0 0 8px;font-size:.74rem;text-transform:uppercase;letter-spacing:.7px;color:var(--abu)}
+aside ol{margin:0 0 14px;padding-left:20px;font-size:.78rem;max-height:46vh;overflow:auto}
+aside ol li{margin-bottom:5px}
+aside ol a{text-decoration:none;color:var(--tinta)}
+aside ol a:hover{color:var(--hijau2);text-decoration:underline}
+.info{font-size:.75rem;border-top:1px solid var(--garis);padding-top:10px;color:var(--abu);word-break:break-word;overflow-wrap:anywhere}
+.info b{color:var(--tinta);font-weight:600}
+section.kartu{background:#fff;border:1px solid var(--garis);border-radius:14px;padding:16px 18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(15,77,58,.05)}
+section.kartu>h2{margin:0 0 4px;font-size:1rem;color:var(--hijau)}
+section.kartu>.ket{font-size:.78rem;color:var(--abu);margin:0 0 12px}
+.bagian{border-top:1px solid #eef0ec;padding:12px 0 4px}
+.bagian:first-of-type{border-top:none}
+.bagian h3{margin:0 0 6px;font-size:.88rem;color:var(--jijau,#0f4d3a);display:flex;gap:8px;align-items:baseline}
+.bagian h3 .n{background:#eef3f1;color:var(--hijau2);border-radius:6px;padding:1px 7px;font-size:.72rem}
+.bagian p{margin:0 0 8px;font-size:.83rem;color:#33463d}
+.tabelwrap{overflow:auto;max-height:340px;border:1px solid var(--garis);border-radius:10px;margin:8px 0 12px}
+.tabjudul{position:sticky;top:0;background:var(--krem);border-bottom:1px solid #e6dcbd;font-size:.72rem;color:#6b5c1f;padding:5px 9px}
+table{border-collapse:collapse;width:100%;font-size:.76rem}
+th,td{border-bottom:1px solid #eef0ec;padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#f4f7f5;color:var(--hijau);font-size:.72rem;position:sticky;top:0}
+tbody tr:nth-child(even){background:#fbfdfc}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.kotak{background:#f7faf8;border:1px solid #dfeae4;border-radius:10px;padding:11px 13px;font-size:.8rem}
+.kotak b{color:var(--hijau)}
+.angka{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.angka div{background:var(--krem);border:1px solid #e6dcbd;border-radius:10px;padding:10px 12px;font-size:.78rem}
+.angka b{display:block;font-size:1rem;color:#6b5c1f}
+.angka span{color:#7a6a2a}
+.chip{display:inline-block;background:#eef3f1;border:1px solid #d8e6df;border-radius:999px;padding:2px 9px;font-size:.72rem;margin:0 5px 4px 0;color:var(--hijau2)}
+.terkait a{display:inline-block;margin:0 8px 8px 0;padding:6px 11px;border:1px solid var(--garis);border-radius:9px;text-decoration:none;font-size:.78rem;background:#fff}
+.terkait a:hover{border-color:var(--hijau2);background:#f4faf7}
+footer{background:var(--hijau);color:#cfe3da;padding:18px 0;font-size:.78rem}
+footer b{color:#fff}
+.petunjuk{font-size:.78rem;color:var(--abu);margin:0;padding-left:18px}
+.petunjuk li{margin-bottom:4px}
+@media(max-width:860px){.layout{grid-template-columns:1fr}aside{position:static;order:-1}}
+@media print{
+  .top .aksi,aside,footer .cetak{display:none}
+  body{background:#fff}
+  .layout{display:block}
+  section.kartu{break-inside:avoid;box-shadow:none}
+  .tabelwrap{max-height:none;overflow:visible}
+  th{position:static}
+}
+</style></head><body>
+
+<div class="dokhalaman" data-kode="K7">
+  <div class="top">
+    <div class="wrap">
+      <div class="crumb"><a href="../Dashboard_Dokumen_Kurikulum.html">← Semua dokumen</a> · Dasbor dokumen</div>
+      <div class="judulbaris">
+        <span class="kode">K7</span>
+        <div>
+          <h1>Inventaris Aparatus &amp; Anggaran</h1>
+          <div class="sub">Kurikulum · penanggung jawab: Petugas Inventaris · versi 1.0 · status: berlaku · tinjau ulang: 30 Juni 2027</div>
+        </div>
+        <div class="aksi">
+          <button class="btn" onclick="window.print()">Cetak / PDF</button>
+          <a class="btn emas" href="" download>Buka berkas asli</a>
+        </div>
+      </div>
+      <div class="kpi"><div><b>4</b><span>Lembar kerja</span></div><div><b>73</b><span>Sel berformula</span></div><div><b>94</b><span>Baris data</span></div><div><b>Rp72.510.000</b><span>Nilai pengadaan</span></div></div>
+    </div>
+  </div>
+
+  <div class="wrap layout">
+    <aside>
+      <h4>Daftar isi dasbor</h4>
+      <ol>
+        <li><a href="#ringkas-K7">Ringkasan &amp; siapa memakai</a></li>
+        <li><a href="#K7-bag-1">Rekap Anggaran</a></li><li><a href="#K7-bag-2">Aparatus Montessori</a></li><li><a href="#K7-bag-3">Media &amp; Buku</a></li><li><a href="#K7-bag-4">Furnitur &amp; Sarpras</a></li>
+        <li><a href="#angka-K7">Angka kunci</a></li>
+        <li><a href="#terkait-K7">Dokumen terkait</a></li>
+      </ol>
+      <div class="info">
+        <div><b>Berkas</b><br>dokumen/Inventaris_Aparatus_dan_Anggaran.xlsx</div>
+        <div style="margin-top:8px"><b>Ukuran</b> 12 KB · <b>Jenis</b> XLSX</div>
+        <div style="margin-top:8px"><b>Diperiksa</b> 2027-01-01</div>
+        <div style="margin-top:8px"><b>Pemilik</b> Petugas Inventaris</div>
+      </div>
+    </aside>
+
+    <main>
+      <section class="kartu" id="ringkas-K7">
+        <h2>Ringkasan &amp; siapa memakai</h2>
+        <p class="ket">Dasbor ini dibangun dari isi berkas asli — 4 lembar, 73 sel berformula, 94 baris.</p>
+        <p style="font-size:.86rem">Daftar pengadaan apparatus Montessori, media &amp; buku, furnitur/sarpras beserta anggarannya.</p>
+        <div class="grid2">
+          <div class="kotak"><b>Untuk siapa</b><br><span class="chip">Kepala Sekolah</span><span class="chip">Petugas Inventaris</span></div>
+          <div class="kotak"><b>Cara memakai</b><ol class="petunjuk"><li>Buka berkas Excel untuk mengisi data; kolom berformula jangan ditimpa manual.</li><li>Angka pada dasbor dihitung ulang dari isi berkas, jadi bisa dipakai sebagai pemeriksaan cepat.</li><li>Cetak halaman ini untuk lampiran laporan.</li></ol></div>
+        </div>
+      </section>
+
+      <section class="kartu" id="isi-K7">
+        <h2>Isi per lembar kerja</h2>
+        <p class="ket">4 lembar ·
+           teks di bawah dipotong agar ringkas; versi penuh ada di berkas asli.</p>
+        
+      <div class="bagian" id="K7-bag-1">
+        <h3><span class="n">1</span>Rekap Anggaran</h3>
+        <p>REKAP ANGGARAN PENGADAAN AWAL · TK Al-Multazam Islamic Montessori School — Tahun Ajaran 2027/2028 · 16 baris × 4 kolom · 4 sel berformula</p>
+        
+        
+        <div class="tabelwrap"><div class=tabjudul>Cuplikan isi (baris awal)</div><table><thead><tr><th>Kelompok Pengadaan</th><th>Jumlah Item</th><th>Estimasi Biaya (Rp)</th><th>Keterangan</th></tr></thead><tbody><tr><td>Aparatus Montessori lima area</td><td>40</td><td>⟳ rumus</td><td>Aset inti pembelajaran; sebagian dapat dibuat sendiri</td></tr><tr><td>Media pembelajaran &amp; buku</td><td>11</td><td>⟳ rumus</td><td>Bertahap sesuai tema semester</td></tr><tr><td>Furnitur, elektronik &amp; sarpras</td><td>15</td><td>⟳ rumus</td><td>Sebagian dapat memanfaatkan aset yayasan</td></tr><tr><td>TOTAL KESELURUHAN</td><td></td><td>⟳ rumus</td><td>Diluar biaya sewa/renovasi gedung dan honor SDM</td></tr><tr><td>CATATAN PENGADAAN</td><td></td><td></td><td></td></tr><tr><td>• Harga merupakan estimasi pasar 2026 dan perlu diperbarui saat pengadaan dilaku</td><td></td><td></td><td></td></tr><tr><td>• Aparatus Montessori dapat diproduksi lokal oleh pengrajin kayu untuk menekan b</td><td></td><td></td><td></td></tr><tr><td>• Prioritaskan pengadaan area Practical Life dan Sensorial pada tahap pertama, k</td><td></td><td></td><td></td></tr><tr><td>• Golden beads dan geometric cabinet sebaiknya dibeli jadi karena presisi ukuran</td><td></td><td></td><td></td></tr><tr><td>• Buku Tilawati dan panduan pengajaran wajib tersedia sebelum tahun ajaran dimul</td><td></td><td></td><td></td></tr><tr><td>• Sebagian furnitur dan elektronik dapat menggunakan aset Yayasan Al-Multazam ya</td><td></td><td></td><td></td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K7-bag-2">
+        <h3><span class="n">2</span>Aparatus Montessori</h3>
+        <p>APARATUS MONTESSORI LIMA AREA — 2 KELAS · 44 baris × 6 kolom · 41 sel berformula</p>
+        <div class="kotak" style="margin:8px 0"><b>Nilai pengadaan (Qty × harga satuan, dihitung ulang dari seluruh baris):</b> Rp20.040.000</div>
+        <div class="angka"><div><b>Rp10.260.000</b><span>Harga Satuan (Rp) · 40 baris (min 35000.0 – maks Rp890.000)</span></div></div>
+        <div class="tabelwrap"><div class=tabjudul>Cuplikan isi (baris awal)</div><table><thead><tr><th>Area</th><th>Item</th><th>Qty</th><th>Harga Satuan (Rp)</th><th>Subtotal (Rp)</th><th>Catatan</th></tr></thead><tbody><tr><td>Practical Life</td><td>Transferring set — sendok, penjepit, pipet, spons</td><td>4</td><td>85000</td><td>⟳ rumus</td><td>Satu set per 3–4 anak</td></tr><tr><td>Practical Life</td><td>Pouring set — pitcher, gelas, jug-to-jug</td><td>4</td><td>120000</td><td>⟳ rumus</td><td>Bahan kaca/keramik kecil sesuai Montessori</td></tr><tr><td>Practical Life</td><td>Dressing frame — kancing, resleting, tali, karet, gesper</td><td>5</td><td>95000</td><td>⟳ rumus</td><td>Lima jenis berbeda</td></tr><tr><td>Practical Life</td><td>Folding set — kain berbagai ukuran</td><td>2</td><td>65000</td><td>⟳ rumus</td><td></td></tr><tr><td>Practical Life</td><td>Sweeping &amp; mopping set anak (ukuran mini)</td><td>2</td><td>110000</td><td>⟳ rumus</td><td></td></tr><tr><td>Practical Life</td><td>Washing &amp; polishing set — sepatu, cermin, meja</td><td>2</td><td>135000</td><td>⟳ rumus</td><td></td></tr><tr><td>Practical Life</td><td>Apron dan celemek anak</td><td>20</td><td>35000</td><td>⟳ rumus</td><td>Satu per anak</td></tr><tr><td>Practical Life</td><td>Tray, mangkuk, dan wadah sortir (paket)</td><td>6</td><td>75000</td><td>⟳ rumus</td><td></td></tr><tr><td>Sensorial</td><td>Knob cylinder block (4 varian)</td><td>4</td><td>320000</td><td>⟳ rumus</td><td>Satu set per varian</td></tr><tr><td>Sensorial</td><td>Pink tower</td><td>1</td><td>480000</td><td>⟳ rumus</td><td></td></tr><tr><td>Sensorial</td><td>Brown stair</td><td>1</td><td>420000</td><td>⟳ rumus</td><td></td></tr><tr><td>Sensorial</td><td>Red rods</td><td>1</td><td>380000</td><td>⟳ rumus</td><td></td></tr><tr><td>Sensorial</td><td>Color box 1–3</td><td>3</td><td>210000</td><td>⟳ rumus</td><td></td></tr><tr><td>Sensorial</td><td>Geometric cabinet &amp; cards</td><td>1</td><td>650000</td><td>⟳ rumus</td><td></td></tr><tr><td>Sensorial</td><td>Geometric solids</td><td>1</td><td>350000</td><td>⟳ rumus</td><td></td></tr><tr><td>Sensorial</td><td>Sound boxes, fabric box, thermic &amp; baric tablets</td><td>4</td><td>190000</td><td>⟳ rumus</td><td></td></tr><tr><td>Sensorial</td><td>Mystery bag</td><td>1</td><td>85000</td><td>⟳ rumus</td><td></td></tr><tr><td>Language</td><td>Sandpaper letters (huruf kecil &amp; kapital)</td><td>2</td><td>340000</td><td>⟳ rumus</td><td></td></tr><tr><td>Language</td><td>Movable alphabet kayu</td><td>2</td><td>300000</td><td>⟳ rumus</td><td></td></tr><tr><td>Language</td><td>Object &amp; picture cards (paket tema)</td><td>6</td><td>95000</td><td>⟳ rumus</td><td></td></tr><tr><td>Language</td><td>Metal insets &amp; tracing tray</td><td>2</td><td>250000</td><td>⟳ rumus</td><td></td></tr><tr><td>Language</td><td>Miniatur hewan, buah, kendaraan</td><td>3</td><td>220000</td><td>⟳ rumus</td><td></td></tr><tr><td>Math</td><td>Number rods &amp; sandpaper numbers</td><td>1</td><td>390000</td><td>⟳ rumus</td><td></td></tr><tr><td>Math</td><td>Spindle box &amp; cards and counters</td><td>2</td><td>210000</td><td>⟳ rumus</td><td></td></tr><tr><td>Math</td><td>Golden beads lengkap</td><td>1</td><td>890000</td><td>⟳ rumus</td><td>Item termahal, perlu perawatan</td></tr><tr><td>Math</td><td>Teen board &amp; ten board</td><td>2</td><td>280000</td><td>⟳ rumus</td><td></td></tr><tr><td>Math</td><td>Stamp game</td><td>2</td><td>240000</td><td>⟳ rumus</td><td></td></tr><tr><td>Culture</td><td>Globe dunia &amp; globe land-water</td><td>2</td><td>420000</td><td>⟳ rumus</td><td></td></tr><tr><td>Culture</td><td>Peta kontinen (paket 7 benua)</td><td>1</td><td>780000</td><td>⟳ rumus</td><td></td></tr><tr><td>Culture</td><td>Bendera negara (paket)</td><td>1</td><td>180000</td><td>⟳ rumus</td><td></td></tr><tr><td>Culture</td><td>Land &amp; water form tray</td><td>1</td><td>290000</td><td>⟳ rumus</td><td></td></tr><tr><td>Culture</td><td>Siklus hidup hewan &amp; tumbuhan (paket)</td><td>3</td><td>160000</td><td>⟳ rumus</td><td></td></tr><tr><td>Culture</td><td>Time line &amp; jam model</td><td>2</td><td>210000</td><td>⟳ rumus</td><td></td></tr><tr><td>Culture</td><td>Model tata surya</td><td>1</td><td>320000</td><td>⟳ rumus</td><td></td></tr><tr><td>Culture</td><td>Puzzle peta Indonesia</td><td>2</td><td>95000</td><td>⟳ rumus</td><td></td></tr><tr><td>Tahsin &amp; Tahfidz</td><td>Mushaf kecil (30 juz)</td><td>20</td><td>45000</td><td>⟳ rumus</td><td></td></tr><tr><td>Tahsin &amp; Tahfidz</td><td>Buku Tilawati jilid 1–6 (set pengajar)</td><td>3</td><td>180000</td><td>⟳ rumus</td><td></td></tr><tr><td>Tahsin &amp; Tahfidz</td><td>Kartu hijaiyah &amp; kartu murojaah</td><td>4</td><td>65000</td><td>⟳ rumus</td><td></td></tr><tr><td>Tahsin &amp; Tahfidz</td><td>Papan murojaah &amp; spidol</td><td>2</td><td>120000</td><td>⟳ rumus</td><td></td></tr><tr><td>Tahsin &amp; Tahfidz</td><td>Speaker &amp; audio murottal Juz 30</td><td>2</td><td>375000</td><td>⟳ rumus</td><td></td></tr><tr><td>TOTAL</td><td></td><td></td><td></td><td>⟳ rumus</td><td></td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K7-bag-3">
+        <h3><span class="n">3</span>Media &amp; Buku</h3>
+        <p>MEDIA PEMBELAJARAN DAN BUKU SUMBER · 15 baris × 6 kolom · 12 sel berformula</p>
+        <div class="kotak" style="margin:8px 0"><b>Nilai pengadaan (Qty × harga satuan, dihitung ulang dari seluruh baris):</b> Rp9.800.000</div>
+        <div class="angka"><div><b>Rp4.770.000</b><span>Harga Satuan (Rp) · 11 baris (min 45000.0 – maks Rp1.850.000)</span></div></div>
+        <div class="tabelwrap"><div class=tabjudul>Cuplikan isi (baris awal)</div><table><thead><tr><th>Kategori</th><th>Item</th><th>Qty</th><th>Harga Satuan (Rp)</th><th>Subtotal (Rp)</th><th>Catatan</th></tr></thead><tbody><tr><td>Buku</td><td>Buku cerita 25 Nabi bergambar (set)</td><td>2</td><td>650000</td><td>⟳ rumus</td><td></td></tr><tr><td>Buku</td><td>Buku adab &amp; doa harian bergambar</td><td>20</td><td>55000</td><td>⟳ rumus</td><td></td></tr><tr><td>Buku</td><td>Ensiklopedia hewan &amp; tumbuhan bergambar</td><td>2</td><td>320000</td><td>⟳ rumus</td><td></td></tr><tr><td>Buku</td><td>Kamus bergambar tiga bahasa</td><td>10</td><td>95000</td><td>⟳ rumus</td><td></td></tr><tr><td>Buku</td><td>Buku panduan Montessori lima area</td><td>2</td><td>280000</td><td>⟳ rumus</td><td>Untuk pelatihan ustadzah</td></tr><tr><td>Buku</td><td>Buku panduan Tilawati &amp; metode pengajaran</td><td>2</td><td>150000</td><td>⟳ rumus</td><td></td></tr><tr><td>Media</td><td>Kartu huruf, kartu angka, kartu tema (set lengkap)</td><td>1</td><td>450000</td><td>⟳ rumus</td><td></td></tr><tr><td>Media</td><td>Papan tulis magnetik + perlengkapan</td><td>2</td><td>425000</td><td>⟳ rumus</td><td></td></tr><tr><td>Media</td><td>Proyektor mini &amp; layar</td><td>1</td><td>1850000</td><td>⟳ rumus</td><td></td></tr><tr><td>Media</td><td>Pemutar audio &amp; mikrofon kelas</td><td>2</td><td>450000</td><td>⟳ rumus</td><td></td></tr><tr><td>Media</td><td>Kotak penyimpanan aktivitas berlabel</td><td>20</td><td>45000</td><td>⟳ rumus</td><td></td></tr><tr><td>TOTAL</td><td></td><td></td><td></td><td>⟳ rumus</td><td></td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K7-bag-4">
+        <h3><span class="n">4</span>Furnitur &amp; Sarpras</h3>
+        <p>FURNITUR, ELEKTRONIK, DAN SARANA PENDUKUNG · 19 baris × 6 kolom · 16 sel berformula</p>
+        <div class="kotak" style="margin:8px 0"><b>Nilai pengadaan (Qty × harga satuan, dihitung ulang dari seluruh baris):</b> Rp42.670.000</div>
+        <div class="angka"><div><b>Rp17.935.000</b><span>Harga Satuan (Rp) · 15 baris (min Rp180.000 – maks Rp4.500.000)</span></div></div>
+        <div class="tabelwrap"><div class=tabjudul>Cuplikan isi (baris awal)</div><table><thead><tr><th>Kategori</th><th>Item</th><th>Qty</th><th>Harga Satuan (Rp)</th><th>Subtotal (Rp)</th><th>Catatan</th></tr></thead><tbody><tr><td>Furnitur</td><td>Rak aparatus terbuka rendah (per area)</td><td>10</td><td>650000</td><td>⟳ rumus</td><td>Tinggi menyesuaikan jangkauan anak</td></tr><tr><td>Furnitur</td><td>Meja &amp; kursi anak (set)</td><td>16</td><td>385000</td><td>⟳ rumus</td><td></td></tr><tr><td>Furnitur</td><td>Meja &amp; kursi ustadzah</td><td>3</td><td>750000</td><td>⟳ rumus</td><td></td></tr><tr><td>Furnitur</td><td>Karpet area duduk &amp; matras lipat</td><td>4</td><td>450000</td><td>⟳ rumus</td><td></td></tr><tr><td>Furnitur</td><td>Cermin besar setinggi anak</td><td>2</td><td>320000</td><td>⟳ rumus</td><td>Area praktik merawat diri</td></tr><tr><td>Furnitur</td><td>Lemari penyimpanan &amp; arsip</td><td>3</td><td>950000</td><td>⟳ rumus</td><td></td></tr><tr><td>Furnitur</td><td>Rak sepatu &amp; tempat sampah terpilah</td><td>4</td><td>180000</td><td>⟳ rumus</td><td></td></tr><tr><td>Elektronik</td><td>AC ruang kelas (1 PK)</td><td>3</td><td>3200000</td><td>⟳ rumus</td><td></td></tr><tr><td>Elektronik</td><td>CCTV 6 titik + monitor</td><td>1</td><td>4500000</td><td>⟳ rumus</td><td>Termasuk pemasangan</td></tr><tr><td>Elektronik</td><td>Printer, scanner, dan ATK kantor</td><td>1</td><td>2200000</td><td>⟳ rumus</td><td></td></tr><tr><td>Elektronik</td><td>Internet &amp; router</td><td>1</td><td>900000</td><td>⟳ rumus</td><td>Biaya bulanan terpisah</td></tr><tr><td>Elektronik</td><td>Dispenser &amp; perlengkapan dapur snack</td><td>1</td><td>1500000</td><td>⟳ rumus</td><td></td></tr><tr><td>Keselamatan</td><td>Kotak P3K lengkap &amp; APAR</td><td>2</td><td>650000</td><td>⟳ rumus</td><td></td></tr><tr><td>Keselamatan</td><td>Pagar pengaman tangga &amp; sudut meja</td><td>1</td><td>850000</td><td>⟳ rumus</td><td></td></tr><tr><td>Kebersihan</td><td>Perlengkapan kebersihan kelas</td><td>2</td><td>450000</td><td>⟳ rumus</td><td></td></tr><tr><td>TOTAL</td><td></td><td></td><td></td><td>⟳ rumus</td><td></td></tr></tbody></table></div>
+      </div>
+      </section>
+
+      <section class="kartu" id="angka-K7">
+        <h2>Angka kunci</h2>
+        <p class="ket">Diambil langsung dari isi berkas (angka rupiah terbesar lebih dulu).</p>
+        <div class="angka"><div><b>Rp72.510.000</b><span>Nilai pengadaan total (Qty × harga, seluruh lembar)<br>dihitung ulang dari kolom Qty dan Harga Satuan</span></div></div>
+      </section>
+
+      <section class="kartu" id="terkait-K7">
+        <h2>Dokumen terkait</h2>
+        <p class="ket">Dokumen yang paling sering dirujuk bersama dokumen ini.</p>
+        <div class="terkait"><a href="#dok-K14" data-buka="K14">K14 — Rencana Bisnis 5 Tahun</a><a href="#dok-K13" data-buka="K13">K13 — Template Laporan Keuangan Sekolah</a><a href="#dok-K1" data-buka="K1">K1 — KOSP — Kurikulum Operasional Satuan Pendidikan</a></div>
+      </section>
+    </main>
+  </div>
+
+  <footer><div class="wrap">
+    <b>TK Al-Multazam Islamic Montessori School</b> · Jl. Raya Kepuhanyar No. 24, Mojoanyar, Mojokerto 61364 ·
+    +62 856-7300-519 · almultazammojokerto@gmail.com<br>
+    Dasbor dibuat otomatis dari berkas asli (2027-01-01). Isi resmi tetap berkas dokumen/Inventaris_Aparatus_dan_Anggaran.xlsx.
+  </div></footer>
+</div>
+</body></html>

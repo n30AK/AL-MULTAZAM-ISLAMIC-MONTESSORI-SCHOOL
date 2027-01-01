@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K5 — Buku Panduan Ustadzah · Al-Multazam</title>
+<style>
+:root{--hijau:#0f4d3a;--hijau2:#1a6b52;--emas:#c9a227;--krem:#f7efd6;--kertas:#fdfbf6;--tinta:#22312b;--abu:#5f7168;--garis:#e2ded4}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:var(--kertas);color:var(--tinta);line-height:1.62}
+a{color:var(--hijau2)}
+.wrap{width:min(1220px,95vw);margin:0 auto}
+.top{background:linear-gradient(160deg,var(--hijau),var(--hijau2));color:#fff;padding:16px 0 20px}
+.crumb{font-size:.78rem;color:#cfe3da;margin-bottom:8px}
+.crumb a{color:#fff;text-decoration:none;border-bottom:1px dotted rgba(255,255,255,.5)}
+.judulbaris{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.kode{background:var(--emas);color:#2a2205;font-weight:800;border-radius:10px;padding:8px 12px;font-size:1rem;letter-spacing:.5px}
+.top h1{margin:0;font-size:clamp(1.15rem,2.6vw,1.5rem);line-height:1.25}
+.top .sub{color:#cfe3da;font-size:.85rem;margin-top:4px}
+.aksi{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:9px;padding:8px 13px;font:inherit;font-size:.8rem;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{background:rgba(255,255,255,.22)}
+.btn.emas{background:var(--emas);border-color:var(--emas);color:#2a2205;font-weight:600}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.kpi div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:11px;padding:9px 13px}
+.kpi b{display:block;font-size:1.15rem;color:#fff}
+.kpi span{font-size:.7rem;letter-spacing:.5px;text-transform:uppercase;color:#cfe3da}
+.layout{display:grid;grid-template-columns:250px 1fr;gap:22px;padding:20px 0 46px;align-items:start}
+aside{position:sticky;top:14px;background:#fff;border:1px solid var(--garis);border-radius:13px;padding:14px;max-height:calc(100vh - 28px);overflow:auto}
+aside h4{margin:0 0 8px;font-size:.74rem;text-transform:uppercase;letter-spacing:.7px;color:var(--abu)}
+aside ol{margin:0 0 14px;padding-left:20px;font-size:.78rem;max-height:46vh;overflow:auto}
+aside ol li{margin-bottom:5px}
+aside ol a{text-decoration:none;color:var(--tinta)}
+aside ol a:hover{color:var(--hijau2);text-decoration:underline}
+.info{font-size:.75rem;border-top:1px solid var(--garis);padding-top:10px;color:var(--abu);word-break:break-word;overflow-wrap:anywhere}
+.info b{color:var(--tinta);font-weight:600}
+section.kartu{background:#fff;border:1px solid var(--garis);border-radius:14px;padding:16px 18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(15,77,58,.05)}
+section.kartu>h2{margin:0 0 4px;font-size:1rem;color:var(--hijau)}
+section.kartu>.ket{font-size:.78rem;color:var(--abu);margin:0 0 12px}
+.bagian{border-top:1px solid #eef0ec;padding:12px 0 4px}
+.bagian:first-of-type{border-top:none}
+.bagian h3{margin:0 0 6px;font-size:.88rem;color:var(--jijau,#0f4d3a);display:flex;gap:8px;align-items:baseline}
+.bagian h3 .n{background:#eef3f1;color:var(--hijau2);border-radius:6px;padding:1px 7px;font-size:.72rem}
+.bagian p{margin:0 0 8px;font-size:.83rem;color:#33463d}
+.tabelwrap{overflow:auto;max-height:340px;border:1px solid var(--garis);border-radius:10px;margin:8px 0 12px}
+.tabjudul{position:sticky;top:0;background:var(--krem);border-bottom:1px solid #e6dcbd;font-size:.72rem;color:#6b5c1f;padding:5px 9px}
+table{border-collapse:collapse;width:100%;font-size:.76rem}
+th,td{border-bottom:1px solid #eef0ec;padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#f4f7f5;color:var(--hijau);font-size:.72rem;position:sticky;top:0}
+tbody tr:nth-child(even){background:#fbfdfc}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.kotak{background:#f7faf8;border:1px solid #dfeae4;border-radius:10px;padding:11px 13px;font-size:.8rem}
+.kotak b{color:var(--hijau)}
+.angka{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.angka div{background:var(--krem);border:1px solid #e6dcbd;border-radius:10px;padding:10px 12px;font-size:.78rem}
+.angka b{display:block;font-size:1rem;color:#6b5c1f}
+.angka span{color:#7a6a2a}
+.chip{display:inline-block;background:#eef3f1;border:1px solid #d8e6df;border-radius:999px;padding:2px 9px;font-size:.72rem;margin:0 5px 4px 0;color:var(--hijau2)}
+.terkait a{display:inline-block;margin:0 8px 8px 0;padding:6px 11px;border:1px solid var(--garis);border-radius:9px;text-decoration:none;font-size:.78rem;background:#fff}
+.terkait a:hover{border-color:var(--hijau2);background:#f4faf7}
+footer{background:var(--hijau);color:#cfe3da;padding:18px 0;font-size:.78rem}
+footer b{color:#fff}
+.petunjuk{font-size:.78rem;color:var(--abu);margin:0;padding-left:18px}
+.petunjuk li{margin-bottom:4px}
+@media(max-width:860px){.layout{grid-template-columns:1fr}aside{position:static;order:-1}}
+@media print{
+  .top .aksi,aside,footer .cetak{display:none}
+  body{background:#fff}
+  .layout{display:block}
+  section.kartu{break-inside:avoid;box-shadow:none}
+  .tabelwrap{max-height:none;overflow:visible}
+  th{position:static}
+}
+</style></head><body>
+
+<div class="dokhalaman" data-kode="K5">
+  <div class="top">
+    <div class="wrap">
+      <div class="crumb"><a href="../Dashboard_Dokumen_Kurikulum.html">← Semua dokumen</a> · Dasbor dokumen</div>
+      <div class="judulbaris">
+        <span class="kode">K5</span>
+        <div>
+          <h1>Buku Panduan Ustadzah</h1>
+          <div class="sub">Kurikulum · penanggung jawab: Kepala Sekolah · versi 1.0 · status: berlaku · tinjau ulang: 30 Juni 2027</div>
+        </div>
+        <div class="aksi">
+          <button class="btn" onclick="window.print()">Cetak / PDF</button>
+          <a class="btn emas" href="" download>Buka berkas asli</a>
+        </div>
+      </div>
+      <div class="kpi"><div><b>14</b><span>Bagian/bab</span></div><div><b>8</b><span>Tabel</span></div><div><b>1.376</b><span>Kata</span></div><div><b>42</b><span>KB berkas</span></div></div>
+    </div>
+  </div>
+
+  <div class="wrap layout">
+    <aside>
+      <h4>Daftar isi dasbor</h4>
+      <ol>
+        <li><a href="#ringkas-K5">Ringkasan &amp; siapa memakai</a></li>
+        <li><a href="#K5-bag-1">BUKU PANDUAN USTADZAH</a></li><li><a href="#K5-bag-2">TK AL-MULTAZAM ISLAMIC MONTESSORI SCHOOL</a></li><li><a href="#K5-bag-3">1. SELAMAT BERGABUNG</a></li><li><a href="#K5-bag-4">2. TIGA PERAN USTADZAH</a></li><li><a href="#K5-bag-5">3. RUTINITAS PAGI SEBELUM ANAK DATANG</a></li><li><a href="#K5-bag-6">4. CARA MEMBERI CONTOH (PRESENTASI TIGA TAHAP)</a></li><li><a href="#K5-bag-7">5. BAHASA YANG MENUMBUHKAN</a></li><li><a href="#K5-bag-8">6. MENGELOLA PERILAKU TANPA KEKERASAN</a></li><li><a href="#K5-bag-9">7. MENGISI INSTRUMEN DENGAN JUJUR</a></li><li><a href="#K5-bag-10">8. BERKOMUNIKASI DENGAN ORANG TUA</a></li><li><a href="#K5-bag-11">9. ADAB DAN ETIKA USTADZAH</a></li><li><a href="#K5-bag-12">10. KESELAMATAN DAN P3K DASAR</a></li><li><a href="#K5-bag-13">12. EVALUASI DIRI MINGGUAN</a></li><li><a href="#K5-bag-14">13. DOA DAN PEGANGAN</a></li>
+        <li><a href="#angka-K5">Angka kunci</a></li>
+        <li><a href="#terkait-K5">Dokumen terkait</a></li>
+      </ol>
+      <div class="info">
+        <div><b>Berkas</b><br>dokumen/Buku_Panduan_Ustadzah.docx</div>
+        <div style="margin-top:8px"><b>Ukuran</b> 42 KB · <b>Jenis</b> DOCX</div>
+        <div style="margin-top:8px"><b>Diperiksa</b> 2027-01-01</div>
+        <div style="margin-top:8px"><b>Pemilik</b> Kepala Sekolah</div>
+      </div>
+    </aside>
+
+    <main>
+      <section class="kartu" id="ringkas-K5">
+        <h2>Ringkasan &amp; siapa memakai</h2>
+        <p class="ket">Dasbor ini dibangun dari isi berkas asli — 14 bagian, 8 tabel, 1376 kata.</p>
+        <p style="font-size:.86rem">Panduan operasional harian ustadzah: rutinitas, presentasi tiga tahap, bahasa yang menumbuhkan, penanganan perilaku, dan 30 hari pertama.</p>
+        <div class="grid2">
+          <div class="kotak"><b>Untuk siapa</b><br><span class="chip">Admin Akademik</span><span class="chip">Ustadzah</span></div>
+          <div class="kotak"><b>Cara memakai</b><ol class="petunjuk"><li>Buka berkas Word untuk membaca versi penuh dan mengedit.</li><li>Gunakan daftar bagian di samping untuk melompat ke bab tertentu.</li><li>Cetak halaman ini (Ctrl+P) sebagai lembar verifikasi saat rapat.</li></ol></div>
+        </div>
+      </section>
+
+      <section class="kartu" id="isi-K5">
+        <h2>Isi dokumen per bab</h2>
+        <p class="ket">14 bagian ·
+           teks di bawah dipotong agar ringkas; versi penuh ada di berkas asli.</p>
+        
+      <div class="bagian" id="K5-bag-1">
+        <h3><span class="n">1</span>BUKU PANDUAN USTADZAH</h3>
+        
+        
+      </div>
+      <div class="bagian" id="K5-bag-2">
+        <h3><span class="n">2</span>TK AL-MULTAZAM ISLAMIC MONTESSORI SCHOOL</h3>
+        <p>Pegangan harian dalam mendampingi anak “Ustadzah bukan pengajar yang menuangkan ilmu ke dalam kepala anak, melainkan pendamping yang menyiapkan lingkungan agar anak tumbuh sendiri.” Divisi Kurikulum · YPI Al-Multazam Mojokerto · 2026</p>
+        
+      </div>
+      <div class="bagian" id="K5-bag-3">
+        <h3><span class="n">3</span>1. SELAMAT BERGABUNG</h3>
+        <p>Anda tidak hanya mengajar. Anda adalah orang dewasa pertama di luar keluarga yang dipercaya menemani anak belajar mengenal Allah, mengenal dirinya, dan mengenal dunia. Tugas ini besar, dan buku ini disusun agar Anda tidak berjalan sendiri. Tiga hal yang perlu Anda pegang sejak hari pertama: Anak belajar dari apa yang ia lihat, bukan dari apa yang ia dengar. Keteladanan Anda lebih kuat daripada seribu nasihat. Setiap anak punya waktunya sendiri. Tugas kita menyiapkan lingkungan dan menunggu dengan sabar, bukan menyeragamkan. Anda tidak dituntut sempurna. Anda dituntut hadir, konsisten, dan mau belajar.</p>
+        
+      </div>
+      <div class="bagian" id="K5-bag-4">
+        <h3><span class="n">4</span>2. TIGA PERAN USTADZAH</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Peran</th><th>Wujud Nyata</th><th>Yang Harus Dihindari</th></tr></thead><tbody><tr><td>Pengamat</td><td>Memperhatikan anak bekerja, mencatat apa yang ia pilih, kapan ia fokus, kapan ia berhenti</td><td>Sibuk sendiri saat anak bekerja</td></tr><tr><td>Fasilitator</td><td>Menyiapkan aparatus, memberi contoh sekali, lalu memberi ruang anak mencoba</td><td>Mengerjakan tugas anak karena ingin cepat rapi</td></tr><tr><td>Teladan</td><td>Ucapan lembut, wudhu sebelum kelas, merapikan alat, meminta maaf bila salah</td><td>Berteriak, mengeluh tentang anak di depan anak</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K5-bag-5">
+        <h3><span class="n">5</span>3. RUTINITAS PAGI SEBELUM ANAK DATANG</h3>
+        <p>Lima belas menit sebelum bel menentukan kualitas sepanjang hari. Lakukan berurutan:</p>
+        <div class="tabelwrap"><div class=tabjudul>Lima belas menit sebelum bel menentukan kualitas sepanjang hari. Lakukan berurutan:</div><table><thead><tr><th>Waktu</th><th>Kegiatan</th><th>Selesai Bila</th></tr></thead><tbody><tr><td>07.05</td><td>Buka jendela, nyalakan lampu, atur suhu ruangan</td><td>Ruangan terang dan segar</td></tr><tr><td>07.10</td><td>Periksa rak: aparatus lengkap, bersih, tersusun per area</td><td>Tidak ada aparatus yang hilang atau rusak</td></tr><tr><td>07.15</td><td>Siapkan bahan hari ini: air, kain, bahan praktik, kartu tema</td><td>Semua bahan terjangkau anak</td></tr><tr><td>07.20</td><td>Baca RPPH hari ini dan kode TP yang dituju</td><td>Anda hafal urutan kegiatan hari ini</td></tr><tr><td>07.25</td><td>Berdiri di pintu, sambut anak dengan salam dan nama</td><td>Setiap anak disapa dengan namanya</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K5-bag-6">
+        <h3><span class="n">6</span>4. CARA MEMBERI CONTOH (PRESENTASI TIGA TAHAP)</h3>
+        <p>Montessori menggunakan tiga tahap saat memperkenalkan sesuatu kepada anak. Jangan melompat ke tahap tiga sebelum anak siap. Bila anak salah pada tahap dua, jangan katakan “salah”. Cukup ulangi tahap satu dengan tenang, lalu coba lagi di lain waktu. Anak tidak sedang diuji.</p>
+        <div class="tabelwrap"><div class=tabjudul>Montessori menggunakan tiga tahap saat memperkenalkan sesuatu kepada anak. Jangan melompat ke tahap tiga sebelum anak siap.</div><table><thead><tr><th>Tahap</th><th>Nama</th><th>Yang Anda Lakukan</th><th>Contoh (mengenal warna merah)</th></tr></thead><tbody><tr><td>1</td><td>Penamaan</td><td>Menunjuk dan menyebut nama benda dengan jelas</td><td>“Ini merah.” (lalu diam, beri waktu)</td></tr><tr><td>2</td><td>Pengenalan</td><td>Meminta anak menunjukkan benda yang disebut</td><td>“Tunjukkan yang merah.”</td></tr><tr><td>3</td><td>Pengingatan</td><td>Menunjuk benda dan bertanya namanya</td><td>“Ini warna apa?”</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K5-bag-7">
+        <h3><span class="n">7</span>5. BAHASA YANG MENUMBUHKAN</h3>
+        <p>Kalimat yang kita pilih membentuk cara anak memandang dirinya. Berlatihlah mengganti kalimat larangan dengan kalimat arahan. Perhatikan juga pujian. Pujilah usaha dan proses, bukan bakat. Anak yang dipuji karena usaha akan berani mencoba hal sulit; anak yang dipuji karena “pintar” akan takut gagal.</p>
+        <div class="tabelwrap"><div class=tabjudul>Kalimat yang kita pilih membentuk cara anak memandang dirinya. Berlatihlah mengganti kalimat larangan dengan kalimat arahan.</div><table><thead><tr><th>Hindari</th><th>Gunakan</th></tr></thead><tbody><tr><td>“Jangan berlari!”</td><td>“Kaki kita berjalan pelan di dalam kelas.”</td></tr><tr><td>“Jangan berantakan!”</td><td>“Setelah dipakai, alatnya kembali ke rak, ya.”</td></tr><tr><td>“Kamu nakal.”</td><td>“Perbuatan itu melukai teman. Ayo kita perbaiki.”</td></tr><tr><td>“Cepat, kita terlambat!”</td><td>“Sekarang waktunya bereskan. Lima menit lagi kita berkumpul.”</td></tr><tr><td>“Kamu hebat, pintar sekali!”</td><td>“Kamu berusaha sampai selesai. Itu yang membuat Bunda bangga.”</td></tr><tr><td>“Jangan menangis.”</td><td>“Bunda lihat kamu sedih. Boleh cerita?”</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K5-bag-8">
+        <h3><span class="n">8</span>6. MENGELOLA PERILAKU TANPA KEKERASAN</h3>
+        <p>Tidak ada satu pun situasi yang membenarkan bentakan, cubitan, atau mempermalukan anak di depan temannya. Bila Anda merasa kehabisan cara, minta bantuan — itu tanda profesional, bukan kelemahan.</p>
+        <div class="tabelwrap"><div class=tabjudul>Tidak ada satu pun situasi yang membenarkan bentakan, cubitan, atau mempermalukan anak di depan temannya. Bila Anda merasa kehabisan cara, minta bantuan — itu tanda profesional, bukan kelemahan.</div><table><thead><tr><th>Situasi</th><th>Langkah 1</th><th>Langkah 2</th><th>Langkah 3</th></tr></thead><tbody><tr><td>Anak menangis saat ditinggal</td><td>Duduk sejajar, peluk bila mau</td><td>Validasi: “Bunda tahu kamu sedih.”</td><td>Arahkan ke aktivitas Practical Life yang sederhana</td></tr><tr><td>Berebut alat</td><td>Tenangkan keduanya</td><td>Ajarkan kalimat: “Boleh saya menunggu?”</td><td>Sediakan alat alternatif atau ajak bergiliran dengan pengatur waktu</td></tr><tr><td>Memukul teman</td><td>Hentikan segera dengan tenang</td><td>Jauhkan dari situasi, temani menenangkan diri</td><td>Ajak memperbaiki: meminta maaf dan membantu teman</td></tr><tr><td>Menolak semua kegiatan</td><td>Amati apa yang sedang ia rasakan</td><td>Tawarkan dua pilihan yang setara</td><td>Bila tetap menolak, biarkan mengamati teman tanpa dipaksa</td></tr><tr><td>Sangat aktif dan mengganggu</td><td>Beri peran: membagikan gelas, memegang pintu</td><td>Arahkan ke aktivitas gerak yang terarah</td><td>Catat polanya untuk dibahas dengan Kepala Sekolah</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K5-bag-9">
+        <h3><span class="n">9</span>7. MENGISI INSTRUMEN DENGAN JUJUR</h3>
+        <p>Instrumen bukan formalitas. Isian Anda adalah satu-satunya cara orang tua mengetahui perkembangan anak, dan cara sekolah memperbaiki program. Isi lembar observasi pada hari yang sama. Ingatan tentang anak cepat kabur. Tulis peristiwa, bukan penilaian sifat. “Mengambil alat teman tanpa bertanya” lebih berguna daripada “anak nakal”. Satu catatan anekdot yang baik memuat: apa yang terjadi, apa yang anak lakukan, apa yang anak katakan. Jangan menaikkan capaian agar orang tua senang. Nilai yang jujur membantu anak lebih cepat.</p>
+        
+      </div>
+      <div class="bagian" id="K5-bag-10">
+        <h3><span class="n">10</span>8. BERKOMUNIKASI DENGAN ORANG TUA</h3>
+        <p>Orang tua menitipkan hal paling berharga dalam hidupnya. Nada pesan Anda menentukan rasa aman mereka. Prinsip Mulai dengan kabar baik. Selalu ada satu hal baik pada setiap anak setiap hari. Sampaikan satu hal yang perlu didampingi, bukan daftar kesalahan. Gunakan bahasa kerja sama: “Mari kita bantu bersama”, bukan “Anak Bapak/Ibu bermasalah”. Jangan membahas anak lain, dan jangan membandingkan anak dengan saudaranya. Balas pesan orang tua pada jam kerja yang disepakati; di luar itu boleh besok pagi. Contoh Pesan WhatsApp Laporan harian (pagi): “Assalamu’alaikum Ummi Rina 🌿 Hari ini Aisyah sudah bisa menuang air tanpa tumpah — ia mengulanginya empat kali sampai benar. Saat snack ia juga mengingatkan temannya berdoa dulu. Besok kami akan mulai mengenalkan huruf ba. Terima kasih sudah menemani murojaah di rumah.” Menyampaikan hal yang perlu didampingi: “Assalamu’alaikum Ummi. Hari ini Yusuf beberapa kali mengambil alat teman tanpa bertanya. Kami sudah mendampinginya belajar meminta izin, dan ia mau mencoba. Di rumah mungkin bisa dibiasakan juga kalimat ‘boleh saya pinjam?’. Insya Allah bertahap ya, Ummi.” Menolak permintaan yang tidak bisa dipenuhi: “Terima kasih sudah menyampaikan,…</p>
+        
+      </div>
+      <div class="bagian" id="K5-bag-11">
+        <h3><span class="n">11</span>9. ADAB DAN ETIKA USTADZAH</h3>
+        
+        <div class="tabelwrap"><div class=tabjudul>Tabel 1</div><table><thead><tr><th>Aspek</th><th>Ketentuan</th></tr></thead><tbody><tr><td>Pakaian</td><td>Menutup aurat, rapi, tidak ketat, warna tidak mencolok, memakai atribut sekolah</td></tr><tr><td>Lisan</td><td>Lembut, tidak mengeluh tentang anak atau orang tua di ruang publik</td></tr><tr><td>Media sosial</td><td>Tidak mengunggah foto/video murid tanpa izin tertulis orang tua</td></tr><tr><td>Kerahasiaan</td><td>Data dan cerita tentang anak tidak dibahas di luar kepentingan pendidikan</td></tr><tr><td>Keteladanan ibadah</td><td>Sholat tepat waktu, membaca Al-Qur’an setiap hari, menjaga wudhu</td></tr><tr><td>Kedisiplinan</td><td>Hadir 25 menit sebelum jam belajar dimulai</td></tr><tr><td>Konflik</td><td>Diselesaikan langsung dengan pihak terkait, bukan lewat grup atau rekan lain</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K5-bag-12">
+        <h3><span class="n">12</span>10. KESELAMATAN DAN P3K DASAR</h3>
+        <p>Keselamatan anak adalah tanggung jawab pertama, di atas target kurikulum. Menghitung jumlah anak setiap kali berpindah tempat: masuk kelas, keluar kelas, kembali dari fieldtrip. Tidak meninggalkan kelas tanpa pengganti. Bila harus keluar, panggil rekan terdekat. Benda tajam, kecil, dan cairan pembersih disimpan di luar jangkauan anak. Untuk luka ringan: bersihkan dengan air bersih mengalir, tutup dengan plester, catat di buku kejadian. Untuk luka kepala, mimisan hebat, sesak napas, atau kejang: segera hubungi Kepala Sekolah dan orang tua, jangan menangani sendiri. Semua kejadian cedera dicatat dan dilaporkan ke orang tua pada hari yang sama, sekecil apa pun. 11. 30 HARI PERTAMA ANDA Pada akhir pekan keempat, Anda akan duduk bersama Kepala Sekolah untuk membahas hasil supervisi. Datanglah dengan pertanyaan, bukan dengan rasa takut.</p>
+        <div class="tabelwrap"><div class=tabjudul>11. 30 HARI PERTAMA ANDA</div><table><thead><tr><th>Pekan</th><th>Fokus</th><th>Target yang Harus Anda Kuasai</th></tr></thead><tbody><tr><td>1</td><td>Mengenal</td><td>Hafal nama semua anak, tahu letak seluruh aparatus, hafal alur jam harian</td></tr><tr><td>2</td><td>Mengamati</td><td>Duduk mengamati ustadzah senior, mencatat cara ia memberi contoh dan menangani situasi</td></tr><tr><td>3</td><td>Mencoba</td><td>Memimpin circle time dan satu presentasi Montessori dengan pendampingan</td></tr><tr><td>4</td><td>Bertanggung jawab</td><td>Menyusun RPPH sendiri, mengisi instrumen lengkap, mengajar penuh dengan supervisi</td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K5-bag-13">
+        <h3><span class="n">13</span>12. EVALUASI DIRI MINGGUAN</h3>
+        <p>Isi setiap Jumat sebelum pulang. Cukup lima menit, tetapi dampaknya besar.</p>
+        <div class="tabelwrap"><div class=tabjudul>Isi setiap Jumat sebelum pulang. Cukup lima menit, tetapi dampaknya besar.</div><table><thead><tr><th>Pertanyaan</th><th>Jawaban Anda</th></tr></thead><tbody><tr><td>Anak mana yang paling banyak saya perhatikan minggu ini?</td><td></td></tr><tr><td>Anak mana yang justru paling sedikit saya perhatikan?</td><td></td></tr><tr><td>Kegiatan mana yang paling berhasil? Mengapa?</td><td></td></tr><tr><td>Kegiatan mana yang gagal? Apa yang akan saya ubah?</td><td></td></tr><tr><td>Apakah saya bicara lebih banyak daripada anak-anak?</td><td></td></tr><tr><td>Apakah ada anak yang saya tangani dengan cara yang tidak saya banggakan?</td><td></td></tr><tr><td>Satu hal yang saya syukuri minggu ini</td><td></td></tr></tbody></table></div>
+      </div>
+      <div class="bagian" id="K5-bag-14">
+        <h3><span class="n">14</span>13. DOA DAN PEGANGAN</h3>
+        <p>“Ya Allah, jadikanlah kami pendidik yang sabar, lisan yang lembut, dan teladan yang baik bagi anak-anak yang Engkau titipkan kepada kami.” Doa sebelum mengajar: رَبِّ زِدْنِي عِلْمًا وَارْزُقْنِي فَهْمًا “Ya Rabb, tambahkanlah ilmu kepadaku dan berilah aku pemahaman.” Doa ketika menghadapi kesulitan: اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا “Ya Allah, tidak ada yang mudah kecuali apa yang Engkau jadikan mudah.” Buku ini merupakan bagian dari dokumen kurikulum sekolah, bersama KOSP, ATP 32 Pekan, RPPH 32 Pekan, dan Formulir Cetak. Bila ada hal yang belum terjawab di sini, tanyakan kepada Kepala Sekolah — tidak ada pertanyaan yang terlalu kecil.</p>
+        
+      </div>
+      </section>
+
+      <section class="kartu" id="angka-K5">
+        <h2>Angka kunci</h2>
+        <p class="ket">Diambil langsung dari isi berkas (angka rupiah terbesar lebih dulu).</p>
+        <div class="angka"><div><b>32 pekan</b><span>disebut 1× dalam dokumen</span></div><div><b>3 anak</b><span>disebut 1× dalam dokumen</span></div></div><p class="ket">Dokumen ini tidak memuat angka rupiah; yang ditampilkan adalah persen dan jumlah satuan yang disebut.</p>
+      </section>
+
+      <section class="kartu" id="terkait-K5">
+        <h2>Dokumen terkait</h2>
+        <p class="ket">Dokumen yang paling sering dirujuk bersama dokumen ini.</p>
+        <div class="terkait"><a href="#dok-K3" data-buka="K3">K3 — RPPH 32 Pekan TK A &amp; TK B</a><a href="#dok-K11" data-buka="K11">K11 — Panduan Anak Berkebutuhan Khusus (ABK)</a><a href="#dok-K12" data-buka="K12">K12 — Modul Pelatihan Montessori 12 Pertemuan</a><a href="#dok-K6" data-buka="K6">K6 — Formulir Cetak (5 formulir)</a></div>
+      </section>
+    </main>
+  </div>
+
+  <footer><div class="wrap">
+    <b>TK Al-Multazam Islamic Montessori School</b> · Jl. Raya Kepuhanyar No. 24, Mojoanyar, Mojokerto 61364 ·
+    +62 856-7300-519 · almultazammojokerto@gmail.com<br>
+    Dasbor dibuat otomatis dari berkas asli (2027-01-01). Isi resmi tetap berkas dokumen/Buku_Panduan_Ustadzah.docx.
+  </div></footer>
+</div>
+</body></html>

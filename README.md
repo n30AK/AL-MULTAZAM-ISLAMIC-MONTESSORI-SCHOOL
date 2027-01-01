@@ -15,14 +15,21 @@
 
 | Berkas | Untuk apa |
 |---|---|
-| `dokumen/Dashboard_Dokumen_Kurikulum.html` | Satu halaman: 17 dokumen, filter per peran, pencarian isi, rincian bab per dokumen, siap dicetak (Ctrl+P) |
+| `dokumen/Dashboard_Dokumen_Kurikulum.html` | **Pusat dokumen**: 17 kartu. Klik kartu mana pun → **dasbor khusus dokumen itu** (isi per bab, tabel asli, lembar kerja, angka kunci, dokumen terkait). Siap dicetak (Ctrl+P) |
+| `dokumen/dasbor/K1.html` … `P3.html` | 17 dasbor terpisah — untuk dibagikan atau dicetak satu dokumen saja |
 | `dokumen/Breakdown_Dokumen_K1-K14.md` | Breakdown tiap dokumen (K1–K14, P1–P3) dalam bentuk teks — untuk rapat/akreditasi |
 | `dokumen/_struktur_dokumen.json` | Data mentah 261 bagian, dipakai dashboard + SIMS |
-| SIMS → Dokumen & Kurikulum → **Rincian Isi Dokumen** | Versi CRUD di dalam aplikasi (satu login, satu RBAC) |
+| SIMS → Dokumen & Kurikulum → **Dokumen** → klik kode (mis. K1) | Dasbor dokumen **di dalam aplikasi**: bab, KPI, siapa sudah/belum membaca, dokumen terkait. Alamat langsung: `#dok/K1` |
+| SIMS → Dokumen & Kurikulum → **Rincian Isi Dokumen** | Versi CRUD 261 bagian (satu login, satu RBAC) |
 
-Cara memperbarui: kalau ada dokumen yang direvisi, jalankan
-`python3 scripts/extract_doc_structure.py` lalu `python3 scripts/build_dashboard_dokumen.py`
-dan `python3 scripts/build_breakdown_md.py`.
+Cara memperbarui (setelah dokumen direvisi):
+
+```bash
+python3 scripts/extract_doc_structure.py    # 261 bagian (judul bab/lembar)
+python3 scripts/extract_doc_detail.py       # isi nyata: teks, tabel, lembar, angka kunci
+python3 scripts/build_dasbor_dokumen.py     # pusat dokumen + 17 dasbor
+python3 scripts/build_breakdown_md.py       # breakdown Markdown
+```
 
 ## TK Al-Multazam Islamic Montessori School — Mojokerto
 **Yayasan Pendidikan Islam (YPI) Al-Multazam Mojokerto · Draf 1.0 · Desember 2026**  

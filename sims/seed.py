@@ -1019,6 +1019,23 @@ for kode, judul, kategori, path, jenis, audiens, pemilik, ringkas in DOK:
         'version': '1.0', 'status': 'berlaku', 'review_on': '2027-06-30',
         'summary': ringkas, 'updated_at': '2027-01-01 08:00:00'})
 
+
+# --- rincian isi dokumen (hasil ekstraksi struktur berkas asli) ---
+_STRUKTUR = os.path.join(os.path.dirname(__file__), '..', 'repo_almultazam', 'dokumen', '_struktur_dokumen.json')
+if not os.path.exists(_STRUKTUR):
+    _STRUKTUR = os.path.join(os.path.dirname(__file__), 'db', '_struktur_dokumen.json')
+if os.path.exists(_STRUKTUR):
+    _struktur = json.load(open(_STRUKTUR, encoding='utf-8'))
+    for kode, info in _struktur.items():
+        baris = cur.execute('SELECT id FROM documents WHERE code = ?', (kode,)).fetchone()
+        if not baris:
+            continue
+        for b in info.get('bagian', []):
+            insert('document_sections', {
+                'document_id': baris[0], 'seq': b['no'], 'title': b['judul'][:180],
+                'detail': (b.get('detail') or '')[:400] or None,
+                'ref': f"{info.get('jenis', '')} · {info.get('meta', '')}"})
+
 # wajib ganti sandi untuk satu akun contoh
 cur.execute("UPDATE users SET must_change_pw = 1 WHERE username = 'ustadzah'")
 

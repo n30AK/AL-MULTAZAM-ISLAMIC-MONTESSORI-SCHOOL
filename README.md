@@ -2,23 +2,42 @@
 
 | Folder | Isi |
 |---|---|
-| `website/` | 13 halaman situs sekolah (beranda, Toddler, TPQ, Kindergarten, biaya, blog, 3 artikel, formulir PPDB, brosur, kalender, 404). Mandiri: tanpa CDN, gambar tertanam, bisa dibuka langsung dari berkas. |
-| `sims/` | **Aplikasi SIMS v1.3.2** — 8 modul, 54 tabel + `sims_meta`, RBAC 8 peran, integrasi WhatsApp & payment gateway, rapor massal, penjadwal, paket deploy (Docker/Nginx/systemd), 94 asersi uji, `db/postgres/` untuk Supabase. |
-| `dokumen/` | KOSP, ATP 32 pekan, RPPH, panduan ustadzah, SOP keuangan, rencana bisnis 5 tahun, modul pelatihan, panduan go-live, blueprint SIMS, demo SIMS satu berkas. |
+| `website/` | 16 halaman situs sekolah (beranda, Toddler, TPQ, Kindergarten, biaya, blog, 3 artikel, formulir PPDB, brosur, kalender, 404). Mandiri: tanpa CDN, gambar tertanam, bisa dibuka langsung dari berkas. |
+| `sims/` | **Aplikasi SIMS v1.3.6** — 8 modul (termasuk Dokumen & Kurikulum + Rincian Isi Dokumen), 58 tabel + `sims_meta`, RBAC 8 peran, integrasi WhatsApp & payment gateway, rapor massal, penjadwal, paket deploy (Docker/Nginx/systemd), **107 asersi uji** lulus, `db/postgres/` untuk Supabase. |
+| `dokumen/` | 17 dokumen resmi (K1–K14 + P1–P3), matriks akses, **dashboard pusat dokumen**, breakdown per dokumen, plus SOP keuangan, panduan go-live, blueprint SIMS, demo SIMS satu berkas. |
 | `logo/` | Logo, mark, dan favicon. |
 | `scripts/` | Skrip pembangun dokumen (python-docx / openpyxl / reportlab) agar setiap dokumen dapat dibangun ulang. |
 
 **Mulai cepat:** `cd sims && python3 server.py 8090` → buka `http://localhost:8090`
 (login `admin` / `Almultazam2027!`). Basis data Supabase: lihat `sims/db/README.md`.
 
+### Pusat Dokumen (baru, v1.3.6)
+
+| Berkas | Untuk apa |
+|---|---|
+| `dokumen/Dashboard_Dokumen_Kurikulum.html` | **Pusat dokumen**: 17 kartu. Klik kartu mana pun → **dasbor khusus dokumen itu** (isi per bab, tabel asli, lembar kerja, angka kunci, dokumen terkait). Siap dicetak (Ctrl+P) |
+| `dokumen/dasbor/K1.html` … `P3.html` | 17 dasbor terpisah — untuk dibagikan atau dicetak satu dokumen saja |
+| `dokumen/Breakdown_Dokumen_K1-K14.md` | Breakdown tiap dokumen (K1–K14, P1–P3) dalam bentuk teks — untuk rapat/akreditasi |
+| `dokumen/_struktur_dokumen.json` | Data mentah 261 bagian, dipakai dashboard + SIMS |
+| SIMS → Dokumen & Kurikulum → **Dokumen** → klik kode (mis. K1) | Dasbor dokumen **di dalam aplikasi**: bab, KPI, siapa sudah/belum membaca, dokumen terkait. Alamat langsung: `#dok/K1` |
+| SIMS → Dokumen & Kurikulum → **Rincian Isi Dokumen** | Versi CRUD 261 bagian (satu login, satu RBAC) |
+
+Cara memperbarui (setelah dokumen direvisi):
+
+```bash
+python3 scripts/extract_doc_structure.py    # 261 bagian (judul bab/lembar)
+python3 scripts/extract_doc_detail.py       # isi nyata: teks, tabel, lembar, angka kunci
+python3 scripts/build_dasbor_dokumen.py     # pusat dokumen + 17 dasbor
+python3 scripts/build_breakdown_md.py       # breakdown Markdown
+```
+
+## TK Al-Multazam Islamic Montessori School — Mojokerto
+**Yayasan Pendidikan Islam (YPI) Al-Multazam Mojokerto · Draf 1.0 · Desember 2026**  
+**Pembaruan SIMS: Versi 1.3.6 · 1 Januari 2027**
+
 ---
 
 # PAKET DOKUMEN PENDIRIAN & OPERASIONAL
-## TK Al-Multazam Islamic Montessori School — Mojokerto
-**Yayasan Pendidikan Islam (YPI) Al-Multazam Mojokerto · Draf 1.0 · Desember 2026**  
-**Pembaruan SIMS: Versi 1.3.2 · 31 Desember 2026**
-
----
 
 ## A. DOKUMEN KURIKULUM (inti pendidikan)
 

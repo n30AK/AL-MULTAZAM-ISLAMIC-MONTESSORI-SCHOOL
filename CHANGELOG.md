@@ -21,9 +21,10 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
   (dokumen uji dihapus otomatis, payroll idempoten).
 
 ### Catatan
-- Data contoh `programs` masih memakai tarif lama (KINDY 700rb, TOD 500rb, TPQ 300rb) sehingga
-  halaman Konsistensi Biaya menampilkan **8 angka beda**. Tekan “Selaraskan dengan P3” untuk
-  menjadikannya 450rb/350rb/400rb. Tagihan yang sudah terbit tidak diubah (arsip historis).
+- Data contoh `programs` sengaja masih memakai tarif lama (KINDY 700rb, TOD 500rb, TPQ 300rb)
+  sehingga halaman Konsistensi Biaya menampilkan **8 angka beda** — ini memperagakan mekanismenya.
+  Menekan “Selaraskan dengan P3” sudah diuji: **8 selisih → 0**, tarif menjadi 450/350/400rb,
+  dan audit log mencatat `selaraskan_biaya`. Tagihan yang sudah terbit tidak diubah (arsip historis).
 
 ## [1.3.8] — 2027-01-01
 

@@ -94,6 +94,98 @@ payload['jobs'] = {
     'runs': rows('SELECT * FROM job_runs ORDER BY id DESC LIMIT 40'),
 }
 
+# ---------- v1.4.0: akuntansi terlihat ----------
+payload['journals'] = rows("""SELECT j.*, (SELECT COUNT(*) FROM journal_lines
+                          WHERE journal_id = j.id) AS lines
+                            FROM journals j ORDER BY j.date DESC, j.id DESC LIMIT 200""")
+payload['journal'] = {
+    str(j['id']): {
+        'header': j,
+        'lines': rows("""SELECT jl.*, a.code, a.name FROM journal_lines jl
+                          JOIN accounts a ON a.id = jl.account_id
+                         WHERE jl.journal_id = ? ORDER BY jl.id""", (j['id'],))}
+    for j in payload['journals']}
+payload['biaya'] = S.biaya_banding()
+
+# ---------- v1.7.0: pusat laporan (20 laporan siap cetak) ----------
+import reports as RPT
+payload['laporan_daftar'] = RPT.katalog(admin)
+payload['laporan'] = {}
+for _k in RPT.LAPORAN:
+    _st, _isi = RPT.ambil(_k, admin)
+    payload['laporan'][_k] = _isi if _st == 200 else {'error': _isi.get('error', 'gagal')}
+
+# ---------- v1.4.0: CMS pengaturan website ----------
+payload['situs'] = S.situs_pengaturan()
+
+# ---------- v1.5.0: pengumuman tersegmentasi ----------
+payload['sebaran'] = S.pengumuman_sebaran()
+
+# ---------- v1.4.0–v1.6.0: perpustakaan dokumen K1–K14 ----------
+payload['dok_sosialisasi'] = S.sosialisasi_dokumen()
+payload['dok_tinjauan'] = S.riwayat_tinjau()
+payload['dok_pengingat'] = S.pengingat_dokumen(kirim=False)
+
+_peran_valid = ['super_admin', 'kepala_sekolah', 'bendahara', 'akademik', 'ustadzah',
+                'hrd', 'inventaris', 'orang_tua']
+_dok_semua = rows('SELECT * FROM documents ORDER BY code')
+_dok_bagian = {d['id']: rows('SELECT seq, title, detail, ref FROM document_sections '
+                             'WHERE document_id = ? ORDER BY seq', (d['id'],)) for d in _dok_semua}
+_dok_baca = {d['id']: rows("""SELECT r.read_at, r.note, u.full_name, u.role
+                               FROM document_reads r JOIN users u ON u.id = r.user_id
+                              WHERE r.document_id = ? ORDER BY r.read_at DESC""", (d['id'],))
+             for d in _dok_semua}
+_semua_pengguna = rows('SELECT id, full_name, role FROM users WHERE is_active = 1 '
+                       'ORDER BY role, full_name')
+_dok_detail = {}
+for d in _dok_semua:
+    _aud = [a.strip() for a in (d['audience'] or '').split(',') if a.strip()]
+    _dibaca = _dok_baca.get(d['id'], [])
+    _sudah = {x['full_name'] for x in _dibaca}
+    _target = [t for t in _semua_pengguna if t['role'] in _aud]
+    _belum = [{'full_name': t['full_name'], 'role': t['role']}
+              for t in _target if t['full_name'] not in _sudah]
+    _terkait = rows('SELECT code, title, status FROM documents WHERE category = ? '
+                    'AND code <> ? ORDER BY code', (d['category'], d['code']))
+    _tinjauan = [r for r in payload['dok_tinjauan']['riwayat'] if r.get('code') == d['code']]
+    _bagian = _dok_bagian.get(d['id'], [])
+    _dok_detail[d['code']] = {
+        'dokumen': d, 'bagian': _bagian, 'dibaca': _dibaca, 'audiens': _aud,
+        'belum_baca': _belum, 'terkait': _terkait, 'tinjauan': _tinjauan,
+        'ringkas': {'bagian': len(_bagian), 'dibaca': len(_dibaca), 'target': len(_target),
+                    'terkait': len(_terkait), 'tinjauan': len(_tinjauan)}}
+payload['dok_detail'] = _dok_detail
+_tanpa_bagian = [{'code': d['code'], 'title': d['title']} for d in _dok_semua
+                 if not _dok_bagian.get(d['id'])]
+_lewat = [{'code': d['code'], 'title': d['title'], 'review_on': d['review_on']}
+          for d in _dok_semua if (d['review_on'] or '') and d['review_on'] < S.ref_date()]
+_tanpa_baca = [{'code': d['code'], 'title': d['title']} for d in _dok_semua
+               if not _dok_baca.get(d['id'])]
+_pemilik_luar = [{'code': d['code'], 'pemilik': d['owner_role'], 'audiens': d['audience']}
+                 for d in _dok_semua
+                 if (d['owner_role'] or '') and d['owner_role'] not in
+                 [x.strip() for x in (d['audience'] or '').split(',')]]
+_peran_aneh = [{'code': d['code'],
+                'peran': [x.strip() for x in (d['audience'] or '').split(',')
+                          if x.strip() and x.strip() not in _peran_valid]}
+               for d in _dok_semua
+               if any(x.strip() and x.strip() not in _peran_valid
+                      for x in (d['audience'] or '').split(','))]
+payload['dok_kesehatan'] = {
+    'acuan': S.ref_date(),
+    'jumlah': {'dokumen': len(_dok_semua),
+               'bagian': sum(len(v) for v in _dok_bagian.values()),
+               'pembaca': sum(len(v) for v in _dok_baca.values())},
+    'kategori': rows('SELECT category, COUNT(*) AS n FROM documents GROUP BY category '
+                     'ORDER BY category'),
+    'tanpa_bagian': _tanpa_bagian, 'lewat_tinjau': _lewat, 'tanpa_pembaca': _tanpa_baca,
+    'pemilik_luar_audiens': _pemilik_luar, 'peran_tak_dikenal': _peran_aneh,
+    'temuan': (len(_tanpa_bagian) + len(_lewat) + len(_tanpa_baca)
+               + len(_pemilik_luar) + len(_peran_aneh))}
+
+# ---------- halaman publik (kiosk/ustadzah/rencana) hanya untuk tautan ----------
+payload['publik'] = {'ustadzah': S.situs_ustadzah(), 'rencana': S.situs_rencana()}
+
 data_js = json.dumps(payload, ensure_ascii=False, default=str, separators=(',', ':'))
 
 # ---------- aset antarmuka
@@ -152,7 +244,8 @@ window.__STATIC__ = true;
 
     if (path === 'auth/login') return reply({ token: 'demo-token', user: D.user });
     if (path === 'auth/logout') return reply({ ok: true });
-    if (path === 'health') return reply({ ok: true, version: '1.0-demo' });
+    if (path === 'health') return reply({ ok: true, version: '1.7.0-demo',
+      db: { backend: 'sqlite', catatan: 'demo statis — data dibekukan di dalam berkas' } });
     if (path === 'me') return reply(D.meta);
     if (path === 'dashboard') return reply(D.dashboard);
 
@@ -161,6 +254,35 @@ window.__STATIC__ = true;
       if (k === 'pl') return reply(D.pl);
       if (k === 'trial-balance') return reply(D.tb);
       if (k === 'aging') return reply(D.aging);
+      if (k === 'journals') return reply(D.journals || []);
+      if (k === 'journal') return reply((D.journal || {})[q.get('id')] || { header: null, lines: [] });
+      if (k === 'biaya') return reply(D.biaya || {});
+    }
+    if (path === 'situs/pengaturan') {
+      if (method === 'PUT') return reply({ diubah: Object.keys(cmd(opts.body)).length,
+        field: Object.keys(cmd(opts.body)), catatan: 'Demo statis: perubahan tidak disimpan.' });
+      return reply(D.situs || {});
+    }
+    if (path === 'announcements/sebaran') return reply(D.sebaran || { jumlah: 0, pengumuman: [] });
+    if (path === 'dokumen/kesehatan') return reply(D.dok_kesehatan || {});
+    if (path === 'dokumen/sosialisasi') return reply(D.dok_sosialisasi || {});
+    if (path === 'dokumen/tinjauan') return reply(D.dok_tinjauan || {});
+    if (path === 'dokumen/pengingat') {
+      if (method === 'POST') return reply({ disiapkan: 0, dilewati: 0,
+        catatan: 'Demo statis: pesan WhatsApp tidak dikirim.' });
+      return reply(D.dok_pengingat || {});
+    }
+    if (path.startsWith('dokumen/') && path.split('/').length === 2) {
+      const kode = decodeURIComponent(path.slice(8));
+      return reply((D.dok_detail || {})[kode] || { error: 'Dokumen tidak ada' }, D.dok_detail && D.dok_detail[kode] ? 200 : 404);
+    }
+    if (path === 'laporan/daftar')
+      return reply({ acuan: (D.dashboard && D.dashboard.ref_date) || '', modul: ['Akademik', 'Keuangan', 'SDM',
+        'Operasional', 'Dokumen'], laporan: D.laporan_daftar || [] });
+    if (path.startsWith('laporan/')) {
+      const kode = decodeURIComponent(path.slice(8));
+      const isi = (D.laporan || {})[kode];
+      return isi ? reply(isi) : reply({ error: 'Laporan tidak dikenal' }, 404);
     }
     if (path === 'hr/periods') return reply(D.periods);
     if (path.startsWith('hr/payroll')) {
@@ -234,7 +356,7 @@ window.__STATIC__ = true;
     const bar = document.createElement('div');
     bar.innerHTML = '<b>Mode demo statis</b> — data contoh dibekukan di dalam berkas ini. ' +
       'Menu, pencarian, urutan, dan formulir berfungsi; perubahan tidak tersimpan setelah halaman dimuat ulang. ' +
-      'Untuk versi penuh, jalankan <code>sims/server.py</code>.';
+      'Untuk versi penuh, jalankan <b style="color:#ffe9a8">sims/server.py</b>.';
     bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:900;background:#0f4d3a;color:#e8f2ed;' +
       'font:12.5px/1.5 Inter,Segoe UI,system-ui,sans-serif;padding:9px 16px;text-align:center;' +
       'box-shadow:0 -6px 20px rgba(0,0,0,.18)';
@@ -250,7 +372,7 @@ html = f"""<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SIMS Al-Multazam Montessori — Demo</title>
+<title>SIMS Al-Multazam Montessori — Demo v1.7</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f4d3a'/><path d='M50 22 L74 36 L74 64 L50 78 L26 64 L26 36 Z' fill='none' stroke='%23c9a227' stroke-width='6'/><circle cx='50' cy='50' r='8' fill='%23c9a227'/></svg>">
 <style>
 {css}
@@ -281,7 +403,7 @@ html = f"""<!DOCTYPE html>
   <aside class="sidebar">
     <div class="brand">
       <svg viewBox="0 0 100 100" width="34" height="34"><rect width="100" height="100" rx="22" fill="#c9a227"/><path d="M50 22 L74 36 L74 64 L50 78 L26 64 L26 36 Z" fill="none" stroke="#0f4d3a" stroke-width="6"/><circle cx="50" cy="50" r="8" fill="#0f4d3a"/></svg>
-      <div class="brand-txt"><b>Al-Multazam</b><span>SIMS v1.3</span></div>
+      <div class="brand-txt"><b>Al-Multazam</b><span>SIMS v1.7</span></div>
     </div>
     <nav id="nav"></nav>
     <div class="sidebar-foot">
@@ -321,5 +443,8 @@ open(OUT, 'w', encoding='utf-8').write(html)
 print(f'\nEkspor selesai: {OUT}')
 print(f'  ukuran       : {os.path.getsize(OUT)/1024/1024:.2f} MB')
 print(f'  resource     : {len(data_res)}')
+print(f'  jurnal       : {len(payload["journals"])} · dokumen {len(_dok_semua)}'
+      f' · pengumuman sebaran {len(payload["sebaran"]["pengumuman"])}')
+print(f'  temuan pemeriksa dokumen: {payload["dok_kesehatan"]["temuan"]}')
 for k, v in sorted(sizes.items(), key=lambda x: -x[1])[:8]:
     print(f'    {k:<22}{v:>6} baris')

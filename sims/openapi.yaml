@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: SIMS Al-Multazam Montessori
-  version: 1.4.0
+  version: 1.7.0
   description: >
     API Sistem Informasi Manajemen Sekolah. Seluruh endpoint mengembalikan JSON.
     Autentikasi memakai Bearer token hasil `/api/auth/login`; endpoint bertanda
@@ -295,6 +295,65 @@ paths:
         '400': {description: Kolom belum diisi}
         '404': {description: NIS dan tanggal lahir tidak cocok}
         '429': {description: Terlalu banyak percobaan (5 per 10 menit per IP)}
+  /public/ustadzah:
+    get:
+      summary: Profil ustadzah & tim (publik, untuk halaman /ustadzah)
+      security: []
+      tags: [publik]
+      responses:
+        '200': {description: acuan, sekolah, ringkas (orang/departemen), ustadzah (nama, jabatan, unit, pendidikan, wali kelas, jumlah setoran)}
+  /public/rencana:
+    get:
+      summary: Rencana sekolah tahun ajaran (publik, untuk halaman /rencana)
+      security: []
+      tags: [publik]
+      responses:
+        '200': {description: acuan, sekolah, tahun_ajaran, biaya per program, dokumen KOSP/K14, agenda, fokus_tahun}
+  /public/kiosk/kode:
+    post:
+      summary: Tukar kode wali 6 digit menjadi data anak di kiosk (publik, sekali pakai)
+      tags: [publik]
+      security: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [kode]
+              properties:
+                kode: {type: string, example: '482913'}
+      responses:
+        '200': {description: murid, nis, anak (siswa, kehadiran, tagihan, pembayaran, tahfidz, rapor, wali tanpa kontak), pengumuman}
+        '400': {description: Kode bukan 6 angka}
+        '404': {description: Kode tidak dikenal atau sudah hangus}
+        '410': {description: Kode sudah dipakai atau kedaluwarsa (5 menit)}
+        '429': {description: Terlalu banyak percobaan (10 per 10 menit per IP)}
+  /portal/kode:
+    post:
+      summary: Wali membuat kode akses kiosk sekali pakai (6 digit, 5 menit)
+      tags: [publik]
+      responses:
+        '200': {description: kode, berlaku_sampai, detik (300), murid, nis}
+        '403': {description: Bukan akun wali murid}
+        '422': {description: Akun belum terhubung ke data murid}
+  /announcements/sebaran:
+    get:
+      tags: [akademik]
+      summary: Daftar pengumuman + sasaran + status penyebaran WhatsApp
+      responses:
+        '200': {description: jumlah, pengumuman (kelas, sasaran, penerima wali, wa_terkirim, wa_antre)}
+        '403': {description: Peran tidak berhak}
+  /announcements/{id}/siarkan:
+    post:
+      tags: [akademik]
+      summary: Siapkan pesan WhatsApp pengumuman untuk wali murid sasaran
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: integer}}
+      responses:
+        '200': {description: id, judul, sasaran, wali, disiapkan, dilewati (anti-duplikat 7 hari)}
+        '403': {description: Hanya kepala sekolah/akademik/super admin}
+        '404': {description: Pengumuman tidak ditemukan}
+        '422': {description: Pengumuman belum berstatus terbit}
   /dokumen/sosialisasi:
     get:
       tags: [dokumen]
@@ -420,6 +479,30 @@ paths:
       responses:
         '200': {description: Diterima}
         '401': {description: Tanda tangan tidak valid}
+  /laporan/daftar:
+    get:
+      tags: [laporan]
+      summary: Katalog laporan yang boleh dibuka peran pengguna
+      responses:
+        '200':
+          description: Daftar laporan (kode, nama, modul, keterangan) + tanggal acuan
+  /laporan/{kode}:
+    get:
+      tags: [laporan]
+      summary: Isi satu laporan siap cetak (kolom, baris, ringkas, total)
+      parameters:
+        - in: path
+          name: kode
+          required: true
+          schema: {type: string}
+      responses:
+        '200':
+          description: |
+            Bentuk seragam: `judul`, `subjudul`, `acuan`, `kolom[]`, `baris[]`,
+            `ringkas[]`, `total`, `catatan`. Dipakai oleh halaman `#laporan/<kode>`
+            dan tombol **Cetak / PDF**.
+        '403': {description: Peran tidak berhak}
+        '404': {description: Kode laporan tidak dikenal}
 components:
   securitySchemes:
     bearerAuth:

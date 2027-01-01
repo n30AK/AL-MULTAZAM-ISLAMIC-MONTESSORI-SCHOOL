@@ -2,6 +2,261 @@
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [1.7.0] — 2027-01-01
+
+**Pusat Laporan + tombol Cetak yang benar-benar mencetak.** Sebelumnya menu "Laporan"
+hanya berisi satu halaman (laba rugi, neraca saldo, aging) dan tombol "Cetak" di
+Dashboard/Akuntansi memanggil `window.print()` tanpa menyiapkan lembar cetak — hasilnya
+kertas kosong. Sekarang ada **20 laporan siap cetak** yang bisa dibuka per modul, dan
+setiap laporan punya **Cetak / PDF** serta **Ekspor CSV**.
+
+### Ditambahkan
+- **`reports.py` — mesin laporan** (registry 20 laporan). Semua laporan mengembalikan
+  bentuk seragam: `judul`, `subjudul`, `acuan`, `kolom[]` (`align` + `fmt`:
+  `text|num|rp|pct|tgl`), `baris[]`, `ringkas[]`, `total`, `catatan`. Satu mesin cetak di
+  antarmuka menangani semuanya, jadi menambah laporan baru cukup menambah satu fungsi.
+- **Laporan Akademik (6)** — Daftar Murid per Kelas, Rekap Kehadiran per Kelas (hadir/
+  sakit/izin/alpa + persentase), Rekap Setoran Tahfidz, Capaian Asesmen per Kelas
+  (BB/MB/BSH/BSB), Status Rapor Naratif (tersusun vs belum), Agenda & Kalender Kegiatan.
+- **Laporan Keuangan (6)** — Daftar Tagihan Belum Lunas, Rekap Penerimaan Pembayaran,
+  Rekap Pengeluaran, Laba Rugi, Neraca Saldo (D/K), Umur Piutang (aging + kelompok umur).
+- **Laporan SDM (3)** — Rekap Payroll (gaji pokok, tunjangan, potongan, diterima),
+  Rekap Kehadiran Pegawai (termasuk menit terlambat), Rekap Izin & Cuti.
+- **Laporan Operasional & Dokumen (5)** — Stok Barang (tanda "PERLU BELI"), Buku &
+  Sirkulasi, Penjualan Kantin, Aset Tetap + nilai buku, Status Sosialisasi Dokumen K1–K14.
+- **`GET /api/laporan/daftar`** (katalog terfilter peran) dan **`GET /api/laporan/<kode>`**.
+  Hak akses per laporan: bendahara tidak melihat stok/aset, ustadzah tidak melihat payroll,
+  HRD melihat payroll & cuti, wali murid ditolak (403), kode tak dikenal → 404.
+- **Grup menu "Laporan" di sidebar** — Pusat Laporan + 20 tautan, dikelompokkan per modul
+  dengan penghitung, dan halaman **Pusat Laporan** (`#laporan`) berisi kartu + saringan
+  modul (Semua/Akademik/Keuangan/SDM/Operasional/Dokumen).
+
+### Diperbaiki
+- **Tombol "Cetak" di `#akuntansi` dan `#kesehatan` sekarang bermakna** — masing-masing
+  menuju laporan Neraca Saldo dan Status Sosialisasi Dokumen yang punya lembar cetak nyata
+  (sebelumnya `window.print()` tanpa `.print-area` → kertas kosong).
+- **Tombol "Cetak" di halaman dokumen** mencetak **Lembar Kendali Dokumen**: kop sekolah,
+  kode/versi/pemilik/status/tinjau ulang, audiens wajib baca, jumlah bagian, jumlah sudah
+  dan belum membaca, daftar bagian/bab, dan blok tanda tangan.
+- **Tautan lama `#laporan/keuangan` dan `#laporan/sdm` tetap hidup** — diarahkan ke Pusat
+  Laporan dengan saringan modul terkait (tidak ada tautan mati).
+
+### Rincian lembar cetak
+- Kop sekolah (nama, alamat, telepon, surel) + garis ganda, judul laporan, subjudul,
+  baris meta (acuan data, jumlah baris, tanggal & petugas pencetak).
+- Tabel ringkasan angka kunci, lalu tabel data dengan kepala berulang tiap halaman
+  (`display:table-header-group`), baris zebra, angka rata kanan `tabular-nums`,
+  dan satu baris TOTAL.
+- Blok tanda tangan dua kolom (mis. Bendahara & Kepala Sekolah, sesuai modul) + footer.
+- Kolom dibaca dari definisi laporan, jadi tabel 9 kolom otomatis memakai varian `padat`.
+- `@page A4 portrait, margin 13/12 mm`; hanya `.print-area` yang tampil saat mencetak.
+
+### Pengujian
+- **Rangkaian uji baru `laporan`** (26 asersi): katalog 20 laporan, filter peran
+  (bendahara/ustadzah/HRD/wali), 20 laporan tersusun tanpa galat, semua kolom ada di setiap
+  baris, **neraca saldo debit = kredit**, laba rugi = pendapatan − beban, neraca saldo sama
+  dengan `/api/finance/trial-balance`, sisa tagihan = total − dibayar, total aging = total
+  tagihan, payroll: diterima = gaji + tunjangan − potongan, kehadiran: H+S+I+A = hari.
+  Total seluruh rangkaian: **250 asersi, 0 gagal**.
+- **`tools/cek_laporan.py`** (peramban, server hidup): 20 item sidebar, 20 kartu, saringan
+  modul, 10 laporan diuji klik **Cetak** (memeriksa kop/kolom/baris/ringkas/tanda tangan/
+  total di `.print-area`), mode cetak (`#app` tersembunyi, `.print-area` tampil), unduhan CSV.
+- **`tools/cek_demo_laporan.py`** (demo satu berkas): 20 laporan dirender + 20 lembar cetak
+  terbentuk, tanpa galat JS.
+- **`tools/cek_demo.py`** diperluas: 30 pemeriksaan (katalog 20 laporan, 13 laporan kunci
+  berisi baris, 20 laporan tanpa galat, label v1.7, tanpa CDN).
+- **`Contoh_Hasil_Cetak_Laporan.pdf`** (10 halaman) dihasilkan langsung dari tombol
+  **Cetak / PDF** pada 8 laporan — bukti hasil cetak, bukan tangkapan layar.
+
+## [1.6.1] — 2027-01-01
+
+Demo satu berkas (`SIMS_AlMultazam_Demo.html`) disusulkan ke rilis terakhir — sebelumnya masih
+berhenti di v1.3, sehingga halaman baru tampil kosong.
+
+### Diperbaiki
+- **`export_static.py` mengekspor fitur v1.4–v1.6.** Lapisan tiruan API (`shim`) menambah rute:
+  `finance/journals` + `finance/journal?id=` + `finance/biaya` (halaman **Akuntansi**),
+  `situs/pengaturan` (**CMS website**, simpan dijawab "demo statis"), `announcements/sebaran`
+  (**Sebaran pengumuman**), `dokumen/kesehatan` + `dokumen/sosialisasi` + `dokumen/tinjauan` +
+  `dokumen/pengingat` + `dokumen/<kode>` (**perpustakaan dokumen K1–K14**, kini lengkap dengan
+  bukti baca, riwayat tinjauan, dan rincian per bab), serta `health` yang menyebut backend.
+- **Rincian dokumen di demo mengikuti bentuk server** (`dokumen`, `bagian`, `dibaca`, `audiens`,
+  `belum_baca`, `terkait`, `tinjauan`, `ringkas`) — sebelumnya halaman `#dok/K1` gagal dirender
+  karena `d.ringkas` tidak ada.
+- Label versi demo menjadi **SIMS v1.6**; teks bilah bawah tidak lagi menyisakan kotak gelap
+  (`<code>` di atas latar hijau).
+
+### Ditambahkan
+- **`tools/cek_demo.py`** — memeriksa hasil ekspor: 11 rute tiruan, 5 kelompok data yang
+  dibekukan, 0 temuan pemeriksa dokumen, label versi, dan **tidak ada aset luar/CDN**
+  (supaya demo tetap aman dibuka luring/lampiran surel).
+- **`make demo`** — ekspor demo + pemeriksaan otomatis dalam satu perintah.
+
+### Pengujian
+- Demo hasil ekspor diuji di peramban: `#akuntansi` (118 baris teks), `#situs`, `#sebaran`,
+  `#kesehatan` (42 baris, 0 temuan), `#sosialisasi`, `#tinjauan`, `#biaya`, `#dok/K1` (180 baris,
+  60 bab), `#portal` — tanpa galat JavaScript. `tools/cek_demo.py`: **19 lulus, 0 gagal**.
+
+## [1.6.0] — 2027-01-01
+
+Rilis "dua arah yang selama ini menggantung": SIMS bisa dijalankan di atas PostgreSQL/Supabase,
+dan pemeriksa dokumen K1–K14 **bersih tanpa temuan**.
+
+### Ditambahkan
+- **`dbdriver.py` — lapisan basis data SQLite *atau* PostgreSQL.** Selama ini `server.py` memanggil
+  `sqlite3` langsung, jadi pernyataan di `db/README.md` ("cukup mengganti lapisan koneksi") belum
+  ada wujudnya. Kini `q()`/`x()`/`conn()` menuju satu modul:
+  * bawaan tetap **SQLite**, tanpa dependensi baru — perilaku tidak berubah sama sekali;
+  * bila `SIMS_DB_URL` (atau `DATABASE_URL`) berisi URL `postgresql://…` **dan** `psycopg`
+    terpasang, SIMS memakai PostgreSQL/Supabase;
+  * `translate()` menerjemahkan dialek SQLite yang dipakai aplikasi: `?` → `%s`,
+    `GROUP_CONCAT(x, ', ')` → `string_agg(x, ', ')`, `LIKE` → `ILIKE` (menjaga sifat tidak peka
+    huruf besar/kecil milik SQLite), `IFNULL` → `coalesce`, `datetime('now')`/`date('now')` →
+    `now()`/`current_date`, `INSERT OR IGNORE` → `ON CONFLICT DO NOTHING`; `INSERT OR REPLACE`
+    ditolak dengan pesan jelas, bukan diterjemahkan diam-diam salah;
+  * `last_id()` menyamakan `lastrowid` (SQLite) dengan `lastval()` (PostgreSQL) sehingga jurnal
+    dan penyisipan berantai tetap dapat id-nya.
+- **`tools/cek_db.py`** — pemeriksa backend sebelum dipakai sungguhan: versi PostgreSQL,
+  20 tabel/view penting, 7 kueri aplikasi yang sudah diterjemahkan, dan 6 indeks unik yang
+  dibutuhkan `ON CONFLICT` (termasuk `report_cards(student_id, term_id)`).
+- **`GET /api/health`** kini menyebut `db.backend` (`sqlite`/`postgres`) dan menyamarkan sandi
+  pada URL (`//***@`) — berguna untuk healthcheck nginx/VPS.
+- **Rangkaian uji baru `db`** (`tests/test_dbdriver.py`, 26 asersi) yang berjalan tanpa server
+  maupun PostgreSQL.
+
+### Diperbaiki
+- **Pemeriksa dokumen: 19 temuan → 0.** `seed.py` kini mengisi **bukti sosialisasi** yang nyata:
+  24 `document_reads` (tiap dokumen punya ≥1 pembaca, cakupan 60% sehingga halaman sosialisasi
+  tetap menunjukkan sisa kewajiban), dan **2 `document_reviews`** untuk K3 serta P3 yang jadwal
+  tinjau ulangnya sudah lewat — versi naik `1.0 → 1.1`, jadwal berikutnya +12 bulan. Sebelumnya
+  halaman pemeriksa selalu melaporkan "17 dokumen belum pernah dibaca" dan 2 tinjauan lewat
+  karena basis data contoh tidak punya catatan apa pun.
+- Kartu "Bersih — tidak ada temuan" tidak lagi memakan tinggi berlebih; label versi sidebar
+  menjadi `SIMS v1.6`.
+
+### Pengujian
+- 8 asersi baru di `test_ops.py` (pemeriksa dokumen 0 temuan, setiap dokumen punya rincian &
+  pernah dibaca, sisa kewajiban baca masuk akal, riwayat tinjauan ≥ 2, `/health` menyebut backend
+  tanpa membocorkan sandi) + 26 asersi `test_dbdriver.py` → total **224 asersi** pada 5 rangkaian.
+
+## [1.5.2] — 2027-01-01
+
+Perbaikan keterbacaan neraca di halaman `#akuntansi` + koreksi keterangan tentang Supabase.
+
+### Diperbaiki
+- **KPI "Kewajiban + Ekuitas" tidak lagi membingungkan** — sebelumnya angkanya
+  Rp 275,7 jt di samping "Total Aset" Rp 369,9 jt, sehingga terbaca seolah neraca tidak
+  seimbang. Kekurangannya sebenarnya **laba berjalan Rp 94,2 jt** yang belum ditutup ke
+  ekuitas karena tahun buku masih berjalan. Kini: sub-label menyebut laba berjalan, dan ada
+  **kartu uji neraca** yang menuliskan `Aset = Kewajiban + Ekuitas + laba berjalan` dengan
+  tanda ✓/✗ beserta nilai selisih bila ada.
+- **Saldo pasiva tidak lagi dijumlah sebagai nilai absolut** — `Math.abs()` membuat akun kontra
+  seperti *Prive* (bersaldo debit) justru **menambah** kewajiban+ekuitas. Sekarang saldo dipakai
+  apa adanya. (Data contoh belum punya akun kontra, jadi angkanya tidak berubah — tetapi
+  perhitungannya kini benar untuk akun kontra.)
+
+### Dikoreksi (keterangan yang terlalu jauh)
+- **SIMS berjalan di SQLite** (`server.py` memakai `sqlite3`; tidak ada driver PostgreSQL di
+  dalam repo). Proyek Supabase adalah **cermin** untuk pelaporan/pemeriksaan, bukan basis data
+  operasional. Karena itu v1.5.1 bukan "memperbaiki rapor massal yang selalu gagal", melainkan:
+  (a) migrasi `14_kiosk_kode.sql` bisa dijalankan, (b) cermin **menjaga keunikan** NIS, nomor
+  kuitansi, kode akun, dan `report_cards(student_id, term_id)`, dan (c) bila kelak adaptor
+  PostgreSQL dipakai, `ON CONFLICT` sudah punya indeks rujukan.
+- `db/README.md` — kalimat "cukup mengganti lapisan koneksi" diberi catatan bahwa **adaptor
+  PostgreSQL belum disertakan**; cermin dipakai lewat SQL Editor/psql, bukan oleh server SIMS.
+
+### Pengujian
+- 3 asersi baru (total **190**): `aset = kewajiban + ekuitas + laba berjalan`, neraca saldo
+  debit = kredit, dan penjaga akun kontra tidak dibalik tandanya.
+
+## [1.5.1] — 2027-01-01
+
+Perbaikan migrasi Supabase. Ditemukan saat menjalankan `14_kiosk_kode.sql` di SQL Editor:
+`ERROR: 42P10: there is no unique or exclusion constraint matching the ON CONFLICT specification`.
+
+### Diperbaiki
+- **`14_kiosk_kode.sql` tidak lagi memakai `ON CONFLICT`** — penyisipan templat `WA_PENGUMUMAN`
+  kini "insert … where not exists + update", lalu indeks unik dibuat eksplisit. Penyebabnya:
+  `message_templates.code` **tidak unik** di cermin PostgreSQL (lihat di bawah).
+  Sekalian: `kiosk_codes.id`/`user_id` menjadi `bigint` (sepadan `users.id`), duplikat kode
+  dibersihkan sebelum indeks unik, dan berkas aman dijalankan berulang.
+- **`15_indeks_unik.sql` (baru)** — menambahkan **29 indeks unik** yang hilang: `students.nis`,
+  `users.username`, `employees.nip`, `accounts.code`, `invoices.invoice_no`,
+  `payments.receipt_no`, `journal_no`, `voucher_no`, `programs.code`, `subjects.code`,
+  `documents.code`, `message_templates.code`, `books.code`, `items.sku`, `assets.asset_no`,
+  `leads.reg_no`, `posts.slug`, `pages.slug`, `canteen_*`, `payrolls`, `budgets`,
+  `attendance(student_id, date)`, `employee_attendance(employee_id, date)`,
+  `document_sections(document_id, seq)`, dan **`report_cards(student_id, term_id)`**.
+  Setiap indeks dibuat dalam blok penjaga: bila ada data ganda, indeks itu dilewati (bukan
+  menggagalkan seluruh skrip) dan sebabnya dicatat di tabel laporan `_laporan_indeks_unik`.
+- **Rapor massal di Supabase** — `INSERT … ON CONFLICT (student_id, term_id)` pada `report_cards`
+  sebelumnya pasti gagal (`42P10`) karena kunci uniknya tidak pernah terbawa ke PostgreSQL.
+  Dengan `15_indeks_unik.sql`, penyusunan narasi satu kelas dan penyusunan ulang berjalan normal.
+
+### Diubah
+- **`gen_pg.py`** — pembangkit SQL PostgreSQL kini juga membaca `pragma index_list` (origin `u`)
+  dan menulis `create unique index` untuk setiap CONSTRAINT UNIQUE, jadi instalasi baru tidak
+  lagi kehilangan kunci unik. `01_tables.sql`, `02_constraints.sql`, `03_indexes.sql`, dan
+  `07_seed_00_reset.sql` dibangkitkan ulang (kini memuat `kiosk_codes`, `documents`,
+  `document_sections`, `document_reads`, `document_reviews`, `biaya_referensi`).
+- `db/README.md` — bagian **"Proyek Supabase yang sudah berjalan — tambalan v1.5.1"** dengan
+  urutan menjalankan `15` lalu `14`, plus cara membaca laporan indeks.
+
+### Pengujian
+- 1 asersi baru (total **187**): menyusun narasi rapor dua kali tidak menggandakan baris
+  `report_cards` — penjaga bahwa kunci unik tetap ada.
+
+## [1.5.0] — 2027-01-01
+
+Rilis "sekolah terbuka untuk wali": profil ustadzah, rencana sekolah, pengumuman tersegmentasi
+sampai ke WhatsApp wali, dan portal wali di layar kiosk tanpa mengetik NIS di tempat umum.
+
+### Ditambahkan
+- **Halaman publik profil ustadzah (`/ustadzah`)** — 14 ustadzah & tim, dikelompokkan per unit
+  (Akademik, Keuangan, Manajemen, Operasional), kolom pencarian langsung (nama, jabatan, unit,
+  pendidikan), kartu memuat nama panggilan, jabatan, tahun bergabung, wali kelas, pendidikan &
+  sertifikasi, serta jumlah catatan setoran tahfidz. API: `GET /api/public/ustadzah` — **tanpa**
+  NIK, NPWP, rekening, atau gaji.
+- **Halaman publik "Rencana Sekolah" (`/rencana`)** — KPI (program aktif, agenda terjadwal, SPP
+  terendah, dokumen acuan), tabel **program & biaya** (SPP, uang pangkal, formulir), **5 fokus
+  tahun**, **agenda tahun ajaran** dikelompokkan per bulan, serta ringkasan **KOSP** (11 bab +
+  4 lampiran) dan **K14** (PAUD/TK, 10 bab). API: `GET /api/public/rencana`.
+- **Pengumuman tersegmentasi** — `pengumuman_publik()` kini menyaring audiens `pegawai`
+  (hanya `orang_tua`/`semua`/`umum` yang tayang di situs & kiosk) dan menghormati `expire_at`.
+  Pengumuman berkelas tampil hanya untuk kelas sasaran.
+- **Sebaran pengumuman ke WhatsApp wali (`#sebaran`)** — tabel pengumuman: judul, tanggal terbit,
+  sasaran (audiens atau kelas), jumlah **wali penerima** (guardian `is_billing`), status pesan
+  (`terkirim` / `di antrean`), tombol **Siarkan WA**. API: `GET /api/v1/announcements/sebaran`
+  dan `POST /api/v1/announcements/<id>/siarkan` (super_admin/kepala_sekolah/akademik, dicatat
+  sebagai audit `sebar_pengumuman`, anti-duplikat 7 hari per nomor, templat `WA_PENGUMUMAN`).
+- **Prioritas pengumuman di kiosk** — pengumuman bertanda *penting/segera/mendesak/wajib/batas
+  akhir* dinaikkan ke atas dengan garis emas dan label **PENTING**; bila teks berjalan kosong,
+  kiosk memakai judul pengumuman penting sebagai ticker. Slide kiosk bertambah jadi **6**
+  (ditambah *Rencana Sekolah Tahun Ini*: 4 fokus + 3 paket biaya).
+- **Portal wali di kiosk tanpa mengetik NIS** — wali menekan **Buat kode akses kiosk** di Portal
+  Wali (`POST /api/v1/portal/kode`), lalu memasukkan **6 angka** pada tab **Kode wali** di kiosk
+  (`POST /api/public/kiosk/kode`). Kode berlaku **5 menit**, **sekali pakai** (hangus setelah
+  dipakai, kode lama otomatis dihapus saat kode baru dibuat), dibatasi 10 percobaan per IP per
+  10 menit, layar tertutup sendiri setelah 90 detik. Panel kini juga memuat **pengumuman untuk
+  wali**. Data yang dikirim tetap terbatas (tanpa telepon wali, alamat, NIK).
+
+### Basis data
+- Tabel baru `kiosk_codes` (`code` unik 6 digit, `user_id`, `created_at`, `expires_at`, `used_at`)
+  + indeks `ix_kiosk_codes_code`. Migrasi: jalankan blok `kiosk_codes` pada `schema.sql`.
+- Templat pesan baru `WA_PENGUMUMAN` di `seed.py`.
+
+### Diubah
+- `situs_publik()` memakai `pengumuman_publik()` (sebelumnya query sendiri tanpa filter audiens
+  `pegawai`); tambahan `GET /api/public/ustadzah` & `/api/public/rencana` membawa `acuan` tanggal
+  data sehingga halaman publik menyebut sumber acuannya.
+- Menu **CMS & Komunikasi** menambah sub-menu *Sebaran Pengumuman*, *Halaman Ustadzah*,
+  *Halaman Rencana Sekolah*; Portal Wali menambah kartu kode akses kiosk.
+
+### Pengujian
+- 21 asersi baru (total **186**): profil ustadzah & rencana, filter audiens publik, hak akses
+  sebaran, idempotensi siarkan, siklus kode kiosk (buat → tukar → 410 → kode acak 404 → format
+  salah 400 → kode lama hangus), dan pemeriksaan data sensitif kiosk.
+
 ## [1.4.0] — 2027-01-01
 
 Rilis "akuntansi terlihat, website bisa diatur, dan kiosk untuk wali murid".

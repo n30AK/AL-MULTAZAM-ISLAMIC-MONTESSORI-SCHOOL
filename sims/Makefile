@@ -4,13 +4,16 @@
 PY ?= python3
 PORT ?= 8090
 
-.PHONY: help run seed test lint backup zip clean docker docker-run
+.PHONY: help run seed test lint backup zip demo cek-laporan contoh-pdf clean docker docker-run
 
 help:
 	@echo "make run       jalankan server di port $(PORT)"
 	@echo "make seed      bangun ulang basis data + data contoh"
 	@echo "make test      jalankan seluruh rangkaian uji (basis data sementara)"
 	@echo "make backup    cadangkan basis data ke backups/"
+	@echo "make demo      ekspor demo satu berkas HTML (tanpa server)"
+	@echo "make cek-laporan  uji 20 laporan + lembar cetaknya di peramban (server :$(PORT))"
+	@echo "make contoh-pdf   buat Contoh_Hasil_Cetak_Laporan.pdf dari tombol Cetak"
 	@echo "make zip       buat paket distribusi SIMS_AlMultazam_v1.zip"
 	@echo "make docker    bangun image docker"
 	@echo "make clean     hapus cache dan berkas sementara"
@@ -24,9 +27,20 @@ seed:
 test:
 	$(PY) tests/run_all.py
 
+demo:
+	$(PY) export_static.py
+	$(PY) tools/cek_demo.py
+
+cek-laporan:
+	$(PY) tools/cek_laporan.py
+	$(PY) tools/cek_demo_laporan.py
+
+contoh-pdf:
+	$(PY) tools/buat_contoh_pdf.py
+
 lint:
-	$(PY) -m compileall -q server.py resources.py jobs.py integrations.py seed.py export_static.py
-	$(PY) -c "import ast,sys;[ast.parse(open(f).read()) for f in ['server.py','resources.py','jobs.py','integrations.py']];print('sintaks ok')"
+	$(PY) -m compileall -q server.py resources.py jobs.py integrations.py reports.py seed.py export_static.py
+	$(PY) -c "import ast,sys;[ast.parse(open(f).read()) for f in ['server.py','resources.py','jobs.py','integrations.py','reports.py']];print('sintaks ok')"
 
 backup:
 	$(PY) jobs.py backup

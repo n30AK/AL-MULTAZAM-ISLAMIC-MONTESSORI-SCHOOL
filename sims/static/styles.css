@@ -214,9 +214,44 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
   width:38px;height:38px;font-size:17px;color:var(--ink);margin-right:12px}
 @media (max-width:860px){.menu-btn{display:inline-flex;align-items:center;justify-content:center}}
 
+/* ---------- pusat laporan (layar) ---------- */
+.lap-chipbar{display:flex;gap:6px;flex-wrap:wrap}
+.chip-btn{font:inherit;font-size:12px;font-weight:600;color:#5f7168;background:#f4f1e8;
+  border:1px solid #e2ded4;border-radius:20px;padding:6px 12px;cursor:pointer;transition:.15s}
+.chip-btn:hover{background:#f7efd6;color:#7a5f10}
+.chip-btn.aktif{background:#0f4d3a;border-color:#0f4d3a;color:#f7efd6}
+.lap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.lap-card{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #e6e2d8;
+  border-radius:13px;padding:14px 15px;text-decoration:none;transition:.15s;box-shadow:0 1px 2px rgba(15,77,58,.04)}
+.lap-card:hover{border-color:#0f4d3a;box-shadow:0 4px 14px rgba(15,77,58,.12);transform:translateY(-1px)}
+.lap-ic{width:34px;height:34px;border-radius:10px;background:#eef4f0;color:#0f4d3a;
+  display:flex;align-items:center;justify-content:center;flex:none}
+.lap-nama{font-size:13.4px;font-weight:700;color:#0f4d3a;line-height:1.35}
+.lap-ket{font-size:11.8px;color:#5f7168;margin-top:3px;line-height:1.45}
+.lap-mod{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:#a08a2a;margin-top:6px}
+.lap-go{color:#c2cbc5;font-size:20px;line-height:1;align-self:center}
+.lap-eyebrow{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#a08a2a}
+.lap-ringkas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.lap-rk{background:#fff;border:1px solid #e6e2d8;border-left:3px solid #0f4d3a;border-radius:11px;padding:11px 13px}
+.lap-rk .lbl{font-size:10.8px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#5f7168}
+.lap-rk .val{font-size:17px;font-weight:750;color:#0f4d3a;margin-top:3px;font-variant-numeric:tabular-nums}
+.lap-tbl thead th{position:sticky;top:0;background:#f6f4ee;z-index:1}
+.lap-tbl td,.lap-tbl th{white-space:nowrap}
+.lap-tbl.padat td,.lap-tbl.padat th{font-size:11.6px;padding:7px 8px}
+.lap-total td{background:#f6f4ee;font-weight:750;color:#0f4d3a}
+.lap-catatan{font-size:12px;color:#5f7168;background:#fbfaf5;border-left:3px solid #c9a227;
+  border-radius:7px;padding:9px 12px;margin-top:12px;line-height:1.55;
+  display:flex;gap:8px;align-items:flex-start}
+.lap-foot{font-size:11.3px;color:#93a09a;margin-top:10px;text-align:right}
+.nav-mod{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+  color:#b3a06a;padding:9px 16px 3px 30px;display:flex;justify-content:space-between;align-items:center}
+.nav-count{background:#1a6b52;color:#dfeee6;border-radius:20px;padding:0 6px;font-size:9.5px}
+
 /* ---------- cetak ---------- */
 .print-area{display:none}
 @media print{
+  @page{size:A4 portrait;margin:13mm 12mm}
   body{background:#fff !important}
   body > *:not(.print-area){display:none !important}
   .print-area{display:block !important;padding:0;font-family:"Segoe UI",Arial,sans-serif;color:#111}
@@ -229,6 +264,46 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
   .print-area .sign{display:flex;justify-content:space-between;margin-top:46px;font-size:12px;
     text-align:center;line-height:1.6}
   .print-area .sign > div{width:45%}
+
+  /* kop sekolah + tabel laporan */
+  .print-area .kop{text-align:center;line-height:1.45}
+  .print-area .kop-nama{font-size:14.5px;font-weight:700;letter-spacing:.05em;color:#0f4d3a;
+    text-transform:uppercase}
+  .print-area .kop-alamat{font-size:10px;color:#444}
+  .print-area .kop-garis{border-bottom:2.5px solid #0f4d3a;border-top:1px solid #0f4d3a;
+    height:2px;margin:7px 0 13px}
+  .print-area .rep-judul{font-size:13.5px;font-weight:750;letter-spacing:.06em;text-align:center;
+    text-transform:uppercase;margin:0 0 2px}
+  .print-area .rep-sub{font-size:10.5px;text-align:center;color:#555;margin-bottom:7px}
+  .print-area .rep-meta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;
+    font-size:9.5px;color:#555;margin-bottom:11px}
+  .print-area .rep-meta b{color:#111}
+  .print-area table.rep-ringkas{width:100%;border-collapse:collapse;margin-bottom:11px;table-layout:fixed}
+  .print-area table.rep-ringkas td{border:1px solid #c9cec9;background:#f6f8f6;padding:5px 7px;
+    width:auto;vertical-align:top}
+  .print-area .r-lbl{font-size:8.4px;text-transform:uppercase;letter-spacing:.03em;color:#5f7168}
+  .print-area .r-val{font-size:10.8px;font-weight:700;color:#0f4d3a;margin-top:1px}
+  .print-area table.rep{width:100%;border-collapse:collapse;font-size:9.6px;table-layout:auto}
+  .print-area table.rep thead th{background:#0f4d3a;color:#fff;font-size:8.8px;font-weight:700;
+    text-align:left;padding:4px 5px;border:1px solid #0f4d3a;letter-spacing:.02em}
+  .print-area table.rep td{padding:3.4px 5px;border:1px solid #cdd3ce;vertical-align:top}
+  .print-area table.rep tbody tr:nth-child(even) td{background:#f8f9f7}
+  .print-area table.rep .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .print-area table.rep thead th.num{text-align:right}
+  .print-area table.rep tr.tot2 td{background:#eef2ee;font-weight:750;border:1px solid #0f4d3a;
+    letter-spacing:.03em}
+  .print-area table.rep tr.tot2 td:not(.num){font-size:8.4px;color:#0f4d3a;text-transform:uppercase}
+  .print-area table.rep.padat{font-size:8.4px}
+  .print-area table.rep.padat td{padding:2.6px 4px}
+  .print-area table.rep thead{display:table-header-group}
+  .print-area table.rep tr{page-break-inside:avoid}
+  .print-area .rep-catatan{font-size:8.8px;color:#444;margin-top:8px;line-height:1.5;
+    border-left:2px solid #c9a227;padding-left:7px}
+  .print-area .sign3{display:flex;justify-content:space-between;margin-top:26px;font-size:9.6px;
+    text-align:center;line-height:1.55}
+  .print-area .sign3 > div{width:46%}
+  .print-area .rep-kaki{margin-top:14px;padding-top:5px;border-top:1px solid #ddd;font-size:7.8px;
+    color:#888;text-align:center}
 }
 
 

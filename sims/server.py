@@ -11,6 +11,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import xml.etree.ElementTree as ET
 import integrations
 import jobs
+import dbdriver
 from resources import RES, MODULES, ROLE_LABEL, ROLE_MODULES
 
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -29,31 +30,24 @@ LOGIN_ATTEMPTS = {}       # ip -> [timestamp percobaan gagal]
 
 
 # ============================================================ db helpers
+# Sejak v1.6.0 lapisan basis data ada di dbdriver.py:
+#   * bawaan  : SQLite (perilaku tidak berubah, tetap tanpa dependensi)
+#   * opsional: PostgreSQL/Supabase bila SIMS_DB_URL diisi + `pip install psycopg[binary]`
 def conn():
-    c = sqlite3.connect(DB, timeout=15)
-    c.row_factory = sqlite3.Row
-    c.execute('PRAGMA foreign_keys = ON')
-    return c
+    return dbdriver.connect(DB)
+
+
+def _sql(sql):
+    """Terjemahkan dialek SQLite bila backend-nya PostgreSQL (lihat dbdriver)."""
+    return dbdriver.translate(sql) if dbdriver.is_pg() else sql
 
 
 def q(sql, args=(), one=False):
-    c = conn()
-    try:
-        cur = c.execute(sql, args)
-        rows = [dict(r) for r in cur.fetchall()]
-        return (rows[0] if rows else None) if one else rows
-    finally:
-        c.close()
+    return dbdriver.query(sql, tuple(args), one=one, db_path=DB)
 
 
 def x(sql, args=()):
-    c = conn()
-    try:
-        cur = c.execute(sql, args)
-        c.commit()
-        return cur.lastrowid, cur.rowcount
-    finally:
-        c.close()
+    return dbdriver.execute(sql, tuple(args), db_path=DB)
 
 
 def _now_ts():
@@ -444,20 +438,20 @@ def post_journal(date, desc, source, lines, ref_table=None, ref_id=None, user=No
     c = conn()
     try:
         no = f"JU-{date[:7]}-{secrets.randbelow(9000) + 1000}"
-        while c.execute('SELECT 1 FROM journals WHERE journal_no=?', (no,)).fetchone():
+        while c.execute(_sql('SELECT 1 FROM journals WHERE journal_no=?'), (no,)).fetchone():
             no = f"JU-{date[:7]}-{secrets.randbelow(9000) + 1000}"
-        cur = c.execute('''INSERT INTO journals (journal_no,date,description,source,total_debit,
+        cur = c.execute(_sql('''INSERT INTO journals (journal_no,date,description,source,total_debit,
                            total_credit,posted,ref_table,ref_id,created_by,created_at)
-                           VALUES (?,?,?,?,?,?,1,?,?,?,?)''',
+                           VALUES (?,?,?,?,?,?,1,?,?,?,?)'''),
                         (no, date, desc, source, dr, cr, ref_table, ref_id,
                          (user or {}).get('id'), now()))
-        jid = cur.lastrowid
+        jid = dbdriver.last_id(c, cur)
         for code, d_, c_ in lines:
-            acc = c.execute('SELECT id FROM accounts WHERE code=?', (code,)).fetchone()
+            acc = c.execute(_sql('SELECT id FROM accounts WHERE code=?'), (code,)).fetchone()
             if not acc:
                 continue
-            c.execute('INSERT INTO journal_lines (journal_id,account_id,debit,credit) VALUES (?,?,?,?)',
-                      (jid, acc['id'], d_, c_))
+            c.execute(_sql('INSERT INTO journal_lines (journal_id,account_id,debit,credit) '
+                           'VALUES (?,?,?,?)'), (jid, acc['id'], d_, c_))
         c.commit()
         return jid
     finally:
@@ -1640,6 +1634,242 @@ def kiosk_cari_anak(nis, tgl_lahir, ip=''):
     }
 
 
+AUDIENS_UMUM = ('umum', 'semua', 'orang_tua', 'wali', 'publik')
+
+
+def pengumuman_publik(batas=12):
+    """Pengumuman yang boleh tampil di situs/kiosk (tidak memuat yang khusus pegawai)."""
+    tanda = ','.join('?' * len(AUDIENS_UMUM))
+    now = ref_date()
+    return q("""SELECT title, body, publish_at, audience, class_id FROM announcements
+                 WHERE status = 'terbit' AND publish_at <= ?
+                   AND (expire_at IS NULL OR expire_at = '' OR expire_at >= ?)
+                   AND (audience IS NULL OR audience = '' OR audience IN (%s))
+                 ORDER BY publish_at DESC LIMIT ?""" % tanda,
+             (now, now) + AUDIENS_UMUM + (batas,))
+
+
+def situs_ustadzah():
+    """Profil ustadzah & tim untuk halaman publik /ustadzah."""
+    ref = ref_date()
+    baris = q("""SELECT e.id, e.full_name, e.nickname, e.position, e.department, e.education,
+                        e.major, e.certifications, e.join_date, e.gender,
+                        (SELECT GROUP_CONCAT(c.name, ', ') FROM classes c
+                          WHERE c.homeroom_employee_id = e.id) AS kelas,
+                        (SELECT COUNT(*) FROM tahfidz_records t WHERE t.teacher_id = e.id) AS setoran
+                   FROM employees e WHERE e.status = 'aktif'
+                  ORDER BY e.department, e.position, e.full_name""")
+    st = {r['key']: r['value'] for r in q('SELECT key, value FROM settings')}
+    return {'acuan': ref,
+            'sekolah': {'nama': st.get('school_name', ''), 'pendek': st.get('school_short', ''),
+                        'tagline': st.get('tagline', ''), 'alamat': st.get('address', ''),
+                        'telepon': st.get('phone', ''), 'email': st.get('email', ''),
+                        'wa': st.get('web_wa', '')},
+            'ringkas': {'orang': len(baris),
+                        'departemen': len({b['department'] for b in baris if b['department']})},
+            'ustadzah': baris}
+
+
+def situs_rencana():
+    """Rencana sekolah: tahun ajaran, program & biaya, KOSP, rencana 5 tahun, agenda tahunan."""
+    ref = dt.date.fromisoformat(ref_date())
+    st = {r['key']: r['value'] for r in q('SELECT key, value FROM settings')}
+    ta = q('SELECT name, start_date, end_date, status FROM academic_years ORDER BY start_date DESC',
+           one=True)
+    biaya = q('SELECT code, program_name, monthly_fee, entry_fee, reg_fee FROM biaya_referensi'
+              ' ORDER BY code')
+    dok = {}
+    for kode in ('K1', 'K14'):
+        d = q('SELECT code, title, summary, version, review_on FROM documents WHERE code = ?',
+              (kode,), one=True)
+        if d:
+            d['bagian'] = q('SELECT seq, title FROM document_sections WHERE document_id ='
+                            ' (SELECT id FROM documents WHERE code = ?) ORDER BY seq LIMIT 14', (kode,))
+            dok[kode] = d
+    bulan = q("""SELECT substr(date_start, 1, 7) AS bulan, COUNT(*) AS n FROM events
+                  WHERE date_start >= ? GROUP BY bulan ORDER BY bulan LIMIT 12""",
+              (ta['start_date'] if ta else ref.isoformat(),))
+    agenda = q("""SELECT title, type, date_start, location FROM events
+                   WHERE date_start >= ? ORDER BY date_start LIMIT 12""",
+               (ta['start_date'] if ta else ref.isoformat(),))
+    return {'acuan': ref.isoformat(),
+            'sekolah': {'nama': st.get('school_name', ''), 'pendek': st.get('school_short', ''),
+                        'tagline': st.get('tagline', ''), 'alamat': st.get('address', ''),
+                        'telepon': st.get('phone', ''), 'wa': st.get('web_wa', '')},
+            'tahun_ajaran': ta, 'biaya': biaya,
+            'dokumen': dok,
+            'agenda': agenda, 'agenda_per_bulan': bulan,
+            'fokus_tahun': [
+                {'judul': 'Kurikulum & Pembelajaran', 'isi': 'KOSP 2027/2028, ATP 32 pekan, '
+                 'asesmen perkembangan 4 skala, rapor naratif dua semester.'},
+                {'judul': 'Penguatan Tahfidz & Adab', 'isi': 'Setoran harian, target juz 30, '
+                 'pembiasaan adab pagi dan shalat berjamaah.'},
+                {'judul': 'Guru & Tenaga Kependidikan', 'isi': 'Pelatihan Montessori 12 pertemuan, '
+                 'KPI pegawai, pendampingan micro teaching.'},
+                {'judul': 'Sarana & Lingkungan Belajar', 'isi': 'Penataan lima area Montessori, '
+                 'kebun mini, dan keamanan area bermain.'},
+                {'judul': 'Kemitraan Wali Murid', 'isi': 'Parenting day bulanan, portal wali, '
+                 'laporan perkembangan berkala.'},
+            ]}
+
+
+def pengumuman_sebaran():
+    """Daftar pengumuman + sasaran + status penyebaran WhatsApp."""
+    baris = q("""SELECT a.*, c.name AS kelas, u.full_name AS penulis FROM announcements a
+                   LEFT JOIN classes c ON c.id = a.class_id
+                   LEFT JOIN users u ON u.id = a.author_id
+                  ORDER BY a.publish_at DESC, a.id DESC LIMIT 100""")
+    for b in baris:
+        b['sasaran'] = ('kelas ' + b['kelas']) if b['kelas'] else (b['audience'] or 'umum')
+        wa = q("SELECT SUM(CASE WHEN status = 'terkirim' THEN 1 ELSE 0 END) AS terkirim,"
+               " SUM(CASE WHEN status IN ('siap','kirim') THEN 1 ELSE 0 END) AS antre, COUNT(*) AS total"
+               " FROM wa_outbox WHERE kind = 'pengumuman'"
+               " AND ref_table = 'announcements' AND ref_id = ?", (b['id'],), one=True) or {}
+        b['wa_terkirim'] = wa.get('terkirim') or 0
+        b['wa_antre'] = wa.get('antre') or 0
+        b['wa_total'] = wa.get('total') or 0
+        sql_wali = ("SELECT COUNT(DISTINCT g.id) AS n FROM guardians g"
+                    " JOIN students s ON s.id = g.student_id"
+                    " WHERE s.status = 'aktif' AND g.is_billing = 1")
+        arg_wali = ()
+        if b['class_id']:
+            sql_wali += ' AND s.class_id = ?'
+            arg_wali = (b['class_id'],)
+        b['penerima'] = (q(sql_wali, arg_wali, one=True) or {}).get('n') or 0
+    return {'jumlah': len(baris), 'pengumuman': baris}
+
+
+def sebar_pengumuman(aid, user=None):
+    """Siapkan WhatsApp pengumuman ke wali murid sasaran (per kelas bila diisi)."""
+    a = q('SELECT * FROM announcements WHERE id = ?', (aid,), one=True)
+    if not a:
+        return 404, {'error': 'Pengumuman tidak ditemukan'}
+    if a['status'] != 'terbit':
+        return 422, {'error': 'Terbitkan pengumuman dulu sebelum disebarkan'}
+    if (a.get('audience') or '') == 'pegawai' and not a.get('class_id'):
+        return 422, {'error': 'Pengumuman khusus pegawai tidak disebarkan ke wali murid'}
+    st = {r['key']: r['value'] for r in q('SELECT key, value FROM settings')}
+    ref = dt.date.fromisoformat(ref_date())
+    stempel = ref.isoformat() + 'T' + dt.datetime.now().strftime('%H:%M:%S')
+    sekolah = st.get('school_short') or st.get('school_name') or 'Al-Multazam'
+    tpl = (q("SELECT body FROM message_templates WHERE code='WA_PENGUMUMAN'", one=True) or {}).get('body')
+    if not tpl:
+        tpl = ('Assalamualaikum {{nama_wali}}, pengumuman sekolah: {{judul}}. {{isi}} '
+               'Selengkapnya di Portal Wali SIMS. - {{sekolah}}')
+    sql = ("""SELECT g.full_name, g.phone, g.whatsapp, s.full_name AS murid, s.id AS sid
+                FROM guardians g JOIN students s ON s.id = g.student_id
+               WHERE s.status = 'aktif' AND g.is_billing = 1""")
+    arg = ()
+    if a['class_id']:
+        sql += ' AND s.class_id = ?'
+        arg = (a['class_id'],)
+    wali = q(sql, arg)
+    if not wali:
+        wali = q("""SELECT g.full_name, g.phone, g.whatsapp, s.full_name AS murid, s.id AS sid
+                      FROM guardians g JOIN students s ON s.id = g.student_id
+                     WHERE s.status = 'aktif'""")
+    isi_ringkas = (a['body'] or '').strip().replace('\n', ' ')[:220]
+    disiapkan = dilewati = 0
+    for w in wali:
+        nomor = norm_phone(w['whatsapp'] or w['phone'] or '')
+        if not nomor:
+            dilewati += 1
+            continue
+        sudah = q("SELECT id FROM wa_outbox WHERE kind = 'pengumuman'"
+                  " AND ref_table = 'announcements' AND ref_id = ? AND phone = ? AND created_at >= ?",
+                  (aid, nomor, (ref - dt.timedelta(days=7)).isoformat()), one=True)
+        if sudah:
+            dilewati += 1
+            continue
+        isi = (tpl.replace('{{nama_wali}}', (w['full_name'] or 'Bapak/Ibu').split(',')[0])
+                  .replace('{{judul}}', a['title'] or '')
+                  .replace('{{isi}}', isi_ringkas)
+                  .replace('{{sekolah}}', sekolah))
+        x("INSERT INTO wa_outbox (phone, kind, body, status, ref_table, ref_id, created_at)"
+          " VALUES (?,?,?,?,?,?,?)",
+          (nomor, 'pengumuman', isi, 'siap', 'announcements', aid, stempel))
+        disiapkan += 1
+    if user and disiapkan:
+        audit(user, 'sebar_pengumuman', 'announcements', aid,
+              '%s: %d pesan WA disiapkan' % (a['title'][:80], disiapkan))
+    return 200, {'id': aid, 'judul': a['title'], 'sasaran': ('kelas %s' % a['class_id'])
+                 if a['class_id'] else (a['audience'] or 'umum'),
+                 'wali': len(wali), 'disiapkan': disiapkan, 'dilewati': dilewati}
+
+
+_PANEL_KODE = {}
+
+
+def buat_kode_kiosk(user):
+    """Wali membuat kode sekali pakai (6 digit, 5 menit) untuk dibuka di layar kiosk."""
+    if user['role'] not in ('orang_tua', 'super_admin', 'kepala_sekolah'):
+        return 403, {'error': 'Kode kiosk hanya untuk akun wali murid'}
+    anak = q('SELECT student_id FROM users WHERE id = ?', (user['id'],), one=True) or {}
+    sid = anak.get('student_id')
+    if user['role'] == 'orang_tua' and not sid:
+        g = q('SELECT student_id FROM guardians WHERE phone = ? OR whatsapp = ?',
+              (user.get('phone') or '', user.get('phone') or ''), one=True)
+        sid = (g or {}).get('student_id')
+    if not sid:
+        return 422, {'error': 'Akun ini belum terhubung ke data murid. Hubungi kantor sekolah.'}
+    x('DELETE FROM kiosk_codes WHERE user_id = ?', (user['id'],))
+    kode = None
+    for _ in range(12):
+        calon = '%06d' % secrets.randbelow(1000000)
+        if not q('SELECT 1 FROM kiosk_codes WHERE code = ?', (calon,), one=True):
+            kode = calon
+            break
+    if not kode:
+        return 500, {'error': 'Gagal membuat kode, coba lagi.'}
+    sekarang = dt.datetime.now()
+    kedaluwarsa = (sekarang + dt.timedelta(minutes=5)).isoformat(timespec='seconds')
+    x('INSERT INTO kiosk_codes (code, user_id, created_at, expires_at) VALUES (?,?,?,?)',
+      (kode, user['id'], sekarang.isoformat(timespec='seconds'), kedaluwarsa))
+    murid = q('SELECT full_name, nis FROM students WHERE id = ?', (sid,), one=True) or {}
+    return 200, {'kode': kode, 'berlaku_sampai': kedaluwarsa, 'detik': 300,
+                 'murid': murid.get('full_name'), 'nis': murid.get('nis'),
+                 'pesan': 'Masukkan kode ini pada layar kiosk dalam 5 menit.'}
+
+
+def tukar_kode_kiosk(kode, ip=''):
+    """Kiosk menukar kode wali menjadi ringkasan perkembangan anak (sekali pakai)."""
+    sekarang = dt.datetime.now()
+    jejak = [t for t in _PANEL_KODE.get(ip, []) if (sekarang - t).total_seconds() < 600]
+    if len(jejak) >= 10:
+        return 429, {'error': 'Terlalu banyak percobaan. Tunggu beberapa menit.'}
+    jejak.append(sekarang)
+    _PANEL_KODE[ip] = jejak
+    kode = (kode or '').strip()
+    if not re.fullmatch(r'\d{6}', kode):
+        return 400, {'error': 'Kode terdiri dari 6 angka.'}
+    kc = q('SELECT * FROM kiosk_codes WHERE code = ?', (kode,), one=True)
+    if not kc:
+        return 404, {'error': 'Kode tidak dikenal. Minta kode baru dari Portal Wali.'}
+    if kc['used_at']:
+        return 410, {'error': 'Kode sudah dipakai. Minta kode baru dari Portal Wali.'}
+    if (kc['expires_at'] or '') < sekarang.isoformat(timespec='seconds'):
+        return 410, {'error': 'Kode sudah kedaluwarsa. Minta kode baru dari Portal Wali.'}
+    u = q('SELECT * FROM users WHERE id = ?', (kc['user_id'],), one=True)
+    if not u:
+        return 404, {'error': 'Akun wali tidak ditemukan.'}
+    x("UPDATE kiosk_codes SET used_at = ? WHERE id = ?",
+      (sekarang.isoformat(timespec='seconds'), kc['id']))
+    penuh = parent_overview(u) or {}
+    anak = (penuh.get('children') or [{}])[0] or {}
+    sw = dict(anak.get('student') or {})
+    for rahasia in ('parent_phone', 'parent_wa', 'parent_name', 'address', 'nik', 'notes'):
+        sw.pop(rahasia, None)          # layar publik: jangan tampilkan kontak/alamat wali
+    return 200, {'terbuka': True, 'murid': sw.get('full_name'), 'nis': sw.get('nis'),
+                 'anak': {'siswa': sw, 'kehadiran': anak.get('attendance'),
+                          'tagihan': anak.get('invoices'), 'pembayaran': anak.get('payments'),
+                          'tahfidz': anak.get('tahfidz'), 'asesmen': anak.get('assessments'),
+                          'rapor': anak.get('report'), 'tunggakan': anak.get('outstanding'),
+                          'wali': [{'hubungan': g.get('relation'), 'nama': g.get('full_name')}
+                                   for g in (anak.get('guardians') or [])]},
+                 'pengumuman': penuh.get('announcements') or [],
+                 'pesan': 'Layar akan tertutup otomatis dalam 90 detik.'}
+
+
 def situs_publik():
     """Data yang dipakai situs sekolah dan layar kiosk (tanpa login)."""
     st = {r['key']: r['value'] for r in q('SELECT key, value FROM settings')}
@@ -1664,9 +1894,7 @@ def situs_publik():
                                'sambutan': web.get('web_kepsek_sambutan', '')}},
         'kiosk': {'judul': web.get('web_kiosk_judul', ''), 'aktif': web.get('web_kiosk_aktif') == '1',
                   'detik': int(web.get('web_kiosk_detik') or 12)},
-        'pengumuman': q("""SELECT title, body, publish_at FROM announcements
-                            WHERE status = 'terbit' AND publish_at <= ?
-                            ORDER BY publish_at DESC LIMIT 12""", (ref,)),
+        'pengumuman': pengumuman_publik(12),
         'agenda': q("""SELECT title, type, date_start, date_end, location FROM events
                         WHERE date_start >= ? ORDER BY date_start LIMIT 12""", (ref,)),
         'program': q('SELECT code, name, age_min, age_max, monthly_fee, entry_fee FROM programs'
@@ -2244,6 +2472,10 @@ class Handler(BaseHTTPRequestHandler):
             path = '/bayar.html'
         if path.startswith('/kiosk'):
             path = '/kiosk.html'
+        if path.startswith('/ustadzah'):
+            path = '/ustadzah.html'
+        if path.startswith('/rencana'):
+            path = '/rencana.html'
         if path.startswith('/uploads/'):
             name = os.path.basename(path)
             full = os.path.join(UPLOADS, name)
@@ -2280,6 +2512,10 @@ class Handler(BaseHTTPRequestHandler):
     def public_get(self, kind, params):
         if kind == 'situs':
             return self._json(200, situs_publik())
+        if kind == 'ustadzah':
+            return self._json(200, situs_ustadzah())
+        if kind == 'rencana':
+            return self._json(200, situs_rencana())
         if kind == 'invoice':
             data = public_invoice(params.get('inv') or '', params.get('k') or '')
             if not data:
@@ -2288,6 +2524,9 @@ class Handler(BaseHTTPRequestHandler):
         return self._err(404, 'Endpoint tidak ditemukan')
 
     def public_post(self, kind, body):
+        if kind == 'kiosk/kode':
+            status, isi = tukar_kode_kiosk(body.get('kode'), self.client_address[0])
+            return self._json(status, isi)
         if kind == 'kiosk/anak':
             status, isi = kiosk_cari_anak(body.get('nis'), body.get('tgl_lahir'),
                                           self.client_address[0])
@@ -2359,7 +2598,8 @@ class Handler(BaseHTTPRequestHandler):
         if sub.startswith('public/'):
             return self.public_get(sub[7:], params)
         if sub == 'health':
-            return self._json(200, {'ok': True, 'version': '1.3.7', 'time': now()})
+            return self._json(200, {'ok': True, 'version': '1.7.0', 'time': now(),
+                                    'db': dbdriver.info()})
         u = self._ctx()
         if not u:
             return
@@ -2482,6 +2722,10 @@ class Handler(BaseHTTPRequestHandler):
             if u['role'] != 'super_admin':
                 return self._err(403, 'Hanya administrator sistem')
             return self._json(200, q('SELECT * FROM audit_log ORDER BY id DESC LIMIT 100'))
+        if sub == 'announcements/sebaran':
+            if u['role'] not in ('super_admin', 'kepala_sekolah', 'akademik', 'bendahara'):
+                return self._err(403, 'Hanya pengelola komunikasi yang melihat sebaran pengumuman')
+            return self._json(200, pengumuman_sebaran())
         if sub == 'situs/pengaturan':
             if u['role'] not in ('super_admin', 'kepala_sekolah', 'akademik', 'bendahara'):
                 return self._err(403, 'Hanya pengelola website yang melihat pengaturan ini')
@@ -2629,6 +2873,16 @@ class Handler(BaseHTTPRequestHandler):
             if sub[10:] == 'low-stock':
                 return self._json(200, q("""SELECT sku,name,current_stock,min_stock,unit,location
                     FROM items WHERE current_stock <= min_stock ORDER BY current_stock"""))
+        if sub == 'laporan/daftar':
+            import reports
+            return self._json(200, {'acuan': ref_date(),
+                                    'modul': ['Akademik', 'Keuangan', 'SDM',
+                                              'Operasional', 'Dokumen'],
+                                    'laporan': reports.katalog(u)})
+        if sub.startswith('laporan/'):
+            import reports
+            status, payload = reports.ambil(sub[8:], u)
+            return self._json(status, payload)
         if sub.startswith('reports/'):
             kind = sub[8:]
             if kind == 'attendance':
@@ -2653,6 +2907,20 @@ class Handler(BaseHTTPRequestHandler):
     def api_post(self, sub, body):
         if sub.startswith('public/'):
             return self.public_post(sub[7:], body)
+        if sub == 'portal/kode':
+            u = self._auth()
+            status, isi = buat_kode_kiosk(u)
+            return self._json(status, isi)
+        if sub.startswith('announcements/') and sub.endswith('/siarkan'):
+            u = self._auth()
+            if u['role'] not in ('super_admin', 'kepala_sekolah', 'akademik'):
+                return self._err(403, 'Hanya kepala sekolah/akademik yang menyebarkan pengumuman')
+            try:
+                aid = int(sub[len('announcements/'):-len('/siarkan')].strip('/'))
+            except ValueError:
+                return self._err(400, 'ID pengumuman tidak valid')
+            status, isi = sebar_pengumuman(aid, u)
+            return self._json(status, isi)
         if sub == 'auth/logout':
             u = self._auth()
             h = self.headers.get('Authorization') or ''

@@ -48,6 +48,67 @@ Akun `ustadzah` sengaja bertanda *wajib ganti sandi* agar alurnya bisa dicoba.
 - **Kantin & Perpustakaan** — penjualan, saldo murid, sirkulasi buku, denda
 - **CRM & PPDB** — lead, funnel, aktivitas, kampanye, konversi
 - **CMS & Komunikasi** — artikel, halaman, pengumuman berjadwal, agenda, antrean WhatsApp
+- **Laporan** — 20 laporan siap cetak (akademik, keuangan, SDM, operasional, dokumen) dengan
+  tombol **Cetak / PDF** dan **Ekspor CSV**
+
+## Yang baru di v1.7.0
+
+- **Pusat Laporan (`#laporan`)** — 20 laporan siap cetak, dikelompokkan per modul dengan
+  saringan; grup menu **Laporan** di sidebar menampilkan semuanya.
+- **Setiap laporan punya Cetak / PDF** — kop sekolah, judul, periode/acuan data, ringkasan
+  angka kunci, tabel dengan kepala berulang, baris TOTAL, dan blok tanda tangan. Tombol
+  "Cetak" lama di Dashboard/Akuntansi yang mencetak kertas kosong sudah diganti.
+- **Ekspor CSV** per laporan (dipisah `;`, siap dibuka Excel).
+- Laporan: murid per kelas, kehadiran per kelas, tahfidz, asesmen, status rapor, agenda,
+  tagihan, penerimaan, pengeluaran, laba rugi, neraca saldo, umur piutang, payroll,
+  kehadiran pegawai, cuti, stok, perpustakaan, kantin, aset tetap, sosialisasi dokumen.
+- Lihat `Contoh_Hasil_Cetak_Laporan.pdf` untuk contoh hasil cetak 8 laporan.
+
+## Yang baru di v1.6.1
+
+- **Demo satu berkas ikut mutakhir** — `make demo` menghasilkan `SIMS_AlMultazam_Demo.html`
+  (2,7 MB, tanpa server & internet) yang memuat Akuntansi, CMS website, Sebaran pengumuman,
+  dan perpustakaan dokumen K1–K14 lengkap dengan bukti baca & riwayat tinjauan.
+- **`tools/cek_demo.py`** memeriksa hasil ekspor (rute tiruan, data, 0 temuan, tanpa CDN).
+
+## Yang baru di v1.6
+
+- **Bisa jalan di PostgreSQL/Supabase** — `dbdriver.py` memilih backend dari `SIMS_DB_URL`
+  (`postgresql://…` + `pip install "psycopg[binary]"`), menerjemahkan dialek SQLite yang dipakai
+  aplikasi (`?`→`%s`, `GROUP_CONCAT`→`string_agg`, `LIKE`→`ILIKE`, `IFNULL`→`coalesce`,
+  `INSERT OR IGNORE`→`ON CONFLICT DO NOTHING`). Tanpa `SIMS_DB_URL`, semuanya tetap SQLite.
+- **`tools/cek_db.py`** — periksa backend, tabel, 7 kueri aplikasi, dan 6 indeks unik sebelum
+  dipakai; `/api/health` menyebut backend aktif dengan sandi disamarkan.
+- **Pemeriksa dokumen K1–K14 bersih: 19 temuan → 0** — data contoh kini memuat 24 bukti baca dan
+  2 riwayat tinjau ulang (K3, P3 versi 1.1).
+
+## Yang baru di v1.5.2
+
+- **Neraca di `#akuntansi` lebih jujur** — KPI "Kewajiban + Ekuitas" menyebut laba berjalan,
+  dan kartu uji neraca menuliskan `Aset = Kewajiban + Ekuitas + laba` dengan tanda ✓.
+  Saldo akun kontra (Prive) tidak lagi dibalik menjadi positif.
+- **Keterangan Supabase dikoreksi** — SIMS berjalan di SQLite; proyek Supabase adalah cermin
+  pelaporan. Adaptor PostgreSQL belum disertakan (lihat `db/README.md`).
+
+## Yang baru di v1.5.1
+
+- **Migrasi Supabase diperbaiki** — `14_kiosk_kode.sql` tidak lagi memakai `ON CONFLICT`
+  (penyebab `42P10`), dan `15_indeks_unik.sql` menambahkan 29 indeks unik yang hilang
+  (termasuk `report_cards(student_id, term_id)` yang membuat rapor massal gagal di Supabase).
+- **`gen_pg.py`** sekarang ikut menulis indeks unik, jadi instalasi baru tidak kehilangan kunci.
+
+## Yang baru di v1.5
+
+- **Halaman publik `/ustadzah`** — profil 14 ustadzah & tim per unit, pencarian langsung,
+  wali kelas, pendidikan, sertifikasi, jumlah setoran tahfidz (`GET /api/public/ustadzah`).
+- **Halaman publik `/rencana`** — program & biaya, 5 fokus tahun, agenda tahun ajaran per bulan,
+  ringkasan KOSP 11 bab + K14 10 bab (`GET /api/public/rencana`).
+- **Pengumuman tersegmentasi + sebar WhatsApp** — halaman `#sebaran` menampilkan sasaran (audiens
+  atau kelas), jumlah wali penerima, status pesan, dan tombol *Siarkan WA*
+  (`POST /api/v1/announcements/<id>/siarkan`, anti-duplikat 7 hari).
+- **Portal wali di kiosk tanpa mengetik NIS** — wali membuat **kode 6 angka** di Portal Wali,
+  memasukkannya di tab *Kode wali* pada kiosk (berlaku 5 menit, sekali pakai).
+- **Kiosk 6 slide** — tambah slide *Rencana Sekolah*, pengumuman *PENTING* dinaikkan ke atas.
 
 ## Yang baru di v1.3
 
@@ -100,6 +161,7 @@ navigasi ponsel.
 ```
 sims/
 ├── server.py            API + penyaji halaman (stdlib, satu berkas)
+├── dbdriver.py          lapisan basis data: SQLite (bawaan) atau PostgreSQL/Supabase
 ├── resources.py         manifest 37 resource: kolom, formulir, hak akses
 ├── jobs.py              penjadwal 5 tugas + CLI  (python3 jobs.py <nama>)
 ├── integrations.py      driver WhatsApp & payment gateway
@@ -107,9 +169,9 @@ sims/
 ├── seed.py              data contoh deterministik
 ├── export_static.py     ekspor demo satu berkas HTML
 ├── openapi.yaml         kontrak API (OpenAPI 3.0)
-├── static/              index.html · styles.css · app.js · bayar.html
+├── static/              index.html · styles.css · app.js · bayar.html · kiosk.html · ustadzah.html · rencana.html
 ├── vendor/segno/        pustaka kode QR (BSD, disertakan)
-├── tests/               run_all.py + 4 rangkaian uji (165 asersi)
+├── tests/               run_all.py + 5 rangkaian uji (224 asersi)
 ├── deploy/              nginx.conf · sims.service · deploy.sh · backup.sh
 ├── docs/                ARCHITECTURE · DEPLOY · SECURITY · OPERATIONS
 ├── Dockerfile · docker-compose.yml · Makefile · .env.example
@@ -121,7 +183,7 @@ sims/
 ```bash
 make run       # jalankan server
 make seed      # bangun ulang basis data + data contoh
-make test      # 165 asersi pada basis data sementara
+make test      # 224 asersi pada basis data sementara
 make backup    # cadangkan basis data ke backups/
 make lint      # periksa sintaks
 make docker    # bangun image

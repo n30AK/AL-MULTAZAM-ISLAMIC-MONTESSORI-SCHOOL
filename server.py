@@ -112,6 +112,59 @@ def audit(user, action, entity=None, entity_id=None, detail=None, ip=None):
        (detail or '')[:500], ip, now()))
 
 
+# ---------------------------------------------------------------- acuan biaya (dokumen P3)
+MEDAN_BIAYA = ('monthly_fee', 'entry_fee', 'reg_fee')
+LABEL_BIAYA = {'monthly_fee': 'SPP/bulan', 'entry_fee': 'uang pangkal', 'reg_fee': 'biaya formulir'}
+
+
+def biaya_acuan():
+    return {r['code']: r for r in q('SELECT * FROM biaya_referensi')}
+
+
+def biaya_banding():
+    """Bandingkan tarif di programs dengan acuan biaya resmi (P3)."""
+    acuan = biaya_acuan()
+    hasil = []
+    for p in q('SELECT code, name, monthly_fee, entry_fee, reg_fee FROM programs ORDER BY code'):
+        a = acuan.get(p['code'])
+        if not a:
+            continue
+        beda = {k: {'sekarang': p[k], 'acuan': a[k]} for k in MEDAN_BIAYA
+                if a[k] is not None and p[k] != a[k]}
+        hasil.append({'code': p['code'], 'name': p['name'],
+                      'sekarang': {k: p[k] for k in MEDAN_BIAYA},
+                      'acuan': {k: a[k] for k in MEDAN_BIAYA},
+                      'selisih': beda, 'cocok': not beda})
+    contoh = q('SELECT sumber, diperiksa FROM biaya_referensi LIMIT 1', one=True) or {}
+    return {'program': hasil, 'selisih_total': sum(len(h['selisih']) for h in hasil),
+            'program_beda': sum(1 for h in hasil if h['selisih']),
+            'sumber': contoh.get('sumber'), 'diperiksa': contoh.get('diperiksa')}
+
+
+def biaya_periksa(body, kode_program):
+    """Tolak perubahan tarif yang menyimpang dari acuan P3 kecuali dikonfirmasi."""
+    acuan = biaya_acuan().get(kode_program)
+    if not acuan:
+        return None
+    beda = []
+    for k in MEDAN_BIAYA:
+        if k not in body or body[k] in (None, ''):
+            continue
+        try:
+            nilai = int(float(body[k]))
+        except (TypeError, ValueError):
+            continue
+        if acuan[k] is not None and nilai != acuan[k]:
+            beda.append((k, nilai, acuan[k]))
+    if not beda or body.get('_konfirmasi_biaya'):
+        return None
+    rinci = '; '.join(f'{LABEL_BIAYA[k]} {v:,} vs acuan {a:,}'.replace(',', '.')
+                      for k, v, a in beda)
+    return (f'Tarif menyimpang dari daftar biaya resmi (P3): {rinci}. '
+            f'Ubah angka agar sama dengan P3, atau kirim ulang dengan _konfirmasi_biaya '
+            f'beserta _alasan bila perubahan memang disengaja.')
+
+
 def ref_date():
     r = q("SELECT value FROM settings WHERE key='data_reference_date'", one=True)
     return (r or {}).get('value') or dt.date.today().isoformat()
@@ -2040,6 +2093,10 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(200, row or {})
             return self._json(200, build_list(rk, params, u))
         if sub.startswith('finance/'):
+            if sub == 'finance/biaya':
+                if u['role'] not in ('super_admin', 'kepala_sekolah', 'bendahara'):
+                    return self._err(403, 'Hanya bagian keuangan yang melihat acuan biaya')
+                return self._json(200, biaya_banding())
             kind = sub[8:]
             if kind == 'pl':
                 return self._json(200, report_pl(params.get('from', '2027-01-01'),
@@ -2104,12 +2161,34 @@ class Handler(BaseHTTPRequestHandler):
         u = self._ctx()
         if not u:
             return
+        if sub == 'finance/biaya/selaraskan':
+            if u['role'] not in ('super_admin', 'kepala_sekolah', 'bendahara'):
+                return self._err(403, 'Hanya bagian keuangan yang boleh menyelaraskan tarif')
+            banding = biaya_banding()
+            diubah = 0
+            for h in banding['program']:
+                for k, v in h['selisih'].items():
+                    x(f'UPDATE programs SET {k} = ? WHERE code = ?', (v['acuan'], h['code']))
+                    diubah += 1
+            audit(u, 'selaraskan_biaya', 'programs', None,
+                  f'{diubah} angka diselaraskan dengan acuan P3')
+            return self._json(200, {'diubah': diubah, 'banding': biaya_banding()})
         if sub.startswith('r/'):
             part = sub[2:].split('/')
             rk = part[0]
             if len(part) == 1:
                 if not can_write(u, rk):
                     return self._err(403, 'Anda tidak berhak menambah data ini')
+                if rk == 'programs':
+                    salah = biaya_periksa(body or {}, (body or {}).get('code'))
+                    if salah:
+                        return self._json(422, {'error': salah, 'acuan': 'P3',
+                                                'selisih': biaya_banding()['program']})
+                    if (body or {}).get('_konfirmasi_biaya'):
+                        body.pop('_konfirmasi_biaya', None)
+                        audit(u, 'konfirmasi_biaya', rk, None,
+                              ((body or {}).get('_alasan') or 'tanpa alasan')[:300])
+                        body.pop('_alasan', None)
                 row = create_row(rk, body, u)
                 return self._json(201, row)
             # aksi khusus
@@ -2268,6 +2347,17 @@ class Handler(BaseHTTPRequestHandler):
         rk = part[0]
         if not can_write(u, rk):
             return self._err(403, 'Anda tidak berhak mengubah data ini')
+        if rk == 'programs':
+            kode = (q('SELECT code FROM programs WHERE id = ?', (part[1],), one=True) or {}).get('code')
+            salah = biaya_periksa(body or {}, kode)
+            if salah:
+                return self._json(422, {'error': salah, 'acuan': 'P3',
+                                        'selisih': biaya_banding()['program']})
+            if (body or {}).get('_konfirmasi_biaya'):
+                body.pop('_konfirmasi_biaya', None)
+                audit(u, 'konfirmasi_biaya', rk, part[1],
+                      ((body or {}).get('_alasan') or 'tanpa alasan')[:300])
+                body.pop('_alasan', None)
         row = update_row(rk, int(part[1]), body, u)
         return self._json(200, row or {'ok': True})
 

@@ -1,0 +1,84 @@
+{
+ "sumber": "dokumen/Daftar_Biaya_dan_Simulasi_2027_2028.xlsx",
+ "tahun_ajaran": "2027/2028",
+ "diperiksa": "2027-01-01",
+ "program": {
+  "TOD": {
+   "code": "TOD",
+   "program_name": "Toddler (2–3 th)",
+   "monthly_fee": 350000,
+   "entry_fee": 2500000,
+   "reg_fee": 150000
+  },
+  "TPQ": {
+   "code": "TPQ",
+   "program_name": "TPQ (4–6 th)",
+   "monthly_fee": 400000,
+   "entry_fee": 3000000,
+   "reg_fee": 150000
+  },
+  "KINDY": {
+   "code": "KINDY",
+   "program_name": "Kindergarten (5–6 th)",
+   "monthly_fee": 450000,
+   "entry_fee": 3500000,
+   "reg_fee": 150000
+  }
+ },
+ "komponen": [
+  {
+   "nama": "Biaya formulir PPDB",
+   "nilai": {
+    "Toddler (2–3 th)": 150000,
+    "TPQ (4–6 th)": 150000,
+    "Kindergarten (5–6 th)": 150000
+   },
+   "sifat": "sekali"
+  },
+  {
+   "nama": "Uang pangkal / pengembangan",
+   "nilai": {
+    "Toddler (2–3 th)": 2500000,
+    "TPQ (4–6 th)": 3000000,
+    "Kindergarten (5–6 th)": 3500000
+   },
+   "sifat": "sekali"
+  },
+  {
+   "nama": "SPP bulanan",
+   "nilai": {
+    "Toddler (2–3 th)": 350000,
+    "TPQ (4–6 th)": 400000,
+    "Kindergarten (5–6 th)": 450000
+   },
+   "sifat": "bulanan"
+  },
+  {
+   "nama": "Kegiatan & perlengkapan tahunan",
+   "nilai": {
+    "Toddler (2–3 th)": 750000,
+    "TPQ (4–6 th)": 900000,
+    "Kindergarten (5–6 th)": 1000000
+   },
+   "sifat": "tahunan"
+  },
+  {
+   "nama": "Seragam & atribut",
+   "nilai": {
+    "Toddler (2–3 th)": 450000,
+    "TPQ (4–6 th)": 500000,
+    "Kindergarten (5–6 th)": 550000
+   },
+   "sifat": "sekali"
+  },
+  {
+   "nama": "Asuransi kecelakaan anak",
+   "nilai": {
+    "Toddler (2–3 th)": 120000,
+    "TPQ (4–6 th)": 120000,
+    "Kindergarten (5–6 th)": 120000
+   },
+   "sifat": "tahunan"
+  }
+ ]
+}

@@ -241,6 +241,10 @@ function route() {
     $('#crumbMod').textContent = (S.meta.modules.find(m => m.res.includes(rk)) || {}).label || 'Data';
     $('#crumbView').textContent = r ? r.label : rk;
     renderResource(rk);
+  } else if (h === 'biaya') {
+    $('#crumbMod').textContent = 'Keuangan & Akuntansi';
+    $('#crumbView').textContent = 'Konsistensi Biaya';
+    renderBiaya();
   } else if (h === 'kesehatan') {
     $('#crumbMod').textContent = 'Dokumen & Kurikulum';
     $('#crumbView').textContent = 'Pemeriksa Dokumen';
@@ -378,6 +382,85 @@ function donut(data, labelKey, valKey, colors, centerLabel = '') {
 
 /* ---------- Dasbor per dokumen (K1…P3) ---------- */
 
+
+/* ---------- Konsistensi biaya: programs vs acuan P3 ---------- */
+async function renderBiaya() {
+  const v = $('#view');
+  v.innerHTML = '<div class="spinner"></div>';
+  let d;
+  try { d = await api('finance/biaya'); } catch (e) {
+    v.innerHTML = `<div class="empty">${esc(e.message)}</div>`; return;
+  }
+  const boleh = ['super_admin', 'kepala_sekolah', 'bendahara'].includes((S.meta.user || {}).role);
+  const kpi = (lbl, val, sub, cls = '') => `<div class="card kpi ${cls}"><div class="bar"></div>
+      <div class="lbl">${esc(lbl)}</div><div class="val">${val}</div><div class="sub">${sub}</div></div>`;
+  const baris = d.program.map(p => {
+    const banding = (k, label) => {
+      const beda = p.selisih[k];
+      if (!beda) return `<td class="num">${rp(beda === undefined ? p.acuan[k] : p.acuan[k])}</td>`;
+      return `<td class="num" style="color:#b3261e;font-weight:600">${rp(beda.sekarang)}
+              <div style="font-size:11px;font-weight:400;color:#5f7168">acuan ${rp(beda.acuan)}</div></td>`;
+    };
+    return `<tr>
+      <td><b>${esc(p.code)}</b><div style="font-size:11.5px;color:#5f7168">${esc(p.name)}</div></td>
+      ${banding('monthly_fee')}
+      ${banding('entry_fee')}
+      ${banding('reg_fee')}
+      <td>${p.cocok ? '<span style="color:#1a6b52;font-weight:600">sama</span>'
+                    : '<span style="color:#b3261e;font-weight:600">beda</span>'}</td>
+    </tr>`;
+  }).join('');
+
+  v.innerHTML = `
+  <div class="card" style="padding:18px 20px;margin-bottom:16px">
+    <div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap">
+      <div style="flex:1;min-width:240px">
+        <h2 style="margin:0;font-size:18px;color:#0f4d3a">Konsistensi biaya</h2>
+        <div style="font-size:12px;color:#5f7168;margin-top:4px">Tarif di <b>Master Data → Program</b>
+          dibandingkan dengan daftar biaya resmi <b>P3</b> (${esc(d.sumber || '')}).</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn btn-outline" style="width:auto;padding:8px 14px;text-decoration:none" href="#r/programs">← Program</a>
+        <a class="btn btn-outline" style="width:auto;padding:8px 14px;text-decoration:none" href="#r/biaya_referensi">Tabel acuan</a>
+        ${boleh && d.selisih_total ? `<button class="btn btn-primary" id="btnSelaras" style="width:auto;padding:8px 14px">Selaraskan dengan P3</button>` : ''}
+      </div>
+    </div>
+  </div>
+  <div class="grid g4" style="margin-bottom:16px">
+    ${kpi('Program', d.program.length, 'program aktif')}
+    ${kpi('Program beda tarif', d.program_beda, 'perlu diselaraskan', d.program_beda ? 'gold' : '')}
+    ${kpi('Angka beda', d.selisih_total, 'SPP / pangkal / formulir', d.selisih_total ? 'gold' : '')}
+    ${kpi('Acuan', 'P3', 'diperiksa ' + esc(tgl(d.diperiksa)))}
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>Perbandingan tarif</h3><span class="count">${d.selisih_total} selisih</span></div>
+    <div class="card-body" style="padding:0">
+      <table><thead><tr><th>Program</th><th>SPP / bulan</th><th>Uang pangkal</th>
+        <th>Biaya formulir</th><th>Status</th></tr></thead><tbody>${baris}</tbody></table>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <div class="card-body" style="font-size:12.5px;color:#5f7168">
+      <b style="color:#0f4d3a">Cara kerja penjagaan tarif:</b> setiap penyimpanan data program
+      diperiksa terhadap acuan P3. Angka yang menyimpang akan <b>ditolak</b> (HTTP 422) beserta
+      rincian selisihnya. Bila perubahan memang disengaja (mis. tarif tahun ajaran baru),
+      kirim ulang dengan <code>_konfirmasi_biaya</code> dan <code>_alasan</code>; keduanya
+      dicatat di audit log.
+    </div>
+  </div>`;
+
+  const b = $('#btnSelaras');
+  if (b) b.addEventListener('click', async () => {
+    if (!confirm('Selaraskan seluruh tarif program dengan daftar biaya resmi P3?')) return;
+    b.disabled = true; b.textContent = 'Menyelaraskan…';
+    try {
+      const r = await api('finance/biaya/selaraskan', { method: 'POST' });
+      alert(`${r.diubah} angka diselaraskan dengan acuan P3.`);
+      renderBiaya();
+    } catch (e) { alert(e.message); b.disabled = false; b.textContent = 'Selaraskan dengan P3'; }
+  });
+}
+
 /* ---------- Pemeriksa kesehatan dokumen ---------- */
 async function renderKesehatan() {
   const v = $('#view');
@@ -402,7 +485,8 @@ async function renderKesehatan() {
         <div style="font-size:12px;color:#5f7168;margin-top:4px">Pemeriksaan otomatis atas perpustakaan
           dokumen · acuan tanggal sistem: ${esc(tgl(d.acuan))}</div>
       </div>
-      <div style="display:flex;gap:8px"><a class="btn btn-outline" style="width:auto;padding:8px 14px;text-decoration:none" href="#r/documents">← Daftar dokumen</a>
+      <div style="display:flex;gap:8px"><a class="btn btn-outline" style="width:auto;padding:8px 14px;text-decoration:none" href="#biaya">Konsistensi biaya</a>
+      <a class="btn btn-outline" style="width:auto;padding:8px 14px;text-decoration:none" href="#r/documents">← Daftar dokumen</a>
       <button class="btn btn-primary" style="width:auto;padding:8px 14px" onclick="window.print()">Cetak</button></div>
     </div>
   </div>
@@ -642,6 +726,7 @@ async function renderResource(rk) {
       <span class="count" id="cnt"></span>
       <button class="btn btn-outline" id="expBtn" style="padding:9px 14px">Ekspor CSV</button>
       ${rk === 'documents' ? `<a class="btn btn-outline" href="#kesehatan" style="padding:9px 14px;text-decoration:none">Pemeriksa dokumen</a>` : ''}
+      ${rk === 'programs' ? `<a class="btn btn-outline" href="#biaya" style="padding:9px 14px;text-decoration:none">Konsistensi biaya</a>` : ''}
       ${r.can_write ? `<button class="btn btn-outline" id="impBtn" style="padding:9px 14px">Impor</button>` : ''}
       ${r.can_write ? `<button class="btn btn-primary" id="addBtn" style="width:auto;padding:9px 16px">+ Tambah</button>` : ''}
     </div>

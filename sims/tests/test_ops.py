@@ -80,6 +80,8 @@ s,d=call('public/pg/callback','POST',{'order_id':'X-1','status_code':'200','gros
 ck('webhook tanpa tanda tangan ditolak', s==401, str(d)[:60])
 print('== pengingat tinjauan dokumen ==')
 UST=call('auth/login','POST',{'username':'ustadzah','password':'Almultazam2027!'})[1]['token']
+INV=call('auth/login','POST',{'username':'inventaris','password':'Almultazam2027!'})[1]['token']
+roles_bendahara=call('auth/login','POST',{'username':'bendahara','password':'Almultazam2027!'})[1]['token']
 AKA=call('auth/login','POST',{'username':'akademik','password':'Almultazam2027!'})[1]['token']
 s,d=call('dokumen/pengingat',t=A)
 ck('pratinjau pengingat dokumen', s==200 and d['ambang_hari']==30 and d['jumlah']>0,
@@ -129,6 +131,34 @@ ck('dokumen hilang dari daftar pengingat', 'K9' in sisa and 'K9' not in [x['kode
 s,d=call('dokumen/K9',t=A)
 ck('riwayat tampil di dasbor dokumen', s==200 and len(d['tinjauan'])>=1 and d['ringkas']['tinjauan']>=1,
    f"versi {d['dokumen']['version']}")
+
+print('== sosialisasi dokumen (bukti baca) ==')
+s,d=call('dokumen/sosialisasi',t=A)
+ck('peta sosialisasi terbaca', s==200 and d['ringkas']['dokumen']==17 and 'per_peran' in d,
+   f"{d['ringkas']}")
+ck('kewajiban baca = dokumen x peran sasaran', s==200 and d['ringkas']['kewajiban']>0,
+   f"{d['ringkas']['kewajiban']} kewajiban")
+s,d=call('dokumen/K11/baca','POST',{},UST)
+ck('ustadzah mencatat bukti baca K11', s==200 and 'sudah_tercatat' in d, str(d.get('pesan'))[:50])
+s,d2=call('dokumen/K11/baca','POST',{},UST)
+ck('bukti baca tidak dobel', s==200 and d2['sudah_tercatat'] is True)
+s,d=call('dokumen/K11/baca','POST',{},INV)
+ck('peran di luar audiens ditolak (403)', s==403, str(d)[:50])
+s,peta=call('dokumen/sosialisasi',t=A)
+k11=[x for x in peta['dokumen'] if x['kode']=='K11'][0]
+ck('cakupan dokumen naik', k11['dibaca']>=1 and k11['cakupan']>0, f"K11 {k11['dibaca']}/{k11['target']} ({k11['cakupan']}%)")
+s,h=call('dokumen/kesehatan',t=A)
+ck('K11 tidak lagi tanpa pembaca', s==200 and 'K11' not in [x['code'] for x in h['tanpa_pembaca']])
+s,d=call('dokumen/sosialisasi/permintaan','POST',{},roles_bendahara)
+ck('bendahara tidak boleh kirim permintaan baca', s==403)
+s,d=call('dokumen/sosialisasi/permintaan','POST',{},AKA)
+ck('akademik kirim permintaan baca', s==200 and d['disiapkan']+d['dilewati']>=1, str(d)[:70])
+s,q=call('wa/queue',t=A)
+sos=[x for x in q['pending'] if x['kind']=='sosialisasi_dokumen']
+ck('permintaan baca masuk antrean WhatsApp', s==200 and len(sos)>=1, f"{len(sos)} pesan")
+s,j=call('jobs',t=A)
+ck('tugas penjadwal dokumen_sosialisasi terdaftar',
+   s==200 and any(t['name']=='dokumen_sosialisasi' and t['every_minutes']==10080 for t in j['tasks']))
 
 print('\nHASIL', ok, 'lulus,', fail, 'gagal')
 sys.exit(1 if fail else 0)

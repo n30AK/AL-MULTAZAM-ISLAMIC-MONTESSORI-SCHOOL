@@ -11,6 +11,7 @@ Tugas:
     wa_dispatch    mengirim antrean WhatsApp memakai driver yang aktif
     reminder       menyiapkan pengingat tagihan ke antrean WhatsApp
     dokumen_review  menyiapkan pengingat tinjauan dokumen (K1-K14, P1-P3) ke antrean WhatsApp
+    dokumen_sosialisasi  meminta bukti baca dokumen (sosialisasi) lewat WhatsApp
     backup         menyalin basis data ke folder backups/ dengan rotasi
     sessions       membersihkan sesi kedaluwarsa
 
@@ -165,6 +166,14 @@ def job_dokumen_review(c, cfg):
             % (hasil['disiapkan'], hasil['dilewati'], hasil['jumlah']))
 
 
+def job_dokumen_sosialisasi(c, cfg):
+    """Siapkan permintaan bukti baca (sosialisasi) dokumen lewat WhatsApp."""
+    from server import permintaan_baca
+    hasil = permintaan_baca(kirim=True)
+    return ('%d pesan permintaan baca disiapkan, %d pengguna dilewati '
+            '(sudah diingatkan 7 hari terakhir)' % (hasil['disiapkan'], hasil['dilewati']))
+
+
 TASKS = [
     # nama, fungsi, interval menit
     ('publish', job_publish, 10),
@@ -172,6 +181,7 @@ TASKS = [
     ('wa_dispatch', job_wa_dispatch, 5),
     ('reminder', job_reminder, 720),
     ('dokumen_review', job_dokumen_review, 1440),
+    ('dokumen_sosialisasi', job_dokumen_sosialisasi, 10080),
     ('backup', job_backup, 1440),
 ]
 

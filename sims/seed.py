@@ -758,7 +758,8 @@ for code, name, body in [
         ('WA_ABSEN', 'Pemberitahuan ketidakhadiran', 'Assalamualaikum, kami informasikan {{nama_anak}} tidak hadir hari ini dengan status {{status}}.'),
         ('WA_UNDANGAN', 'Undangan pertemuan orang tua', 'Assalamualaikum, kami mengundang Bapak/Ibu pada {{acara}} tanggal {{tanggal}} di {{lokasi}}.'),
         ('WA_KUITANSI', 'Bukti penerimaan pembayaran', 'Assalamualaikum {{nama_wali}}, pembayaran SPP {{nama_anak}} periode {{periode}} sebesar {{jumlah}} telah kami terima. Kuitansi resmi dapat diambil di kantor {{sekolah}}. Jazakumullahu khairan.'),
-        ('WA_REVIEW', 'Pengingat tinjauan dokumen', 'Assalamualaikum {{nama}}, dokumen {{kode}} - {{judul}} dijadwalkan tinjau ulang {{tanggal}} ({{waktu}}). Mohon diperiksa dan diperbarui di SIMS - Dokumen & Kurikulum. Terima kasih. - {{sekolah}}')]:
+        ('WA_REVIEW', 'Pengingat tinjauan dokumen', 'Assalamualaikum {{nama}}, dokumen {{kode}} - {{judul}} dijadwalkan tinjau ulang {{tanggal}} ({{waktu}}). Mohon diperiksa dan diperbarui di SIMS - Dokumen & Kurikulum. Terima kasih. - {{sekolah}}'),
+        ('WA_SOSIALISASI', 'Permintaan bukti baca dokumen', 'Assalamualaikum {{nama}}, ada {{jumlah}} dokumen sekolah yang belum tercatat Anda baca: {{daftar}}. Mohon dibuka di SIMS - Dokumen & Kurikulum, lalu tekan "Saya sudah membaca" sebagai bukti sosialisasi. Terima kasih. - {{sekolah}}')]:
     insert('message_templates', {'code': code, 'name': name, 'channel': 'wa', 'body': body})
 
 EVENTS = [

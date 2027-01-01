@@ -65,10 +65,13 @@ Akun `ustadzah` sengaja bertanda *wajib ganti sandi* agar alurnya bisa dicoba.
 - **Tindak lanjut tinjauan** — tombol *Tandai ditinjau* pada halaman pengingat dan dasbor dokumen:
   versi naik (1.0 → 1.1), jadwal tinjau ulang bergeser 12 bulan, riwayat tersimpan di
   `document_reviews`, pengingat WA yang belum terkirim dibatalkan otomatis.
+- **Sosialisasi dokumen** — halaman `#sosialisasi` dengan cakupan bukti baca per dokumen dan per
+  peran, tombol *Saya sudah membaca* (idempoten), dan permintaan baca via WhatsApp per pengguna
+  (templat `WA_SOSIALISASI`, anti-duplikat 7 hari, tugas `dokumen_sosialisasi` mingguan).
 - **Kode QR 2FA** dibuat lokal lewat `vendor/segno`.
 - **Paket repo & deploy** — Dockerfile, docker-compose, Nginx, systemd, skrip deploy &
   pencadangan, Makefile, CI GitHub Actions, `openapi.yaml`, dokumentasi teknis di `docs/`.
-- **Pengujian terisolasi** — `python3 tests/run_all.py` menjalankan **142 asersi** pada basis
+- **Pengujian terisolasi** — `python3 tests/run_all.py` menjalankan **153 asersi** pada basis
   data sementara; basis data asli tidak tersentuh.
 
 ## Yang baru di v1.2
@@ -99,7 +102,7 @@ sims/
 ├── openapi.yaml         kontrak API (OpenAPI 3.0)
 ├── static/              index.html · styles.css · app.js · bayar.html
 ├── vendor/segno/        pustaka kode QR (BSD, disertakan)
-├── tests/               run_all.py + 4 rangkaian uji (142 asersi)
+├── tests/               run_all.py + 4 rangkaian uji (153 asersi)
 ├── deploy/              nginx.conf · sims.service · deploy.sh · backup.sh
 ├── docs/                ARCHITECTURE · DEPLOY · SECURITY · OPERATIONS
 ├── Dockerfile · docker-compose.yml · Makefile · .env.example
@@ -111,7 +114,7 @@ sims/
 ```bash
 make run       # jalankan server
 make seed      # bangun ulang basis data + data contoh
-make test      # 142 asersi pada basis data sementara
+make test      # 153 asersi pada basis data sementara
 make backup    # cadangkan basis data ke backups/
 make lint      # periksa sintaks
 make docker    # bangun image

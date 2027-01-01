@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: SIMS Al-Multazam Montessori
-  version: 1.3.13
+  version: 1.3.14
   description: >
     API Sistem Informasi Manajemen Sekolah. Seluruh endpoint mengembalikan JSON.
     Autentikasi memakai Bearer token hasil `/api/auth/login`; endpoint bertanda
@@ -255,6 +255,42 @@ paths:
       responses:
         '200': {description: Ringkasan jumlah pengingat disiapkan/dilewati}
         '403': {description: Peran tidak berhak}
+  /dokumen/sosialisasi:
+    get:
+      tags: [dokumen]
+      summary: Peta sosialisasi dokumen (cakupan bukti baca per dokumen dan per peran)
+      responses:
+        '200': {description: Ringkasan kewajiban baca, cakupan, dan daftar nama yang belum membaca}
+  /dokumen/sosialisasi/permintaan:
+    post:
+      tags: [dokumen]
+      summary: Kirim permintaan bukti baca via WhatsApp (satu pesan digest per pengguna)
+      description: >
+        Menyiapkan pesan WA_SOSIALISASI untuk tiap pengguna aktif yang punya dokumen audiens belum
+        dibaca. Anti-duplikat 7 hari per pengguna. Hanya super_admin, kepala_sekolah, dan akademik.
+      responses:
+        '200': {description: Jumlah pengguna, pesan disiapkan, dan yang dilewati}
+        '403': {description: Peran tidak berhak}
+  /dokumen/{kode}/baca:
+    post:
+      tags: [dokumen]
+      summary: Catat bukti baca (sosialisasi) satu dokumen
+      description: >
+        Idempoten — satu catatan per dokumen x pengguna. Peran harus termasuk audiens dokumen
+        (super_admin dikecualikan).
+      parameters:
+        - {name: kode, in: path, required: true, schema: {type: string}, example: K1}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                catatan: {type: string, example: Rapat guru 30 September 2027}
+      responses:
+        '200': {description: Ringkasan bukti baca (cakupan dokumen setelah dicatat)}
+        '403': {description: Peran di luar audiens dokumen}
+        '404': {description: Dokumen tidak ditemukan}
   /dokumen/tinjauan:
     get:
       tags: [dokumen]

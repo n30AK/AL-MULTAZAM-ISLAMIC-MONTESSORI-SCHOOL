@@ -80,5 +80,6 @@ journalctl -u sims -f              # log langsung
 curl -s localhost:8090/api/health  # kesehatan
 python3 jobs.py backup             # cadangan manual
 python3 jobs.py dokumen_review     # pengingat tinjauan dokumen (WA antrean)
+python3 jobs.py dokumen_sosialisasi # permintaan bukti baca dokumen (WA antrean)
 sqlite3 sims/sims.db "SELECT name,status,detail FROM job_runs ORDER BY id DESC LIMIT 5"
 ```

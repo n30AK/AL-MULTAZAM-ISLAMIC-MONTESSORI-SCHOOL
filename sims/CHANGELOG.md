@@ -2,6 +2,35 @@
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [1.3.14] — 2027-01-01
+
+### Ditambahkan
+- **Sosialisasi dokumen (bukti baca).** Halaman **Dokumen & Kurikulum → Sosialisasi Dokumen**
+  (`#sosialisasi`, API `GET /api/v1/dokumen/sosialisasi`): 4 KPI (kewajiban baca, sudah dibaca,
+  belum membaca, cakupan), panel **Kewajiban baca saya**, tabel cakupan per dokumen (target peran,
+  pembaca, bar cakupan, nama yang belum membaca), dan tabel cakupan per peran.
+- **`POST /api/v1/dokumen/{kode}/baca`** — mencatat bukti baca seorang pengguna (idempoten, satu
+  catatan per dokumen × pengguna lewat indeks unik `document_reads`). Peran di luar audiens dokumen
+  ditolak **403**; super admin dikecualikan. Tombol **Saya sudah membaca** tersedia di halaman
+  sosialisasi dan di dasbor setiap dokumen.
+- **`POST /api/v1/dokumen/sosialisasi/permintaan`** — menyiapkan pesan WhatsApp **per pengguna**
+  (bukan per dokumen) berisi daftar dokumen yang belum ia baca, memakai templat baru
+  **`WA_SOSIALISASI`** (`{{nama}} {{jumlah}} {{daftar}} {{sekolah}}`), maksimal 6 dokumen per pesan
+  (sisanya diringkas “dan N dokumen lain”). Anti-duplikat 7 hari per pengguna; hanya
+  super_admin/kepala_sekolah/akademik.
+- Tugas penjadwal **`dokumen_sosialisasi`** (setiap **7 hari**, 10080 menit) — `python3 jobs.py
+  dokumen_sosialisasi`.
+- Uji: **11 asersi baru** (peta sosialisasi, kewajiban = dokumen × peran, bukti baca ustadzah,
+  tidak dobel, 403 peran di luar audiens, cakupan naik, K11 tidak lagi “tanpa pembaca”, 403
+  bendahara, permintaan baca oleh akademik, antrean WA, tugas penjadwal) →
+  **total 153 asersi lulus** (57+17+31+48).
+
+### Catatan
+- Tidak ada perubahan skema: fitur ini memakai tabel `document_reads` yang sudah ada sejak v1.3.8,
+  jadi Supabase/PostgreSQL tidak perlu migrasi baru.
+- Data contoh tetap apa adanya (belum ada catatan baca) — temuan “17 dokumen belum pernah dibaca”
+  di Pemeriksa Dokumen kini punya alur penyelesaian, bukan lagi sekadar peringatan.
+
 ## [1.3.13] — 2027-01-01
 
 ### Ditambahkan

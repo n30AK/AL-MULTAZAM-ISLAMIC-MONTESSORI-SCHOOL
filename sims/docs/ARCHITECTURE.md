@@ -40,12 +40,18 @@ static/ (SPA)  ──fetch JSON──▶  server.py (HTTP + RBAC + validasi)
 ## Penjadwal
 Satu thread daemon di proses server. Setiap tugas mencatat eksekusi ke `job_runs`.
 Interval: publish 10 mnt, wa_dispatch 5 mnt, sessions 60 mnt, reminder 12 jam,
-dokumen_review 24 jam, backup 24 jam. `python3 jobs.py <nama>` menjalankan satu tugas dari CLI.
+dokumen_review 24 jam, dokumen_sosialisasi 7 hari, backup 24 jam. `python3 jobs.py <nama>` menjalankan satu tugas dari CLI.
 
 `dokumen_review` memeriksa `documents.review_on` terhadap tanggal acuan data: dokumen yang jatuh
 tempo dalam `settings.dokumen_review_days` hari (bawaan 30) atau sudah lewat dibuatkan pesan
 `WA_REVIEW` untuk pemiliknya dan dimasukkan ke `wa_outbox` berstatus `siap`. Anti-duplikat 7 hari
 diperiksa lewat `kind='tinjau_dokumen'` + `ref_table='documents'` + `ref_id`.
+
+`dokumen_sosialisasi` menyiapkan permintaan bukti baca: untuk tiap pengguna aktif dihitung dokumen
+audiensnya yang belum punya baris `document_reads`, lalu satu pesan digest `WA_SOSIALISASI`
+dimasukkan ke `wa_outbox` (`kind='sosialisasi_dokumen'`, `ref_table='users'`, anti-duplikat 7 hari).
+Bukti baca dicatat lewat `POST /api/v1/dokumen/{kode}/baca` (idempoten oleh indeks unik
+`(document_id, user_id)`), dan ringkasannya dibaca dari `GET /api/v1/dokumen/sosialisasi`.
 
 Tindak lanjut: `POST /api/v1/dokumen/{kode}/tinjau` mencatat baris `document_reviews`, menaikkan
 `documents.version` (digit minor), menggeser `documents.review_on`, dan membatalkan baris

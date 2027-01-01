@@ -245,6 +245,10 @@ function route() {
     $('#crumbMod').textContent = 'Keuangan & Akuntansi';
     $('#crumbView').textContent = 'Konsistensi Biaya';
     renderBiaya();
+  } else if (h === 'sosialisasi') {
+    $('#crumbMod').textContent = 'Dokumen & Kurikulum';
+    $('#crumbView').textContent = 'Sosialisasi Dokumen';
+    renderSosialisasi();
   } else if (h === 'tinjauan') {
     $('#crumbMod').textContent = 'Dokumen & Kurikulum';
     $('#crumbView').textContent = 'Pengingat Tinjauan';
@@ -490,6 +494,7 @@ async function renderTinjauan() {
       </div>
       <div style="display:flex;gap:8px">
         <a class="btn btn-outline" style="width:auto;padding:8px 14px;text-decoration:none" href="#kesehatan">Pemeriksa dokumen</a>
+        <a class="btn btn-outline" style="width:auto;padding:8px 14px;text-decoration:none" href="#sosialisasi">Sosialisasi dokumen</a>
         <a class="btn btn-outline" style="width:auto;padding:8px 14px;text-decoration:none" href="#r/documents">← Daftar dokumen</a>
         <button class="btn btn-primary" id="revBtn" style="width:auto;padding:8px 14px">Siapkan pengingat WA</button>
       </div>
@@ -578,6 +583,103 @@ async function tandaiTinjau(kode, ulang) {
   } catch (e) { alert(e.message); }
 }
 
+/* ---------- Sosialisasi dokumen (bukti baca) ---------- */
+async function catatBaca(kode, ulang) {
+  const catatan = prompt(`Catatan bukti baca ${kode} (opsional, mis. "rapat guru 30 Sep 2027"):`, '');
+  if (catatan === null) return;
+  try {
+    const r = await api(`dokumen/${encodeURIComponent(kode)}/baca`,
+      { method: 'POST', body: JSON.stringify(catatan.trim() ? { catatan: catatan.trim() } : {}) });
+    alert(r.pesan + (r.dibaca !== undefined ? ` (${r.dibaca}/${r.target} pembaca, cakupan ${r.cakupan}%)` : ''));
+    if (ulang) ulang();
+  } catch (e) { alert(e.message); }
+}
+
+async function renderSosialisasi() {
+  const v = $('#view');
+  v.innerHTML = '<div class="spinner"></div>';
+  let d;
+  try { d = await api('dokumen/sosialisasi'); } catch (e) {
+    v.innerHTML = `<div class="empty">${esc(e.message)}</div>`; return;
+  }
+  const me = (S.meta.user || {}), nama = me.full_name || '', peran = me.role || '';
+  const kpi = (lbl, val, sub, cls = '') => `<div class="card kpi ${cls}"><div class="bar"></div>
+      <div class="lbl">${esc(lbl)}</div><div class="val">${val}</div><div class="sub">${sub}</div></div>`;
+  const bar = (p) => `<div style="display:flex;align-items:center;gap:8px;min-width:110px">
+      <div style="flex:1;height:6px;background:#eee9dd;border-radius:4px;overflow:hidden">
+        <div style="width:${p}%;height:100%;background:${p >= 80 ? '#1a6b52' : p >= 40 ? '#c9a227' : '#8c2f1f'}"></div>
+      </div><span style="font-size:11.5px;color:#5f7168;width:34px;text-align:right">${p}%</span></div>`;
+  // kewajiban milik pengguna yang sedang masuk
+  const wajib = d.dokumen.filter(x => x.audiens.includes(peran) &&
+    !x.dibaca_nama.some(b => b.nama === nama));
+  const kewajiban = wajib.length ? `<table><thead><tr><th>Dokumen</th><th>Sasaran peran</th>
+      <th>Sudah dibaca</th><th></th></tr></thead><tbody>
+      ${wajib.map(x => `<tr>
+        <td><a href="#dok/${esc(x.kode)}" style="font-weight:600;color:#0f4d3a">${esc(x.kode)}</a> · ${esc(x.judul)}</td>
+        <td>${x.audiens.map(a => `<span style="font-size:11px;background:#eef3f1;color:#1a6b52;border-radius:999px;padding:1px 7px;margin-right:4px">${esc(a.replace(/_/g, ' '))}</span>`).join('')}</td>
+        <td>${x.dibaca}/${x.target}</td>
+        <td><button class="btn btn-primary" style="padding:4px 10px;font-size:11.5px" data-baca="${esc(x.kode)}">Saya sudah membaca</button></td>
+      </tr>`).join('')}</tbody></table>`
+    : `<div class="empty">Tidak ada kewajiban baca yang tersisa untuk peran <b>${esc(peran.replace(/_/g, ' '))}</b>.</div>`;
+  v.innerHTML = `
+  <div class="card" style="padding:18px 20px;margin-bottom:16px">
+    <div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap">
+      <div style="flex:1;min-width:240px">
+        <h2 style="margin:0;font-size:18px;color:#0f4d3a">Sosialisasi dokumen</h2>
+        <div style="font-size:12px;color:#5f7168;margin-top:4px">Bukti baca (document_reads) per dokumen dan
+          per peran · acuan tanggal: ${esc(tgl(d.acuan))}</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn btn-outline" style="width:auto;padding:8px 14px;text-decoration:none" href="#kesehatan">Pemeriksa dokumen</a>
+        <a class="btn btn-outline" style="width:auto;padding:8px 14px;text-decoration:none" href="#tinjauan">Pengingat tinjauan</a>
+        <a class="btn btn-outline" style="width:auto;padding:8px 14px;text-decoration:none" href="#r/documents">← Daftar dokumen</a>
+        <button class="btn btn-primary" id="mintaBtn" style="width:auto;padding:8px 14px">Kirim permintaan baca</button>
+      </div>
+    </div>
+  </div>
+  <div class="grid g4" style="margin-bottom:16px">
+    ${kpi('Kewajiban baca', d.ringkas.kewajiban, `${d.ringkas.dokumen} dokumen × peran sasaran`)}
+    ${kpi('Sudah dibaca', d.ringkas.dibaca, 'catatan document_reads', 'blue')}
+    ${kpi('Belum membaca', d.ringkas.belum, 'perlu ditindaklanjuti', d.ringkas.belum ? 'gold' : '')}
+    ${kpi('Cakupan', d.ringkas.cakupan + '%', `${d.ringkas.tanpa_pembaca} dokumen tanpa pembaca`)}
+  </div>
+  <div class="card" style="margin-bottom:16px">
+    <div class="card-head"><h3>Kewajiban baca saya</h3>
+      <span class="count">${wajib.length} dokumen</span></div>
+    <div class="card-body" style="padding:0">${kewajiban}</div>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+    <div class="card-head"><h3>Cakupan per dokumen</h3><span class="count">${d.dokumen.length} dokumen</span></div>
+    <div class="card-body" style="padding:0"><table><thead><tr><th>Dokumen</th><th>Peran sasaran</th>
+      <th>Dibaca</th><th>Cakupan</th><th>Belum membaca</th></tr></thead><tbody>
+      ${d.dokumen.map(x => `<tr>
+        <td><a href="#dok/${esc(x.kode)}" style="font-weight:600;color:#0f4d3a">${esc(x.kode)}</a> · ${esc(x.judul)}</td>
+        <td style="font-size:11.5px;color:#5f7168">${x.audiens.map(a => esc(a.replace(/_/g, ' '))).join(', ')}</td>
+        <td style="white-space:nowrap">${x.dibaca} / ${x.target}</td>
+        <td>${bar(x.cakupan)}</td>
+        <td style="font-size:11.5px;color:${x.belum ? '#8c2f1f' : '#5f7168'}">${
+          x.belum_nama.length ? esc(x.belum_nama.slice(0, 3).join(', ')) + (x.belum_nama.length > 3 ? ` +${x.belum_nama.length - 3}` : '') : '— semua sudah'}</td>
+      </tr>`).join('')}</tbody></table></div>
+  </div>
+  <div class="card"><div class="card-head"><h3>Cakupan per peran</h3></div>
+    <div class="card-body" style="padding:0"><table><thead><tr><th>Peran</th><th>Orang</th>
+      <th>Kewajiban</th><th>Dibaca</th><th>Sisa</th></tr></thead><tbody>
+      ${d.per_peran.map(p => `<tr><td>${esc((p.role || '').replace(/_/g, ' '))}</td><td>${p.orang}</td>
+        <td>${p.kewajiban}</td><td>${p.dibaca}</td>
+        <td>${p.kewajiban - p.dibaca ? `<b style="color:#8c2f1f">${p.kewajiban - p.dibaca}</b>` : '—'}</td></tr>`).join('')}
+    </tbody></table></div></div>`;
+  $$('[data-baca]').forEach(el => el.addEventListener('click', () => catatBaca(el.dataset.baca, renderSosialisasi)));
+  const mb = $('#mintaBtn');
+  if (mb) mb.addEventListener('click', async () => {
+    mb.disabled = true; mb.textContent = 'Menyiapkan…';
+    try {
+      const r = await api('dokumen/sosialisasi/permintaan', { method: 'POST' });
+      alert(`${r.disiapkan} pesan WhatsApp disiapkan untuk ${r.pengguna} pengguna, ${r.dilewati} dilewati.`);
+      renderSosialisasi();
+    } catch (e) { alert(e.message); mb.disabled = false; mb.textContent = 'Kirim permintaan baca'; }
+  });
+}
+
 /* ---------- Pemeriksa kesehatan dokumen ---------- */
 async function renderKesehatan() {
   const v = $('#view');
@@ -604,6 +706,7 @@ async function renderKesehatan() {
       </div>
       <div style="display:flex;gap:8px"><a class="btn btn-outline" style="width:auto;padding:8px 14px;text-decoration:none" href="#biaya">Konsistensi biaya</a>
       <a class="btn btn-outline" style="width:auto;padding:8px 14px;text-decoration:none" href="#tinjauan">Pengingat tinjauan</a>
+      <a class="btn btn-outline" style="width:auto;padding:8px 14px;text-decoration:none" href="#sosialisasi">Sosialisasi dokumen</a>
       <a class="btn btn-outline" style="width:auto;padding:8px 14px;text-decoration:none" href="#r/documents">← Daftar dokumen</a>
       <button class="btn btn-primary" style="width:auto;padding:8px 14px" onclick="window.print()">Cetak</button></div>
     </div>
@@ -677,6 +780,7 @@ async function renderDokumen(kode) {
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <a class="btn btn-outline" style="width:auto;padding:8px 14px;text-decoration:none" href="#r/documents">← Daftar dokumen</a>
         <button class="btn btn-outline" id="dokTinjau" style="width:auto;padding:8px 14px">Tandai ditinjau</button>
+        <button class="btn btn-outline" id="dokBaca" style="width:auto;padding:8px 14px">Saya sudah membaca</button>
         <button class="btn btn-primary" style="width:auto;padding:8px 14px" onclick="window.print()">Cetak</button>
       </div>
     </div>
@@ -730,6 +834,8 @@ async function renderDokumen(kode) {
   </div>`;
   const tb = $('#dokTinjau');
   if (tb) tb.addEventListener('click', () => tandaiTinjau(dok.code, () => renderDokumen(dok.code)));
+  const bb = $('#dokBaca');
+  if (bb) bb.addEventListener('click', () => catatBaca(dok.code, () => renderDokumen(dok.code)));
 }
 
 async function renderDash() {
@@ -863,7 +969,8 @@ async function renderResource(rk) {
       <span class="count" id="cnt"></span>
       <button class="btn btn-outline" id="expBtn" style="padding:9px 14px">Ekspor CSV</button>
       ${rk === 'documents' ? `<a class="btn btn-outline" href="#kesehatan" style="padding:9px 14px;text-decoration:none">Pemeriksa dokumen</a>
-        <a class="btn btn-outline" href="#tinjauan" style="padding:9px 14px;text-decoration:none">Pengingat tinjauan</a>` : ''}
+        <a class="btn btn-outline" href="#tinjauan" style="padding:9px 14px;text-decoration:none">Pengingat tinjauan</a>
+        <a class="btn btn-outline" href="#sosialisasi" style="padding:9px 14px;text-decoration:none">Sosialisasi dokumen</a>` : ''}
       ${rk === 'programs' ? `<a class="btn btn-outline" href="#biaya" style="padding:9px 14px;text-decoration:none">Konsistensi biaya</a>` : ''}
       ${r.can_write ? `<button class="btn btn-outline" id="impBtn" style="padding:9px 14px">Impor</button>` : ''}
       ${r.can_write ? `<button class="btn btn-primary" id="addBtn" style="width:auto;padding:9px 16px">+ Tambah</button>` : ''}

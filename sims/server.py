@@ -1378,6 +1378,134 @@ def riwayat_tinjau(kode=None, batas=50):
             'jumlah': len(baris), 'riwayat': baris}
 
 
+def _audiens(dok):
+    return [a.strip() for a in (dok['audience'] or '').split(',') if a.strip()]
+
+
+def sosialisasi_dokumen():
+    """Peta sosialisasi: kewajiban baca per dokumen dan per peran."""
+    aktif = q('SELECT id, full_name, role, phone FROM users WHERE is_active = 1')
+    baca = {}
+    for r in q('SELECT document_id, user_id, read_at, note FROM document_reads'):
+        baca.setdefault(r['document_id'], {})[r['user_id']] = r
+    dokumen = []
+    per_peran = {u['role']: {'role': u['role'], 'orang': 0, 'kewajiban': 0, 'dibaca': 0}
+                 for u in aktif}
+    for u in aktif:
+        per_peran[u['role']]['orang'] += 1
+    total_target = total_baca = dokumen_tanpa = 0
+    for d in q('SELECT * FROM documents ORDER BY code'):
+        aud = _audiens(d)
+        target = [u for u in aktif if u['role'] in aud]
+        sudah = [u for u in target if u['id'] in baca.get(d['id'], {})]
+        belum = [u for u in target if u['id'] not in baca.get(d['id'], {})]
+        if target and not sudah:
+            dokumen_tanpa += 1
+        total_target += len(target)
+        total_baca += len(sudah)
+        for u in target:
+            per_peran[u['role']]['kewajiban'] += 1
+            if u in sudah:
+                per_peran[u['role']]['dibaca'] += 1
+        dokumen.append({
+            'kode': d['code'], 'judul': d['title'], 'audiens': aud, 'status': d['status'],
+            'target': len(target), 'dibaca': len(sudah), 'belum': len(belum),
+            'cakupan': round(100 * len(sudah) / len(target)) if target else 0,
+            'belum_nama': [u['full_name'] for u in belum],
+            'dibaca_nama': [{'nama': u['full_name'],
+                             'tanggal': (baca[d['id']][u['id']]['read_at'] or '')[:10]}
+                            for u in sudah]})
+    return {'acuan': ref_date(),
+            'ringkas': {'dokumen': len(dokumen), 'kewajiban': total_target,
+                        'dibaca': total_baca, 'belum': total_target - total_baca,
+                        'tanpa_pembaca': dokumen_tanpa,
+                        'cakupan': round(100 * total_baca / total_target) if total_target else 0},
+            'dokumen': dokumen,
+            'per_peran': sorted([v for v in per_peran.values() if v['kewajiban']],
+                                key=lambda x: (x['kewajiban'] - x['dibaca'], x['role']),
+                                reverse=True)}
+
+
+def catat_baca(kode, isi, user):
+    """Catat bukti baca (sosialisasi) satu dokumen oleh satu pengguna."""
+    d = q('SELECT * FROM documents WHERE code = ?', (kode,), one=True)
+    if not d:
+        return 404, {'error': 'Dokumen tidak ditemukan'}
+    aud = _audiens(d)
+    if user['role'] not in aud and user['role'] != 'super_admin':
+        return 403, {'error': 'Dokumen ini bukan kewajiban peran Anda (%s)' % user['role']}
+    lama = q('SELECT id, read_at, note FROM document_reads WHERE document_id = ? AND user_id = ?',
+             (d['id'], user['id']), one=True)
+    stempel = ref_date() + 'T' + dt.datetime.now().strftime('%H:%M:%S')
+    if lama:
+        return 200, {'kode': d['code'], 'judul': d['title'], 'sudah_tercatat': True,
+                     'dibaca_pada': lama['read_at'], 'catatan': lama['note'],
+                     'pesan': 'Bukti baca sudah pernah dicatat — tidak dobel.'}
+    x('INSERT INTO document_reads (document_id, user_id, read_at, note) VALUES (?,?,?,?)',
+      (d['id'], user['id'], stempel, (isi or {}).get('catatan')))
+    audit(user, 'baca_dokumen', 'documents', d['id'], '%s: bukti baca dicatat' % d['code'])
+    target = q('SELECT id FROM users WHERE is_active = 1 AND role IN (%s)'
+               % ','.join('?' * len(aud)), aud) if aud else []
+    dibaca = (q('SELECT COUNT(*) AS n FROM document_reads r JOIN users u ON u.id = r.user_id'
+                ' WHERE r.document_id = ? AND u.role IN (%s)' % ','.join('?' * len(aud)),
+                (d['id'],) + tuple(aud), one=True) or {}).get('n', 0) if aud else 0
+    return 200, {'kode': d['code'], 'judul': d['title'], 'sudah_tercatat': False,
+                 'dibaca_pada': stempel, 'cakupan': round(100 * dibaca / len(target)) if target else 0,
+                 'dibaca': dibaca, 'target': len(target),
+                 'pesan': 'Bukti baca dicatat. Terima kasih.'}
+
+
+def permintaan_baca(kirim=True, user=None):
+    """Siapkan pesan WhatsApp berisi daftar dokumen yang belum dicatat dibaca (per pengguna)."""
+    st = {r['key']: r['value'] for r in q('SELECT key, value FROM settings')}
+    ref = dt.date.fromisoformat(ref_date())
+    stempel = ref.isoformat() + 'T' + dt.datetime.now().strftime('%H:%M:%S')
+    sekolah = st.get('school_short') or st.get('school_name') or 'Al-Multazam'
+    tpl = (q("SELECT body FROM message_templates WHERE code='WA_SOSIALISASI'",
+             one=True) or {}).get('body')
+    if not tpl:
+        tpl = ('Assalamualaikum {{nama}}, ada {{jumlah}} dokumen sekolah yang belum tercatat Anda '
+               'baca: {{daftar}}. Mohon dibuka di SIMS - Dokumen & Kurikulum, lalu tekan '
+               '"Saya sudah membaca". - {{sekolah}}')
+    aktif = q('SELECT id, full_name, role, phone FROM users WHERE is_active = 1'
+              ' AND phone IS NOT NULL AND phone <> "" ORDER BY role, full_name')
+    baca = {}
+    for r in q('SELECT document_id, user_id FROM document_reads'):
+        baca.setdefault(r['user_id'], set()).add(r['document_id'])
+    dok = q("SELECT id, code, title, audience FROM documents WHERE status <> 'arsip' ORDER BY code")
+    baris, disiapkan, dilewati = [], 0, 0
+    for u in aktif:
+        kurang = [d for d in dok if u['role'] in _audiens(d) and d['id'] not in baca.get(u['id'], set())]
+        if not kurang:
+            continue
+        sudah = q("SELECT id FROM wa_outbox WHERE kind = 'sosialisasi_dokumen'"
+                  " AND ref_table = 'users' AND ref_id = ? AND created_at >= ?",
+                  (u['id'], (ref - dt.timedelta(days=7)).isoformat()), one=True)
+        if sudah:
+            dilewati += 1
+        elif kirim:
+            daftar = '; '.join('%s %s' % (d['code'], (d['title'] or '')[:40]) for d in kurang[:6])
+            if len(kurang) > 6:
+                daftar += '; dan %d dokumen lain' % (len(kurang) - 6)
+            isi = (tpl.replace('{{nama}}', (u['full_name'] or 'Bapak/Ibu').split(',')[0])
+                      .replace('{{jumlah}}', str(len(kurang)))
+                      .replace('{{daftar}}', daftar)
+                      .replace('{{sekolah}}', sekolah))
+            x("INSERT INTO wa_outbox (user_id, phone, kind, body, status, ref_table, ref_id,"
+              " created_at) VALUES (?,?,?,?,?,?,?,?)",
+              (u['id'], norm_phone(u['phone']), 'sosialisasi_dokumen', isi, 'siap',
+               'users', u['id'], stempel))
+            disiapkan += 1
+        baris.append({'nama': u['full_name'], 'peran': u['role'], 'phone': u['phone'],
+                      'belum': len(kurang), 'dokumen': [d['code'] for d in kurang],
+                      'sudah_diingatkan': bool(sudah)})
+    if kirim and disiapkan and user:
+        audit(user, 'permintaan_baca', 'documents', None,
+              '%d pesan permintaan baca disiapkan untuk %d pengguna' % (disiapkan, len(baris)))
+    return {'acuan': ref.isoformat(), 'pengguna': len(baris), 'disiapkan': disiapkan,
+            'dilewati': dilewati, 'rincian': baris, 'template': tpl}
+
+
 def pengingat_dokumen(kirim=True, ambang_hari=None, user=None):
     """Siapkan pengingat WhatsApp untuk dokumen yang jadwal tinjau ulangnya dekat/lewat.
 
@@ -2167,6 +2295,10 @@ class Handler(BaseHTTPRequestHandler):
             if u['role'] != 'super_admin':
                 return self._err(403, 'Hanya administrator sistem')
             return self._json(200, q('SELECT * FROM audit_log ORDER BY id DESC LIMIT 100'))
+        if sub == 'dokumen/sosialisasi':
+            if not can_view(u, 'documents'):
+                return self._err(403, 'Anda tidak berhak melihat dokumen')
+            return self._json(200, sosialisasi_dokumen())
         if sub == 'dokumen/tinjauan':
             if not can_view(u, 'documents'):
                 return self._err(403, 'Anda tidak berhak melihat dokumen')
@@ -2338,6 +2470,17 @@ class Handler(BaseHTTPRequestHandler):
         u = self._ctx()
         if not u:
             return
+        if sub == 'dokumen/sosialisasi/permintaan':
+            if u['role'] not in ('super_admin', 'kepala_sekolah', 'akademik'):
+                return self._err(403, 'Hanya kepala sekolah/akademik yang mengirim permintaan baca')
+            hasil = permintaan_baca(kirim=True, user=u)
+            return self._json(200, {k: hasil[k] for k in ('acuan', 'pengguna', 'disiapkan', 'dilewati')})
+        if sub.upper().startswith('DOKUMEN/') and sub.upper().endswith('/BACA'):
+            if not can_view(u, 'documents'):
+                return self._err(403, 'Anda tidak berhak mencatat bukti baca')
+            kode = urllib.parse.unquote(sub[8:])[:-5].strip().upper()
+            status, isi = catat_baca(kode, body, u)
+            return self._json(status, isi)
         if sub.upper().startswith('DOKUMEN/') and sub.upper().endswith('/TINJAU'):
             if not can_view(u, 'documents'):
                 return self._err(403, 'Anda tidak berhak mengubah dokumen')

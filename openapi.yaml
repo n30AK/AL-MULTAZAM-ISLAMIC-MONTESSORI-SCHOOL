@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: SIMS Al-Multazam Montessori
-  version: 1.6.1
+  version: 1.7.0
   description: >
     API Sistem Informasi Manajemen Sekolah. Seluruh endpoint mengembalikan JSON.
     Autentikasi memakai Bearer token hasil `/api/auth/login`; endpoint bertanda
@@ -479,6 +479,30 @@ paths:
       responses:
         '200': {description: Diterima}
         '401': {description: Tanda tangan tidak valid}
+  /laporan/daftar:
+    get:
+      tags: [laporan]
+      summary: Katalog laporan yang boleh dibuka peran pengguna
+      responses:
+        '200':
+          description: Daftar laporan (kode, nama, modul, keterangan) + tanggal acuan
+  /laporan/{kode}:
+    get:
+      tags: [laporan]
+      summary: Isi satu laporan siap cetak (kolom, baris, ringkas, total)
+      parameters:
+        - in: path
+          name: kode
+          required: true
+          schema: {type: string}
+      responses:
+        '200':
+          description: |
+            Bentuk seragam: `judul`, `subjudul`, `acuan`, `kolom[]`, `baris[]`,
+            `ringkas[]`, `total`, `catatan`. Dipakai oleh halaman `#laporan/<kode>`
+            dan tombol **Cetak / PDF**.
+        '403': {description: Peran tidak berhak}
+        '404': {description: Kode laporan tidak dikenal}
 components:
   securitySchemes:
     bearerAuth:

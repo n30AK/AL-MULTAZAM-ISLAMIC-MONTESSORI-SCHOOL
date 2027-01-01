@@ -24,9 +24,16 @@ WAJIB_RUTE = [
     ("rincian dokumen", "D.dok_detail"),
     ("konsistensi biaya", "k === 'biaya'"),
     ("kesehatan server", "path === 'health'"),
+    ("katalog laporan", "path === 'laporan/daftar'"),
+    ("isi laporan", "path.startsWith('laporan/')"),
+    ("mesin cetak laporan", "function cetakLaporan"),
+    ("pusat laporan", "function renderLaporanIndex"),
+    ("tombol Cetak/PDF", "id=\"lapCetak\""),
+    ("ekspor CSV laporan", "function eksporLaporanCsv"),
 ]
 
-WAJIB_DATA = ['"dok_kesehatan"', '"dok_sosialisasi"', '"journal"', '"situs"', '"sebaran"']
+WAJIB_DATA = ['"dok_kesehatan"', '"dok_sosialisasi"', '"journal"', '"situs"', '"sebaran"',
+              '"laporan"', '"laporan_daftar"']
 
 
 def main():
@@ -64,13 +71,47 @@ def main():
         gagal += 1
         print('  GAGAL demo masih memuat temuan dokumen (>0)')
 
+    print('\n== katalog laporan pada demo ==')
+    import json, re as _re
+    m = _re.search(r'window\.__DEMO__\s*=\s*(\{.*?\});?\s*</script>', isi, _re.S)
+    kode_wajib = ['laba-rugi', 'neraca-saldo', 'umur-piutang', 'tagihan', 'payroll',
+                  'kehadiran-kelas', 'tahfidz', 'stok', 'aset', 'kantin',
+                  'perpustakaan', 'cuti', 'sosialisasi-dokumen']
+    if not m:
+        gagal += 1
+        print('  GAGAL data demo (window.__DEMO__) tidak terbaca')
+    else:
+        D = json.loads(m.group(1))
+        lap = D.get('laporan') or {}
+        daftar = D.get('laporan_daftar') or []
+        if len(daftar) >= 20:
+            ok += 1
+            print(f'  OK   katalog {len(daftar)} laporan')
+        else:
+            gagal += 1
+            print(f'  GAGAL katalog hanya {len(daftar)} laporan')
+        kurang = [k for k in kode_wajib if not (lap.get(k) or {}).get('baris')]
+        if not kurang:
+            ok += 1
+            print(f'  OK   {len(kode_wajib)} laporan kunci punya baris data')
+        else:
+            gagal += 1
+            print('  GAGAL laporan tanpa baris:', kurang)
+        kosong = [k for k, v in lap.items() if v.get('error')]
+        if not kosong:
+            ok += 1
+            print(f'  OK   {len(lap)} laporan tersusun tanpa galat')
+        else:
+            gagal += 1
+            print('  GAGAL laporan galat:', kosong)
+
     print('\n== versi & larangan ==')
-    if 'SIMS v1.6' in isi:
+    if 'SIMS v1.7' in isi:
         ok += 1
-        print('  OK   label versi v1.6')
+        print('  OK   label versi v1.7')
     else:
         gagal += 1
-        print('  GAGAL label versi belum v1.6')
+        print('  GAGAL label versi belum v1.7')
     import re
     luar = [m.group(0) for m in re.finditer(
         r'(?:src|href)\s*=\s*["\']https?://[^"\']+'

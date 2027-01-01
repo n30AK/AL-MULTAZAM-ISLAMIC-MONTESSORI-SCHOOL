@@ -163,6 +163,7 @@ async function boot() {
   $('#uName').textContent = meta.user.full_name;
   $('#uRole').textContent = '@' + meta.user.username + ' · ' + meta.role_label;
   $('#avatar').textContent = initials(meta.user.full_name);
+  try { S.laporan = (await api('laporan/daftar')).laporan || []; } catch { S.laporan = []; }
   renderNav();
   route();
 }
@@ -196,11 +197,25 @@ function renderNav() {
       html += `<div class="nav-sub"><button class="nav-item" data-nav="rekap/kantin">${icon('chart', 14)} Ringkasan Kantin</button></div>`;
     if (m.key === 'keuangan')
       html += `<div class="nav-sub"><button class="nav-item" data-nav="akuntansi">${icon('list', 14)} Akuntansi (Jurnal & Neraca)</button></div>`;
-    if (['keuangan', 'hrd'].includes(m.key)) {
-      html += `<div class="nav-sub"><button class="nav-item" data-nav="laporan/${m.key}">${icon('chart', 14)} Laporan ${m.key === 'keuangan' ? 'Keuangan' : 'SDM'}</button></div>`;
-    }
     html += `</div>`;
   });
+
+  // ---- grup Laporan: semua laporan yang boleh dibuka peran ini (katalog dari server)
+  const lap = S.laporan || [];
+  if (lap.length) {
+    const modulUrut = ['Akademik', 'Keuangan', 'SDM', 'Operasional', 'Dokumen'];
+    html += `<div class="nav-group"><span>Laporan</span>`;
+    html += `<div class="nav-sub"><button class="nav-item" data-nav="laporan">${icon('chart', 14)} Pusat Laporan</button></div>`;
+    modulUrut.forEach(md => {
+      const isi = lap.filter(x => x.modul === md);
+      if (!isi.length) return;
+      html += `<div class="nav-mod">${esc(md)} <span class="nav-count">${isi.length}</span></div>`;
+      isi.forEach(x => {
+        html += `<div class="nav-sub"><button class="nav-item" data-nav="laporan/${x.kode}" title="${esc(x.keterangan)}">${icon('file-text', 13)} ${esc(x.nama)}</button></div>`;
+      });
+    });
+    html += `</div>`;
+  }
 
   const role = S.meta.user.role;
   if (['orang_tua', 'super_admin', 'kepala_sekolah', 'akademik', 'bendahara'].includes(role)) {
@@ -318,9 +333,25 @@ function route() {
     $('#crumbView').textContent = 'Ringkasan';
     if (parts[1] === 'kantin') renderCanteen(); else renderLibrary();
   } else if (parts[0] === 'laporan') {
-    $('#crumbMod').textContent = parts[1] === 'keuangan' ? 'Keuangan & Akuntansi' : 'HRD & Payroll';
-    $('#crumbView').textContent = 'Laporan';
-    renderReports(parts[1]);
+    const katalog = S.laporan || [];
+    const kode = parts[1];
+    const item = katalog.find(x => x.kode === kode);
+    $('#crumbMod').textContent = 'Laporan';
+    if (!kode) {
+      $('#crumbView').textContent = 'Pusat Laporan';
+      renderLaporanIndex();
+    } else if (item || kode === 'keuangan' || kode === 'sdm') {
+      if (!item) {           // tautan lama #laporan/keuangan & #laporan/sdm
+        $('#crumbView').textContent = 'Pusat Laporan';
+        renderLaporanIndex(kode);
+      } else {
+        $('#crumbView').textContent = item.nama;
+        renderLaporan(kode);
+      }
+    } else {
+      $('#crumbView').textContent = 'Pusat Laporan';
+      renderLaporanIndex();
+    }
   } else {
     $('#crumbMod').textContent = 'Dashboard';
     $('#crumbView').textContent = 'Ringkasan';
@@ -756,7 +787,7 @@ async function renderAkuntansi() {
         <a class="btn btn-outline" style="width:auto;padding:8px 14px;text-decoration:none" href="#biaya">Konsistensi Biaya</a>
         <a class="btn btn-outline" style="width:auto;padding:8px 14px;text-decoration:none" href="#r/accounts">Bagan Akun</a>
         <a class="btn btn-outline" style="width:auto;padding:8px 14px;text-decoration:none" href="#r/expenses">Pengeluaran</a>
-        <button class="btn btn-primary" style="width:auto;padding:8px 14px" onclick="window.print()">Cetak</button>
+        <a class="btn btn-primary" style="width:auto;padding:8px 14px;text-decoration:none" href="#laporan/neraca-saldo">Cetak laporan</a>
       </div>
     </div>
   </div>
@@ -1040,7 +1071,7 @@ async function renderKesehatan() {
       <a class="btn btn-outline" style="width:auto;padding:8px 14px;text-decoration:none" href="#tinjauan">Pengingat tinjauan</a>
       <a class="btn btn-outline" style="width:auto;padding:8px 14px;text-decoration:none" href="#sosialisasi">Sosialisasi dokumen</a>
       <a class="btn btn-outline" style="width:auto;padding:8px 14px;text-decoration:none" href="#r/documents">← Daftar dokumen</a>
-      <button class="btn btn-primary" style="width:auto;padding:8px 14px" onclick="window.print()">Cetak</button></div>
+      <a class="btn btn-primary" style="width:auto;padding:8px 14px;text-decoration:none" href="#laporan/sosialisasi-dokumen">Cetak rekap</a></div>
     </div>
   </div>
   <div class="grid g4" style="margin-bottom:16px">
@@ -1113,7 +1144,7 @@ async function renderDokumen(kode) {
         <a class="btn btn-outline" style="width:auto;padding:8px 14px;text-decoration:none" href="#r/documents">← Daftar dokumen</a>
         <button class="btn btn-outline" id="dokTinjau" style="width:auto;padding:8px 14px">Tandai ditinjau</button>
         <button class="btn btn-outline" id="dokBaca" style="width:auto;padding:8px 14px">Saya sudah membaca</button>
-        <button class="btn btn-primary" style="width:auto;padding:8px 14px" onclick="window.print()">Cetak</button>
+        <button class="btn btn-primary" style="width:auto;padding:8px 14px" id="dokCetak">Cetak lembar kendali</button>
       </div>
     </div>
     ${dok.summary ? `<p style="font-size:13px;color:#33463d;margin:12px 0 0">${esc(dok.summary)}</p>` : ''}
@@ -1166,7 +1197,8 @@ async function renderDokumen(kode) {
   </div>`;
   const tb = $('#dokTinjau');
   if (tb) tb.addEventListener('click', () => tandaiTinjau(dok.code, () => renderDokumen(dok.code)));
-  const bb = $('#dokBaca');
+  const bb = $('#dokCetak') && $('#dokCetak').addEventListener('click', () => cetakDokumen(d));
+  $('#dokBaca');
   if (bb) bb.addEventListener('click', () => catatBaca(dok.code, () => renderDokumen(dok.code)));
 }
 
@@ -1630,6 +1662,269 @@ async function exportCsv(rk) {
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     toast('Berkas CSV diunduh', 'ok');
   } catch (err) { toast(err.message, 'bad'); }
+}
+
+/* ================================================================ pusat laporan */
+/* Satu mesin untuk 20 laporan: katalog dari /api/laporan/daftar, isi dari
+   /api/laporan/<kode>. Setiap laporan membawa kolom+baris+ringkas sehingga
+   tampilan layar dan lembar cetak dibangun dari data yang sama. */
+
+const LAP_MODUL_ICON = {
+  Akademik: 'users', Keuangan: 'wallet', SDM: 'badge',
+  Operasional: 'box', Dokumen: 'book'
+};
+const LAP_PENANDATANGAN = {
+  Akademik: ['Koordinator Akademik', 'Kepala Sekolah'],
+  Keuangan: ['Bendahara', 'Kepala Sekolah'],
+  SDM: ['HRD / Personalia', 'Kepala Sekolah'],
+  Operasional: ['Koordinator Sarana', 'Kepala Sekolah'],
+  Dokumen: ['Koordinator Akademik', 'Kepala Sekolah']
+};
+
+function lapNilai(v, fmt) {
+  if (v === null || v === undefined || v === '') return '—';
+  if (fmt === 'rp') return rp(v);
+  if (fmt === 'pct') return (typeof v === 'number' ? v.toFixed(1).replace('.', ',') : v) + '%';
+  if (fmt === 'num') return typeof v === 'number' ? nf.format(v) : esc(v);
+  if (fmt === 'tgl') return /^\d{4}-\d{2}-\d{2}$/.test(String(v)) ? tgl(v) : esc(v);
+  return esc(v);
+}
+
+function lapSekolah() {
+  const s = (S.meta && S.meta.settings) || {};
+  return {
+    nama: s.school_name || 'TK AL-MULTAZAM ISLAMIC MONTESSORI SCHOOL',
+    alamat: s.address || 'Jl. Raya Kepuhanyar No. 24, Mojoanyar, Mojokerto 61364',
+    telp: s.phone || '+62 856-7300-519',
+    email: s.email || 'almultazammojakerto@gmail.com'
+  };
+}
+
+/* ---------------------------------------------------------------- pusat laporan */
+async function renderLaporanIndex(modulLama) {
+  const v = $('#view');
+  const lap = S.laporan || [];
+  if (!lap.length) {
+    v.innerHTML = '<div class="empty">Belum ada laporan yang boleh Anda akses.</div>';
+    return;
+  }
+  const modulUrut = ['Akademik', 'Keuangan', 'SDM', 'Operasional', 'Dokumen'];
+  const sorot = modulLama === 'keuangan' ? 'Keuangan' : modulLama === 'sdm' ? 'SDM' : null;
+  const jumlah = {};
+  lap.forEach(x => jumlah[x.modul] = (jumlah[x.modul] || 0) + 1);
+
+  v.innerHTML = `
+  <div class="card" style="margin-bottom:16px"><div class="card-body" style="display:flex;gap:14px;
+      align-items:center;flex-wrap:wrap;justify-content:space-between">
+    <div>
+      <h2 style="margin:0;font-size:18px;color:#0f4d3a">Pusat Laporan</h2>
+      <div style="font-size:12px;color:#5f7168;margin-top:4px">
+        ${lap.length} laporan siap cetak · setiap laporan punya tombol <b>Cetak / PDF</b> dan <b>Ekspor CSV</b></div>
+    </div>
+    <div class="lap-chipbar">
+      <button class="chip-btn aktif" data-modul="">Semua (${lap.length})</button>
+      ${modulUrut.filter(m => jumlah[m]).map(m =>
+        `<button class="chip-btn${sorot === m ? ' aktif' : ''}" data-modul="${m}">${m} (${jumlah[m]})</button>`).join('')}
+    </div>
+  </div></div>
+
+  <div id="lapGrid" class="lap-grid">
+    ${lap.map(x => `
+      <a class="lap-card" href="#laporan/${x.kode}" data-modul="${x.modul}">
+        <div class="lap-ic">${icon(LAP_MODUL_ICON[x.modul] || 'chart', 17)}</div>
+        <div style="flex:1;min-width:0">
+          <div class="lap-nama">${esc(x.nama)}</div>
+          <div class="lap-ket">${esc(x.keterangan)}</div>
+          <div class="lap-mod">${esc(x.modul)}</div>
+        </div>
+        <div class="lap-go">›</div>
+      </a>`).join('')}
+  </div>`;
+
+  $$('.chip-btn', v).forEach(b => b.addEventListener('click', () => {
+    $$('.chip-btn', v).forEach(x => x.classList.remove('aktif'));
+    b.classList.add('aktif');
+    const m = b.dataset.modul;
+    $$('.lap-card', v).forEach(c => { c.style.display = !m || c.dataset.modul === m ? '' : 'none'; });
+  }));
+  if (sorot) $$('.chip-btn', v).forEach(b => {
+    if (b.dataset.modul === sorot) b.click();
+  });
+}
+
+/* ---------------------------------------------------------------- satu laporan */
+async function renderLaporan(kode) {
+  const v = $('#view');
+  v.innerHTML = '<div class="spinner"></div>';
+  let d;
+  try { d = await api('laporan/' + encodeURIComponent(kode)); }
+  catch (e) { v.innerHTML = `<div class="empty">${esc(e.message)}</div>`; return; }
+
+  const padat = d.kolom.length > 7 ? ' padat' : '';
+  const baris = d.baris || [];
+  const totalRow = d.total ? `<tr class="lap-total">${(() => {
+      let adaLabel = false;
+      return d.kolom.map((k) => {
+        if (d.total[k.key] !== undefined) return `<td class="num">${lapNilai(d.total[k.key], k.fmt)}</td>`;
+        if (!adaLabel) { adaLabel = true; return '<td>TOTAL</td>'; }
+        return '<td></td>';
+      }).join('');
+    })()}</tr>` : '';
+
+  v.innerHTML = `
+  <div class="card lap-head" style="margin-bottom:14px"><div class="card-body"
+       style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;justify-content:space-between">
+    <div style="min-width:220px">
+      <div class="lap-eyebrow">${esc(d.modul)} · laporan cetak</div>
+      <h2 style="margin:2px 0 4px;font-size:18px;color:#0f4d3a">${esc(d.judul)}</h2>
+      <div style="font-size:12.3px;color:#5f7168">${esc(d.subjudul)} ·
+        acuan data ${esc(tgl(d.acuan))} · ${nf.format(baris.length)} baris</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-primary" id="lapCetak" style="width:auto;padding:9px 16px">
+        ${icon('receipt', 14)} Cetak / PDF</button>
+      <button class="btn btn-outline" id="lapCsv" style="width:auto;padding:9px 14px">Ekspor CSV</button>
+      <a class="btn btn-outline" href="#laporan" style="width:auto;padding:9px 14px;text-decoration:none">← Semua laporan</a>
+    </div>
+  </div></div>
+
+  ${(d.ringkas || []).length ? `<div class="lap-ringkas">
+    ${d.ringkas.map(r => `<div class="lap-rk"><div class="lbl">${esc(r.label)}</div>
+      <div class="val">${esc(typeof r.nilai === 'number' ? nf.format(r.nilai) : r.nilai)}</div></div>`).join('')}
+  </div>` : ''}
+
+  <div class="card"><div class="tablewrap"><table class="lap-tbl${padat}">
+    <thead><tr>${d.kolom.map(k => `<th class="${k.align === 'right' ? 'num' : ''}">${esc(k.label)}</th>`).join('')}</tr></thead>
+    <tbody>
+      ${baris.length ? baris.map(b => `<tr>${d.kolom.map(k =>
+        `<td class="${k.align === 'right' ? 'num' : ''}">${lapNilai(b[k.key], k.fmt)}</td>`).join('')}</tr>`).join('')
+      : `<tr><td colspan="${d.kolom.length}" style="text-align:center;color:#5f7168;padding:26px">
+           Tidak ada data untuk laporan ini.</td></tr>`}
+      ${totalRow}
+    </tbody>
+  </table></div></div>
+
+  ${d.catatan ? `<div class="lap-catatan">${icon('funnel', 13)} ${esc(d.catatan)}</div>` : ''}
+  <div class="lap-foot">Dicetak dari SIMS Al-Multazam · ${esc(S.meta.user.full_name)} ·
+    ${esc(tgl(new Date().toISOString().slice(0, 10)))}</div>`;
+
+  $('#lapCetak').addEventListener('click', () => cetakLaporan(d));
+  $('#lapCsv').addEventListener('click', () => eksporLaporanCsv(d));
+}
+
+/* ---------------------------------------------------------------- lembar cetak */
+function kopSekolah() {
+  const sk = lapSekolah();
+  return `<div class="kop">
+      <div class="kop-nama">${esc(sk.nama)}</div>
+      <div class="kop-alamat">${esc(sk.alamat)}</div>
+      <div class="kop-alamat">Telp. ${esc(sk.telp)} · ${esc(sk.email)}</div>
+    </div>
+    <div class="kop-garis"></div>`;
+}
+
+function cetakLaporan(d) {
+  const sk = lapSekolah();
+  const tanda = LAP_PENANDATANGAN[d.modul] || ['Penyusun', 'Kepala Sekolah'];
+  const padat = d.kolom.length > 7 ? ' padat' : '';
+  const baris = d.baris || [];
+  const totalRow = d.total ? `<tr class="tot2">${(() => {
+      let adaLabel = false;
+      return d.kolom.map(k => {
+        if (d.total[k.key] !== undefined)
+          return `<td class="${k.align === 'right' ? 'num' : ''}">${lapNilai(d.total[k.key], k.fmt)}</td>`;
+        if (!adaLabel) { adaLabel = true; return '<td>TOTAL</td>'; }
+        return '<td></td>';
+      }).join('');
+    })()}</tr>` : '';
+
+  const html = `
+    ${kopSekolah()}
+    <h1 class="rep-judul">${esc(d.judul)}</h1>
+    <div class="rep-sub">${esc(d.subjudul)}</div>
+    <div class="rep-meta">
+      <span>Acuan data: <b>${esc(tgl(d.acuan))}</b></span>
+      <span>Jumlah baris: <b>${nf.format(baris.length)}</b></span>
+      <span>Dicetak: <b>${esc(tgl(new Date().toISOString().slice(0, 10)))}</b> oleh ${esc(S.meta.user.full_name)}</span>
+    </div>
+    ${(d.ringkas || []).length ? `<table class="rep-ringkas"><tr>
+      ${d.ringkas.map(r => `<td><div class="r-lbl">${esc(r.label)}</div>
+        <div class="r-val">${esc(typeof r.nilai === 'number' ? nf.format(r.nilai) : r.nilai)}</div></td>`).join('')}
+    </tr></table>` : ''}
+    <table class="rep${padat}">
+      <thead><tr>${d.kolom.map(k => `<th class="${k.align === 'right' ? 'num' : ''}">${esc(k.label)}</th>`).join('')}</tr></thead>
+      <tbody>
+        ${baris.length ? baris.map(b => `<tr>${d.kolom.map(k =>
+          `<td class="${k.align === 'right' ? 'num' : ''}">${lapNilai(b[k.key], k.fmt)}</td>`).join('')}</tr>`).join('')
+        : `<tr><td colspan="${d.kolom.length}" style="text-align:center">Tidak ada data.</td></tr>`}
+        ${totalRow}
+      </tbody>
+    </table>
+    ${d.catatan ? `<div class="rep-catatan">Catatan: ${esc(d.catatan)}</div>` : ''}
+    <div class="sign3">
+      <div>Diperiksa,<br>${esc(tanda[1])}<br><br><br><br>(_________________________)</div>
+      <div>Mojokerto, ${esc(tgl(new Date().toISOString().slice(0, 10)))}<br>${esc(tanda[0])}
+        <br><br><br><br>(_________________________)</div>
+    </div>
+    <div class="rep-kaki">${esc(sk.nama)} · ${esc(d.judul)} · SIMS Al-Multazam</div>`;
+
+  printDoc(html);
+  toast('Lembar laporan disiapkan — pilih "Simpan sebagai PDF" bila perlu', 'ok');
+}
+
+/* lembar kendali dokumen (tombol Cetak di halaman dokumen) */
+function cetakDokumen(d) {
+  const dok = d.dokumen || {};
+  const bagian = d.bagian || [];
+  const sk = lapSekolah();
+  const html = `
+    ${kopSekolah()}
+    <h1 class="rep-judul">LEMBAR KENDALI DOKUMEN ${esc(dok.code || '')}</h1>
+    <div class="rep-sub">${esc(dok.title || '')}</div>
+    <table class="doc" style="margin-top:12px">
+      <tr><td>Kode / versi</td><td><b>${esc(dok.code || '—')}</b> · versi ${esc(dok.version || '—')}</td></tr>
+      <tr><td>Kategori</td><td>${esc(dok.category || '—')}</td></tr>
+      <tr><td>Pemilik</td><td>${esc(peranLabel(dok.owner_role))}</td></tr>
+      <tr><td>Status</td><td>${esc(dok.status || '—')} · tinjau ulang ${esc(tgl(dok.review_on))}</td></tr>
+      <tr><td>Audiens wajib baca</td><td>${(d.audiens || []).map(a => esc(peranLabel(a))).join(', ') || '—'}</td></tr>
+      <tr><td>Berkas sumber</td><td>${esc(dok.file_path || '—')}</td></tr>
+    </table>
+    ${dok.summary ? `<p style="font-size:11.5px;margin:12px 0 0;line-height:1.6">${esc(dok.summary)}</p>` : ''}
+    <div class="rep-meta" style="margin-top:12px">
+      <span>Bagian: <b>${bagian.length}</b></span>
+      <span>Sudah membaca: <b>${(d.dibaca || []).length}</b></span>
+      <span>Belum membaca: <b>${(d.belum_baca || []).length}</b></span>
+    </div>
+    <table class="rep${bagian.length > 40 ? ' padat' : ''}">
+      <thead><tr><th style="width:52px">No</th><th>Bagian / bab</th></tr></thead>
+      <tbody>${bagian.map(b => `<tr><td class="num">${esc(b.seq)}</td><td>${esc(b.title)}</td></tr>`).join('')
+        || '<tr><td colspan="2" style="text-align:center">Belum ada rincian bagian.</td></tr>'}</tbody>
+    </table>
+    <div class="sign3">
+      <div>Diperiksa,<br>Kepala Sekolah<br><br><br><br>(_________________________)</div>
+      <div>Mojokerto, ${esc(tgl(new Date().toISOString().slice(0, 10)))}<br>Pemilik dokumen
+        <br><br><br><br>(_________________________)</div>
+    </div>
+    <div class="rep-kaki">${esc(sk.nama)} · Lembar kendali ${esc(dok.code || '')}</div>`;
+  printDoc(html);
+}
+
+/* ---------------------------------------------------------------- ekspor CSV */
+function eksporLaporanCsv(d) {
+  const q = (x) => {
+    const t = x === null || x === undefined ? '' : String(x);
+    return /[";\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+  };
+  const lines = [d.kolom.map(k => q(k.label)).join(';')];
+  (d.baris || []).forEach(b => lines.push(d.kolom.map(k => q(b[k.key])).join(';')));
+  if (d.total) lines.push(d.kolom.map(k => q(d.total[k.key] !== undefined ? d.total[k.key] : '')).join(';'));
+  const blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `laporan-${d.kode}-${d.acuan}.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  toast('Laporan diekspor ke CSV', 'ok');
 }
 
 /* ================================================================ cetak */

@@ -2598,7 +2598,7 @@ class Handler(BaseHTTPRequestHandler):
         if sub.startswith('public/'):
             return self.public_get(sub[7:], params)
         if sub == 'health':
-            return self._json(200, {'ok': True, 'version': '1.6.0', 'time': now(),
+            return self._json(200, {'ok': True, 'version': '1.7.0', 'time': now(),
                                     'db': dbdriver.info()})
         u = self._ctx()
         if not u:
@@ -2873,6 +2873,16 @@ class Handler(BaseHTTPRequestHandler):
             if sub[10:] == 'low-stock':
                 return self._json(200, q("""SELECT sku,name,current_stock,min_stock,unit,location
                     FROM items WHERE current_stock <= min_stock ORDER BY current_stock"""))
+        if sub == 'laporan/daftar':
+            import reports
+            return self._json(200, {'acuan': ref_date(),
+                                    'modul': ['Akademik', 'Keuangan', 'SDM',
+                                              'Operasional', 'Dokumen'],
+                                    'laporan': reports.katalog(u)})
+        if sub.startswith('laporan/'):
+            import reports
+            status, payload = reports.ambil(sub[8:], u)
+            return self._json(status, payload)
         if sub.startswith('reports/'):
             kind = sub[8:]
             if kind == 'attendance':

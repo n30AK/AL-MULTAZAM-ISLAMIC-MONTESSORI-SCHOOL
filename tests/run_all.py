@@ -23,6 +23,7 @@ SUITES = {
     'portal': ('tests/test_portal.py', 'Portal wali, ekspor CSV, keamanan login'),
     'features': ('tests/test_features.py', 'Impor, perpustakaan, kantin, bayar daring, 2FA'),
     'ops': ('tests/test_ops.py', 'Integrasi, penjadwal, rapor massal, webhook'),
+    'laporan': ('tests/test_laporan.py', 'Pusat laporan: katalog, isi, angka, dan hak akses'),
     'db': ('tests/test_dbdriver.py', 'Lapisan basis data: penerjemah SQL SQLite → PostgreSQL'),
 }
 

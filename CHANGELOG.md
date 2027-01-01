@@ -2,6 +2,72 @@
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [1.7.0] — 2027-01-01
+
+**Pusat Laporan + tombol Cetak yang benar-benar mencetak.** Sebelumnya menu "Laporan"
+hanya berisi satu halaman (laba rugi, neraca saldo, aging) dan tombol "Cetak" di
+Dashboard/Akuntansi memanggil `window.print()` tanpa menyiapkan lembar cetak — hasilnya
+kertas kosong. Sekarang ada **20 laporan siap cetak** yang bisa dibuka per modul, dan
+setiap laporan punya **Cetak / PDF** serta **Ekspor CSV**.
+
+### Ditambahkan
+- **`reports.py` — mesin laporan** (registry 20 laporan). Semua laporan mengembalikan
+  bentuk seragam: `judul`, `subjudul`, `acuan`, `kolom[]` (`align` + `fmt`:
+  `text|num|rp|pct|tgl`), `baris[]`, `ringkas[]`, `total`, `catatan`. Satu mesin cetak di
+  antarmuka menangani semuanya, jadi menambah laporan baru cukup menambah satu fungsi.
+- **Laporan Akademik (6)** — Daftar Murid per Kelas, Rekap Kehadiran per Kelas (hadir/
+  sakit/izin/alpa + persentase), Rekap Setoran Tahfidz, Capaian Asesmen per Kelas
+  (BB/MB/BSH/BSB), Status Rapor Naratif (tersusun vs belum), Agenda & Kalender Kegiatan.
+- **Laporan Keuangan (6)** — Daftar Tagihan Belum Lunas, Rekap Penerimaan Pembayaran,
+  Rekap Pengeluaran, Laba Rugi, Neraca Saldo (D/K), Umur Piutang (aging + kelompok umur).
+- **Laporan SDM (3)** — Rekap Payroll (gaji pokok, tunjangan, potongan, diterima),
+  Rekap Kehadiran Pegawai (termasuk menit terlambat), Rekap Izin & Cuti.
+- **Laporan Operasional & Dokumen (5)** — Stok Barang (tanda "PERLU BELI"), Buku &
+  Sirkulasi, Penjualan Kantin, Aset Tetap + nilai buku, Status Sosialisasi Dokumen K1–K14.
+- **`GET /api/laporan/daftar`** (katalog terfilter peran) dan **`GET /api/laporan/<kode>`**.
+  Hak akses per laporan: bendahara tidak melihat stok/aset, ustadzah tidak melihat payroll,
+  HRD melihat payroll & cuti, wali murid ditolak (403), kode tak dikenal → 404.
+- **Grup menu "Laporan" di sidebar** — Pusat Laporan + 20 tautan, dikelompokkan per modul
+  dengan penghitung, dan halaman **Pusat Laporan** (`#laporan`) berisi kartu + saringan
+  modul (Semua/Akademik/Keuangan/SDM/Operasional/Dokumen).
+
+### Diperbaiki
+- **Tombol "Cetak" di `#akuntansi` dan `#kesehatan` sekarang bermakna** — masing-masing
+  menuju laporan Neraca Saldo dan Status Sosialisasi Dokumen yang punya lembar cetak nyata
+  (sebelumnya `window.print()` tanpa `.print-area` → kertas kosong).
+- **Tombol "Cetak" di halaman dokumen** mencetak **Lembar Kendali Dokumen**: kop sekolah,
+  kode/versi/pemilik/status/tinjau ulang, audiens wajib baca, jumlah bagian, jumlah sudah
+  dan belum membaca, daftar bagian/bab, dan blok tanda tangan.
+- **Tautan lama `#laporan/keuangan` dan `#laporan/sdm` tetap hidup** — diarahkan ke Pusat
+  Laporan dengan saringan modul terkait (tidak ada tautan mati).
+
+### Rincian lembar cetak
+- Kop sekolah (nama, alamat, telepon, surel) + garis ganda, judul laporan, subjudul,
+  baris meta (acuan data, jumlah baris, tanggal & petugas pencetak).
+- Tabel ringkasan angka kunci, lalu tabel data dengan kepala berulang tiap halaman
+  (`display:table-header-group`), baris zebra, angka rata kanan `tabular-nums`,
+  dan satu baris TOTAL.
+- Blok tanda tangan dua kolom (mis. Bendahara & Kepala Sekolah, sesuai modul) + footer.
+- Kolom dibaca dari definisi laporan, jadi tabel 9 kolom otomatis memakai varian `padat`.
+- `@page A4 portrait, margin 13/12 mm`; hanya `.print-area` yang tampil saat mencetak.
+
+### Pengujian
+- **Rangkaian uji baru `laporan`** (26 asersi): katalog 20 laporan, filter peran
+  (bendahara/ustadzah/HRD/wali), 20 laporan tersusun tanpa galat, semua kolom ada di setiap
+  baris, **neraca saldo debit = kredit**, laba rugi = pendapatan − beban, neraca saldo sama
+  dengan `/api/finance/trial-balance`, sisa tagihan = total − dibayar, total aging = total
+  tagihan, payroll: diterima = gaji + tunjangan − potongan, kehadiran: H+S+I+A = hari.
+  Total seluruh rangkaian: **250 asersi, 0 gagal**.
+- **`tools/cek_laporan.py`** (peramban, server hidup): 20 item sidebar, 20 kartu, saringan
+  modul, 10 laporan diuji klik **Cetak** (memeriksa kop/kolom/baris/ringkas/tanda tangan/
+  total di `.print-area`), mode cetak (`#app` tersembunyi, `.print-area` tampil), unduhan CSV.
+- **`tools/cek_demo_laporan.py`** (demo satu berkas): 20 laporan dirender + 20 lembar cetak
+  terbentuk, tanpa galat JS.
+- **`tools/cek_demo.py`** diperluas: 30 pemeriksaan (katalog 20 laporan, 13 laporan kunci
+  berisi baris, 20 laporan tanpa galat, label v1.7, tanpa CDN).
+- **`Contoh_Hasil_Cetak_Laporan.pdf`** (10 halaman) dihasilkan langsung dari tombol
+  **Cetak / PDF** pada 8 laporan — bukti hasil cetak, bukan tangkapan layar.
+
 ## [1.6.1] — 2027-01-01
 
 Demo satu berkas (`SIMS_AlMultazam_Demo.html`) disusulkan ke rilis terakhir — sebelumnya masih

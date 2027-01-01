@@ -58,11 +58,14 @@ Akun `ustadzah` sengaja bertanda *wajib ganti sandi* agar alurnya bisa dicoba.
 - **Payment gateway** — `manual`, `midtrans`, `xendit`; pembuatan VA/QRIS dan webhook
   `POST /api/public/pg/callback` dengan verifikasi tanda tangan (sha512 / header token).
 - **Penjadwal tugas** — pengumuman terjadwal, pengiriman antrean WA, pengingat tagihan,
-  pencadangan harian berotasi, pembersihan sesi. Riwayat di tabel `job_runs`.
+  pengingat tinjauan dokumen, pencadangan harian berotasi, pembersihan sesi. Riwayat di tabel `job_runs`.
+- **Pengingat tinjauan dokumen** — dokumen K1–K14 & P1–P3 yang jatuh tempo dalam 30 hari
+  (`settings.dokumen_review_days`) otomatis dibuatkan pesan WhatsApp untuk pemiliknya
+  (templat `WA_REVIEW`), anti-duplikat 7 hari, halaman `#tinjauan`.
 - **Kode QR 2FA** dibuat lokal lewat `vendor/segno`.
 - **Paket repo & deploy** — Dockerfile, docker-compose, Nginx, systemd, skrip deploy &
   pencadangan, Makefile, CI GitHub Actions, `openapi.yaml`, dokumentasi teknis di `docs/`.
-- **Pengujian terisolasi** — `python3 tests/run_all.py` menjalankan **94 asersi** pada basis
+- **Pengujian terisolasi** — `python3 tests/run_all.py` menjalankan **134 asersi** pada basis
   data sementara; basis data asli tidak tersentuh.
 
 ## Yang baru di v1.2
@@ -93,7 +96,7 @@ sims/
 ├── openapi.yaml         kontrak API (OpenAPI 3.0)
 ├── static/              index.html · styles.css · app.js · bayar.html
 ├── vendor/segno/        pustaka kode QR (BSD, disertakan)
-├── tests/               run_all.py + 4 rangkaian uji (94 asersi)
+├── tests/               run_all.py + 4 rangkaian uji (134 asersi)
 ├── deploy/              nginx.conf · sims.service · deploy.sh · backup.sh
 ├── docs/                ARCHITECTURE · DEPLOY · SECURITY · OPERATIONS
 ├── Dockerfile · docker-compose.yml · Makefile · .env.example
@@ -105,7 +108,7 @@ sims/
 ```bash
 make run       # jalankan server
 make seed      # bangun ulang basis data + data contoh
-make test      # 94 asersi pada basis data sementara
+make test      # 134 asersi pada basis data sementara
 make backup    # cadangkan basis data ke backups/
 make lint      # periksa sintaks
 make docker    # bangun image

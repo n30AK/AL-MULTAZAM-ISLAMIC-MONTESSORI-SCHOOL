@@ -2,6 +2,38 @@
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [1.3.10] — 2027-01-01
+
+### Ditambahkan
+- **Pengingat tinjauan dokumen otomatis via WhatsApp.** Dokumen K1–K14 dan P1–P3 kini punya
+  jadwal tinjau ulang; yang jatuh tempo dalam **30 hari** (`settings.dokumen_review_days`) atau
+  sudah lewat otomatis dibuatkan pesan WhatsApp untuk **pemiliknya** (`documents.owner_role`,
+  cadangan: kepala sekolah) memakai templat **`WA_REVIEW`** (variabel `{{nama}} {{kode}}
+  {{judul}} {{tanggal}} {{waktu}} {{sekolah}}`).
+- Halaman **Dokumen & Kurikulum → Pengingat Tinjauan** (`#tinjauan`): 4 KPI (jatuh tempo, sudah
+  lewat, sudah diingatkan, siap dikirim), tabel dokumen + status (“lewat 77 hari”, “jatuh tempo
+  hari ini”, “14 hari lagi”), penerima beserta peran, dan tombol **Siapkan pengingat WA**.
+  API: `GET /api/v1/dokumen/pengingat` (pratinjau, tanpa menulis),
+  `POST /api/v1/dokumen/pengingat` (menyiapkan antrean; hanya super_admin/kepala_sekolah/akademik).
+- Tugas penjadwal baru **`dokumen_review`** (setiap **24 jam**) di `jobs.py`; juga bisa dipanggil
+  manual: `python3 jobs.py dokumen_review`. Pesan masuk `wa_outbox` berstatus `siap` dan dikirim
+  oleh `wa_dispatch` (pada driver `manual`, pesan menunggu dikirim tangan dari menu Integrasi).
+- **Anti-duplikat**: satu dokumen diingatkan paling banyak sekali per **7 hari** (diperiksa pada
+  `wa_outbox` lewat `kind='tinjau_dokumen'`, `ref_table='documents'`, `ref_id`), sehingga penjadwal
+  yang berjalan tiap hari tidak membanjiri WhatsApp.
+- Data contoh: nomor WhatsApp untuk 8 akun (6281234500000–6281234500007) dan jadwal tinjau ulang
+  dokumen yang bervariasi (P3 15-07-2027 lewat, K3 20-09-2027 lewat, P1 30-09-2027 hari ini,
+  K7 05-10, K1 14-10, K9 20-10, K4 27-10-2027, sisanya 30-06-2028).
+- Uji: **11 asersi baru** pada rangkaian ops (pratinjau, penerima bernomor WA, 403 untuk ustadzah,
+  penyiapan oleh akademik, anti-duplikat, masuk antrean WhatsApp, isi pesan, tugas penjadwal
+  terdaftar, penanda sudah diingatkan) → **total 134 asersi lulus** (57+17+31+29).
+
+### Catatan
+- Jam tulis `wa_outbox` untuk pengingat memakai **tanggal acuan data** (30-09-2027), bukan jam
+  dinding, agar jendela anti-duplikat konsisten dengan jadwal tinjau ulang pada data contoh.
+- `dokumen_review_days` dapat diubah dari tabel `settings` tanpa menyentuh kode (mis. 60 untuk
+  persiapan akreditasi).
+
 ## [1.3.9] — 2027-01-01
 
 ### Ditambahkan

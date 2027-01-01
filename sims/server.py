@@ -1290,6 +1290,76 @@ def fill_template(body, ctx):
     return body
 
 
+def pengingat_dokumen(kirim=True, ambang_hari=None, user=None):
+    """Siapkan pengingat WhatsApp untuk dokumen yang jadwal tinjau ulangnya dekat/lewat.
+
+    kirim=False  -> hanya pratinjau (tidak menulis apa pun)
+    kirim=True   -> baris masuk wa_outbox berstatus 'siap' (dikirim job wa_dispatch)
+    Anti-duplikat: satu dokumen maksimal diingatkan sekali per 7 hari.
+    """
+    st = {r['key']: r['value'] for r in q('SELECT key, value FROM settings')}
+    ambang = int(ambang_hari if ambang_hari is not None
+                 else (st.get('dokumen_review_days') or 30))
+    ref = dt.date.fromisoformat(ref_date())
+    batas = ref + dt.timedelta(days=ambang)
+    sekolah = st.get('school_short') or st.get('school_name') or 'Al-Multazam'
+    tpl = (q("SELECT body FROM message_templates WHERE code='WA_REVIEW'", one=True) or {}).get('body')
+    if not tpl:
+        tpl = ('Assalamualaikum {{nama}}, dokumen {{kode}} - {{judul}} dijadwalkan tinjau ulang '
+               '{{tanggal}} ({{waktu}}). Mohon diperiksa di SIMS - Dokumen & Kurikulum. - {{sekolah}}')
+    # jam tulis memakai tanggal acuan data (SIMS memakai acuan 30-09-2027), bukan jam dinding
+    stempel = ref.isoformat() + 'T' + dt.datetime.now().strftime('%H:%M:%S')
+    baris, disiapkan, dilewati = [], 0, 0
+    for d in q("SELECT * FROM documents WHERE status <> 'arsip' AND review_on IS NOT NULL"
+               " AND review_on <= ? ORDER BY review_on", (batas.isoformat(),)):
+        tgl = dt.date.fromisoformat(d['review_on'])
+        hari = (tgl - ref).days
+        if hari < 0:
+            waktu = 'lewat %d hari' % abs(hari)
+        elif hari == 0:
+            waktu = 'jatuh tempo hari ini'
+        else:
+            waktu = '%d hari lagi' % hari
+        penerima = q("SELECT id, full_name, phone, role FROM users WHERE is_active = 1"
+                     " AND role = ? AND phone IS NOT NULL AND phone <> ''",
+                     (d['owner_role'],))
+        if not penerima:
+            penerima = q("SELECT id, full_name, phone, role FROM users WHERE is_active = 1"
+                         " AND role IN ('kepala_sekolah', 'super_admin')"
+                         " AND phone IS NOT NULL AND phone <> ''")
+        sudah = q("SELECT id FROM wa_outbox WHERE kind = 'tinjau_dokumen'"
+                  " AND ref_table = 'documents' AND ref_id = ? AND created_at >= ?",
+                  (d['id'], (ref - dt.timedelta(days=7)).isoformat()), one=True)
+        if not sudah and not kirim:
+            disiapkan += len(penerima)      # pratinjau: pesan yang AKAN masuk antrean
+        if kirim and not sudah:
+            for p_ in penerima:
+                isi = (tpl.replace('{{nama}}', (p_['full_name'] or 'Bapak/Ibu').split(',')[0])
+                          .replace('{{kode}}', d['code'])
+                          .replace('{{judul}}', d['title'])
+                          .replace('{{tanggal}}', d['review_on'])
+                          .replace('{{waktu}}', waktu)
+                          .replace('{{sekolah}}', sekolah))
+                x("INSERT INTO wa_outbox (user_id, phone, kind, body, status, ref_table,"
+                  " ref_id, created_at) VALUES (?,?,?,?,?,?,?,?)",
+                  ((user or {}).get('id') or 1, norm_phone(p_['phone']), 'tinjau_dokumen',
+                   isi, 'siap', 'documents', d['id'], stempel))
+                disiapkan += 1
+        elif sudah:
+            dilewati += 1
+        baris.append({'kode': d['code'], 'judul': d['title'], 'review_on': d['review_on'],
+                      'hari': hari, 'waktu': waktu, 'lewat': hari < 0,
+                      'penerima': [{'nama': p_['full_name'], 'role': p_['role'],
+                                    'phone': p_['phone']} for p_ in penerima],
+                      'sudah_diingatkan': bool(sudah)})
+    if kirim and disiapkan and user:
+        audit(user, 'pengingat_dokumen', 'documents', None,
+              '%d pengingat disiapkan untuk %d dokumen' % (disiapkan, len(baris)))
+    return {'acuan': ref.isoformat(), 'ambang_hari': ambang, 'batas': batas.isoformat(),
+            'jumlah': len(baris), 'disiapkan': disiapkan, 'dilewati': dilewati,
+            'dokumen': baris, 'template': tpl}
+
+
 def prepare_wa(user, kind, ref_id):
     ctx, phone, sid, ref_table, code = {}, '', None, None, None
     if kind in ('kuitansi', 'tagihan'):
@@ -2008,6 +2078,10 @@ class Handler(BaseHTTPRequestHandler):
             if u['role'] != 'super_admin':
                 return self._err(403, 'Hanya administrator sistem')
             return self._json(200, q('SELECT * FROM audit_log ORDER BY id DESC LIMIT 100'))
+        if sub == 'dokumen/pengingat':
+            if u['role'] not in ('super_admin', 'kepala_sekolah', 'akademik', 'bendahara'):
+                return self._err(403, 'Hanya pengelola dokumen yang melihat pengingat')
+            return self._json(200, pengingat_dokumen(kirim=False))
         if sub.startswith('dokumen/') or sub == 'dokumen':
             if not can_view(u, 'documents'):
                 return self._err(403, 'Anda tidak berhak melihat dokumen')
@@ -2161,6 +2235,12 @@ class Handler(BaseHTTPRequestHandler):
         u = self._ctx()
         if not u:
             return
+        if sub == 'dokumen/pengingat':
+            if u['role'] not in ('super_admin', 'kepala_sekolah', 'akademik'):
+                return self._err(403, 'Hanya kepala sekolah/akademik yang menyiapkan pengingat')
+            hasil = pengingat_dokumen(kirim=True, user=u)
+            return self._json(200, {k: hasil[k] for k in
+                                    ('acuan', 'ambang_hari', 'jumlah', 'disiapkan', 'dilewati')})
         if sub == 'finance/biaya/selaraskan':
             if u['role'] not in ('super_admin', 'kepala_sekolah', 'bendahara'):
                 return self._err(403, 'Hanya bagian keuangan yang boleh menyelaraskan tarif')

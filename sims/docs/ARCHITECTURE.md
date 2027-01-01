@@ -40,7 +40,12 @@ static/ (SPA)  ──fetch JSON──▶  server.py (HTTP + RBAC + validasi)
 ## Penjadwal
 Satu thread daemon di proses server. Setiap tugas mencatat eksekusi ke `job_runs`.
 Interval: publish 10 mnt, wa_dispatch 5 mnt, sessions 60 mnt, reminder 12 jam,
-backup 24 jam. `python3 jobs.py <nama>` menjalankan satu tugas dari CLI.
+dokumen_review 24 jam, backup 24 jam. `python3 jobs.py <nama>` menjalankan satu tugas dari CLI.
+
+`dokumen_review` memeriksa `documents.review_on` terhadap tanggal acuan data: dokumen yang jatuh
+tempo dalam `settings.dokumen_review_days` hari (bawaan 30) atau sudah lewat dibuatkan pesan
+`WA_REVIEW` untuk pemiliknya dan dimasukkan ke `wa_outbox` berstatus `siap`. Anti-duplikat 7 hari
+diperiksa lewat `kind='tinjau_dokumen'` + `ref_table='documents'` + `ref_id`.
 
 ## Integrasi
 Driver dipilih lewat tabel `settings`; kunci dapat ditimpa variabel lingkungan

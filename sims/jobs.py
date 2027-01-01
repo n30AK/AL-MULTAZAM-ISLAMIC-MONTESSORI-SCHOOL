@@ -10,6 +10,7 @@ Tugas:
     publish        menerbitkan pengumuman terjadwal, mengarsipkan yang lewat
     wa_dispatch    mengirim antrean WhatsApp memakai driver yang aktif
     reminder       menyiapkan pengingat tagihan ke antrean WhatsApp
+    dokumen_review  menyiapkan pengingat tinjauan dokumen (K1-K14, P1-P3) ke antrean WhatsApp
     backup         menyalin basis data ke folder backups/ dengan rotasi
     sessions       membersihkan sesi kedaluwarsa
 
@@ -156,12 +157,21 @@ def job_reminder(c, cfg):
     return f'{made} pengingat disiapkan dari {len(rows)} tagihan jatuh tempo'
 
 
+def job_dokumen_review(c, cfg):
+    """Siapkan pengingat WhatsApp untuk dokumen yang jadwal tinjau ulangnya dekat/lewat."""
+    from server import pengingat_dokumen          # impor lambat: menghindari siklus
+    hasil = pengingat_dokumen(kirim=True)
+    return ('%d pengingat disiapkan, %d dilewati (sudah diingatkan 7 hari terakhir) dari %d dokumen'
+            % (hasil['disiapkan'], hasil['dilewati'], hasil['jumlah']))
+
+
 TASKS = [
     # nama, fungsi, interval menit
     ('publish', job_publish, 10),
     ('sessions', job_sessions, 60),
     ('wa_dispatch', job_wa_dispatch, 5),
     ('reminder', job_reminder, 720),
+    ('dokumen_review', job_dokumen_review, 1440),
     ('backup', job_backup, 1440),
 ]
 

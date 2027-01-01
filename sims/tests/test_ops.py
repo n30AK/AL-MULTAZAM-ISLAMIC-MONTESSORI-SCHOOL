@@ -78,5 +78,33 @@ s,d=call(f'r/invoices/{un["id"]}/charge','POST',{'method':'va'},A)
 ck('tagihan charge (driver manual)', s==200 and d['provider']=='manual', (d.get('instructions') or '')[:50])
 s,d=call('public/pg/callback','POST',{'order_id':'X-1','status_code':'200','gross_amount':'1'})
 ck('webhook tanpa tanda tangan ditolak', s==401, str(d)[:60])
+print('== pengingat tinjauan dokumen ==')
+UST=call('auth/login','POST',{'username':'ustadzah','password':'Almultazam2027!'})[1]['token']
+AKA=call('auth/login','POST',{'username':'akademik','password':'Almultazam2027!'})[1]['token']
+s,d=call('dokumen/pengingat',t=A)
+ck('pratinjau pengingat dokumen', s==200 and d['ambang_hari']==30 and d['jumlah']>0,
+   f"{d.get('jumlah')} dokumen, batas {d.get('batas')}")
+ck('penerima pengingat punya nomor WA', s==200 and all(len(x['penerima'])>0 for x in d['dokumen']))
+ck('status lewat/akan datang terisi',
+   s==200 and all(x['waktu'] for x in d['dokumen']))
+s,d=call('dokumen/pengingat',t=UST)
+ck('ustadzah tidak boleh siapkan pengingat', s==403)
+s,d=call('dokumen/pengingat','POST',{},UST)
+ck('ustadzah ditolak saat menyiapkan', s==403)
+s,d=call('dokumen/pengingat','POST',{},AKA)
+ck('akademik menyiapkan pengingat',
+   s==200 and d['disiapkan']+d['dilewati']==d['jumlah'], str(d)[:70])
+s,d2=call('dokumen/pengingat','POST',{},A)
+ck('anti-duplikat 7 hari', s==200 and d2['disiapkan']==0 and d2['dilewati']>0,
+   f"disiapkan {d2.get('disiapkan')}, dilewati {d2.get('dilewati')}")
+s,q=call('wa/queue',t=A)
+ada=[x for x in q['pending'] if x['kind']=='tinjau_dokumen']
+ck('masuk antrean WhatsApp', s==200 and len(ada)>0, f"{len(ada)} pesan siap")
+ck('isi pesan memuat kode dokumen', len(ada)>0 and any('dokumen' in x['body'].lower() for x in ada))
+s,j=call('jobs',t=A)
+ck('tugas penjadwal dokumen_review terdaftar',
+   s==200 and any(t['name']=='dokumen_review' and t['every_minutes']==1440 for t in j['tasks']))
+s,pv=call('dokumen/pengingat',t=A)
+ck('penanda sudah diingatkan', s==200 and any(x['sudah_diingatkan'] for x in pv['dokumen']))
 print('\nHASIL', ok, 'lulus,', fail, 'gagal')
 sys.exit(1 if fail else 0)

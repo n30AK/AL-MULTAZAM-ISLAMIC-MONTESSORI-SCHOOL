@@ -245,6 +245,10 @@ function route() {
     $('#crumbMod').textContent = 'Keuangan & Akuntansi';
     $('#crumbView').textContent = 'Konsistensi Biaya';
     renderBiaya();
+  } else if (h === 'tinjauan') {
+    $('#crumbMod').textContent = 'Dokumen & Kurikulum';
+    $('#crumbView').textContent = 'Pengingat Tinjauan';
+    renderTinjauan();
   } else if (h === 'kesehatan') {
     $('#crumbMod').textContent = 'Dokumen & Kurikulum';
     $('#crumbView').textContent = 'Pemeriksa Dokumen';
@@ -461,6 +465,78 @@ async function renderBiaya() {
   });
 }
 
+/* ---------- Pengingat tinjauan dokumen (WhatsApp) ---------- */
+async function renderTinjauan() {
+  const v = $('#view');
+  v.innerHTML = '<div class="spinner"></div>';
+  let d;
+  try { d = await api('dokumen/pengingat'); } catch (e) {
+    v.innerHTML = `<div class="empty">${esc(e.message)}</div>`; return;
+  }
+  const kpi = (lbl, val, sub, cls = '') => `<div class="card kpi ${cls}"><div class="bar"></div>
+      <div class="lbl">${esc(lbl)}</div><div class="val">${val}</div><div class="sub">${sub}</div></div>`;
+  const lewat = d.dokumen.filter(x => x.lewat).length;
+  const siap = d.dokumen.filter(x => x.sudah_diingatkan).length;
+  const warna = x => x.lewat ? 'background:#fbe9e7;color:#8c2f1f'
+    : (x.hari <= 7 ? 'background:var(--gold-soft);color:#7a5f10' : 'background:#e8f2ee;color:#0f4d3a');
+  v.innerHTML = `
+  <div class="card" style="padding:18px 20px;margin-bottom:16px">
+    <div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap">
+      <div style="flex:1;min-width:240px">
+        <h2 style="margin:0;font-size:18px;color:#0f4d3a">Pengingat tinjauan dokumen</h2>
+        <div style="font-size:12px;color:#5f7168;margin-top:4px">Dokumen dengan jadwal tinjau ulang
+          dalam ${esc(String(d.ambang_hari))} hari ke depan (batas ${esc(tgl(d.batas))}) ·
+          acuan tanggal sistem: ${esc(tgl(d.acuan))}</div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <a class="btn btn-outline" style="width:auto;padding:8px 14px;text-decoration:none" href="#kesehatan">Pemeriksa dokumen</a>
+        <a class="btn btn-outline" style="width:auto;padding:8px 14px;text-decoration:none" href="#r/documents">← Daftar dokumen</a>
+        <button class="btn btn-primary" id="revBtn" style="width:auto;padding:8px 14px">Siapkan pengingat WA</button>
+      </div>
+    </div>
+  </div>
+  <div class="grid g4" style="margin-bottom:16px">
+    ${kpi('Dokumen jatuh tempo', d.jumlah, `dalam ${d.ambang_hari} hari ke depan`)}
+    ${kpi('Sudah lewat jadwal', lewat, 'perlu tinjauan segera', lewat ? 'gold' : '')}
+    ${kpi('Sudah diingatkan', siap, '7 hari terakhir', 'blue')}
+    ${kpi('Siap dikirim', d.disiapkan, 'masuk antrean WA', d.disiapkan ? 'gold' : '')}
+  </div>
+  <div class="card" style="margin-bottom:16px">
+    <div class="card-head"><h3>Dokumen yang perlu ditinjau</h3><span class="count">${d.jumlah} dokumen</span></div>
+    <div class="card-body" style="padding:0">
+      ${d.jumlah ? `<table><thead><tr><th>Dokumen</th><th>Jadwal tinjau</th><th>Status</th>
+        <th>Penerima pengingat</th><th>Pengingat</th></tr></thead><tbody>
+        ${d.dokumen.map(x => `<tr>
+          <td><a href="#dok/${esc(x.kode)}" style="font-weight:600;color:#0f4d3a">${esc(x.kode)}</a>
+            · ${esc(x.judul)}</td>
+          <td>${esc(tgl(x.review_on))}</td>
+          <td><span class="badge" style="${warna(x)}">${esc(x.waktu)}</span></td>
+          <td>${x.penerima.length ? x.penerima.map(p => `${esc(p.nama)} <span style="color:#5f7168">(${esc(p.role)})</span>`).join('<br>')
+            : '<span style="color:#8c2f1f">tidak ada nomor WA</span>'}</td>
+          <td>${x.sudah_diingatkan ? '<span class="badge" style="background:#e8f2ee;color:#0f4d3a">sudah</span>'
+            : '<span class="badge" style="background:#f1efe7;color:#5f7168">belum</span>'}</td>
+        </tr>`).join('')}
+      </tbody></table>` : '<div class="empty">Tidak ada dokumen yang jatuh tempo.</div>'}
+    </div>
+  </div>
+  <div class="card"><div class="card-head"><h3>Cara kerja</h3></div><div class="card-body">
+    <div style="font-size:12.5px;color:#22312b;line-height:1.7">
+      1. Penjadwal SIMS menjalankan tugas <b>dokumen_review</b> setiap 24 jam (dan <b>wa_dispatch</b> setiap 5 menit).<br>
+      2. Setiap dokumen diingatkan paling banyak sekali per 7 hari ke pemiliknya (kolom <i>owner</i>), memakai template <b>WA_REVIEW</b>.<br>
+      3. Pesan masuk antrean <b>wa_outbox</b> berstatus <i>siap</i>; pada driver <i>manual</i> pesan dikirim tangan dari menu Integrasi.<br>
+      4. Tombol <b>Siapkan pengingat WA</b> membuat antrean lebih awal tanpa menunggu penjadwal.
+    </div></div></div>`;
+  const b = $('#revBtn');
+  if (b) b.addEventListener('click', async () => {
+    b.disabled = true; b.textContent = 'Menyiapkan…';
+    try {
+      const r = await api('dokumen/pengingat', { method: 'POST' });
+      alert(`${r.disiapkan} pengingat disiapkan, ${r.dilewati} dilewati (sudah diingatkan 7 hari terakhir).`);
+      renderTinjauan();
+    } catch (e) { alert(e.message); b.disabled = false; b.textContent = 'Siapkan pengingat WA'; }
+  });
+}
+
 /* ---------- Pemeriksa kesehatan dokumen ---------- */
 async function renderKesehatan() {
   const v = $('#view');
@@ -486,6 +562,7 @@ async function renderKesehatan() {
           dokumen · acuan tanggal sistem: ${esc(tgl(d.acuan))}</div>
       </div>
       <div style="display:flex;gap:8px"><a class="btn btn-outline" style="width:auto;padding:8px 14px;text-decoration:none" href="#biaya">Konsistensi biaya</a>
+      <a class="btn btn-outline" style="width:auto;padding:8px 14px;text-decoration:none" href="#tinjauan">Pengingat tinjauan</a>
       <a class="btn btn-outline" style="width:auto;padding:8px 14px;text-decoration:none" href="#r/documents">← Daftar dokumen</a>
       <button class="btn btn-primary" style="width:auto;padding:8px 14px" onclick="window.print()">Cetak</button></div>
     </div>
@@ -725,7 +802,8 @@ async function renderResource(rk) {
       <div class="search">${icon('funnel', 14)}<input id="q" placeholder="Cari ${esc(r.label.toLowerCase())}…"></div>
       <span class="count" id="cnt"></span>
       <button class="btn btn-outline" id="expBtn" style="padding:9px 14px">Ekspor CSV</button>
-      ${rk === 'documents' ? `<a class="btn btn-outline" href="#kesehatan" style="padding:9px 14px;text-decoration:none">Pemeriksa dokumen</a>` : ''}
+      ${rk === 'documents' ? `<a class="btn btn-outline" href="#kesehatan" style="padding:9px 14px;text-decoration:none">Pemeriksa dokumen</a>
+        <a class="btn btn-outline" href="#tinjauan" style="padding:9px 14px;text-decoration:none">Pengingat tinjauan</a>` : ''}
       ${rk === 'programs' ? `<a class="btn btn-outline" href="#biaya" style="padding:9px 14px;text-decoration:none">Konsistensi biaya</a>` : ''}
       ${r.can_write ? `<button class="btn btn-outline" id="impBtn" style="padding:9px 14px">Impor</button>` : ''}
       ${r.can_write ? `<button class="btn btn-primary" id="addBtn" style="width:auto;padding:9px 16px">+ Tambah</button>` : ''}

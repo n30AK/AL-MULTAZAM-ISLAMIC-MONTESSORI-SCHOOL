@@ -973,7 +973,7 @@ DOK = [
      'dokumen/Modul_Toddler_TPQ_Kindy_AlMultazam.md', 'md', 'akademik,ustadzah',
      'akademik', 'Toddler 3 tema x 12 pertemuan, TPQ Tilawati 6 level + Tahfidz 24 bulan, Kindergarten'),
     ('K5', 'Buku Panduan Ustadzah', 'Kurikulum',
-     'dokumen/Buku_Panduan_Ustadzah.docx', 'docx', 'akademik,ustadzah',
+     'dokumen/Buku_Panduan_Ustadzah.docx', 'docx', 'kepala_sekolah,akademik,ustadzah',
      'kepala_sekolah', 'Rutinitas pagi, presentasi 3 tahap, bahasa yang menumbuhkan, penanganan perilaku, 30 hari pertama'),
     ('K6', 'Formulir Cetak (5 formulir)', 'Kurikulum',
      'dokumen/Formulir_Cetak_AlMultazam_Montessori.pdf', 'pdf', 'akademik,ustadzah,kepala_sekolah',

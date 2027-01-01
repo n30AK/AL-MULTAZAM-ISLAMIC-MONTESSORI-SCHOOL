@@ -1959,6 +1959,45 @@ class Handler(BaseHTTPRequestHandler):
             if not can_view(u, 'documents'):
                 return self._err(403, 'Anda tidak berhak melihat dokumen')
             kode = urllib.parse.unquote(sub[8:]).strip().upper() if sub != 'dokumen' else ''
+            if kode == 'KESEHATAN':
+                acuan = ref_date()
+                peran_valid = {'super_admin', 'kepala_sekolah', 'bendahara', 'akademik', 'ustadzah',
+                               'hrd', 'inventaris', 'orang_tua'}
+                sema = q('SELECT id, code, title, audience, owner_role, review_on, status FROM documents'
+                         ' ORDER BY code')
+                tanpa_bagian = q('SELECT d.code, d.title FROM documents d WHERE NOT EXISTS '
+                                 '(SELECT 1 FROM document_sections s WHERE s.document_id = d.id)'
+                                 ' ORDER BY d.code')
+                lewat = [d for d in sema if (d['review_on'] or '') and d['review_on'] < acuan]
+                tanpa_pembaca = q('SELECT d.code, d.title FROM documents d WHERE NOT EXISTS '
+                                  '(SELECT 1 FROM document_reads r WHERE r.document_id = d.id)'
+                                  ' ORDER BY d.code')
+                pemilik_luar = [d for d in sema if (d['owner_role'] or '') and d['owner_role'] not in
+                                [x.strip() for x in (d['audience'] or '').split(',')]]
+                peran_aneh = [{'code': d['code'],
+                               'peran': [x.strip() for x in (d['audience'] or '').split(',')
+                                         if x.strip() and x.strip() not in peran_valid]}
+                              for d in sema
+                              if any(x.strip() and x.strip() not in peran_valid
+                                     for x in (d['audience'] or '').split(','))]
+                kategori = q('SELECT category, COUNT(*) AS n FROM documents GROUP BY category'
+                             ' ORDER BY category')
+                return self._json(200, {
+                    'acuan': acuan,
+                    'jumlah': {'dokumen': len(sema),
+                               'bagian': q('SELECT COUNT(*) AS n FROM document_sections',
+                                           one=True)['n'],
+                               'pembaca': q('SELECT COUNT(*) AS n FROM document_reads', one=True)['n']},
+                    'kategori': kategori,
+                    'tanpa_bagian': tanpa_bagian,
+                    'lewat_tinjau': [{'code': d['code'], 'title': d['title'],
+                                      'review_on': d['review_on']} for d in lewat],
+                    'tanpa_pembaca': tanpa_pembaca,
+                    'pemilik_luar_audiens': [{'code': d['code'], 'pemilik': d['owner_role'],
+                                              'audiens': d['audience']} for d in pemilik_luar],
+                    'peran_tak_dikenal': peran_aneh,
+                    'temuan': (len(tanpa_bagian) + len(lewat) + len(tanpa_pembaca)
+                               + len(pemilik_luar) + len(peran_aneh))})
 
             def dok_paket(code):
                 d = q('SELECT * FROM documents WHERE code = ?', (code,), one=True)

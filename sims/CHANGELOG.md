@@ -2,6 +2,26 @@
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [1.3.8] — 2027-01-01
+
+### Ditambahkan
+- **Pemeriksa dokumen** (`#kesehatan`, API `GET /api/v1/dokumen/kesehatan`): memeriksa otomatis
+  perpustakaan dokumen — lewat jadwal tinjau ulang, dokumen tanpa rincian bagian, dokumen yang belum
+  pernah dibaca, pemilik yang tidak tercantum di audiens, dan nama peran yang tidak dikenal.
+  Tombolnya ada di toolbar menu *Dokumen & Kurikulum → Dokumen*.
+- `db/postgres/11_dokumen_perbaikan.sql` — perbaikan audiens K5 (pemilik kepala sekolah belum masuk
+  audiens) beserta kueri pemeriksaan.
+
+### Diperbaiki
+- Data contoh: audiens **K5 Buku Panduan Ustadzah** kini memuat `kepala_sekolah` sehingga pemilik
+  dokumen juga termasuk pembaca yang diwajibkan (temuan pemeriksa dokumen).
+- Uji bertambah 5 asersi pemeriksa dokumen → **total 118 asersi lulus** (52+17+31+18).
+
+### Catatan
+- Pemeriksa melaporkan 17 dokumen berstatus "lewat jadwal tinjau ulang" karena tanggal tinjau
+  (30 Juni 2027) sudah lewat dibanding acuan tanggal sistem (30 September 2027). Ubah tanggal tinjau
+  bila memang sudah ditinjau, atau jadwalkan tinjauan.
+
 ## [1.3.7] — 2027-01-01
 
 ### Ditambahkan

@@ -44,9 +44,13 @@ async def main():
               const a = document.querySelector('#printArea');
               return a ? {kop: !!a.querySelector('.kop-nama'), kolom: a.querySelectorAll('table.rep thead th').length,
                           baris: a.querySelectorAll('table.rep tbody tr').length,
-                          sign: a.querySelectorAll('.sign3 > div').length} : null;
+                          sign: a.querySelectorAll('.sign3 > div').length,
+                          lembar: !!a.querySelector('.sign-wrap .sign-h'),
+                          kaki: !!a.querySelector('.sign-wrap .rep-kaki'),
+                          huruf: a.innerText.trim().length} : null;
             }""")
-            status = 'OK' if info and info['kop'] and info['baris'] and info['sign'] == 2 else 'X'
+            status = 'OK' if (info and info['kop'] and info['baris'] and info['sign'] == 2
+                              and info['lembar'] and info['kaki'] and info['huruf'] > 250) else 'X'
             if status == 'X':
                 gagal.append(k)
             print(f"  {status:2} {k:<20} layar={baris:>4} cetak={info}")

@@ -2,6 +2,37 @@
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [1.7.4] — 2027-01-01
+
+### Diperbaiki
+- **Lembar cetak bisa menyisakan halaman nyaris kosong.** Ditemukan dengan mencetak
+  ke-20 laporan menjadi PDF A4 lalu mengukur isi tiap halaman: pada *Rekap Pengeluaran*
+  blok tanda tangan terdorong ke halaman baru sehingga lahir satu lembar yang hanya
+  berisi satu baris kaki laporan, dan pada *Rekap Penjualan Kantin* (248 baris) lembar
+  terakhir hanya berisi garis tanda tangan tanpa keterangan apa pun.
+  Perbaikan: tanda tangan + kaki laporan dibungkus satu blok `break-inside: avoid`
+  sehingga tidak pernah terbelah; blok itu diberi judul **Lembar Pengesahan beserta judul
+  laporan**, dan kaki laporan menyebut jumlah baris + tanggal acuan. Jarak vertikal
+  dirapatkan (18/26 px → 10/8 px) agar tidak memicu halaman baru.
+- Laporan panjang tetap memakai tata letak padat agar tidak menambah halaman.
+
+- **Akun wali yang membuka Pusat Laporan hanya melihat kalimat "Belum ada laporan yang
+  boleh Anda akses"** — jalan buntu. Sekarang tampil penjelasan singkat bahwa data anak
+  ada di Portal Wali, lengkap dengan tombol **Buka Portal Wali** yang langsung membuka
+  data anaknya.
+
+### Ditambahkan
+- `tools/cek_cetak_pdf.py`: mencetak 20 laporan ke PDF A4, memeriksa tiap halaman
+  (minimal 120 huruf) dan keberadaan tanda tangan; menyimpan gabungan PDF.
+  Hasil kini: **20/20 laporan · 38 halaman · 0 halaman kosong · 0 galat JS**.
+- `tools/cek_demo_laporan.py`: penjaga tambahan — lembar pengesahan (`.sign-wrap .sign-h`),
+  kaki laporan di dalam blok tanda tangan, dan isi lembar > 250 huruf.
+
+### Diperiksa (tanpa perubahan)
+- 20 laporan × 8 peran dengan mengklik tombol **Cetak** sungguhan: 75 lembar cetak
+  berisi (admin 20 · kepsek 20 · bendahara 10 · akademik 8 · ustadzah 9 · hrd 6 ·
+  inventaris 2). Peran tanpa hak diarahkan ke Pusat Laporan — bukan lembar kosong.
+
 ## [1.7.3] — 2027-01-01
 
 ### Diperbaiki

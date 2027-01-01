@@ -9,7 +9,7 @@ import csv, io, hmac, base64, struct, zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 # Versi tunggal — dipakai health check, OpenAPI, dan demo statis.
-VERSI_SIMS = '1.7.3'
+VERSI_SIMS = '1.7.4'
 
 import xml.etree.ElementTree as ET
 import integrations

@@ -1705,7 +1705,19 @@ async function renderLaporanIndex(modulLama) {
   const v = $('#view');
   const lap = S.laporan || [];
   if (!lap.length) {
-    v.innerHTML = '<div class="empty">Belum ada laporan yang boleh Anda akses.</div>';
+    // Wali murid tidak memakai Pusat Laporan — arahkan ke tempat yang benar,
+    // jangan biarkan hanya ada kalimat "belum ada" tanpa jalan keluar.
+    const wali = (S.meta.user.role || '') === 'orang_tua';
+    v.innerHTML = wali
+      ? `<div class="card"><div class="card-body" style="text-align:center;padding:34px 20px">
+           <h3 style="margin:0 0 8px;color:#0f4d3a;font-size:17px">Laporan tidak tersedia untuk akun wali</h3>
+           <p style="color:#5f7168;font-size:13.5px;max-width:520px;margin:0 auto 18px;line-height:1.6">
+             Perkembangan anak Anda ada di <b>Portal Wali</b> — kehadiran, tagihan, setoran tahfidz,
+             dan rapor yang sudah difinalkan ustadzah.</p>
+           <a class="btn btn-primary" href="#portal" style="width:auto;text-decoration:none;display:inline-block">
+             Buka Portal Wali</a>
+         </div></div>`
+      : '<div class="empty">Belum ada laporan yang boleh Anda akses.</div>';
     return;
   }
   const modulUrut = ['Akademik', 'Keuangan', 'SDM', 'Operasional', 'Dokumen'];
@@ -1760,7 +1772,9 @@ async function renderLaporan(kode) {
   try { d = await api('laporan/' + encodeURIComponent(kode)); }
   catch (e) { v.innerHTML = `<div class="empty">${esc(e.message)}</div>`; return; }
 
-  const padat = d.kolom.length > 7 ? ' padat' : '';
+  // laporan panjang (mis. rekap kantin 300+ baris) dicetak lebih rapat supaya
+  // blok tanda tangan tidak jatuh sendirian ke lembar terakhir yang nyaris kosong
+  const padat = (d.kolom.length > 7 || (d.baris || []).length > 120) ? ' padat' : '';
   const baris = d.baris || [];
   const totalRow = d.total ? `<tr class="lap-total">${(() => {
       let adaLabel = false;
@@ -1861,12 +1875,16 @@ function cetakLaporan(d) {
       </tbody>
     </table>
     ${d.catatan ? `<div class="rep-catatan">Catatan: ${esc(d.catatan)}</div>` : ''}
-    <div class="sign3">
-      <div>Diperiksa,<br>${esc(tanda[1])}<br><br><br><br>(_________________________)</div>
-      <div>Mojokerto, ${esc(tgl(new Date().toISOString().slice(0, 10)))}<br>${esc(tanda[0])}
-        <br><br><br><br>(_________________________)</div>
-    </div>
-    <div class="rep-kaki">${esc(sk.nama)} · ${esc(d.judul)} · SIMS Al-Multazam</div>`;
+    <div class="sign-wrap">
+      <div class="sign-h">Lembar pengesahan · ${esc(d.judul)}</div>
+      <div class="sign3">
+        <div>Diperiksa,<br>${esc(tanda[1])}<br><br><br><br>(_________________________)</div>
+        <div>Mojokerto, ${esc(tgl(new Date().toISOString().slice(0, 10)))}<br>${esc(tanda[0])}
+          <br><br><br><br>(_________________________)</div>
+      </div>
+      <div class="rep-kaki">${esc(sk.nama)} · ${esc(d.judul)} · ${nf.format(baris.length)} baris ·
+        acuan ${esc(tgl(d.acuan))} · SIMS Al-Multazam</div>
+    </div>`;
 
   printDoc(html);
   toast('Lembar laporan disiapkan — pilih "Simpan sebagai PDF" bila perlu', 'ok');
@@ -1900,12 +1918,14 @@ function cetakDokumen(d) {
       <tbody>${bagian.map(b => `<tr><td class="num">${esc(b.seq)}</td><td>${esc(b.title)}</td></tr>`).join('')
         || '<tr><td colspan="2" style="text-align:center">Belum ada rincian bagian.</td></tr>'}</tbody>
     </table>
-    <div class="sign3">
-      <div>Diperiksa,<br>Kepala Sekolah<br><br><br><br>(_________________________)</div>
-      <div>Mojokerto, ${esc(tgl(new Date().toISOString().slice(0, 10)))}<br>Pemilik dokumen
-        <br><br><br><br>(_________________________)</div>
-    </div>
-    <div class="rep-kaki">${esc(sk.nama)} · Lembar kendali ${esc(dok.code || '')}</div>`;
+    <div class="sign-wrap">
+      <div class="sign3">
+        <div>Diperiksa,<br>Kepala Sekolah<br><br><br><br>(_________________________)</div>
+        <div>Mojokerto, ${esc(tgl(new Date().toISOString().slice(0, 10)))}<br>Pemilik dokumen
+          <br><br><br><br>(_________________________)</div>
+      </div>
+      <div class="rep-kaki">${esc(sk.nama)} · Lembar kendali ${esc(dok.code || '')} · SIMS Al-Multazam</div>
+    </div>`;
   printDoc(html);
 }
 

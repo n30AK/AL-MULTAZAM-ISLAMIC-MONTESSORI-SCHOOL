@@ -299,7 +299,12 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
   .print-area table.rep tr{page-break-inside:avoid}
   .print-area .rep-catatan{font-size:8.8px;color:#444;margin-top:8px;line-height:1.5;
     border-left:2px solid #c9a227;padding-left:7px}
-  .print-area .sign3{display:flex;justify-content:space-between;margin-top:26px;font-size:9.6px;
+  /* blok tanda tangan tidak boleh terpotong antar halaman, dan diusahakan
+     menempel pada baris terakhir tabel (bukan lembar baru yang nyaris kosong) */
+  .print-area .sign-wrap{break-inside:avoid;page-break-inside:avoid;margin-top:10px}
+  .print-area .sign-h{font-size:8.8px;font-weight:700;letter-spacing:.09em;color:#0f4d3a;
+    text-transform:uppercase;border-top:1px solid #cdd3ce;padding-top:5px;margin-bottom:4px}
+  .print-area .sign3{display:flex;justify-content:space-between;margin-top:8px;font-size:9.6px;
     text-align:center;line-height:1.55}
   .print-area .sign3 > div{width:46%}
   .print-area .rep-kaki{margin-top:14px;padding-top:5px;border-top:1px solid #ddd;font-size:7.8px;
